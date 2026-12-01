@@ -12,7 +12,7 @@ import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { BackToTop } from '@/components/ui/BackToTop'
 import { buildSiteJsonLd, jsonLdString } from '@/lib/structuredData'
-import { CORE_KEYWORDS, SHARE_IMAGE, SITE_NAME, SITE_URL, TWITTER_IMAGE } from '@/lib/seo'
+import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, SHARE_IMAGE, SITE_NAME, SITE_URL, TWITTER_IMAGE } from '@/lib/seo'
 import './globals.css'
 
 // Self-hosted at build time by next/font: no render-blocking third-party CSS, no layout shift.
@@ -87,6 +87,8 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  // Becomes <meta name="facebook-domain-verification" content="..."/> in the <head> of the static HTML (see lib/seo.ts).
+  verification: { other: { 'facebook-domain-verification': FACEBOOK_DOMAIN_VERIFICATION } },
   openGraph: {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
