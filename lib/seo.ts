@@ -14,8 +14,8 @@ export const FACEBOOK_DOMAIN_VERIFICATION = 'ce5dnik4kqve4obcjmdvw3ghpu6z8s'
 
 /**
  * The picture Telegram, Facebook, Messenger, WhatsApp and X show when a link is shared (Open Graph):
- * public/og-image.png, drawn by `npm run og-image` in the layout all Infinity sites share. Chat apps keep a copy of a
- * picture by its address, so a changed picture needs a new file name (og-image-v2.png) here and in
+ * public/og-image-v2.png, drawn by `npm run og-image` in the layout all Infinity sites share. Chat apps keep a copy of
+ * a picture by its address, so a changed picture needs a new file name (og-image-v3.png) here and in
  * scripts/generate-og-image.mjs.
  *
  * A page that sets its own `openGraph` or `twitter` metadata replaces the site-wide one entirely,
@@ -23,11 +23,11 @@ export const FACEBOOK_DOMAIN_VERIFICATION = 'ce5dnik4kqve4obcjmdvw3ghpu6z8s'
  * `pageMetadata` below always does.
  */
 export const SHARE_IMAGE = {
-  url: '/og-image.png',
+  url: '/og-image-v2.png',
   width: 1200,
   height: 630,
   type: 'image/png',
-  alt: 'Infinity Taekwondo logo in red on black, with the words: Boundless potential. Phnom Penh, Cambodia.',
+  alt: 'Infinity Taekwondo logo in red on black, with the words: From first white belt to black belt and beyond. Phnom Penh, Cambodia.',
 }
 
 /** The one line under the title when the home page is shared. */
