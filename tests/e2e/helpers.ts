@@ -2,18 +2,17 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { expect, type Locator, type Page } from '@playwright/test'
 
-export const SITE = 'https://infinitytaekwondo.com'
+export const SITE = 'https://www.infinitytkd.asia'
 
 /**
  * Every public page the production build prerendered, read from the build's own route manifest: a new page is
  * covered without touching the tests. (The sitemap source cannot be imported here: it pulls in Next-only modules.)
- * Error previews (/error/*), Next internals, non-HTML files and the generated metadata images
- * (/opengraph-image, /twitter-image, icons) are not pages to crawl.
+ * Error previews (/error/*), Next internals, non-HTML files and metadata image routes (icons) are not pages to crawl.
  */
 export const ROUTES: string[] = Object.keys(
   JSON.parse(readFileSync(path.join(process.cwd(), '.next', 'prerender-manifest.json'), 'utf8')).routes as Record<string, unknown>
 )
-  .filter((route) => !route.startsWith('/_') && !route.startsWith('/error') && !/\.[a-z0-9]+$/i.test(route) && !/^\/(opengraph-image|twitter-image|icon|apple-icon)$/.test(route))
+  .filter((route) => !route.startsWith('/_') && !route.startsWith('/error') && !/\.[a-z0-9]+$/i.test(route) && !/^\/(icon|apple-icon)$/.test(route))
   .sort()
 
 /**

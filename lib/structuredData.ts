@@ -4,6 +4,7 @@
  */
 
 import { siteSettings } from '@/config/siteSettings'
+import { SHARE_IMAGE } from '@/lib/seo'
 
 const SITE_URL = siteSettings.brand.canonicalDomain
 const ORG_ID = `${SITE_URL}/#organization`
@@ -22,7 +23,7 @@ export function buildSiteJsonLd() {
         alternateName: ['Infinity Taekwondo Academy', 'Infinity TKD', '태권도 INFINITY', 'អ៊ីនហ្វីនីធី តេក្វាន់ដូ', '无限跆拳道'],
         url: SITE_URL,
         logo: `${SITE_URL}/favicon.svg`,
-        image: `${SITE_URL}/opengraph-image`,
+        image: `${SITE_URL}${SHARE_IMAGE.url}`,
         description:
           'Infinity Taekwondo is a World Taekwondo and Kukkiwon certified Taekwondo academy in Phnom Penh, Cambodia, teaching Poomsae, kicking, self-defense and competition for all ages.',
         sport: 'Taekwondo',
@@ -143,7 +144,7 @@ export function buildArticleJsonLd(post: ArticleJsonLdInput) {
     description: post.description,
     url,
     mainEntityOfPage: url,
-    image: post.image ? [post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`] : [`${SITE_URL}/opengraph-image`],
+    image: post.image ? [post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`] : [`${SITE_URL}${SHARE_IMAGE.url}`],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     author: { '@type': 'Person', name: post.author },
@@ -233,7 +234,7 @@ export function buildTechniqueJsonLd(input: TechniqueJsonLdInput) {
     description: input.description,
     url,
     mainEntityOfPage: url,
-    image: [absolute(input.image ?? '/opengraph-image')],
+    image: [absolute(input.image ?? SHARE_IMAGE.url)],
     inLanguage: 'en',
     learningResourceType: `Taekwondo ${input.discipline} guide`,
     educationalLevel: input.level,

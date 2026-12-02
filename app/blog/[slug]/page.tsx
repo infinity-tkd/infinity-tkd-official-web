@@ -11,7 +11,7 @@ import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { metadataImageUrl } from '@/lib/imageUrl'
 import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, toMeta } from '@/lib/blog'
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, jsonLdString } from '@/lib/structuredData'
-import { fitTitle, titleForms } from '@/lib/seo'
+import { SHARE_IMAGE, fitTitle, titleForms } from '@/lib/seo'
 import { siteSettings } from '@/config/siteSettings'
 
 // Unknown slugs 404 immediately instead of rendering on demand.
@@ -34,9 +34,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const path = `/blog/${post.slug}`
   // Link previews and search engines need the direct picture address, not a Drive/Dropbox share page. The picture
   // chosen for sharing wins over the cover; one that cannot serve there (a link that does not work, a picture
-  // embedded in the text) falls back to the next, and finally to the site's own image.
+  // embedded in the text) falls back to the next, and finally to the site's own picture.
   const sharedImage = shareImageUrl(post)
-  const image = sharedImage ?? '/opengraph-image'
+  const image = sharedImage ? { url: sharedImage, alt: post.cover?.alt ?? post.title } : SHARE_IMAGE
   // What search engines and link previews show can be set apart from what the page shows.
   const searchTitle = post.seoTitle ?? post.title
   const searchDescription = post.seoDescription ?? post.description
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       authors: [post.author],
       section: post.category,
       tags: post.tags,
-      images: [{ url: image, alt: sharedImage ? (post.cover?.alt ?? post.title) : post.title }],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
