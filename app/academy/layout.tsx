@@ -1,4 +1,4 @@
-import { pageMetadata } from '@/lib/seo'
+import { SITE_URL, pageMetadata } from '@/lib/seo'
 import { academyCourses } from '@/data/academy'
 
 export const metadata = pageMetadata({
@@ -23,7 +23,7 @@ export default function AcademyLayout({ children }: { children: React.ReactNode 
         provider: {
           '@type': 'Organization',
           name: 'Infinity Taekwondo Academy',
-          sameAs: 'https://infinitytaekwondo.com',
+          sameAs: SITE_URL,
         },
       },
     })),

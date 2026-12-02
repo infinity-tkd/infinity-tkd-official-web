@@ -12,7 +12,7 @@ import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { BackToTop } from '@/components/ui/BackToTop'
 import { buildSiteJsonLd, jsonLdString } from '@/lib/structuredData'
-import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, SHARE_IMAGE, SITE_NAME, SITE_URL, TWITTER_IMAGE } from '@/lib/seo'
+import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, SHARE_DESCRIPTION, SHARE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo'
 import './globals.css'
 
 // Self-hosted at build time by next/font: no render-blocking third-party CSS, no layout shift.
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
   verification: { other: { 'facebook-domain-verification': FACEBOOK_DOMAIN_VERIFICATION } },
   openGraph: {
     title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    description: SHARE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: 'en_US',
@@ -101,8 +101,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
-    images: [TWITTER_IMAGE],
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   icons: {
     icon: [

@@ -1,4 +1,4 @@
-import { pageMetadata } from '@/lib/seo'
+import { SITE_URL, pageMetadata } from '@/lib/seo'
 import { dojangBranches } from '@/data/locations'
 
 export const metadata = pageMetadata({
@@ -21,7 +21,7 @@ export default function LocationsLayout({ children }: { children: React.ReactNod
         name: `Infinity Taekwondo - ${branch.name}`,
         description: branch.tagline,
         telephone: branch.phone,
-        url: 'https://infinitytaekwondo.com/locations',
+        url: `${SITE_URL}/locations`,
         hasMap: branch.googleMapsUrl,
         address: {
           '@type': 'PostalAddress',

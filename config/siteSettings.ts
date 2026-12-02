@@ -143,7 +143,9 @@ export const siteSettings: SiteSettings = {
     slogan: 'Elite Martial Arts & Sport Science Academy',
     foundedYear: 2020,
     headquartersCity: 'Phnom Penh, Cambodia',
-    canonicalDomain: 'https://infinitytaekwondo.com',
+    // The address people share (infinitytkd.asia forwards to it, a Vercel domain setting). Canonical links, the
+    // sitemap, robots.txt, the RSS feed, structured data and link previews are all built from it.
+    canonicalDomain: 'https://www.infinitytkd.asia',
   },
 
   // ----------------------------------------------------------------------------

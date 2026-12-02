@@ -3,15 +3,14 @@
 This page is for the **owner** of the website. You do this **once**, about 20 to 30 minutes.
 After it is done, the team uses the editor as described in [`editing-guide.md`](editing-guide.md).
 
-**What you are setting up.** The editor lives on the website at `https://infinitytaekwondo.com/keystatic`.
+**What you are setting up.** The editor lives on the website at `https://www.infinitytkd.asia/keystatic`.
 When someone saves, the editor sends the change to the website's GitHub project. Vercel (the company that hosts the
 website) then rebuilds the site by itself. To do this safely, GitHub needs to know that the editor is allowed to
 save changes, and the editor needs four secret values. You will make those values in GitHub and give them to Vercel.
 
-**Which address?** The steps use `https://infinitytaekwondo.com`. When this guide was written, that domain pointed at
-another web host, not at Vercel, so the new website may not be live there yet. Until it is, use the address Vercel
-gives the project (it ends in `.vercel.app`) wherever a step asks for the website's address, and add the real domain
-as well once it points at Vercel (Step 2 says where).
+**Which address?** The website is `https://www.infinitytkd.asia` (typing `infinitytkd.asia` forwards to it). The
+address Vercel gives the project (it ends in `.vercel.app`) works too. Add a callback address for every address you
+log in from (Step 2 says how).
 
 **Until you finish, nothing is broken.** The website works as normal. The editor page only says
 "The content editor is not set up yet", or "A content editor setting looks wrong" when a value in Vercel cannot work
@@ -50,8 +49,8 @@ A *GitHub App* is the permission slip that lets the editor save changes to the p
 | Field | What to write or choose |
 | --- | --- |
 | **GitHub App name** | `Infinity TKD Editor` (if the name is taken, add a number) |
-| **Homepage URL** | `https://infinitytaekwondo.com` |
-| **Callback URL** | `https://infinitytaekwondo.com/api/keystatic/github/oauth/callback` (copy it exactly) |
+| **Homepage URL** | `https://www.infinitytkd.asia` |
+| **Callback URL** | `https://www.infinitytkd.asia/api/keystatic/github/oauth/callback` (copy it exactly) |
 | **Request user authorization (OAuth) during installation** | **Tick it** |
 | **Webhook > Active** | **Untick it** |
 | **Repository permissions > Contents** | **Read & write** (the option that lets the App save changes) |
@@ -61,11 +60,10 @@ A *GitHub App* is the permission slip that lets the editor save changes to the p
 
 4. Click **Create GitHub App**.
 
-If your website is also opened as `https://www.infinitytaekwondo.com`, click **Add callback URL** and add the same
-address with `www.` in front. The address you type in your browser must be in the list. The same goes for the
-project's `.vercel.app` address (the short, steady one, not the long address of a single build): add `https://`, then
-that address, then `/api/keystatic/github/oauth/callback`. The real domain's address can be added now or later, but it
-must be in the list before anyone logs in there.
+Click **Add callback URL** for every other address you log in from, for example the project's `.vercel.app` address
+(the short, steady one, not the long address of a single build): add `https://`, then that address, then
+`/api/keystatic/github/oauth/callback`. The address you type in your browser must be in this list before anyone logs
+in there. (`infinitytkd.asia` without `www` forwards to `www.infinitytkd.asia`, so the first one covers it.)
 
 Leave **Expire user authorization tokens** ticked (it is the default). Logins then expire after a few hours and the editor
 renews them by itself while people work. If it ever says you are logged out, click **Log in with GitHub** again.
@@ -133,8 +131,7 @@ The easiest way is to use your password manager's generator (choose 40 character
    Git Repository** must show `infinity-tkd/infinity-tkd-official-web`, and **Production Branch** must be `main`.
    This matters: a Save in the editor is a change on `main`, and the website only updates if Vercel builds that
    change by itself. On 18 November 2026 GitHub showed Vercel's "Deployment has completed" status on the change that
-   added the editor, so this project is connected. The domain `infinitytaekwondo.com` also pointed at another web host,
-   not at Vercel, so use the project's `.vercel.app` address until it moves. If the project is ever not connected, import it into Vercel (**Add New >
+   added the editor, so this project is connected. If the project is ever not connected, import it into Vercel (**Add New >
    Project**) or connect it here
    (Vercel's page: <https://vercel.com/docs/git>). Step 7 then proves it.
 
@@ -142,7 +139,7 @@ The easiest way is to use your password manager's generator (choose 40 character
 
 ## Step 7. Try it
 
-1. Open `/keystatic` on the website's address: `https://infinitytaekwondo.com/keystatic`, or the project's `.vercel.app` address.
+1. Open `/keystatic` on the website's address: `https://www.infinitytkd.asia/keystatic`, or the project's `.vercel.app` address.
 2. Click **Log in with GitHub** and allow the App. (A GitHub **404** page here means a value in Vercel is wrong: see
    **If something goes wrong** below.)
 3. You should see the dashboard with the menu on the left. If GitHub says the App is not installed, do Step 4 again.
