@@ -4,11 +4,29 @@
  */
 
 import { siteSettings } from '@/config/siteSettings'
+import { dojangBranches } from '@/data/locations'
+import { openingHoursFor } from '@/lib/openingHours'
 import { SHARE_IMAGE } from '@/lib/seo'
 
 const SITE_URL = siteSettings.brand.canonicalDomain
 const ORG_ID = `${SITE_URL}/#organization`
 const PRIMARY_PHONE = '+855 12 220 124' // E.164-style form of siteSettings.contact.hotlinePhone
+
+/** Opening hours from a branch's class timetable in data/locations.ts (see lib/openingHours.ts). */
+function branchHours(id: string) {
+  const branch = dojangBranches.find((b) => b.id === id)
+  if (!branch) throw new Error(`data/locations.ts has no branch "${id}"`)
+  return openingHoursFor(branch)
+}
+
+/**
+ * The founders' results at the 2023 SEA Games (Phnom Penh), as listed on Wikipedia's "Taekwondo at the 2023 SEA
+ * Games". Only results that can be checked belong here: search engines and AI assistants repeat what this says.
+ */
+const SEA_GAMES_2023 = {
+  menIndividualFreestyle: "Bronze medal, men's individual freestyle poomsae, 2023 SEA Games (Phnom Penh)",
+  mixedTeamFreestyle: 'Bronze medal, mixed team freestyle poomsae (Cambodia), 2023 SEA Games (Phnom Penh)',
+}
 
 /** Site-wide graph: organization, both branches and the website entity. */
 export function buildSiteJsonLd() {
@@ -19,13 +37,13 @@ export function buildSiteJsonLd() {
         '@type': ['SportsClub', 'EducationalOrganization'],
         '@id': ORG_ID,
         name: 'Infinity Taekwondo',
-        legalName: 'Infinity Taekwondo Academy',
         alternateName: ['Infinity Taekwondo Academy', 'Infinity TKD', '태권도 INFINITY', 'អ៊ីនហ្វីនីធី តេក្វាន់ដូ', '无限跆拳道'],
         url: SITE_URL,
-        logo: `${SITE_URL}/favicon.svg`,
+        // A square PNG: Google does not use an SVG favicon as an organization logo.
+        logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },
         image: `${SITE_URL}${SHARE_IMAGE.url}`,
         description:
-          'Infinity Taekwondo is a World Taekwondo and Kukkiwon certified Taekwondo academy in Phnom Penh, Cambodia, teaching Poomsae, kicking, self-defense and competition for all ages.',
+          'Infinity Taekwondo is a Taekwondo academy in Phnom Penh, Cambodia, founded in 2025 by Keo Moni and Chon Sovan, bronze medallists in freestyle poomsae at the 2023 SEA Games. It teaches Poomsae, freestyle Poomsae, kicking, self-defense and competition.',
         sport: 'Taekwondo',
         knowsAbout: [
           'Taekwondo',
@@ -44,11 +62,25 @@ export function buildSiteJsonLd() {
           { '@type': 'City', name: 'Phnom Penh' },
           { '@type': 'Country', name: 'Cambodia' },
         ],
-        foundingDate: '2020',
+        foundingDate: '2025-08-16',
         foundingLocation: { '@type': 'Place', name: 'Phnom Penh, Cambodia' },
         founder: [
-          { '@type': 'Person', name: 'Keo Moni', jobTitle: 'Founder & CEO' },
-          { '@type': 'Person', name: 'Chon Sovan', jobTitle: 'Co-Founder & Head Master' },
+          {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#keo-moni`,
+            name: 'Keo Moni',
+            jobTitle: 'Founder & CEO',
+            nationality: { '@type': 'Country', name: 'Cambodia' },
+            award: [SEA_GAMES_2023.menIndividualFreestyle, SEA_GAMES_2023.mixedTeamFreestyle],
+          },
+          {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#chon-sovan`,
+            name: 'Chon Sovan',
+            jobTitle: 'Co-Founder & Coach',
+            nationality: { '@type': 'Country', name: 'Cambodia' },
+            award: [SEA_GAMES_2023.mixedTeamFreestyle],
+          },
         ],
         location: [{ '@id': `${SITE_URL}/#olympic-branch` }, { '@id': `${SITE_URL}/#kouk-khleang-branch` }],
         telephone: PRIMARY_PHONE,
@@ -74,9 +106,7 @@ export function buildSiteJsonLd() {
         },
         geo: { '@type': 'GeoCoordinates', latitude: 11.5562607, longitude: 104.9089788 },
         hasMap: siteSettings.contact.headquartersAddress.mapLocationUrl,
-        openingHoursSpecification: [
-          { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '09:00', closes: '18:00' },
-        ],
+        openingHoursSpecification: branchHours('olympic-branch'),
       },
       {
         '@type': 'SportsActivityLocation',
@@ -95,16 +125,8 @@ export function buildSiteJsonLd() {
           addressCountry: 'KH',
         },
         geo: { '@type': 'GeoCoordinates', latitude: 11.5769319, longitude: 104.8588104 },
-        hasMap: siteSettings.contact.bkk1BranchAddress.mapLocationUrl,
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '09:00',
-            closes: '20:00',
-          },
-          { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '09:30', closes: '20:00' },
-        ],
+        hasMap: siteSettings.contact.koukKhleangBranchAddress.mapLocationUrl,
+        openingHoursSpecification: branchHours('kouk-khleang-branch'),
       },
       {
         '@type': 'WebSite',

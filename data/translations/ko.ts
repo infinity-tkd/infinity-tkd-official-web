@@ -306,7 +306,7 @@ export const ko: Translations = {
     badge: '주간 수련 시간표',
     title1: '도장',
     title2: '수련 시간표',
-    subtitle: '프놈펜 본관 3개 수련 부서의 상세 시간표를 확인하세요.',
+    subtitle: '콕클레앙 지점과 올림픽 지점의 수업 시간입니다. 월요일은 휴관일입니다.',
     bookTrial: '무료 체험 신청',
     allDays: '전체 요일',
     allDivisions: '전체 부서',

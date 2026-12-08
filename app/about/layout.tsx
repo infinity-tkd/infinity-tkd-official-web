@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'About Us: Story, Masters & Philosophy',
   description:
-    'Founded in Phnom Penh in 2020 by Masters Keo Moni and Chon Sovan, Infinity Taekwondo joins Kukkiwon tradition with sport science. Meet our masters.',
+    'Founded in Phnom Penh in 2025 by SEA Games medallists Keo Moni and Chon Sovan, Infinity Taekwondo joins Kukkiwon tradition with sport science. Meet our masters.',
   path: '/about',
   keywords: ['Taekwondo masters Phnom Penh', 'Taekwondo philosophy', 'Taekwondo tenets', 'Kukkiwon black belt masters'],
 })

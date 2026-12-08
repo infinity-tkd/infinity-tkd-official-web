@@ -1,7 +1,15 @@
+export type DayOfWeek = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday'
+
 export interface ScheduleGroup {
   badge: string
   label: string
+  /**
+   * Class times, written "09:00 AM – 10:00 AM". The opening hours Google reads (lib/openingHours.ts) are worked out
+   * from these, so changing a time here changes them too.
+   */
   slots: string[]
+  /** The days this group's classes run. Needed on each branch's main (English) schedule; translations leave it out. */
+  days?: DayOfWeek[]
 }
 
 export interface DojangBranch {
@@ -56,6 +64,7 @@ export const dojangBranches: DojangBranch[] = [
         badge: 'Weekend',
         label: 'Weekend Class (Saturday & Sunday)',
         slots: ['09:00 AM – 10:00 AM'],
+        days: ['Saturday', 'Sunday'],
       },
     ],
     features: [
@@ -175,6 +184,7 @@ export const dojangBranches: DojangBranch[] = [
           '01:30 PM – 03:30 PM',
           '06:00 PM – 08:00 PM',
         ],
+        days: ['Tuesday', 'Wednesday'],
       },
       {
         badge: 'Weekday',
@@ -184,6 +194,7 @@ export const dojangBranches: DojangBranch[] = [
           '01:30 PM – 03:30 PM',
           '06:00 PM – 08:00 PM',
         ],
+        days: ['Thursday', 'Friday'],
       },
       {
         badge: 'Weekend',
@@ -194,6 +205,7 @@ export const dojangBranches: DojangBranch[] = [
           '03:30 PM – 05:30 PM',
           '06:00 PM – 08:00 PM',
         ],
+        days: ['Saturday', 'Sunday'],
       },
     ],
     features: [

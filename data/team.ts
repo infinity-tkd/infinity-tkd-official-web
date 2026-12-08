@@ -52,7 +52,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'chon-sovan',
     name: 'Chon Sovan',
-    role: 'Co-Founder & Head Master',
+    role: 'Co-Founder & Coach',
     division: 'Taekwondo',
     bio: 'An elite athlete, national medalist, and dedicated master educator. Master Sovan leads the World Taekwondo curriculum at Infinity Taekwondo, bringing high-performance coaching methodologies and sports science biomechanics to martial arts development.',
     image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80',
@@ -61,19 +61,19 @@ export const teamMembers: TeamMember[] = [
     socials: { instagram: '#', facebook: '#' },
     translations: {
       km: {
-        role: 'សហស្ថាបនិក & មេគ្រូធំ (Head Master)',
+        role: 'សហស្ថាបនិក & គ្រូបង្វឹក (Coach)',
         bio: 'អត្តពលិកឆ្នើម ម្ចាស់មេដាយថ្នាក់ជាតិ និងជាមេគ្រូអប់រំដ៏ពូកែ។ Master Sovan ដឹកនាំកម្មវិធីសិក្សា World Taekwondo នៅ Infinity ដោយនាំយកវិធីសាស្ត្របង្វឹកសមត្ថភាពខ្ពស់ និងជីវមេកានិចកីឡា។',
         credentials: ['ខ្សែក្រវាត់ខ្មៅ ៥ ដាន់ Kukkiwon', 'គ្រូបង្វឹក Poomsae ជម្រើសជាតិ', 'ឯកទេសជីវមេកានិចកីឡា'],
       },
       zh: {
         name: 'Chon Sovan',
-        role: '联合创始人兼总教练 (Head Master)',
+        role: '联合创始人兼教练 (Coach)',
         bio: '国家级奖牌得主与权威大师。Sovan 大师全面主管 World Taekwondo 官方教学体系，将高水平竞技教练法与运动生物力学引入日常训练。',
         credentials: ['国技院黑带五段', '国家级品势教练', '运动生物力学专家'],
       },
       ko: {
         name: 'Chon Sovan',
-        role: '공동 설립자 & 수석 사범 (Head Master)',
+        role: '공동 설립자 & 코치 (Coach)',
         bio: '국가대표 메달리스트이자 전문 교육자. 소반 수석사범은 인피니티 태권도의 세계태권도연맹 표준 교육과정을 총괄하며 스포츠 생체역학 기반 엘리트 코칭을 지도합니다.',
         credentials: ['국기원 공인 5단', '국가대표 품새 코치', '생체역학 전문 트레이너'],
       },

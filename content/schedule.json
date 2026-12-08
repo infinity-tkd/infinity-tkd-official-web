@@ -1,174 +1,224 @@
 {
   "classes": [
     {
-      "day": "Monday",
-      "time": "4:30 PM - 5:30 PM",
-      "program": "Little Warriors Taekwondo (Ages 5-10)",
+      "day": "Tuesday",
+      "time": "9:00 AM - 11:00 AM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "Beginner",
-      "belt": "White & Yellow Belts",
-      "instructor": "Master Chon Sovan",
-      "room": "Main Dojang (Mat A)"
-    },
-    {
-      "day": "Monday",
-      "time": "5:30 PM - 7:00 PM",
-      "program": "World Taekwondo Recognized Poomsae",
-      "division": "taekwondo",
-      "level": "All Levels",
-      "belt": "All Belt Ranks",
-      "instructor": "Master Chon Sovan (5th Dan)",
-      "room": "Main Dojang (Mat A)"
-    },
-    {
-      "day": "Monday",
-      "time": "7:00 PM - 8:30 PM",
-      "program": "Calisthenics & Relative Strength Lab",
-      "division": "science",
-      "level": "Intermediate - Advanced",
-      "belt": "Open to All",
-      "instructor": "Sport Science Staff",
-      "room": "Performance Rig Lab"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Tuesday",
-      "time": "5:00 PM - 6:30 PM",
-      "program": "Kicking Drills, Hosinsul & Board Breaking",
+      "time": "1:30 PM - 3:30 PM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "Intermediate",
-      "belt": "Green Belt & Above",
-      "instructor": "Master Keo Moni",
-      "room": "Main Dojang (Mat A)"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Tuesday",
-      "time": "7:00 PM - 9:00 PM",
-      "program": "Freestyle Poomsae & Tricking (540s/720s/Air Tracks)",
+      "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "Intermediate - Advanced",
-      "belt": "Green to Black Belt",
-      "instructor": "Master Keo Moni & Team Infinity",
-      "room": "Acrobatic Spring Pit"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Wednesday",
-      "time": "4:30 PM - 5:30 PM",
-      "program": "Junior Champions Poomsae (Ages 8-14)",
+      "time": "9:00 AM - 11:00 AM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "Beginner - Intermediate",
-      "belt": "Yellow to Blue Belt",
-      "instructor": "Master Chon Sovan",
-      "room": "Main Dojang (Mat A)"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Wednesday",
-      "time": "5:30 PM - 7:00 PM",
-      "program": "Recognized Poomsae & Kukkiwon Standard Forms",
+      "time": "1:30 PM - 3:30 PM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "All Levels",
-      "belt": "Taegeuk 1-8 & Dan Forms",
-      "instructor": "Master Chon Sovan (5th Dan)",
-      "room": "Main Dojang (Mat A)"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Wednesday",
-      "time": "7:00 PM - 8:30 PM",
-      "program": "Tendon Conditioning & Pre-Hab Mobility",
-      "division": "science",
-      "level": "All Levels",
-      "belt": "Open to All",
-      "instructor": "Physiotherapist Team",
-      "room": "Recovery Lab"
+      "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Thursday",
-      "time": "5:00 PM - 6:30 PM",
-      "program": "Demonstration Board Breaking & Staging",
+      "time": "9:00 AM - 11:00 AM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "Advanced",
-      "belt": "Blue Belt & Above",
-      "instructor": "Team Infinity Captains",
-      "room": "Main Dojang (Mat A)"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Thursday",
-      "time": "7:00 PM - 9:00 PM",
-      "program": "Acrobatic Tricking & Musical Choreography",
+      "time": "1:30 PM - 3:30 PM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "Intermediate - Advanced",
-      "belt": "All Tricking Athletes",
-      "instructor": "Master Keo Moni",
-      "room": "Acrobatic Spring Pit"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Thursday",
+      "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Friday",
-      "time": "5:00 PM - 7:00 PM",
-      "program": "Action Cinema Stunt & Fight Choreography",
-      "division": "studio",
-      "level": "Intermediate - Advanced",
-      "belt": "Blue Belt & Audition",
-      "instructor": "Keo Moni & Hul ThaiPhirun",
-      "room": "Studio Stage 1"
+      "time": "9:00 AM - 11:00 AM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Friday",
-      "time": "7:00 PM - 8:30 PM",
-      "program": "Infinity Competition Team: Poomsae & Demonstration",
+      "time": "1:30 PM - 3:30 PM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "Advanced / Elite",
-      "belt": "Red Belt & Black Dan",
-      "instructor": "Master Chon Sovan",
-      "room": "Main Dojang (Mat A)"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Friday",
+      "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Saturday",
-      "time": "9:00 AM - 10:30 AM",
-      "program": "Weekend All-Ages Taekwondo Fundamentals",
+      "time": "9:00 AM - 10:00 AM",
+      "program": "Weekend Taekwondo Class",
       "division": "taekwondo",
-      "level": "All Levels",
-      "belt": "White to Black Belt",
-      "instructor": "Master Chon Sovan",
-      "room": "Main Dojang (Mat A)"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Olympic Branch"
+    },
+    {
+      "day": "Saturday",
+      "time": "9:30 AM - 11:30 AM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Saturday",
       "time": "1:00 PM - 3:00 PM",
-      "program": "Applied Sports Biomechanics & Telemetry",
-      "division": "science",
-      "level": "All Levels",
-      "belt": "Open to Public",
-      "instructor": "Sport Science Staff",
-      "room": "Performance Rig Lab"
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Saturday",
-      "time": "3:30 PM - 6:00 PM",
-      "program": "Open Gym & Freestyle Tricking Jam",
+      "time": "3:30 PM - 5:30 PM",
+      "program": "Taekwondo Class",
       "division": "taekwondo",
-      "level": "All Levels",
-      "belt": "All Members",
-      "instructor": "Team Infinity",
-      "room": "Acrobatic Spring Pit"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Saturday",
+      "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     },
     {
       "day": "Sunday",
-      "time": "10:00 AM - 12:00 PM",
-      "program": "Kukkiwon Dan Rank Promotion Prep",
+      "time": "9:00 AM - 10:00 AM",
+      "program": "Weekend Taekwondo Class",
       "division": "taekwondo",
-      "level": "Advanced",
-      "belt": "Red Belt & Black Dan",
-      "instructor": "Master Chon Sovan & Master Keo Moni",
-      "room": "Main Dojang (Mat A)"
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Olympic Branch"
     },
     {
       "day": "Sunday",
-      "time": "2:00 PM - 5:00 PM",
-      "program": "Cinema Camera & Action Filming Lab",
-      "division": "studio",
-      "level": "Intermediate",
-      "belt": "Studio Members",
-      "instructor": "Hul ThaiPhirun & ChanDara",
-      "room": "Studio Stage 1"
+      "time": "9:30 AM - 11:30 AM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Sunday",
+      "time": "1:00 PM - 3:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Sunday",
+      "time": "3:30 PM - 5:30 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Sunday",
+      "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
     }
   ]
 }

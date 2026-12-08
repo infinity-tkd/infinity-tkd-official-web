@@ -308,7 +308,7 @@ export const en = {
     badge: 'Weekly Timetable',
     title1: 'Class',
     title2: 'Schedule',
-    subtitle: 'Check training hours across all 3 divisions at the Phnom Penh Dojang headquarters.',
+    subtitle: 'Class times at our Kouk Khleang and Olympic branches. Monday is our rest day.',
     bookTrial: 'Book Free Trial',
     allDays: 'All',
     allDivisions: 'All Divisions',

@@ -5,7 +5,6 @@ import { useDialogFocus } from '@/lib/a11y'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  Activity,
   ArrowLeft,
   ArrowRight,
   Award,
@@ -263,219 +262,140 @@ export default function AboutPage() {
     },
   ]
 
-  const [selectedEraYear, setSelectedEraYear] = React.useState<string>('2020')
+  const [selectedEraYear, setSelectedEraYear] = React.useState<string>('2023')
   const [journeyViewMode, setJourneyViewMode] = React.useState<'interactive' | 'timeline'>('interactive')
 
+  // Only facts that can be checked: the founders' 2023 SEA Games results (Wikipedia, "Taekwondo at the 2023 SEA
+  // Games"), the founding date and the two branches. Add a milestone when it has happened and can be shown.
   const milestones = [
     {
-      year: '2020',
-      era: 'The Genesis',
-      koreanEra: '도장의 태동 (2020)',
-      title: 'The Inception at The Factory',
-      subtitle: 'Grassroots Dojo & Acrobatic Fusion',
-      badge: 'Foundation',
-      badgeColor: '#EF2F38',
-      desc: 'Founded by Master Keo Moni and Master Chon Sovan at Factory Phnom Penh. Built Cambodia’s first dedicated training floor combining recognized Kukkiwon Poomsae with acrobatic martial arts tricking.',
-      metrics: { label: 'Initial Cadets', value: '25 Founding Athletes' },
+      year: '2023',
+      era: 'SEA Games Podium',
+      koreanEra: '동남아시안게임 동메달 (2023)',
+      title: 'Bronze for Cambodia at the SEA Games',
+      subtitle: 'Freestyle Poomsae · 2023 SEA Games, Phnom Penh',
+      badge: 'Founders',
+      badgeColor: '#A05B00',
+      desc: 'Before Infinity Taekwondo opened, its founders competed for Cambodia at the 2023 SEA Games in Phnom Penh. Keo Moni won bronze in men’s individual freestyle poomsae, and Keo Moni and Chon Sovan won bronze with Cambodia’s mixed freestyle poomsae team.',
+      metrics: { label: 'SEA Games 2023', value: '2 Bronze Medals' },
       highlights: [
-        'Built 600m² Olympic spring floor & foam crash pit',
-        'Launched first Little Tigers & Youth Cadet classes',
-        'Introduced aerial 540° kicking progressions in Cambodia',
+        'Keo Moni: bronze, men’s individual freestyle poomsae',
+        'Keo Moni & Chon Sovan: bronze, mixed team freestyle poomsae',
+        'Competing for Cambodia at a home SEA Games',
       ],
-      quote: {
-        text: 'We started with 25 mats and a dream to show the world the modern power of Khmer martial artists.',
-        author: 'Master Keo Moni',
-      },
-      icon: Flame,
-      translations: {
-        km: {
-          title: 'ការចាប់ផ្តើមដំបូងនៅ The Factory',
-          subtitle: 'ដូជ៉ាងមូលដ្ឋាន & ការរួមបញ្ចូលកាយសម្ព័ន្ធ Tricking',
-          desc: 'បង្កើតឡើងដោយ Master Keo Moni និង Master Chon Sovan នៅ Factory ភ្នំពេញ។ បានកសាងទីលានហ្វឹកហាត់ដំបូងបង្អស់នៅកម្ពុជាដែលរួមបញ្ចូលគ្នានូវ Kukkiwon Poomsae ផ្លូវការ និង Tricking។',
-          highlights: [
-            'សាងសង់កម្រាល Olympic spring floor ៦០០ ម៉ែត្រការ៉េ និងពូកសុវត្ថិភាព',
-            'ចាប់ផ្តើមថ្នាក់ Little Tigers & Youth Cadets ដំបូង',
-            'ណែនាំការហ្វឹកហាត់ទាត់លើអាកាស 540° នៅកម្ពុជា',
-          ],
-        },
-        zh: {
-          title: 'The Factory 旗舰馆破晓启航',
-          subtitle: '草根道场初立与极限特技 (Tricking) 跨界融合',
-          desc: '由 Keo Moni 总教练与 Chon Sovan 大师于金边 The Factory 联合创办，打造全柬埔寨首个融合国技院公认品势与高空极限特技的专业殿堂。',
-          highlights: [
-            '搭建 600㎡ 专业体操弹簧地板与海绵防摔保护坑',
-            '设立幼虎启蒙与青少年精英梯队',
-            '首次在柬埔寨系统化引入 540° 旋风踢进阶教学',
-          ],
-        },
-        ko: {
-          title: '더 팩토리 프놈펜 본관 창립',
-          subtitle: '정통 공인품새와 익스트림 트릭킹의 최초 융합',
-          desc: '케오 모니 대표와 촌 소반 수석사범이 프놈펜 팩토리에서 창립. 국기원 정통 공인품새와 마샬아츠 트릭킹을 결합한 캄보디아 최초의 전문 도장을 개관했습니다.',
-          highlights: [
-            '600m² 올림픽 스프링 매트 및 안전 폼피트 구축',
-            '리틀 타이거즈 및 주니어 카뎃 정규반 개설',
-            '캄보디아 최초 540도 고난도 발차기 체계적 도입',
-          ],
-        },
-      },
-    },
-    {
-      year: '2022',
-      era: 'Accreditation',
-      koreanEra: '국기원 공식 공인 (2022)',
-      title: 'Kukkiwon Dan Accreditation',
-      subtitle: 'Standardizing World Taekwondo Syllabus',
-      badge: 'Accreditation',
-      badgeColor: '#0042EA',
-      desc: 'Officially accredited to host certified World Taekwondo & Kukkiwon Dan rank promotion examinations, standardizing grading criteria for youth across Cambodia.',
-      metrics: { label: 'Graduated Dan Belts', value: '120+ Kukkiwon Dans' },
-      highlights: [
-        'Official Kukkiwon promotion examination delegation',
-        'First generation of 1st–3rd Dan Black Belts certified',
-        'National recognized poomsae competition squad formed',
-      ],
-      quote: {
-        text: 'Authentic Kukkiwon accreditation ensured our students held credentials recognized across 210+ member nations.',
-        author: 'Master Chon Sovan',
-      },
       icon: Award,
       translations: {
         km: {
-          title: 'ការទទួលស្គាល់ផ្លូវការពី Kukkiwon Dan',
-          subtitle: 'ស្តង់ដារកម្មវិធីសិក្សា World Taekwondo',
-          desc: 'ទទួលបានការទទួលស្គាល់ជាផ្លូវការដើម្បីរៀបចំការប្រលងដំឡើងកម្រិតខ្សែក្រវាត់ខ្មៅ Kukkiwon Dan ស្របតាមស្តង់ដារអន្តរជាតិ។',
+          title: 'មេដាយសំរិទ្ធសម្រាប់កម្ពុជា ក្នុងស៊ីហ្គេម',
+          subtitle: 'Freestyle Poomsae · ស៊ីហ្គេម ២០២៣ ភ្នំពេញ',
+          desc: 'មុនពេលបង្កើត Infinity Taekwondo ស្ថាបនិកទាំងពីររូបបានប្រកួតតំណាងកម្ពុជាក្នុងព្រឹត្តិការណ៍ស៊ីហ្គេមឆ្នាំ ២០២៣ នៅភ្នំពេញ។ Keo Moni ទទួលបានមេដាយសំរិទ្ធក្នុងវិញ្ញាសា Freestyle Poomsae បុគ្គលបុរស ហើយ Keo Moni និង Chon Sovan ទទួលបានមេដាយសំរិទ្ធជាមួយក្រុម Freestyle Poomsae ចម្រុះរបស់កម្ពុជា។',
           highlights: [
-            'គណៈប្រតិភូវាយតម្លៃការប្រលងខ្សែក្រវាត់ Kukkiwon ផ្លូវការ',
-            'សិស្សជំនាន់ទី ១ ទទួលបានខ្សែក្រវាត់ខ្មៅ ១-៣ ដាន់',
-            'បង្កើតក្រុមប្រកួតប្រជែង Poomsae ថ្នាក់ជាតិ',
+            'Keo Moni៖ មេដាយសំរិទ្ធ Freestyle Poomsae បុគ្គលបុរស',
+            'Keo Moni & Chon Sovan៖ មេដាយសំរិទ្ធ Freestyle Poomsae ក្រុមចម្រុះ',
+            'ប្រកួតតំណាងកម្ពុជាក្នុងស៊ីហ្គេមដែលធ្វើនៅលើទឹកដីកម្ពុជា',
           ],
         },
         zh: {
-          title: '国技院 (Kukkiwon) 官方考段授权',
-          subtitle: '全面接轨世界跆拳道联盟 (WT) 教学标准',
-          desc: '正式获得世界跆拳道国技院官方段位认证考点授权，统一柬埔寨青少年学员与选手的国际考段晋升标准。',
+          title: '为柬埔寨夺得东南亚运动会铜牌',
+          subtitle: '自由品势 · 2023年金边东南亚运动会',
+          desc: '在创办 Infinity 跆拳道之前，两位创始人代表柬埔寨出战2023年金边东南亚运动会。Keo Moni 获得男子个人自由品势铜牌，Keo Moni 与 Chon Sovan 随柬埔寨混合团体自由品势队获得铜牌。',
           highlights: [
-            '国技院官方考官代表团亲临指导考段',
-            '首批黑带一至三段高水平学员顺利毕业',
-            '组建 Infinity 官方公认品势竞技代表队',
+            'Keo Moni：男子个人自由品势铜牌',
+            'Keo Moni 与 Chon Sovan：混合团体自由品势铜牌',
+            '在本土举办的东南亚运动会上代表柬埔寨出战',
           ],
         },
         ko: {
-          title: '국기원 공인 승단 심사기관 인가',
-          subtitle: '세계태권도연맹(WT) 표준 교육과정 정립',
-          desc: '국기원 공인 단증 심사 권한을 획득하여 캄보디아 수련생들에게 전 세계 210개국에서 통용되는 국제 공인 단증 발급 체계를 구축했습니다.',
+          title: '동남아시안게임 캄보디아 동메달',
+          subtitle: '자유품새 · 2023 프놈펜 동남아시안게임',
+          desc: '인피니티 태권도 창립 이전, 두 창립자는 2023년 프놈펜 동남아시안게임에 캄보디아 대표로 출전했습니다. 케오 모니는 남자 개인 자유품새 동메달을, 케오 모니와 촌 소반은 캄보디아 혼성 단체 자유품새 동메달을 획득했습니다.',
           highlights: [
-            '국기원 승단 심사 위원단 공식 파견 및 심사',
-            '1~3단 공인 유단자 1기 성공적 배출',
-            '인피니티 전국 공인품새 선수단 공식 창단',
+            '케오 모니: 남자 개인 자유품새 동메달',
+            '케오 모니 & 촌 소반: 혼성 단체 자유품새 동메달',
+            '자국에서 열린 동남아시안게임 캄보디아 대표 출전',
           ],
         },
       },
     },
     {
-      year: '2024',
-      era: 'Science Integration',
-      koreanEra: '스포츠 사이언스 랩 (2024)',
-      title: 'Sport Science & Biomechanics Lab',
-      subtitle: 'Telemetry, Sensors & Calisthenics',
-      badge: 'Technology',
-      badgeColor: '#09BB00',
-      desc: 'Pioneered Cambodia’s first martial arts sport science laboratory. Deployed electronic kick-impact sensors, 240 FPS kinematic cameras, and tendon durability conditioning.',
-      metrics: { label: 'Telemetry Precision', value: '240 FPS Video Rig' },
+      year: '2025',
+      era: 'The Founding',
+      koreanEra: '도장 창립 (2025)',
+      title: 'Infinity Taekwondo Is Founded',
+      subtitle: 'Phnom Penh · 16 August 2025',
+      badge: 'Foundation',
+      badgeColor: '#EF2F38',
+      desc: 'Keo Moni and Chon Sovan opened Infinity Taekwondo in Phnom Penh on 16 August 2025, building its training around recognized and freestyle poomsae.',
+      metrics: { label: 'Founded', value: '16 August 2025' },
       highlights: [
-        'Electronic kick-impact and speed measurement',
-        'Kinematic high-speed camera joint angle audit',
-        'Calisthenics tendon conditioning & relative strength lab',
+        'Founded in Phnom Penh, Cambodia',
+        'Led by two SEA Games medallists',
+        'Recognized and freestyle poomsae at the core',
       ],
-      quote: {
-        text: 'Martial arts is no longer guess-work. We measure impulse, degrees of rotation, and microsecond reaction speed.',
-        author: 'Sport Science Director',
-      },
-      icon: Activity,
+      icon: Flame,
       translations: {
         km: {
-          title: 'មន្ទីរពិសោធន៍វិទ្យាសាស្ត្រកីឡា & ជីវមេកានិច',
-          subtitle: 'ទិន្នន័យ Telemetry ឧបករណ៏ Sensor & Calisthenics',
-          desc: 'ត្រួសត្រាយផ្លូវមន្ទីរពិសោធន៍វិទ្យាសាស្ត្រកីឡាក្បាច់គុនដំបូងបង្អស់នៅកម្ពុជា។ បំពាក់ឧបករណ៍ Sensor វាស់កម្លាំងទាត់ ប្រព័ន្ធកាមេរ៉ាល្បឿនលឿន ២៤០ FPS និងការការពារសរសៃសន្លាក់។',
+          title: 'ការបង្កើត Infinity Taekwondo',
+          subtitle: 'ភ្នំពេញ · ថ្ងៃទី ១៦ ខែសីហា ឆ្នាំ ២០២៥',
+          desc: 'Keo Moni និង Chon Sovan បានបង្កើត Infinity Taekwondo នៅភ្នំពេញ នៅថ្ងៃទី ១៦ ខែសីហា ឆ្នាំ ២០២៥ ដោយផ្តោតការហ្វឹកហាត់លើ Poomsae ផ្លូវការ និង Freestyle Poomsae។',
           highlights: [
-            'ការវាស់កម្លាំង និងល្បឿនទាត់តាមអេឡិចត្រូនិច',
-            'ការវិភាគមុំសន្លាក់តាមរយៈកាមេរ៉ាល្បឿនលឿន',
-            'មន្ទីរពិសោធន៍កម្លាំងកាយ Calisthenics & ពង្រឹងសរសៃពួរ',
+            'បង្កើតឡើងនៅរាជធានីភ្នំពេញ ប្រទេសកម្ពុជា',
+            'ដឹកនាំដោយអ្នកឈ្នះមេដាយស៊ីហ្គេមពីររូប',
+            'Poomsae ផ្លូវការ និង Freestyle Poomsae ជាស្នូល',
           ],
         },
         zh: {
-          title: '运动生物力学与运动科学实验室',
-          subtitle: '传感器遥测、高速运镜与自重相对力量强化',
-          desc: '开创全柬首个武道运动科学实验室。引入电子踢击冲击力传感器、240帧高速关节角度捕捉以及肌腱韧性抗伤协议。',
-          highlights: [
-            '电子踢击冲击力与速度测量系统',
-            '高速摄影机 240FPS 动作姿态与发力角度审计',
-            '街头健身相对力量与肌腱抗负荷强化系统',
-          ],
+          title: 'Infinity 跆拳道正式创立',
+          subtitle: '金边 · 2025年8月16日',
+          desc: 'Keo Moni 与 Chon Sovan 于2025年8月16日在金边创办 Infinity 跆拳道，以公认品势与自由品势为训练核心。',
+          highlights: ['创立于柬埔寨金边', '由两位东南亚运动会奖牌得主带领', '以公认品势与自由品势为核心'],
         },
         ko: {
-          title: '스포츠 생체역학 과학 연구 랩 구축',
-          subtitle: '전자 타격 센서 시스템, 고속 촬영 & 근력 강화',
-          desc: '캄보디아 최초의 무도 스포츠 사이언스 연구실을 출범. 전자 타격 센서와 240 FPS 초고속 카메라 관절 궤적 분석을 도입했습니다.',
-          highlights: [
-            '전자 발차기 타격력 및 속도 측정 시스템 완비',
-            '초고속 240 FPS 모션 캡처 관절 각도 정밀 분석',
-            '캘리스데닉스 기반 건(Tendon) 강화 및 코어 안정화',
-          ],
+          title: '인피니티 태권도 창립',
+          subtitle: '프놈펜 · 2025년 8월 16일',
+          desc: '케오 모니와 촌 소반이 2025년 8월 16일 프놈펜에 인피니티 태권도를 창립하고, 공인품새와 자유품새를 수련의 중심에 두었습니다.',
+          highlights: ['캄보디아 프놈펜에서 창립', '동남아시안게임 메달리스트 2인이 지도', '공인품새와 자유품새 중심의 수련'],
         },
       },
     },
     {
       year: '2026',
-      era: 'Metropolitan Expansion',
-      koreanEra: '도심 확장 및 국제 대회 석권 (2026)',
-      title: 'BKK1 Elite Center & Regional Podium',
-      subtitle: '2 Prime Dojang Hubs & 40+ International Medals',
-      badge: 'Expansion',
-      badgeColor: '#A855F7',
-      desc: 'Opened our flagship 2nd center at Boeung Keng Kang 1 (BKK1), serving 500+ active athletes and earning over 40 podium medals across Southeast Asian championships.',
-      metrics: { label: 'Active Community', value: '500+ Active Athletes' },
+      era: 'Two Dojangs',
+      koreanEra: '두 개의 도장 (2026)',
+      title: 'Two Branches in Phnom Penh',
+      subtitle: 'Olympic Stadium · Kouk Khleang',
+      badge: 'Today',
+      badgeColor: '#0042EA',
+      desc: 'Infinity Taekwondo now teaches at two branches: weekend classes at the National Olympic Stadium complex, and weekday and weekend classes at Kouk Khleang in Sen Sok.',
+      metrics: { label: 'Branches', value: '2 Dojangs' },
       highlights: [
-        'Dual-dojang network across Phnom Penh (Factory HQ + BKK1)',
-        '40+ International tournament medals won',
-        'Student incubator & instructor apprenticeship launched',
+        'Olympic Branch: Saturday & Sunday classes',
+        'Kouk Khleang Branch: Tuesday to Sunday classes',
+        'Class times on the Locations page',
       ],
-      quote: {
-        text: 'From a local grassroots dojang to a nationwide martial institution producing champions on the regional stage.',
-        author: 'Master Keo Moni',
-      },
       icon: Building2,
       translations: {
         km: {
-          title: 'មជ្ឈមណ្ឌលឥស្សរជន BKK1 & មេដាយអន្តរជាតិ',
-          subtitle: 'ដូជ៉ាង ២ សាខាធំ & មេដាយអន្តរជាតិជាង ៤០',
-          desc: 'បានបើកសាខាទី ២ នៅបឹងកេងកង ១ (BKK1) បម្រើសេវាសិស្សជាង ៥០០ នាក់ និងដណ្តើមបានមេដាយជាង ៤០ ក្នុងការប្រកួតកម្រិតអាស៊ីអាគ្នេយ៍។',
+          title: 'សាខាពីរនៅភ្នំពេញ',
+          subtitle: 'ពហុកីឡដ្ឋានជាតិអូឡាំពិក · គោកឃ្លាង',
+          desc: 'បច្ចុប្បន្ន Infinity Taekwondo បង្រៀននៅសាខាពីរ៖ ថ្នាក់ចុងសប្តាហ៍នៅបរិវេណពហុកីឡដ្ឋានជាតិអូឡាំពិក និងថ្នាក់ថ្ងៃធ្វើការ និងចុងសប្តាហ៍នៅគោកឃ្លាង ខណ្ឌសែនសុខ។',
           highlights: [
-            'បណ្តាញដូជ៉ាង ២ កន្លែងនៅភ្នំពេញ (The Factory HQ + BKK1)',
-            'ឈ្នះមេដាយការប្រកួតអន្តរជាតិជាង ៤០+',
-            'ចាប់ផ្តើមកម្មវិធីបណ្តុះបណ្តាលសិស្ស Incubator & គ្រូជំនួយ',
+            'សាខាអូឡាំពិក៖ ថ្នាក់ថ្ងៃសៅរ៍ និងថ្ងៃអាទិត្យ',
+            'សាខាគោកឃ្លាង៖ ថ្នាក់ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
+            'ម៉ោងសិក្សាមាននៅទំព័រទីតាំង',
           ],
         },
         zh: {
-          title: 'BKK1 精英馆落成与国际赛事摘金',
-          subtitle: '双旗舰道场矩阵与 40+ 国际赛事奖牌',
-          desc: '在金边万景岗一区 (BKK1) 成立第二座都市旗舰中心，常年活跃运动员逾500名，在东南亚及国际品势公开赛斩获超40枚奖牌。',
-          highlights: [
-            '金边双馆旗舰网络（Factory 总馆 + BKK1 精英馆）',
-            '累计荣获 40 余枚国家级与国际级奖牌',
-            '启动青年领航孵化器与青年教练导师计划',
-          ],
+          title: '金边两座道馆',
+          subtitle: '奥林匹克体育场 · 克良',
+          desc: 'Infinity 跆拳道目前在两个校区授课：国家奥林匹克体育场综合区的周末班，以及森速区克良校区的工作日与周末班。',
+          highlights: ['奥林匹克校区：周六与周日上课', '克良校区：周二至周日上课', '具体课程时间请见校区页面'],
         },
         ko: {
-          title: 'BKK1 엘리트 2호점 개관 및 국제 대회 제패',
-          subtitle: '프놈펜 2개 대형 도장 & 국제 대회 메달 40개 이상 획득',
-          desc: '프놈펜 중심가 BKK1에 2호점을 확장 개관. 500명 이상의 정규 수련생과 함께 동남아시아 및 국제 태권도 대회에서 40개 이상의 메달을 석권했습니다.',
-          highlights: [
-            '프놈펜 더블 플래그십 도장 네트워크 (본관 + BKK1점)',
-            '국제 및 전국 태권도 대회 메달 40+ 획득',
-            '유스 인큐베이터 및 차세대 지도자 양성 과정 출범',
-          ],
+          title: '프놈펜 2개 지점 운영',
+          subtitle: '올림픽 스타디움 · 콕클레앙',
+          desc: '현재 인피니티 태권도는 두 지점에서 수업합니다. 국가 올림픽 스타디움 단지의 주말반, 그리고 센속 구 콕클레앙 지점의 평일반과 주말반입니다.',
+          highlights: ['올림픽 지점: 토·일 수업', '콕클레앙 지점: 화~일 수업', '수업 시간은 지점 안내 페이지 참고'],
         },
       },
     },
@@ -937,7 +857,7 @@ export default function AboutPage() {
                   eyebrow="Evolution of Excellence"
                   title="The Journey of"
                   accent="Infinity TKD"
-                  description="From a dedicated grassroots dojang to Cambodia’s premier high-performance sport science and martial academy."
+                  description="From the SEA Games podium in 2023 to two dojangs in Phnom Penh, and the goals ahead."
                 />
                 <div className="mt-8 flex justify-center">
                   <SegmentedControl
@@ -953,7 +873,7 @@ export default function AboutPage() {
 
                 {journeyViewMode === 'interactive' && (
                   <div className="mt-10 animate-fade-in space-y-4">
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
                       {milestones.map((m) => {
                         const isSelected = selectedEraYear === m.year
                         return (
@@ -1002,12 +922,14 @@ export default function AboutPage() {
                         </h3>
                         <p className="mt-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">{currentM.subtitle}</p>
                         <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">{currentM.desc}</p>
-                        <figure className="mt-6 border-l-2 border-brand-red/40 pl-4">
-                          <blockquote className="text-sm italic leading-relaxed text-zinc-700 dark:text-zinc-300">
-                            “{currentM.quote.text}”
-                          </blockquote>
-                          <figcaption className="mt-2 text-xs font-semibold text-zinc-500">— {currentM.quote.author}</figcaption>
-                        </figure>
+                        {currentM.quote && (
+                          <figure className="mt-6 border-l-2 border-brand-red/40 pl-4">
+                            <blockquote className="text-sm italic leading-relaxed text-zinc-700 dark:text-zinc-300">
+                              “{currentM.quote.text}”
+                            </blockquote>
+                            <figcaption className="mt-2 text-xs font-semibold text-zinc-500">— {currentM.quote.author}</figcaption>
+                          </figure>
+                        )}
                       </div>
 
                       <div className="space-y-4 md:col-span-5">
@@ -1210,7 +1132,7 @@ export default function AboutPage() {
         <CtaBanner
           eyebrow="Experience The Standard"
           title="Train Where Discipline Meets Limitless Potential"
-          description="Step onto the mats at our Factory Phnom Penh HQ or BKK1 Elite Center. Experience world-class instruction, athletic testing, and personalized mentorship."
+          description="Step onto the mats at our Olympic Stadium or Kouk Khleang branch, led by SEA Games medallists Keo Moni and Chon Sovan."
           href="/contact"
           label="Book Free Trial"
           secondary={{ href: '/locations', label: 'View Dojang Branches' }}

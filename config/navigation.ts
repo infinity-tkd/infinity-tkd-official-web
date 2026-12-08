@@ -238,5 +238,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 export const MESSAGING_LINKS = {
   whatsapp:
     'https://wa.me/85512220124?text=Hello%20Infinity%20Taekwondo%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20free%20trial%20class.',
-  telegram: 'https://t.me/infinitytaekwondo',
+  telegram: 'https://t.me/infinity_taekwondo',
 } as const
+
+/** The Telegram username behind MESSAGING_LINKS.telegram, for text such as "message us on Telegram @...". */
+export const TELEGRAM_HANDLE = '@infinity_taekwondo'

@@ -29,6 +29,7 @@ import {
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
 import { pressable } from '@/lib/a11y'
+import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 
 interface JobOpening {
   id: string
@@ -221,7 +222,7 @@ export default function JoinTeamPage() {
         })
       }, 5000)
     } catch (err: any) {
-      setErrorMsg(err.message || 'An error occurred while submitting your application. You can also contact us via Telegram @infinitytaekwondo.')
+      setErrorMsg(err.message || `An error occurred while submitting your application. You can also contact us via Telegram ${TELEGRAM_HANDLE}.`)
     } finally {
       setIsSubmitting(false)
     }
@@ -496,12 +497,12 @@ export default function JoinTeamPage() {
 
                   <div className="pt-2 text-center">
                     <a
-                      href="https://t.me/infinitytaekwondo"
+                      href={MESSAGING_LINKS.telegram}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center gap-1.5 text-xs text-zinc-500 hover:text-brand-red font-medium transition-colors"
                     >
-                      <span>Prefer direct messaging? Reach out on Telegram @infinitytaekwondo</span>
+                      <span>Prefer direct messaging? Reach out on Telegram {TELEGRAM_HANDLE}</span>
                     </a>
                   </div>
                 </form>
