@@ -47,7 +47,7 @@ const jobOpenings: JobOpening[] = [
     id: 'tkd-instructor',
     title: 'Head / Assistant Taekwondo Master Instructor',
     type: 'Full-Time / Part-Time',
-    branch: 'Olympic HQ & Kouk Khleang Branch',
+    branch: 'Kouk Khleang HQ & Olympic Branch',
     minDan: 'Kukkiwon 2nd Dan or higher',
     description:
       'Lead daily classes for junior warriors and adult athletes. Emphasize recognized and freestyle poomsae, demonstration, hosinsul, and respectful dojang etiquette.',
@@ -67,7 +67,7 @@ const jobOpenings: JobOpening[] = [
     id: 'tricking-coach',
     title: 'Freestyle Tricking & Acrobatic Coach',
     type: 'Part-Time (Evenings & Weekends)',
-    branch: 'Olympic Branch (HQ)',
+    branch: 'Kouk Khleang Branch (HQ)',
     minDan: 'Black Belt or Proven Acrobatics Track Record',
     description:
       'Guide students safely through gymnastic foundations, springboard launches, 540/720 kicks, and foam pit landing mechanics.',
@@ -86,7 +86,7 @@ const jobOpenings: JobOpening[] = [
     id: 'physio-coach',
     title: 'Sports Physiotherapist & Biomechanics Specialist',
     type: 'Part-Time / Clinical Contract',
-    branch: 'Sport Science Lab (Olympic HQ)',
+    branch: 'Kouk Khleang Branch (HQ)',
     minDan: 'Physical Therapy / Sports Medicine Degree',
     description:
       'Provide musculoskeletal screenings, tendon pre-hab, mobility conditioning, and recovery support for elite competition athletes.',

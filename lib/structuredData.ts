@@ -5,12 +5,23 @@
 
 import { siteSettings } from '@/config/siteSettings'
 import { dojangBranches } from '@/data/locations'
+import { BRANCH_PAGES } from '@/data/branchPages'
 import { openingHoursFor } from '@/lib/openingHours'
 import { SHARE_IMAGE } from '@/lib/seo'
 
 const SITE_URL = siteSettings.brand.canonicalDomain
 const ORG_ID = `${SITE_URL}/#organization`
 const PRIMARY_PHONE = '+855 12 220 124' // E.164-style form of siteSettings.contact.hotlinePhone
+
+/** The headquarters (Kouk Khleang), also the organization's own address. */
+const HQ_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: 'Kouk Khleang, Sen Sok',
+  addressLocality: 'Phnom Penh',
+  addressRegion: 'Khan Sen Sok',
+  postalCode: '120803',
+  addressCountry: 'KH',
+}
 
 /** Opening hours from a branch's class timetable in data/locations.ts (see lib/openingHours.ts). */
 function branchHours(id: string) {
@@ -82,7 +93,9 @@ export function buildSiteJsonLd() {
             award: [SEA_GAMES_2023.mixedTeamFreestyle],
           },
         ],
-        location: [{ '@id': `${SITE_URL}/#olympic-branch` }, { '@id': `${SITE_URL}/#kouk-khleang-branch` }],
+        // The headquarters' address, and both branches (headquarters first).
+        address: HQ_ADDRESS,
+        location: [{ '@id': `${SITE_URL}/#kouk-khleang-branch` }, { '@id': `${SITE_URL}/#olympic-branch` }],
         telephone: PRIMARY_PHONE,
         email: siteSettings.contact.generalEmail,
         sameAs: siteSettings.socials.map((s) => s.url),
@@ -90,10 +103,23 @@ export function buildSiteJsonLd() {
       },
       {
         '@type': 'SportsActivityLocation',
-        '@id': `${SITE_URL}/#olympic-branch`,
-        name: 'Infinity Taekwondo - Olympic Stadium HQ',
+        '@id': `${SITE_URL}/#kouk-khleang-branch`,
+        name: 'Infinity Taekwondo - Kouk Khleang (Headquarters)',
         parentOrganization: { '@id': ORG_ID },
-        url: `${SITE_URL}/locations`,
+        url: `${SITE_URL}${BRANCH_PAGES['kouk-khleang-branch']}`,
+        telephone: PRIMARY_PHONE,
+        email: siteSettings.contact.generalEmail,
+        address: HQ_ADDRESS,
+        geo: { '@type': 'GeoCoordinates', latitude: 11.5769319, longitude: 104.8588104 },
+        hasMap: siteSettings.contact.headquartersAddress.mapLocationUrl,
+        openingHoursSpecification: branchHours('kouk-khleang-branch'),
+      },
+      {
+        '@type': 'SportsActivityLocation',
+        '@id': `${SITE_URL}/#olympic-branch`,
+        name: 'Infinity Taekwondo - Olympic Stadium Branch',
+        parentOrganization: { '@id': ORG_ID },
+        url: `${SITE_URL}${BRANCH_PAGES['olympic-branch']}`,
         telephone: PRIMARY_PHONE,
         email: siteSettings.contact.generalEmail,
         address: {
@@ -105,28 +131,8 @@ export function buildSiteJsonLd() {
           addressCountry: 'KH',
         },
         geo: { '@type': 'GeoCoordinates', latitude: 11.5562607, longitude: 104.9089788 },
-        hasMap: siteSettings.contact.headquartersAddress.mapLocationUrl,
+        hasMap: siteSettings.contact.olympicBranchAddress.mapLocationUrl,
         openingHoursSpecification: branchHours('olympic-branch'),
-      },
-      {
-        '@type': 'SportsActivityLocation',
-        '@id': `${SITE_URL}/#kouk-khleang-branch`,
-        name: 'Infinity Taekwondo - Kouk Khleang Branch',
-        parentOrganization: { '@id': ORG_ID },
-        url: `${SITE_URL}/locations`,
-        telephone: PRIMARY_PHONE,
-        email: siteSettings.contact.generalEmail,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Kouk Khleang, Sen Sok',
-          addressLocality: 'Phnom Penh',
-          addressRegion: 'Khan Sen Sok',
-          postalCode: '120803',
-          addressCountry: 'KH',
-        },
-        geo: { '@type': 'GeoCoordinates', latitude: 11.5769319, longitude: 104.8588104 },
-        hasMap: siteSettings.contact.koukKhleangBranchAddress.mapLocationUrl,
-        openingHoursSpecification: branchHours('kouk-khleang-branch'),
       },
       {
         '@type': 'WebSite',

@@ -7,7 +7,7 @@
  */
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
@@ -29,6 +29,18 @@ describe('social accounts', () => {
   it('never links a look-alike "infinitytaekwondo" account', () => {
     const everyLink = [...siteSettings.socials.map((social) => social.url), ...Object.values(MESSAGING_LINKS)]
     for (const link of everyLink) assert.ok(!/infinitytaekwondo/i.test(link), link)
+  })
+
+  it('never links or writes to infinitytkd.com, which belongs to another school (Louisiana, USA)', () => {
+    // Our address is infinitytkd.asia. An email written to the .com, a safeguarding report included, would be theirs.
+    const found: string[] = []
+    for (const folder of ['app', 'components', 'config', 'content', 'data', 'lib']) {
+      for (const file of readdirSync(folder, { recursive: true, encoding: 'utf8' })) {
+        if (!/\.(tsx?|json|md)$/.test(file)) continue
+        if (/infinitytkd\.com/i.test(readFileSync(path.join(folder, file), 'utf8'))) found.push(`${folder}/${file}`)
+      }
+    }
+    assert.deepEqual(found, [])
   })
 
   it('sends Telegram messages to our account', () => {

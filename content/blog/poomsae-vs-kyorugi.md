@@ -2,6 +2,7 @@
 title: "Poomsae vs. Kyorugi: The Two Sides of Taekwondo"
 description: Patterns or sparring? Understand what each discipline trains, how each is scored in World Taekwondo competition, and where Infinity Taekwondo focuses its training.
 date: 2026-11-03
+updated: 2026-12-09
 author: Infinity Taekwondo Coaching Team
 category: Training
 tags: [poomsae, kyorugi, sparring, competition]
@@ -24,12 +25,12 @@ Poomsae are pre-arranged sequences of stances, blocks, strikes and kicks perform
 
 In World Taekwondo competition there are two main formats:
 
-- **Recognised poomsae** — the official forms. Colour-belt students practise the eight **Taegeuk** forms; black belts progress through forms such as **Koryo**, **Keumgang** and beyond.
+- **Recognised poomsae** — the official forms. Colour-belt students practise the eight **Taegeuk** forms, starting with [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang); black belts progress through forms such as [**Koryo**](/library/poomsae/koryo-dan-poomsae), **Keumgang** and beyond.
 - **Freestyle poomsae** — creative routines set to music that combine kicking, acrobatics and choreography within defined rules.
 
 ### How recognised poomsae is scored
 
-Competition scoring rewards both accuracy and expression. A performance is judged out of 10.0:
+Competition scoring rewards both accuracy and expression (see [how accuracy deductions work](/library/competition-rules/world-poomsae-scoring-accuracy-deductions)). A performance is judged out of 10.0:
 
 | Component | Maximum | What judges look at |
 | --- | --- | --- |
@@ -66,4 +67,4 @@ Some students lean toward one — that is fine. A strong foundation in both make
 
 Our programs are built around poomsae: Recognized Poomsae, the Kukkiwon New Poomsae and Freestyle Poomsae, together with demonstration, tricking, hosinsul self-defense and board breaking. Those are the skills our students train, test and compete in.
 
-Preview the forms in our [poomsae curriculum library](/library/poomsae), follow the [belt journey](/belt-journey) from white belt to 2nd Dan, or [book a free trial class](/contact?subject=Free%20Trial%20Booking) to start on the mat.
+Preview the forms in our [poomsae curriculum library](/library/poomsae), see our [class programs](/academy), follow the [belt journey](/belt-journey) from white belt to 2nd Dan, or [book a free trial class](/contact?subject=Free%20Trial%20Booking) to start on the mat.

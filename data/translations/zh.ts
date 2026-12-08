@@ -23,8 +23,8 @@ export const zh: Translations = {
     readMore: '阅读更多',
     contactUs: '联系我们',
     all: '全部',
-    headquarters: '奥林匹克总馆 (Olympic Branch)',
-    branch02: '第二校区 (Kouk Khleang Branch)',
+    headquarters: '克良总馆 (Kouk Khleang Branch)',
+    branch02: '第二校区 (Olympic Branch)',
     yearsExp: '年教学经验',
     activeStudents: '在籍学员',
     totalCompetitions: '参赛场次',
@@ -45,6 +45,7 @@ export const zh: Translations = {
     title2: '跆拳道',
     subtitle:
       '传统世界跆拳道（World Taekwondo）武道纪律与现代运动科学及自由式特技空翻（Freestyle Tricking）动作艺术的结合。赋能学员从第一条白带蜕变至黑带大师，开启无限潜能。',
+    credential: '由 2023 年东南亚运动会自由品势铜牌得主 Keo Moni 与 Chon Sovan 创立',
     ctaPrimary: '开始训练',
     ctaSecondary: '教练与学员',
     pauseMotion: '暂停标志动画',
@@ -114,7 +115,7 @@ export const zh: Translations = {
   tenets: {
     badge: '跆拳道誓词',
     title: '道馆五大宗旨',
-    subtitle: '在奥林匹克馆与克良分馆，每次训练前全员肃立诵读。',
+    subtitle: '在克良总馆与奥林匹克分馆，每次训练前全员肃立诵读。',
     t1Title: '礼义 (예의)',
     t1Desc: '随时随地尊敬师长、教练、前辈及训练同伴，保持谦逊有礼。',
     t2Title: '廉耻 (염치)',
@@ -167,10 +168,10 @@ export const zh: Translations = {
       '在恪守国技院传统的同时，无畏探索现代运动生物力学与动作美学。',
     tenetsTitle1: '跆拳道誓词',
     tenetsTitle2: '五大宗旨',
-    tenetsSubtitle: '在奥林匹克馆与克良分馆，每次训练前全员肃立诵读。',
+    tenetsSubtitle: '在克良总馆与奥林匹克分馆，每次训练前全员肃立诵读。',
     facultyTitle1: '大师与',
     facultyTitle2: '导师团队',
-    facultySubtitle: '结识引领无限跆拳道的国技院黑带五段大师、创始团队与运动科学家。',
+    facultySubtitle: '结识引领无限跆拳道的创始团队与教练。',
   },
   // Academy Page
   academy: {
@@ -253,7 +254,7 @@ export const zh: Translations = {
     videoComingSoon: '官方高清示范视频正在录制制作中',
     leadGenTitle: '道馆实地亲授指导',
     leadGenSubtitle: '准备好掌握这项绝技了吗？',
-    leadGenDesc: '立即预约道馆免费体验课，在国技院五段大师亲自指导下精准掌握发力要领。',
+    leadGenDesc: '立即预约道馆免费体验课，在教练的亲自指导下掌握发力要领。',
     leadGenBtn: '预约道馆体验课',
   },
   // Belt Progression Guide
@@ -421,7 +422,7 @@ export const zh: Translations = {
     heroTitle1: '加入我们的',
     heroTitle2: '教练团队',
     heroSubtitle:
-      '在柬埔寨培养新一代武道精英。在符合国际标准的场馆教学，并获得国技院五段大师的亲身督导。',
+      '在柬埔寨培养新一代武道精英。欢迎到我们位于金边的两个校区任教。',
     openPositions: '在招职位',
     applyFor: '申请职位',
     keyResponsibilities: '主要职责',
@@ -476,6 +477,7 @@ export const zh: Translations = {
     colLegal: '合规、道德与政策',
     syllabus: '段位晋级大纲',
     beltJourney: '腰带晋级之路',
+    facts: '基本资料',
     community: '教练与学员专区',
     achievements: '荣誉榜与奖牌',
     pricing: '会员与学费方案',

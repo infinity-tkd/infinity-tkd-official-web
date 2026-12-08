@@ -23,8 +23,8 @@ export const ko: Translations = {
     readMore: '더 읽어보기',
     contactUs: '문의하기',
     all: '전체',
-    headquarters: '올림픽 본관 (Olympic Branch)',
-    branch02: '2호점 (Kouk Khleang Branch)',
+    headquarters: '콕클레앙 본관 (Kouk Khleang Branch)',
+    branch02: '2호점 (Olympic Branch)',
     yearsExp: '년 전통의 지도 경력',
     activeStudents: '수련생 수',
     totalCompetitions: '공식 대회 출전',
@@ -45,6 +45,7 @@ export const ko: Translations = {
     title2: '태권도',
     subtitle:
       '세계태권도연맹(World Taekwondo) 전통 무도 정신과 현대 스포츠 과학, 시네마틱 프리스타일 트릭킹의 조화. 첫 흰띠부터 국기원(Kukkiwon) 공인 고단자까지 무한한 잠재력을 깨웁니다.',
+    credential: '2023 동남아시안게임 자유품새 동메달리스트 Keo Moni·Chon Sovan 창립',
     ctaPrimary: '수련 시작하기',
     ctaSecondary: '지도진 및 수련생',
     pauseMotion: '로고 애니메이션 일시정지',
@@ -114,7 +115,7 @@ export const ko: Translations = {
   tenets: {
     badge: '태권도 5대 훈',
     title: '도장 5대 정신',
-    subtitle: '올림픽 본관과 콕클레앙 지점에서 매 수련 시작 전 전원 기립하여 낭독합니다.',
+    subtitle: '콕클레앙 본관과 올림픽 지점에서 매 수련 시작 전 전원 기립하여 낭독합니다.',
     t1Title: '예의 (禮儀)',
     t1Desc: '사범님과 지도진, 선배와 동료 수련생을 존중하며 항상 겸손하고 바른 태도를 갖춥니다.',
     t2Title: '염치 (廉恥)',
@@ -167,10 +168,10 @@ export const ko: Translations = {
       '국기원 정통 품새의 깊이를 존중하면서도 최첨단 스포츠 과학과 창의적인 트릭킹 예술을 과감히 융합합니다.',
     tenetsTitle1: '태권도 도장',
     tenetsTitle2: '5대 훈',
-    tenetsSubtitle: '올림픽 본관과 콕클레앙 지점에서 매 수련 시작 전 전원 기립하여 낭독합니다.',
+    tenetsSubtitle: '콕클레앙 본관과 올림픽 지점에서 매 수련 시작 전 전원 기립하여 낭독합니다.',
     facultyTitle1: '수석 사범진 &',
     facultyTitle2: '전문 지도단',
-    facultySubtitle: '인피니티 태권도를 이끄는 국기원 공인 5단 수석사범, 창립자 및 스포츠 과학 전문가를 소개합니다.',
+    facultySubtitle: '인피니티 태권도를 이끄는 창립자와 지도진을 소개합니다.',
   },
   // Academy Page
   academy: {
@@ -253,7 +254,7 @@ export const ko: Translations = {
     videoComingSoon: '공식 시연 영상 제작 진행 중',
     leadGenTitle: '도장에서 지도진에게 직접 배우기',
     leadGenSubtitle: '이 기술을 완벽히 마스터할 준비가 되셨나요?',
-    leadGenDesc: '국기원 공인 5단 마스터 지도진이 상주하는 인피니티 도장 무료 체험 수련을 신청하세요.',
+    leadGenDesc: '인피니티 도장 무료 체험 수련을 신청하고 지도진과 함께 수련해 보세요.',
     leadGenBtn: '도장 무료 체험 신청',
   },
   // Belt Progression Guide
@@ -388,7 +389,7 @@ export const ko: Translations = {
     heroTitle1: '최고를 향한',
     heroTitle2: '투자',
     heroSubtitle:
-      '자신에게 맞는 수련 과정을 선택하세요. 유소년 기초반부터 엘리트 선수단, 5단 수석사범 1:1 개인 레슨까지.',
+      '자신에게 맞는 수련 과정을 선택하세요. 유소년 기초반부터 엘리트 선수단, 사범 1:1 개인 레슨까지.',
     tierJunior: '주니어 워리어스 Junior Warriors (5~13세)',
     tierAthlete: '프로 애슬리트 Pro Athlete 멤버십',
     tierMaster: '수석사범 Private Master 1:1 코칭',
@@ -421,7 +422,7 @@ export const ko: Translations = {
     heroTitle1: '인피니티와 함께할',
     heroTitle2: '사범님을 모십니다',
     heroSubtitle:
-      '캄보디아 태권도의 미래를 함께 이끌어갈 열정적인 지도자를 모집합니다. 국제 규격의 도장에서 국기원 5단 수석사범과 함께 지도하세요.',
+      '캄보디아 태권도의 미래를 함께 이끌어갈 열정적인 지도자를 모집합니다. 프놈펜의 두 도장에서 함께 지도하세요.',
     openPositions: '모집 중인 포지션',
     applyFor: '지원 포지션',
     keyResponsibilities: '주요 담당 업무',
@@ -476,6 +477,7 @@ export const ko: Translations = {
     colLegal: '윤리 규정 & 법적 고지',
     syllabus: '승단 심사 요강',
     beltJourney: '띠 승급 로드맵',
+    facts: '기본 정보',
     community: '지도진 및 수련생',
     achievements: '대회 수상 실적',
     pricing: '수련비 및 회원권',

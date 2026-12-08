@@ -211,14 +211,14 @@ export default function AntiDopingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-zinc-600 dark:text-zinc-400">
             <div>
               <span className="text-[11px] text-zinc-400 block">Clean Sport Inquiries &amp; TUEs:</span>
-              <a href="mailto:antidoping@infinitytkd.com" className="inline-flex min-h-[32px] items-center text-brand-red font-bold hover:underline">
-                antidoping@infinitytkd.com
+              <a href="mailto:infinity.tkd.kh@gmail.com?subject=Anti-doping%20question" className="inline-flex min-h-[32px] items-center text-brand-red font-bold hover:underline">
+                infinity.tkd.kh@gmail.com
               </a>
             </div>
             <div>
-              <span className="text-[11px] text-zinc-400 block">Confidential Whistleblower Desk:</span>
-              <a href="mailto:integrity@infinitytkd.com" className="inline-flex min-h-[32px] items-center text-zinc-900 dark:text-white font-bold hover:text-brand-red">
-                integrity@infinitytkd.com
+              <span className="text-[11px] text-zinc-400 block">Report a Concern:</span>
+              <a href="mailto:infinity.tkd.kh@gmail.com?subject=Anti-doping%20report" className="inline-flex min-h-[32px] items-center text-zinc-900 dark:text-white font-bold hover:text-brand-red">
+                infinity.tkd.kh@gmail.com
               </a>
             </div>
           </div>

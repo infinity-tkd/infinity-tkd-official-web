@@ -214,11 +214,13 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: (t) => t.footer.colBranches,
     links: [
       { href: '/about', label: (t) => t.footer.philosophy },
+      { href: '/about/facts', label: (t) => t.footer.facts },
       { href: '/community', label: (t) => t.footer.community },
       { href: '/achievements', label: (t) => t.footer.achievements },
       { href: '/news', label: (t) => t.footer.news },
       { href: '/collaborations', label: (t) => t.footer.collaborations },
       { href: '/locations', label: (t) => t.footer.branchesLink },
+      { href: '/join-team', label: (t) => t.footer.coachingCareers },
     ],
   },
   {

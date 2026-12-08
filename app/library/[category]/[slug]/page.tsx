@@ -32,13 +32,14 @@ function techniqueSeo(item: LibraryItem) {
   const discipline = LIBRARY_DISCIPLINE[item.category] ?? 'Technique'
   const title = `${item.name}: Taekwondo ${discipline} Guide`
   // Long names give up the brand first (the Korean term is worth more in search), then their bracketed
-  // asides, then "Guide", then everything after their first clause.
+  // asides, then "Guide", then everything after their first clause, then the discipline.
   const plainName = withoutAsides(item.name)
-  const firstClause = plainName.split(/: | & |, /)[0]
+  const firstClause = plainName.split(/: | & |, | \/ /)[0]
   const titleCandidates = [
     ...titleForms(title),
     `${plainName}: Taekwondo ${discipline}`,
     `${firstClause}: Taekwondo ${discipline} Guide`,
+    `${plainName} | Taekwondo`,
   ]
   // Brand first (snippets are trimmed); the short Hangul name, without its own bracketed gloss.
   const korean = item.koreanName.split(' (')[0]

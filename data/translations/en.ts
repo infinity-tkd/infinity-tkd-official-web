@@ -21,8 +21,8 @@ export const en = {
     readMore: 'Read More',
     contactUs: 'Contact Us',
     all: 'All',
-    headquarters: 'Olympic HQ (Olympic Branch)',
-    branch02: 'Branch 02 (Kouk Khleang)',
+    headquarters: 'Headquarters (Kouk Khleang)',
+    branch02: 'Branch 02 (Olympic Stadium)',
     yearsExp: 'Years of Experience',
     activeStudents: 'Active Students',
     totalCompetitions: 'Total Competitions',
@@ -43,6 +43,7 @@ export const en = {
     title2: 'Taekwondo',
     subtitle:
       'Where traditional martial discipline meets modern athletic science and cinematic artistry. Empowering students to achieve limitless potential from their first white belt to black belt mastery.',
+    credential: 'Founded by Keo Moni and Chon Sovan, bronze medallists in freestyle poomsae at the 2023 SEA Games',
     ctaPrimary: 'Start Training',
     ctaSecondary: 'Coaches & Students',
     pauseMotion: 'Pause logo animation',
@@ -112,7 +113,7 @@ export const en = {
   tenets: {
     badge: 'The Martial Oath',
     title: 'The 5 Dojang Tenets',
-    subtitle: 'Recited before every training session at both Olympic Branch and Kouk Khleang Branch.',
+    subtitle: 'Recited before every training session at both Kouk Khleang Branch and Olympic Branch.',
     t1Title: 'Courtesy (예의)',
     t1Desc: 'Show respect to all masters, coaches, seniors, and fellow practitioners at all times.',
     t2Title: 'Integrity (염치)',
@@ -165,10 +166,10 @@ export const en = {
       'We combine traditional Kukkiwon forms with cutting-edge athletic sport science, biomechanics, and creative flow.',
     tenetsTitle1: 'The 5 Dojang',
     tenetsTitle2: 'Tenets',
-    tenetsSubtitle: 'Recited before every training session at both Olympic Branch and Kouk Khleang Branch.',
+    tenetsSubtitle: 'Recited before every training session at both Kouk Khleang Branch and Olympic Branch.',
     facultyTitle1: 'Masters &',
     facultyTitle2: 'Faculty',
-    facultySubtitle: 'Meet the founders, 5th Dan Kukkiwon Masters, and biomechanists guiding Infinity Taekwondo.',
+    facultySubtitle: 'Meet the founders and coaches guiding Infinity Taekwondo.',
   },
   // Academy Page
   academy: {
@@ -251,7 +252,7 @@ export const en = {
     videoComingSoon: 'Official Video Demonstration In Production',
     leadGenTitle: 'Master This Technique In Person',
     leadGenSubtitle: 'Ready to perfect this move?',
-    leadGenDesc: 'Book a free trial class at our Dojang and train directly under certified 5th Dan Kukkiwon Masters.',
+    leadGenDesc: 'Book a free trial class at our Dojang and train with our coaches.',
     leadGenBtn: 'Book Trial at Dojang',
   },
   // Belt Progression Guide
@@ -407,9 +408,9 @@ export const en = {
     heroTitle2: 'Locations',
     heroSubtitle:
       'Train at our Olympic-grade martial arts facilities in Phnom Penh. Choose your nearest branch for classes, private master training, and free trial sessions.',
-    b1Name: 'Olympic Branch (Olympic HQ)',
+    b1Name: 'Olympic Branch',
     b1Tagline: 'National Olympic Stadium Complex, Weekend Elite Taekwondo Training',
-    b2Name: 'Kouk Khleang Branch (Branch 02)',
+    b2Name: 'Kouk Khleang Branch (Headquarters)',
     b2Tagline: 'Comprehensive Weekday & Weekend Taekwondo Academy',
     operatingHours: 'Training Schedule & Class Times',
     directContact: 'Direct Contact & Admissions',
@@ -423,7 +424,7 @@ export const en = {
     heroTitle1: 'Join Our',
     heroTitle2: 'Coaching Staff',
     heroSubtitle:
-      'Shape the next generation of martial artists in Cambodia. Teach at state-of-the-art facilities under the direct mentorship of 5th Dan Kukkiwon Masters.',
+      'Shape the next generation of martial artists in Cambodia. Teach with our founders and coaches at our two Phnom Penh dojangs.',
     openPositions: 'Open Positions',
     applyFor: 'Applying for',
     keyResponsibilities: 'Key Responsibilities',
@@ -478,6 +479,7 @@ export const en = {
     colLegal: 'Governance, Ethics & Policy',
     syllabus: 'Academy Syllabus',
     beltJourney: 'Belt Journey',
+    facts: 'Fact Sheet',
     community: 'Coaches & Students',
     achievements: 'Achievements & Medals',
     pricing: 'Memberships & Pricing',

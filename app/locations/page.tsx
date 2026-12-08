@@ -4,6 +4,7 @@ import * as React from 'react'
 import Link from 'next/link'
 import { MapPin, Phone, Clock, CheckCircle2, ArrowRight, Building2, Navigation, MessageCircle, Calendar } from 'lucide-react'
 import { dojangBranches } from '@/data/locations'
+import { branchPagePath } from '@/data/branchPages'
 import { useLanguage } from '@/context/LanguageContext'
 import { SafeGrid } from '@/components/SafeGrid'
 import { SafeImage } from '@/components/SafeImage'
@@ -48,44 +49,52 @@ export default function LocationsPage() {
           {localizedBranches.map((branch) => {
             const isSelected = activeBranch?.id === branch.id
             return (
-              <button
-                key={branch.id}
-                type="button"
-                onClick={() => setActiveBranchId(branch.id)}
-                aria-pressed={isSelected}
-                className={cn(
-                  'flex h-full w-full cursor-pointer flex-col justify-between rounded-2xl border bg-white p-5 text-left transition-colors duration-300 touch-press sm:p-6 dark:bg-zinc-900/40',
-                  isSelected
-                    ? 'border-brand-red'
-                    : 'border-zinc-200 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600'
-                )}
-              >
-                <span className="block">
-                  <span
-                    className={cn(
-                      'inline-block rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest',
-                      branch.isHeadquarters
-                        ? 'bg-brand-red text-white'
-                        : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
-                    )}
-                  >
-                    {branch.isHeadquarters ? t.common.headquarters : t.common.branch02}
+              <div key={branch.id} className="flex flex-col">
+                <button
+                  type="button"
+                  onClick={() => setActiveBranchId(branch.id)}
+                  aria-pressed={isSelected}
+                  className={cn(
+                    'flex w-full flex-1 cursor-pointer flex-col justify-between rounded-2xl border bg-white p-5 text-left transition-colors duration-300 touch-press sm:p-6 dark:bg-zinc-900/40',
+                    isSelected
+                      ? 'border-brand-red'
+                      : 'border-zinc-200 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600'
+                  )}
+                >
+                  <span className="block">
+                    <span
+                      className={cn(
+                        'inline-block rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest',
+                        branch.isHeadquarters
+                          ? 'bg-brand-red text-white'
+                          : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+                      )}
+                    >
+                      {branch.isHeadquarters ? t.common.headquarters : t.common.branch02}
+                    </span>
+                    <span className="mt-3 block text-lg font-black uppercase tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+                      {branch.name}
+                    </span>
+                    <span className="mt-1 block text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{branch.tagline}</span>
                   </span>
-                  <span className="mt-3 block text-lg font-black uppercase tracking-tight text-zinc-900 sm:text-xl dark:text-white">
-                    {branch.name}
-                  </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{branch.tagline}</span>
-                </span>
 
-                <span className="mt-5 flex items-center justify-between gap-3 border-t border-zinc-200 pt-3 text-xs text-zinc-500 dark:border-zinc-800">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {branch.address.district}
+                  <span className="mt-5 flex items-center justify-between gap-3 border-t border-zinc-200 pt-3 text-xs text-zinc-500 dark:border-zinc-800">
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {branch.address.district}
+                    </span>
+                    <span className={cn('text-[11px] font-bold uppercase tracking-wider', isSelected ? 'text-brand-red' : 'text-zinc-500')}>
+                      {isSelected ? 'Viewing Branch' : 'Select Branch'}
+                    </span>
                   </span>
-                  <span className={cn('text-[11px] font-bold uppercase tracking-wider', isSelected ? 'text-brand-red' : 'text-zinc-500')}>
-                    {isSelected ? 'Viewing Branch' : 'Select Branch'}
-                  </span>
-                </span>
-              </button>
+                </button>
+                <Link
+                  href={branchPagePath(branch.id)}
+                  aria-label={`${t.common.viewDetails}: ${branch.name}`}
+                  className="mt-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-600 transition-colors hover:text-brand-red dark:text-zinc-400"
+                >
+                  {t.common.viewDetails} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             )
           })}
         </SafeGrid>

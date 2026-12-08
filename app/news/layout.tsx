@@ -1,4 +1,5 @@
 import { newsItems } from '@/data/news'
+import { isThinNews } from '@/lib/indexing'
 import { pageMetadata } from '@/lib/seo'
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, jsonLdString } from '@/lib/structuredData'
 
@@ -10,6 +11,7 @@ export const metadata = pageMetadata({
   description: DESCRIPTION,
   path: '/news',
   keywords: ['Taekwondo news Phnom Penh', 'Taekwondo announcements', 'Taekwondo grading dates', 'Infinity Taekwondo news'],
+  noindex: isThinNews(newsItems.length),
 })
 
 export default function NewsLayout({ children }: { children: React.ReactNode }) {

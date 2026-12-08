@@ -95,7 +95,7 @@ export default function PrivacyPage() {
       </div>
 
       <p>
-        This Privacy Policy applies to all students, athletes, parents, guardians, and visitors across our Phnom Penh dojang branches (Olympic Branch and Kouk Khleang Branch) and digital platforms.
+        This Privacy Policy applies to all students, athletes, parents, guardians, and visitors across our Phnom Penh dojang branches (Kouk Khleang Branch and Olympic Branch) and digital platforms.
       </p>
 
       {/* SECTION 1 */}
@@ -220,8 +220,8 @@ export default function PrivacyPage() {
       </p>
       <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs space-y-2">
         <p className="font-bold text-zinc-900 dark:text-white">Infinity Taekwondo Operations Directorate</p>
-        <p className="text-zinc-500">📍 Olympic Branch (HQ) &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
-        <p className="text-zinc-500">📍 Kouk Khleang Branch &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
+        <p className="text-zinc-500">📍 Kouk Khleang Branch (HQ) &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
+        <p className="text-zinc-500">📍 Olympic Branch &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
         <p className="text-zinc-500">📧 Email: <a href="mailto:infinity.tkd.kh@gmail.com" className="text-brand-red hover:underline font-bold">infinity.tkd.kh@gmail.com</a></p>
         <p className="text-zinc-500">📞 Phone: 012 220 124 (Available during training hours ICT)</p>
       </div>

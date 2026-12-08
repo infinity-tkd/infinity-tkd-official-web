@@ -128,7 +128,7 @@
       "accentColor": "#09BB00",
       "priceDisplay": "$Custom",
       "period": "program",
-      "description": "Direct 1-on-1 mentorship with Head Masters for tournament athletes, Dan thesis candidates, and executive leaders.",
+      "description": "Direct 1-on-1 mentorship with senior coaches for tournament athletes, Dan thesis candidates, and executive leaders.",
       "targetAudience": "Tournament Athletes, Dan Candidates & Executives",
       "features": [
         "1-on-1 Private Technical Master Sessions",
@@ -136,7 +136,7 @@
         "Customized Kukkiwon Dan Thesis & Form Audit",
         "Periodized Strength & Tendon Conditioning",
         "Freestyle Poomsae Choreography Sessions",
-        "Direct 24/7 VIP Line to Head Masters"
+        "Direct 24/7 VIP Line to Senior Coaches"
       ],
       "notIncluded": [],
       "ctaText": "Book Master Assessment",
@@ -146,23 +146,23 @@
           "language": "km",
           "name": "ការបង្វឹកផ្ទាល់ខ្លួន ១ ទល់ ១ ជាមួយមេគ្រូ Master",
           "badge": "ឥស្សរជន ១ ទល់ ១ ផ្ទាល់",
-          "description": "ការបង្វឹកផ្ទាល់ ១ ទល់ ១ ជាមួយមេគ្រូធំ សម្រាប់កីឡាករប្រកួត បេក្ខជនប្រលងខ្សែក្រវាត់ខ្មៅ Dan និងថ្នាក់ដឹកនាំ។",
+          "description": "ការបង្វឹកផ្ទាល់ ១ ទល់ ១ ជាមួយគ្រូបង្វឹកជាន់ខ្ពស់ សម្រាប់កីឡាករប្រកួត បេក្ខជនប្រលងខ្សែក្រវាត់ខ្មៅ Dan និងថ្នាក់ដឹកនាំ។",
           "targetAudience": "កីឡាករប្រកួត បេក្ខជនខ្សែក្រវាត់ខ្មៅ Dan & ថ្នាក់ដឹកនាំ",
           "ctaText": "កក់ការវាយតម្លៃជាមួយមេគ្រូ"
         },
         {
           "language": "zh",
-          "name": "总教练 1对1 私人定制大师课",
+          "name": "资深教练 1对1 私人定制大师课",
           "badge": "一对一精英尊享",
-          "description": "由总馆长及国技院高段位大师一对一亲自执教，专为竞技争冠选手、黑带高段位考官答辩及企业领袖定制。",
+          "description": "由资深教练一对一亲自执教，专为竞技争冠选手、黑带高段位考官答辩及企业领袖定制。",
           "targetAudience": "职业赛事选手、高段位升段候选人及企业精英",
           "ctaText": "预约大师测评评估"
         },
         {
           "language": "ko",
-          "name": "수석 사범 1:1 프라이빗 마스터 코칭",
+          "name": "선임 코치 1:1 프라이빗 마스터 코칭",
           "badge": "1:1 최고급 엘리트 레슨",
-          "description": "대회 입상을 목표로 하는 엘리트 선수, 국기원 고단자 승단 심사 후보자 및 VIP를 위한 총관장 1:1 직강 코칭입니다.",
+          "description": "대회 입상을 목표로 하는 엘리트 선수, 국기원 고단자 승단 심사 후보자 및 VIP를 위한 선임 코치 1:1 직강 코칭입니다.",
           "targetAudience": "선수단, 고단자 심사 대상자 & VIP 수련생",
           "ctaText": "마스터 심층 상담 예약"
         }

@@ -33,6 +33,8 @@ import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
 import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
+import { dojangBranches } from '@/data/locations'
+import { branchPagePath } from '@/data/branchPages'
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -73,6 +75,13 @@ const socials = [
     .map((social) => ({ name: social.platform, icon: SOCIAL_ICONS[social.platform], link: social.url })),
 ]
 
+/** The form's branch choices as the academy receives them, headquarters first (the order of data/locations.ts). */
+const BRANCH_CHOICES = dojangBranches.map((branch) => ({
+  id: branch.id,
+  value: branch.isHeadquarters ? `${branch.name} (HQ)` : branch.name,
+}))
+const DEFAULT_BRANCH = BRANCH_CHOICES[0].value
+
 /**
  * Reads the deep-link query (?subject=, ?branch=, ?plan=, ?coach=) in its own Suspense boundary.
  * useSearchParams() opts its subtree out of static rendering, so keeping it in this tiny leaf lets
@@ -87,12 +96,13 @@ function ContactQueryPrefill({ onParams }: { onParams: (params: URLSearchParams)
 }
 
 function ContactContent() {
-  const { t } = useLanguage()
+  const { t, localizeList } = useLanguage()
+  const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
 
   const [formData, setFormData] = React.useState({
     name: '',
     email: '',
-    branch: 'Olympic Branch (HQ)',
+    branch: DEFAULT_BRANCH,
     subject: 'General Inquiry',
     message: '',
     hp_security_token: '',
@@ -135,12 +145,14 @@ function ContactContent() {
       resolvedSubject = 'Student Project Incubator Pitch'
     }
 
+    // "olympic" is checked first: links made before the headquarters moved say "Olympic Branch (HQ)".
     const branchLower = (rawBranch || rawSubject).toLowerCase()
-    if (branchLower.includes('kouk') || branchLower.includes('khleang') || branchLower.includes('bkk1')) {
-      resolvedBranch = 'Kouk Khleang Branch'
-    } else if (branchLower.includes('olympic') || branchLower.includes('factory') || branchLower.includes('hq')) {
-      resolvedBranch = 'Olympic Branch (HQ)'
-    }
+    const wantedId = branchLower.includes('olympic')
+      ? 'olympic-branch'
+      : ['kouk', 'khleang', 'bkk1', 'factory', 'hq'].some((word) => branchLower.includes(word))
+        ? 'kouk-khleang-branch'
+        : ''
+    resolvedBranch = BRANCH_CHOICES.find((choice) => choice.id === wantedId)?.value ?? ''
 
     if (rawSubject.includes('inspired by')) {
       const studentName = rawSubject.replace(/Enrollment inspired by /i, '').trim()
@@ -234,7 +246,7 @@ function ContactContent() {
         setFormData({
           name: '',
           email: '',
-          branch: 'Olympic Branch (HQ)',
+          branch: DEFAULT_BRANCH,
           subject: 'General Inquiry',
           message: '',
           hp_security_token: '',
@@ -276,7 +288,7 @@ function ContactContent() {
                 Instant Inquiry &amp; Trial Booking
               </div>
               <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Need fastest confirmation? Chat with our Olympic HQ coordinators directly:
+                Need fastest confirmation? Chat with our team directly:
               </p>
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <a
@@ -300,83 +312,54 @@ function ContactContent() {
               </div>
             </div>
 
-            {/* Branch 01 Card (14px radius) */}
-            <Card3D max={4} depth={3} className="w-full">
-              <div className="bg-white dark:bg-zinc-900/50 rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-zinc-800 backdrop-blur-sm shadow-sm space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-brand-red text-white">
-                    {t.common.headquarters}
-                  </span>
-                  <Link
-                    href="/locations"
-                    className="text-xs font-bold text-brand-red hover:underline flex min-h-[44px] items-center gap-1 touch-press"
-                  >
-                    {t.common.viewDetails} <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
+            {/* One card per branch, headquarters first */}
+            {branches.map((branch) => (
+              <Card3D key={branch.id} max={4} depth={3} className="w-full">
+                <div className="bg-white dark:bg-zinc-900/50 rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-zinc-800 backdrop-blur-sm shadow-sm space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={
+                        branch.isHeadquarters
+                          ? 'text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-brand-red text-white'
+                          : 'text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
+                      }
+                    >
+                      {branch.isHeadquarters ? t.common.headquarters : t.common.branch02}
+                    </span>
+                    <Link
+                      href={branchPagePath(branch.id)}
+                      aria-label={`${t.common.viewDetails}: ${branch.name}`}
+                      className="text-xs font-bold text-brand-red hover:underline flex min-h-[44px] shrink-0 items-center gap-1 touch-press"
+                    >
+                      {t.common.viewDetails} <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                  </div>
 
-                <div>
-                  <h2 className="text-base font-black text-zinc-900 dark:text-white uppercase">
-                    Olympic Branch (HQ)
-                  </h2>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
-                    National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh
-                  </p>
-                </div>
+                  <div>
+                    <h2 className="text-base font-black text-zinc-900 dark:text-white uppercase">{branch.name}</h2>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                      {branch.address.street}, {branch.address.city}
+                    </p>
+                  </div>
 
-                <div className="text-xs text-zinc-500 space-y-1.5 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
-                  <p className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                    <a href="tel:012220124" className="inline-flex min-h-[32px] items-center hover:text-brand-red font-semibold">
-                      012 220 124
-                    </a>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Mail className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                    <span>infinity.tkd.kh@gmail.com</span>
-                  </p>
+                  <div className="text-xs text-zinc-500 space-y-1.5 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+                    <p className="flex items-center gap-2">
+                      <Phone className="w-3.5 h-3.5 text-brand-red shrink-0" aria-hidden="true" />
+                      <a
+                        href={`tel:${branch.phone.replace(/\s+/g, '')}`}
+                        className="inline-flex min-h-[32px] items-center hover:text-brand-red font-semibold"
+                      >
+                        {branch.phone}
+                      </a>
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <Mail className="w-3.5 h-3.5 text-brand-red shrink-0" aria-hidden="true" />
+                      <span>{branch.email}</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </Card3D>
-
-            {/* Branch 02 Card (14px radius) */}
-            <Card3D max={4} depth={3} className="w-full">
-              <div className="bg-white dark:bg-zinc-900/50 rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-zinc-800 backdrop-blur-sm shadow-sm space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-                    {t.common.branch02}
-                  </span>
-                  <Link
-                    href="/locations"
-                    className="text-xs font-bold text-brand-red hover:underline flex min-h-[44px] items-center gap-1 touch-press"
-                  >
-                    {t.common.viewDetails} <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
-
-                <div>
-                  <h2 className="text-base font-black text-zinc-900 dark:text-white uppercase">
-                    Kouk Khleang Branch
-                  </h2>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
-                    Kouk Khleang, Sen Sok, Phnom Penh
-                  </p>
-                </div>
-
-                <div className="text-xs text-zinc-500 space-y-1.5 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
-                  <p className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                    <a href="tel:012220124" className="inline-flex min-h-[32px] items-center hover:text-brand-red font-semibold">
-                      012 220 124
-                    </a>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Mail className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                    <span>infinity.tkd.kh@gmail.com</span>
-                  </p>
-                </div>
-              </div>
-            </Card3D>
+              </Card3D>
+            ))}
 
             {/* Socials Card (14px radius) */}
             <Card3D max={3} depth={2} className="w-full">
@@ -513,8 +496,9 @@ function ContactContent() {
                           onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
                           className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none"
                         >
-                          <option>Olympic Branch (HQ)</option>
-                          <option>Kouk Khleang Branch</option>
+                          {BRANCH_CHOICES.map((choice) => (
+                            <option key={choice.id}>{choice.value}</option>
+                          ))}
                           <option>Either Branch</option>
                         </select>
                         <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />

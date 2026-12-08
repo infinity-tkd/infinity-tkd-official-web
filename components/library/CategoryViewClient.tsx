@@ -81,6 +81,7 @@ const AdvancedKickingMasterExplorer = dynamic(
   }
 )
 import { SafeImage } from '@/components/SafeImage'
+import { LessonIndex } from '@/components/library/LessonIndex'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
@@ -138,6 +139,14 @@ export function CategoryViewClient({ category }: CategoryViewClientProps) {
   const isHosinsulCategory = categoryMeta.id === 'hosinsul'
   const isKickingFundamentalsCategory = categoryMeta.id === 'kicking-fundamentals'
   const isKickingAdvancedCategory = categoryMeta.id === 'kicking-advanced'
+  // These six open in an interactive explorer that only runs in the browser, so they also get the plain list below.
+  const hasExplorer =
+    isCompetitionRulesCategory ||
+    isHistoryCategory ||
+    isPoomsaeCategory ||
+    isHosinsulCategory ||
+    isKickingFundamentalsCategory ||
+    isKickingAdvancedCategory
 
   return (
     <div className="overflow-x-hidden pb-20 pt-24 sm:pb-28 sm:pt-28">
@@ -253,13 +262,10 @@ export function CategoryViewClient({ category }: CategoryViewClientProps) {
           </div>
         )}
 
+        {hasExplorer && <LessonIndex items={items.map(localizeItem)} />}
+
         {/* VIEW MODE SWITCHER & DOSSIERS */}
-        {!isCompetitionRulesCategory &&
-          !isPoomsaeCategory &&
-          !isHistoryCategory &&
-          !isHosinsulCategory &&
-          !isKickingFundamentalsCategory &&
-          !isKickingAdvancedCategory && (
+        {!hasExplorer && (
           <>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
               <div>

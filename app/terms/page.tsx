@@ -98,7 +98,7 @@ export default function TermsPage() {
       </div>
 
       <p>
-        These Terms of Service govern enrollment, participation, and access to all training facilities, programs, and digital curriculum provided by Infinity Taekwondo across our Phnom Penh branches (Olympic Branch and Kouk Khleang Branch).
+        These Terms of Service govern enrollment, participation, and access to all training facilities, programs, and digital curriculum provided by Infinity Taekwondo across our Phnom Penh branches (Kouk Khleang Branch and Olympic Branch).
       </p>
 
       {/* SECTION 1 */}
@@ -205,7 +205,7 @@ export default function TermsPage() {
           Students and visitors are responsible for their personal valuables. Infinity Taekwondo is not liable for lost, stolen, or damaged personal belongings left in locker rooms or waiting lounges.
         </li>
         <li>
-          All students must follow the safety instructions of the Head Master and coaching staff at all times.
+          All students must follow the safety instructions of the coaching staff at all times.
         </li>
       </ul>
 
@@ -222,8 +222,8 @@ export default function TermsPage() {
       </p>
       <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs space-y-2">
         <p className="font-bold text-zinc-900 dark:text-white">Infinity Taekwondo Administration Directorate</p>
-        <p className="text-zinc-500">📍 Olympic Branch (HQ) &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
-        <p className="text-zinc-500">📍 Kouk Khleang Branch &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
+        <p className="text-zinc-500">📍 Kouk Khleang Branch (HQ) &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
+        <p className="text-zinc-500">📍 Olympic Branch &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
         <p className="text-zinc-500">📧 Operations: <a href="mailto:infinity.tkd.kh@gmail.com" className="text-brand-red hover:underline font-bold">infinity.tkd.kh@gmail.com</a></p>
         <p className="text-zinc-500">📞 Phone: 012 220 124 (Available during training hours ICT)</p>
       </div>

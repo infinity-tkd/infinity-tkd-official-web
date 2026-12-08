@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { ArrowRight, Building2, ChevronDown, Pause, Play } from 'lucide-react'
+import { ArrowRight, Building2, ChevronDown, Medal, Pause, Play } from 'lucide-react'
 import { HeroLogoMotion } from '@/components/home/HeroLogoMotion'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { buttonStyles } from '@/components/ui/Button'
@@ -60,10 +60,19 @@ export function HeroSection() {
         </h1>
 
         <p
-          className="mx-auto mb-8 max-w-2xl animate-fade-in-up px-2 text-[15px] font-light leading-relaxed text-zinc-700 dark:text-zinc-300 sm:mb-10 sm:text-base md:text-lg lg:text-xl"
+          className="mx-auto mb-4 max-w-2xl animate-fade-in-up px-2 text-[15px] font-light leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-base md:text-lg lg:text-xl"
           style={{ animationDelay: '0.25s' }}
         >
           {t.hero.subtitle}
+        </p>
+
+        {/* A result anyone can check (Wikipedia, "Taekwondo at the 2023 SEA Games"). */}
+        <p
+          className="mx-auto mb-8 max-w-xl animate-fade-in-up px-2 text-[13px] font-semibold leading-relaxed text-zinc-800 dark:text-zinc-200 sm:mb-10"
+          style={{ animationDelay: '0.3s' }}
+        >
+          <Medal className="mr-1.5 inline h-4 w-4 -translate-y-px text-brand-red" aria-hidden="true" />
+          {t.hero.credential}
         </p>
 
         <div

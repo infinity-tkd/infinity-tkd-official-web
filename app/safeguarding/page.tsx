@@ -171,7 +171,7 @@ export default function SafeguardingPage() {
           5. Open Dojang &amp; Parental Visibility
         </h2>
         <p>
-          Infinity Taekwondo enforces an open-door policy across all branches (Olympic Branch HQ &amp; Kouk Khleang Branch):
+          Infinity Taekwondo enforces an open-door policy across all branches (Kouk Khleang headquarters &amp; Olympic Branch):
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li><strong>Unobstructed Viewing Windows:</strong> Parents and guardians are invited to observe all classes through full-glass viewing galleries or designated ringside seating.</li>
@@ -235,8 +235,8 @@ export default function SafeguardingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-zinc-600 dark:text-zinc-400">
             <div>
               <span className="text-[11px] text-zinc-400 block">Direct Welfare Email:</span>
-              <a href="mailto:safeguarding@infinitytkd.com" className="inline-flex min-h-[32px] items-center text-brand-red font-bold hover:underline">
-                safeguarding@infinitytkd.com
+              <a href="mailto:infinity.tkd.kh@gmail.com?subject=Safeguarding%20concern" className="inline-flex min-h-[32px] items-center text-brand-red font-bold hover:underline">
+                infinity.tkd.kh@gmail.com
               </a>
             </div>
             <div>
@@ -247,7 +247,7 @@ export default function SafeguardingPage() {
             </div>
           </div>
           <div className="text-xs text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
-            Address: Olympic Branch (National Olympic Stadium Complex, Charles de Gaulle Blvd) &bull; Kouk Khleang Branch (Sen Sok, Phnom Penh, Cambodia).
+            Address: Kouk Khleang Branch, headquarters (Sen Sok, Phnom Penh, Cambodia) &bull; Olympic Branch (National Olympic Stadium Complex, Charles de Gaulle Blvd).
           </div>
         </div>
       </section>
