@@ -164,7 +164,8 @@ export function FactsClient({ beltNames }: { beltNames: Record<'en' | 'km' | 'zh
           <Fact term={copy.programs}>{copy.programsValue}</Fact>
           <Fact term={copy.ranks}>
             <Link href="/belt-journey" className={linkClass}>
-              {beltNames[language].join(' · ')}
+              {/* The black belt names hold their own "·" ("Black Belt · 1st Dan"), so the list uses commas. */}
+              {beltNames[language].join(language === 'zh' ? '、' : ', ')}
             </Link>
           </Fact>
           <Fact term={copy.prices}>
