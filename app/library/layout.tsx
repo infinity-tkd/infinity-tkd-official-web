@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { fitTitle, pageMetadata, titleForms } from '@/lib/seo'
 
-const TITLE = 'Taekwondo Library: Poomsae, Kicks & Self-Defense'
+const TITLE = 'Taekwondo Technique Library: Poomsae & Kicks'
 
 const base = pageMetadata({
   title: TITLE,

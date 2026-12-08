@@ -2,6 +2,7 @@
 title: "The Taekwondo Belt System Explained: From White to Black"
 description: How geup and dan ranks work, what the belt colours traditionally represent, and what to expect from grading as you move up the ladder.
 date: 2026-10-26
+updated: 2026-12-09
 author: Infinity Taekwondo Coaching Team
 category: Belts & Grading
 tags: [belts, grading, kukkiwon, geup, dan]
@@ -32,9 +33,9 @@ Colour sequences differ slightly between schools, and many schools place two geu
 | Red | Danger and power; the need for self-control |
 | Black | Maturity and mastery; also the beginning of deeper study |
 
-These meanings are traditional teaching aids rather than strict rules, so you may hear slightly different versions at different schools.
+These meanings are traditional teaching aids rather than strict rules, so you may hear slightly different versions at different schools. Our library has more on [the meaning of the uniform and belt](/library/history/dobok-and-ddi-philosophy-uniform-and-belts).
 
-At **Infinity Taekwondo** the ladder has eight ranks: White, Yellow, Green, Blue, Brown and Red, then Black Belt 1st Dan and 2nd Dan. Each colour belt adds new Taegeuk forms, Red belt learns Koryo, and the black belts learn the remaining black belt forms plus New and Freestyle Poomsae. You can see every rank, its forms and its training in the [belt journey](/belt-journey).
+At **Infinity Taekwondo** the ladder has eight ranks: White, Yellow, Green, Blue, Brown and Red, then Black Belt 1st Dan and 2nd Dan. Each colour belt adds new [Taegeuk forms](/library/poomsae), Red belt learns [Koryo](/library/poomsae/koryo-dan-poomsae), and the black belts learn the remaining black belt forms plus New and Freestyle Poomsae. You can see every rank, its forms and its training in the [belt journey](/belt-journey).
 
 ## Black belt is a beginning, not an ending
 

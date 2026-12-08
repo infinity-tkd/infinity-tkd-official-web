@@ -55,7 +55,7 @@ export interface SiteSettings {
       country: string
       mapLocationUrl: string
     }
-    koukKhleangBranchAddress: {
+    olympicBranchAddress: {
       facilityName: string
       street: string
       district: string
@@ -184,22 +184,23 @@ export const siteSettings: SiteSettings = {
     pressEmail: 'infinity.tkd.kh@gmail.com',
     hotlinePhone: '012 220 124',
 
+    // The headquarters is the Kouk Khleang branch (data/locations.ts marks it; tests/unit/headquarters.test.ts).
     headquartersAddress: {
-      facilityName: 'Olympic Branch (HQ)',
-      street: 'National Olympic Stadium Complex, Charles de Gaulle Blvd',
-      district: 'Khan 7 Makara',
-      city: 'Phnom Penh',
-      country: 'Cambodia',
-      mapLocationUrl: 'https://maps.app.goo.gl/Qw3aSuaBCGiFAR6k8',
-    },
-
-    koukKhleangBranchAddress: {
-      facilityName: 'Kouk Khleang Branch',
+      facilityName: 'Kouk Khleang Branch (HQ)',
       street: 'Kouk Khleang, Sen Sok',
       district: 'Khan Sen Sok',
       city: 'Phnom Penh',
       country: 'Cambodia',
       mapLocationUrl: 'https://maps.app.goo.gl/QgYNFhQLwkuQB9LN8',
+    },
+
+    olympicBranchAddress: {
+      facilityName: 'Olympic Branch',
+      street: 'National Olympic Stadium Complex, Charles de Gaulle Blvd',
+      district: 'Khan 7 Makara',
+      city: 'Phnom Penh',
+      country: 'Cambodia',
+      mapLocationUrl: 'https://maps.app.goo.gl/Qw3aSuaBCGiFAR6k8',
     },
 
     // A summary of the class times in data/locations.ts (the source the Locations page and the structured data use).

@@ -195,14 +195,14 @@ export default function EqualityPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-zinc-600 dark:text-zinc-400">
             <div>
               <span className="text-[11px] text-zinc-400 block">General Inclusion Inquiries:</span>
-              <a href="mailto:equality@infinitytkd.com" className="inline-flex min-h-[32px] items-center text-brand-red font-bold hover:underline">
-                equality@infinitytkd.com
+              <a href="mailto:infinity.tkd.kh@gmail.com?subject=Equality%20and%20inclusion" className="inline-flex min-h-[32px] items-center text-brand-red font-bold hover:underline">
+                infinity.tkd.kh@gmail.com
               </a>
             </div>
             <div>
               <span className="text-[11px] text-zinc-400 block">Scholarship Inquiries:</span>
-              <a href="mailto:scholarships@infinitytkd.com" className="inline-flex min-h-[32px] items-center text-zinc-900 dark:text-white font-bold hover:text-brand-red">
-                scholarships@infinitytkd.com
+              <a href="mailto:infinity.tkd.kh@gmail.com?subject=Scholarship%20question" className="inline-flex min-h-[32px] items-center text-zinc-900 dark:text-white font-bold hover:text-brand-red">
+                infinity.tkd.kh@gmail.com
               </a>
             </div>
           </div>

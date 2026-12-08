@@ -190,10 +190,10 @@ export function LegalLayout({
                 Have questions regarding safeguarding, anti-doping, or equal access at Infinity TKD?
               </p>
               <a
-                href="mailto:compliance@infinitytkd.com"
+                href="mailto:infinity.tkd.kh@gmail.com?subject=Policy%20question"
                 className="text-xs font-bold text-brand-red hover:underline block truncate py-1.5"
               >
-                compliance@infinitytkd.com
+                infinity.tkd.kh@gmail.com
               </a>
             </div>
           </aside>

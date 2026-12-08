@@ -8,7 +8,7 @@ const DESCRIPTION =
   'The Infinity Taekwondo belt journey from white belt to 2nd Dan: the poomsae at every rank, plus demonstration, tricking, hosinsul and board breaking in traditional Kukkiwon Taekwondo.'
 
 export const metadata = pageMetadata({
-  title: 'Taekwondo Belt Ranks: White Belt to Black Belt',
+  title: 'Taekwondo Belt Order: White to Black Belt',
   description:
     'Every Taekwondo belt at Infinity Taekwondo from white belt to 2nd Dan black belt: the Poomsae for each rank, what you train, timelines and grading.',
   path: '/belt-journey',

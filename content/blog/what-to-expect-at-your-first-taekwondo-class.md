@@ -2,6 +2,7 @@
 title: What to Expect at Your First Taekwondo Class
 description: A calm, practical walkthrough of a first class — what to wear, how the session flows, dojang etiquette, and how to help a nervous child (or adult) feel at ease.
 date: 2026-10-12
+updated: 2026-12-09
 author: Infinity Taekwondo Coaching Team
 category: Getting Started
 tags: [beginners, kids, etiquette, first class]
@@ -28,7 +29,7 @@ Training is done barefoot on the mat, so shoes stay at the entrance.
 Every school has its own rhythm, but most classes follow the same four-part flow:
 
 1. **Bow-in and warm-up.** The class lines up, bows to the flag and the instructor, then warms up with light cardio, joint mobility and stretching.
-2. **Fundamentals.** Basic stances, blocks, punches and kicks, practised slowly and repeated until the movement feels natural.
+2. **Fundamentals.** Basic [stances](/library/stances), blocks, punches and kicks such as the [front kick](/library/kicking-fundamentals/front-kick-ap-chagi) and [roundhouse kick](/library/kicking-fundamentals/roundhouse-kick-dollyo-chagi), practised slowly and repeated until the movement feels natural.
 3. **Skill work.** Depending on the day, this could be *poomsae* (patterns), target-kicking drills, partner work or, for experienced students, tricking and board breaking.
 4. **Cool-down and bow-out.** A short stretch, a few words from the instructor, and a final bow.
 
@@ -64,4 +65,4 @@ Many children are shy at first. A few things that help:
 
 ## Ready to try it?
 
-The best way to know whether Taekwondo suits you or your child is to step on the mat. [Book a free trial class](/contact?subject=Free%20Trial%20Booking) and we will get you started, or browse our [class schedule and branches](/locations) to find the most convenient dojang.
+The best way to know whether Taekwondo suits you or your child is to step on the mat. [Book a free trial class](/contact?subject=Free%20Trial%20Booking) and we will get you started, see our [class programs](/academy), or browse our [class schedule and branches](/locations) to find the most convenient dojang.

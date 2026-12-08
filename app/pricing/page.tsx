@@ -412,7 +412,7 @@ export default function PricingPage() {
           <CtaBanner
             eyebrow="Complimentary Dojang Pass"
             title="Experience The Dojang First"
-            description="Step onto the spring floors, meet our certified 5th Dan Head Masters, and experience our science-backed training with zero financial obligation."
+            description="Step onto the mats, meet our coaches and try a class with no financial obligation."
             href="/contact?subject=Free%20Trial%20Booking"
             label="Claim Free Trial Pass"
           />

@@ -5,6 +5,7 @@ import { PageHero } from '@/components/ui/PageHero'
 import { PostCard } from '@/components/blog/PostCard'
 import { CategoryNav } from '@/components/blog/CategoryNav'
 import { getAllPostMetas, getCategories, getPostsByCategory } from '@/lib/blog'
+import { isThinCategory } from '@/lib/indexing'
 import { pageMetadata } from '@/lib/seo'
 
 // Unknown categories 404 instead of rendering an empty archive.
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     description: `Infinity Taekwondo articles about ${category.name.toLowerCase()}: practical Taekwondo guides and advice from our coaching team in Phnom Penh.`,
     path: `/blog/category/${slug}`,
     keywords: [`Taekwondo ${category.name.toLowerCase()}`, 'Taekwondo blog', 'Taekwondo guides'],
+    noindex: isThinCategory(getPostsByCategory(slug).length),
   })
 }
 

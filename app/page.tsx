@@ -14,6 +14,8 @@ import { LatestNews } from '@/components/home/LatestNews'
 // Server component: owns the homepage's own canonical URL and renders the blog teaser from
 // Markdown at build time. Interactive sections below are client components.
 export const metadata: Metadata = {
+  // What people search for, then the brand. Link previews keep their own title (set in app/layout.tsx).
+  title: { absolute: 'Taekwondo in Phnom Penh | Infinity Taekwondo' },
   alternates: { canonical: '/' },
 }
 

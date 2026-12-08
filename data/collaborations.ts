@@ -12,7 +12,6 @@ export interface CollaborationItem {
   location: string
   country: string
   establishedYear: string
-  partnershipSince: string
   websiteUrl?: string
   summary: string
   background: string
@@ -71,7 +70,6 @@ export const collaborationsData: CollaborationItem[] = [
     location: 'Seoul / Lausanne',
     country: 'South Korea / Switzerland',
     establishedYear: '1973',
-    partnershipSince: '2020',
     websiteUrl: 'http://www.worldtaekwondo.org',
     summary:
       'Official technical and tournament alignment adhering strictly to World Taekwondo Olympic scoring, International Referee protocols, and Global Athlete License (GAL) standards.',
@@ -133,7 +131,6 @@ export const collaborationsData: CollaborationItem[] = [
     location: 'Gangnam-gu, Seoul',
     country: 'South Korea',
     establishedYear: '1972',
-    partnershipSince: '2020',
     websiteUrl: 'http://www.kukkiwon.or.kr',
     summary:
       '100% official Kukkiwon Dan black belt certification, World Taekwondo Academy (WTA) master licensing, and orthodox curriculum standardization.',
@@ -195,7 +192,6 @@ export const collaborationsData: CollaborationItem[] = [
     location: 'Phnom Penh',
     country: 'Cambodia',
     establishedYear: '1995',
-    partnershipSince: '2020',
     websiteUrl: 'https://olympic.org.kh/member-federations',
     summary:
       'National Olympic governing partner sanctioning domestic championship entries, national referee appointments, and SEA Games athlete pipelines.',
@@ -257,8 +253,6 @@ export const collaborationsData: CollaborationItem[] = [
     location: 'Phnom Penh',
     country: 'Cambodia',
     establishedYear: '2016',
-    partnershipSince: '2021',
-    websiteUrl: 'https://infinitytkd.com/academy',
     summary:
       'Collaborative master instructor mentorship, demonstration team exchanges, and national poomsae perfection workshops.',
     background:
@@ -319,8 +313,6 @@ export const collaborationsData: CollaborationItem[] = [
     location: 'Phnom Penh',
     country: 'Cambodia / Global',
     establishedYear: '2021',
-    partnershipSince: '2022',
-    websiteUrl: 'https://infinitytkd.com',
     summary:
       'Official sports videography, high-speed biomechanical camera capture (1000fps), documentary storytelling, and athletic media production.',
     background:
@@ -381,23 +373,20 @@ export const collaborationsData: CollaborationItem[] = [
     location: 'Phnom Penh',
     country: 'Cambodia',
     establishedYear: '2019',
-    partnershipSince: '2020',
-    websiteUrl: 'https://infinitytkd.com',
     summary:
       'Official brand architecture, dojang interior spatial design, custom dobok apparel typography, and digital experience engineering.',
     background:
       'Sela Studio is an acclaimed multidisciplinary design studio renowned for minimalist branding, physical architectural dojang spaces, and precision digital interfaces.',
     partnershipScope:
-      'Sela Studio developed Infinity Taekwondo’s complete visual identity, the iconic Infinity TKD 2.0 Web application, bespoke Dobok typography, and the Factory Phnom Penh HQ spatial layout.',
+      'Sela Studio developed Infinity Taekwondo’s complete visual identity, the iconic Infinity TKD 2.0 Web application, bespoke Dobok typography and the dojang spatial design.',
     keyHighlights: [
       'Designed the complete Infinity Taekwondo Brand Identity & Color System',
       'Engineered the minimalist 10–15px geometric radius UI design language',
-      'Architectural planning of the 600m² Factory Phnom Penh open-glass Dojang',
       'Bespoke typographic embroidery design for Infinity Master & Demo Team Doboks',
     ],
     activeInitiatives: [
       'Infinity TKD 2.0 Digital Platform UI/UX design and design tokens maintainer',
-      'Branch 02 (Kouk Khleang Branch) spatial interior architecture',
+      'Kouk Khleang headquarters spatial interior architecture',
       'Annual limited-edition tournament merchandise and medal design',
     ],
     badgeColor: '#FFD505',
@@ -407,14 +396,14 @@ export const collaborationsData: CollaborationItem[] = [
         partnerType: 'ស្ទូឌីយោរចនាម៉ាកសញ្ញា ស្ថាបត្យកម្ម & ឌីជីថល',
         summary: 'ដៃគូរចនាអត្តសញ្ញាណម៉ាក ស្ថាបត្យកម្មខាងក្នុងសាលាដូជាំង និងបទពិសោធន៍ឌីជីថល Infinity TKD 2.0។',
         background: 'Sela Studio គឺជាស្ទូឌីយោរចនាប្រកបដោយកិត្យានុភាពខ្ពស់ ជំនាញខាងការរចនាម៉ាកសញ្ញា ស្ថាបត្យកម្ម និងគេហទំព័រទំនើប។',
-        partnershipScope: 'Sela Studio ជាអ្នករចនាអត្តសញ្ញាណម៉ាក Infinity Taekwondo ប្លង់ដូជាំងនៅ The Factory និងប្រព័ន្ធគេហទំព័រ Infinity TKD 2.0។',
+        partnershipScope: 'Sela Studio ជាអ្នករចនាអត្តសញ្ញាណម៉ាក Infinity Taekwondo ប្លង់ដូជាំង និងប្រព័ន្ធគេហទំព័រ Infinity TKD 2.0។',
       },
       zh: {
         name: 'Sela Studio (塞拉设计工作室)',
         partnerType: '品牌视觉识别、空间建筑与数字UI/UX设计工作室',
         summary: '全案打造 Infinity 品牌视觉体系、道馆极简空间建筑布局及 Infinity TKD 2.0 数字化平台。',
         background: 'Sela Studio 是金边享有盛誉的跨领域创意设计公司，专注于极简品牌美学、现代空间规划与数字化交互设计。',
-        partnershipScope: 'Sela Studio 主持设计了 Infinity 跆拳道全套品牌形象、Factory 金边旗舰馆600平米通透空间及定制刺绣道服系列。',
+        partnershipScope: 'Sela Studio 主持设计了 Infinity 跆拳道全套品牌形象、道馆空间及定制刺绣道服系列。',
       },
       ko: {
         name: '셀라 스튜디오 (Sela Studio)',
@@ -443,8 +432,6 @@ export const collaborationsData: CollaborationItem[] = [
     location: 'Phnom Penh',
     country: 'Cambodia',
     establishedYear: '2018',
-    partnershipSince: '2021',
-    websiteUrl: 'https://infinitytkd.com/academy',
     summary:
       'Early childhood physical literacy, Little Tigers motor skills development, and after-school character education curriculum integration.',
     background:

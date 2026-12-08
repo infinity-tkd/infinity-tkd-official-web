@@ -363,39 +363,39 @@ export default function AboutPage() {
       era: 'Two Dojangs',
       koreanEra: '두 개의 도장 (2026)',
       title: 'Two Branches in Phnom Penh',
-      subtitle: 'Olympic Stadium · Kouk Khleang',
+      subtitle: 'Kouk Khleang (HQ) · Olympic Stadium',
       badge: 'Today',
       badgeColor: '#0042EA',
-      desc: 'Infinity Taekwondo now teaches at two branches: weekend classes at the National Olympic Stadium complex, and weekday and weekend classes at Kouk Khleang in Sen Sok.',
+      desc: 'Infinity Taekwondo now teaches at two branches: weekday and weekend classes at our headquarters in Kouk Khleang, Sen Sok, and weekend classes at the National Olympic Stadium complex.',
       metrics: { label: 'Branches', value: '2 Dojangs' },
       highlights: [
+        'Kouk Khleang headquarters: Tuesday to Sunday classes',
         'Olympic Branch: Saturday & Sunday classes',
-        'Kouk Khleang Branch: Tuesday to Sunday classes',
         'Class times on the Locations page',
       ],
       icon: Building2,
       translations: {
         km: {
           title: 'សាខាពីរនៅភ្នំពេញ',
-          subtitle: 'ពហុកីឡដ្ឋានជាតិអូឡាំពិក · គោកឃ្លាង',
-          desc: 'បច្ចុប្បន្ន Infinity Taekwondo បង្រៀននៅសាខាពីរ៖ ថ្នាក់ចុងសប្តាហ៍នៅបរិវេណពហុកីឡដ្ឋានជាតិអូឡាំពិក និងថ្នាក់ថ្ងៃធ្វើការ និងចុងសប្តាហ៍នៅគោកឃ្លាង ខណ្ឌសែនសុខ។',
+          subtitle: 'គោកឃ្លាង · ពហុកីឡដ្ឋានជាតិអូឡាំពិក',
+          desc: 'បច្ចុប្បន្ន Infinity Taekwondo បង្រៀននៅសាខាពីរ៖ ថ្នាក់ថ្ងៃធ្វើការ និងចុងសប្តាហ៍នៅទីស្នាក់ការកណ្តាលគោកឃ្លាង ខណ្ឌសែនសុខ និងថ្នាក់ចុងសប្តាហ៍នៅបរិវេណពហុកីឡដ្ឋានជាតិអូឡាំពិក។',
           highlights: [
+            'ទីស្នាក់ការកណ្តាលគោកឃ្លាង៖ ថ្នាក់ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
             'សាខាអូឡាំពិក៖ ថ្នាក់ថ្ងៃសៅរ៍ និងថ្ងៃអាទិត្យ',
-            'សាខាគោកឃ្លាង៖ ថ្នាក់ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
             'ម៉ោងសិក្សាមាននៅទំព័រទីតាំង',
           ],
         },
         zh: {
           title: '金边两座道馆',
-          subtitle: '奥林匹克体育场 · 克良',
-          desc: 'Infinity 跆拳道目前在两个校区授课：国家奥林匹克体育场综合区的周末班，以及森速区克良校区的工作日与周末班。',
-          highlights: ['奥林匹克校区：周六与周日上课', '克良校区：周二至周日上课', '具体课程时间请见校区页面'],
+          subtitle: '克良总馆 · 奥林匹克体育场',
+          desc: 'Infinity 跆拳道目前在两个校区授课：森速区克良总馆的工作日与周末班，以及国家奥林匹克体育场综合区的周末班。',
+          highlights: ['克良总馆：周二至周日上课', '奥林匹克校区：周六与周日上课', '具体课程时间请见校区页面'],
         },
         ko: {
           title: '프놈펜 2개 지점 운영',
-          subtitle: '올림픽 스타디움 · 콕클레앙',
-          desc: '현재 인피니티 태권도는 두 지점에서 수업합니다. 국가 올림픽 스타디움 단지의 주말반, 그리고 센속 구 콕클레앙 지점의 평일반과 주말반입니다.',
-          highlights: ['올림픽 지점: 토·일 수업', '콕클레앙 지점: 화~일 수업', '수업 시간은 지점 안내 페이지 참고'],
+          subtitle: '콕클레앙 본관 · 올림픽 스타디움',
+          desc: '현재 인피니티 태권도는 두 지점에서 수업합니다. 센속 구 콕클레앙 본관의 평일반과 주말반, 그리고 국가 올림픽 스타디움 단지의 주말반입니다.',
+          highlights: ['콕클레앙 본관: 화~일 수업', '올림픽 지점: 토·일 수업', '수업 시간은 지점 안내 페이지 참고'],
         },
       },
     },
@@ -1132,7 +1132,7 @@ export default function AboutPage() {
         <CtaBanner
           eyebrow="Experience The Standard"
           title="Train Where Discipline Meets Limitless Potential"
-          description="Step onto the mats at our Olympic Stadium or Kouk Khleang branch, led by SEA Games medallists Keo Moni and Chon Sovan."
+          description="Step onto the mats at our Kouk Khleang headquarters or Olympic Stadium branch, led by SEA Games medallists Keo Moni and Chon Sovan."
           href="/contact"
           label="Book Free Trial"
           secondary={{ href: '/locations', label: 'View Dojang Branches' }}

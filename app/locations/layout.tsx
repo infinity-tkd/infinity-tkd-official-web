@@ -1,10 +1,11 @@
 import { SITE_URL, pageMetadata } from '@/lib/seo'
 import { dojangBranches } from '@/data/locations'
+import { branchPagePath } from '@/data/branchPages'
 
 export const metadata = pageMetadata({
-  title: 'Taekwondo Dojangs in Phnom Penh: Olympic Stadium & Sen Sok',
+  title: 'Taekwondo Dojangs in Phnom Penh: Sen Sok & Olympic Stadium',
   description:
-    'Train Taekwondo with Infinity Taekwondo in Phnom Penh at our Olympic Stadium HQ and Kouk Khleang (Sen Sok) dojangs: class times, maps and directions.',
+    'Train Taekwondo with Infinity Taekwondo in Phnom Penh at our Kouk Khleang (Sen Sok) headquarters and Olympic Stadium dojang: class times, maps and directions.',
   path: '/locations',
   keywords: ['Taekwondo near Olympic Stadium', 'Taekwondo Sen Sok', 'Taekwondo dojang Phnom Penh', 'martial arts school Phnom Penh'],
 })
@@ -21,7 +22,7 @@ export default function LocationsLayout({ children }: { children: React.ReactNod
         name: `Infinity Taekwondo - ${branch.name}`,
         description: branch.tagline,
         telephone: branch.phone,
-        url: `${SITE_URL}/locations`,
+        url: `${SITE_URL}${branchPagePath(branch.id)}`,
         hasMap: branch.googleMapsUrl,
         address: {
           '@type': 'PostalAddress',

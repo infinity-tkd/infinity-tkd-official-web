@@ -23,8 +23,8 @@ export const km: Translations = {
     readMore: 'អានបន្ថែម',
     contactUs: 'ទាក់ទងមកយើង',
     all: 'ទាំងអស់',
-    headquarters: 'ទីស្នាក់ការកណ្តាល (Olympic Branch)',
-    branch02: 'សាខាទី ២ (Kouk Khleang Branch)',
+    headquarters: 'ទីស្នាក់ការកណ្តាល (Kouk Khleang Branch)',
+    branch02: 'សាខាទី ២ (Olympic Branch)',
     yearsExp: 'ឆ្នាំនៃបទពិសោធន៍',
     activeStudents: 'សិស្សកំពុងសិក្សា',
     totalCompetitions: 'ការប្រកួតសរុប',
@@ -45,6 +45,7 @@ export const km: Translations = {
     title2: 'តេក្វាន់ដូ',
     subtitle:
       'ទីកន្លែងដែលវិន័យក្បាច់គុន World Taekwondo ជួបជាមួយវិទ្យាសាស្ត្រកីឡាទំនើប និងសិល្បៈចលនាសម្តែង Freestyle Tricking។ ផ្តល់ថាមពលដល់សិស្សានុសិស្សក្នុងការបញ្ចេញសក្តានុពលគ្មានដែនកំណត់ ចាប់ពីខ្សែក្រវាត់សដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ Kukkiwon Dan។',
+    credential: 'បង្កើតដោយ Keo Moni និង Chon Sovan ម្ចាស់មេដាយសំរិទ្ធ Freestyle Poomsae ក្នុងស៊ីហ្គេម ២០២៣',
     ctaPrimary: 'ចាប់ផ្តើមហ្វឹកហាត់',
     ctaSecondary: 'គ្រូបង្វឹក & សិស្ស',
     pauseMotion: 'ផ្អាកចលនាឡូហ្គោ',
@@ -170,7 +171,7 @@ export const km: Translations = {
     tenetsSubtitle: 'សូត្រឡើងមុនពេលចាប់ផ្តើមការហ្វឹកហាត់រៀងរាល់ថ្ងៃ នៅគ្រប់សាខាទាំងពីររបស់យើង។',
     facultyTitle1: 'លោកគ្រូធំ &',
     facultyTitle2: 'គណៈគ្រូបង្វឹក',
-    facultySubtitle: 'ជួបជាមួយស្ថាបនិក លោកគ្រូខ្សែក្រវាត់ខ្មៅដាន់ទី ៥ Kukkiwon និងអ្នកឯកទេសវិទ្យាសាស្ត្រកីឡារបស់យើង។',
+    facultySubtitle: 'ជួបជាមួយស្ថាបនិក និងគ្រូបង្វឹករបស់យើង។',
   },
   // Academy Page
   academy: {
@@ -253,7 +254,7 @@ export const km: Translations = {
     videoComingSoon: 'វីដេអូបង្រៀនផ្លូវការកំពុងដំណើរការផលិត',
     leadGenTitle: 'ហ្វឹកហាត់ក្បាច់នេះដោយផ្ទាល់នៅ Dojang',
     leadGenSubtitle: 'ត្រៀមខ្លួនហ្វឹកហាត់ក្បាច់នេះហើយឬនៅ?',
-    leadGenDesc: 'ចុះឈ្មោះរៀនសាកល្បងដោយឥតគិតថ្លៃនៅ Dojang របស់យើងជាមួយគ្រូកម្រិត Kukkiwon 5th Dan។',
+    leadGenDesc: 'ចុះឈ្មោះរៀនសាកល្បងដោយឥតគិតថ្លៃនៅ Dojang របស់យើង ហើយហ្វឹកហាត់ជាមួយគ្រូបង្វឹករបស់យើង។',
     leadGenBtn: 'ចុះឈ្មោះរៀនសាកល្បង',
   },
   // Belt Progression Guide
@@ -391,7 +392,7 @@ export const km: Translations = {
     heroTitle1: 'វិនិយោគលើ',
     heroTitle2: 'ឧត្តមភាព',
     heroSubtitle:
-      'ជ្រើសរើសកម្រិតហ្វឹកហាត់របស់អ្នក។ ចាប់ពីកម្រិតគ្រឹះកុមារ រហូតដល់កម្រិតអត្តពលិកអាជីព និងការបង្វឹកផ្ទាល់ជាមួយលោកគ្រូធំខ្សែក្រវាត់ខ្មៅដាន់ទី ៥។',
+      'ជ្រើសរើសកម្រិតហ្វឹកហាត់របស់អ្នក។ ចាប់ពីកម្រិតគ្រឹះកុមារ រហូតដល់កម្រិតអត្តពលិកអាជីព និងការបង្វឹកផ្ទាល់ជាមួយគ្រូ។',
     tierJunior: 'Junior Warriors (អាយុ ៥-១៣ ឆ្នាំ)',
     tierAthlete: 'Pro Athlete Membership',
     tierMaster: 'Private Master Coaching (១ ទល់ ១)',
@@ -424,7 +425,7 @@ export const km: Translations = {
     heroTitle1: 'ចូលរួមជា',
     heroTitle2: 'គ្រូបង្វឹកជាមួយយើង',
     heroSubtitle:
-      'ចូលរួមបណ្តុះបណ្តាលយុវជនជំនាន់ក្រោយនៅកម្ពុជា។ បង្រៀននៅសាលាគុនទំនើបក្រោមការណែនាំផ្ទាល់ពីលោកគ្រូធំខ្សែក្រវាត់ខ្មៅដាន់ទី ៥ Kukkiwon។',
+      'ចូលរួមបណ្តុះបណ្តាលយុវជនជំនាន់ក្រោយនៅកម្ពុជា។ បង្រៀននៅសាខាទាំងពីររបស់យើងក្នុងរាជធានីភ្នំពេញ។',
     openPositions: 'មុខតំណែងបើកទទួល',
     applyFor: 'កំពុងដាក់ពាក្យសម្រាប់',
     keyResponsibilities: 'ទំនួលខុសត្រូវចម្បង',
@@ -479,6 +480,7 @@ export const km: Translations = {
     colLegal: 'អភិបាលកិច្ច & ក្រមសីលធម៌',
     syllabus: 'កម្មវិធីសិក្សាតាមខ្សែក្រវាត់',
     beltJourney: 'ដំណើរឡើងខ្សែក្រវាត់',
+    facts: 'ព័ត៌មានពិត',
     community: 'គ្រូបង្វឹក & សិស្សានុសិស្ស',
     achievements: 'សមិទ្ធផល & មេដាយ',
     pricing: 'តម្លៃសមាជិកភាព',

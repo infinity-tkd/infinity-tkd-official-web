@@ -17,14 +17,22 @@ export function generateStaticParams() {
   }))
 }
 
-/** "Taekwondo Poomsae (Forms): Complete Guide" and a snippet that names the brand and the sport. */
+/** Sections whose searchers use other words than the section's own name. */
+const SEARCH_TITLES: Record<string, string> = {
+  poomsae: 'Taegeuk Poomsae 1–8 & Black Belt Forms',
+}
+
+/** "Taekwondo Fundamental Kicking: Complete Guide" and a snippet that names the brand and the sport. */
 function categorySeo(categoryId: string) {
   const categoryMeta = libraryCategoriesMeta.find((c) => c.id === categoryId)
   if (!categoryMeta) return null
   const items = libraryItems.filter((i) => i.category === categoryId)
-  const title = `Taekwondo ${categoryMeta.title}: Complete Guide`
+  const searchTitle = SEARCH_TITLES[categoryId]
+  const title = searchTitle ?? `Taekwondo ${categoryMeta.title}: Complete Guide`
   // Long discipline names keep the brand and drop ": Complete Guide" rather than the other way round.
-  const titleCandidates = [withBrand(title), withBrand(`Taekwondo ${categoryMeta.title}`), ...titleForms(title).slice(1)]
+  const titleCandidates = searchTitle
+    ? titleForms(searchTitle)
+    : [withBrand(title), withBrand(`Taekwondo ${categoryMeta.title}`), ...titleForms(title).slice(1)]
   // Brand and sport first: the snippet is trimmed at about 158 characters.
   const description = snippet(`Infinity Taekwondo guide to ${categoryMeta.title} in Taekwondo: ${categoryMeta.description}`)
   return { categoryMeta, items, title, titleCandidates, description }

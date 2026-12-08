@@ -1,0 +1,280 @@
+'use client'
+
+import * as React from 'react'
+import Link from 'next/link'
+import { ArrowRight, Building2, Calendar, Mail, MessageCircle, Navigation, Phone, Send } from 'lucide-react'
+import { dojangBranches } from '@/data/locations'
+import { branchPagePath, type BranchPageId } from '@/data/branchPages'
+import { libraryCategoriesMeta } from '@/data/library/categories'
+import { MESSAGING_LINKS } from '@/config/navigation'
+import { useLanguage } from '@/context/LanguageContext'
+import { PageHero } from '@/components/ui/PageHero'
+import { CtaBanner } from '@/components/ui/CtaBanner'
+import { buttonStyles } from '@/components/ui/Button'
+
+/**
+ * One dojang's own page: when classes run, where it is and how to book. It states only what the academy has confirmed;
+ * facilities, coaches per branch and reviews join it when there is something real to show.
+ */
+const COPY = {
+  en: {
+    pages: {
+      'kouk-khleang-branch': {
+        title: 'Taekwondo in Sen Sok:',
+        accent: 'Kouk Khleang Dojang',
+        intro:
+          "Infinity Taekwondo's headquarters is in Kouk Khleang, Sen Sok, Phnom Penh. Classes for kids, teens and adults run Tuesday to Sunday, in the morning, afternoon and evening. Your first class is free.",
+      },
+      'olympic-branch': {
+        title: 'Taekwondo at',
+        accent: 'Olympic Stadium',
+        intro:
+          'Infinity Taekwondo also teaches at the National Olympic Stadium complex in Phnom Penh. Classes run on Saturday and Sunday mornings. Your first class is free.',
+      },
+    },
+    getThere: 'How to get here',
+    openMaps: 'Open in Google Maps',
+    learn: 'What you can learn',
+    learnIntro: 'Read the lessons from our free library before your first class.',
+    ctaTitle: 'Your first class is free',
+    ctaText: 'Tell us who will train and which day suits you, and we will confirm your trial class.',
+    otherDojang: 'Our other dojang',
+  },
+  km: {
+    pages: {
+      'kouk-khleang-branch': {
+        title: 'តេក្វាន់ដូនៅសែនសុខ៖',
+        accent: 'សាខាគោកឃ្លាង',
+        intro:
+          'ទីស្នាក់ការកណ្តាលរបស់ Infinity Taekwondo ស្ថិតនៅគោកឃ្លាង ខណ្ឌសែនសុខ រាជធានីភ្នំពេញ។ មានថ្នាក់សម្រាប់កុមារ យុវជន និងមនុស្សពេញវ័យ ពីថ្ងៃអង្គារដល់ថ្ងៃអាទិត្យ ទាំងពេលព្រឹក រសៀល និងល្ងាច។ ថ្នាក់ដំបូងមិនគិតថ្លៃ។',
+      },
+      'olympic-branch': {
+        title: 'តេក្វាន់ដូនៅ',
+        accent: 'ពហុកីឡដ្ឋានជាតិអូឡាំពិក',
+        intro:
+          'Infinity Taekwondo ក៏បង្រៀននៅបរិវេណពហុកីឡដ្ឋានជាតិអូឡាំពិក រាជធានីភ្នំពេញផងដែរ។ មានថ្នាក់នៅព្រឹកថ្ងៃសៅរ៍ និងអាទិត្យ។ ថ្នាក់ដំបូងមិនគិតថ្លៃ។',
+      },
+    },
+    getThere: 'របៀបធ្វើដំណើរមកទីនេះ',
+    openMaps: 'បើកក្នុង Google Maps',
+    learn: 'អ្វីដែលអ្នកអាចរៀន',
+    learnIntro: 'អានមេរៀនពីបណ្ណាល័យឥតគិតថ្លៃរបស់យើង មុនពេលចូលរៀនថ្នាក់ដំបូង។',
+    ctaTitle: 'ថ្នាក់ដំបូងមិនគិតថ្លៃ',
+    ctaText: 'ប្រាប់យើងថាអ្នកណានឹងហ្វឹកហាត់ និងថ្ងៃណាងាយស្រួល យើងនឹងបញ្ជាក់ថ្នាក់សាកល្បងជូន។',
+    otherDojang: 'សាខាមួយទៀត',
+  },
+  zh: {
+    pages: {
+      'kouk-khleang-branch': {
+        title: '森速区跆拳道：',
+        accent: '克良总馆',
+        intro:
+          'Infinity 跆拳道总馆位于金边森速区 Kouk Khleang。周二至周日开设儿童、青少年和成人班，设有上午、下午和晚间时段。首次试课免费。',
+      },
+      'olympic-branch': {
+        title: '奥林匹克体育场',
+        accent: '跆拳道课程',
+        intro: 'Infinity 跆拳道同时在金边国家奥林匹克体育场综合区授课，周六和周日上午开课。首次试课免费。',
+      },
+    },
+    getThere: '如何到达',
+    openMaps: '在 Google 地图中打开',
+    learn: '你能学到什么',
+    learnIntro: '第一堂课之前，可以先在我们的免费资料库中阅读课程内容。',
+    ctaTitle: '首次试课免费',
+    ctaText: '告诉我们谁来训练、哪天方便，我们会确认您的试课时间。',
+    otherDojang: '另一所道馆',
+  },
+  ko: {
+    pages: {
+      'kouk-khleang-branch': {
+        title: '센속 태권도:',
+        accent: '콕클레앙 본관',
+        intro:
+          '인피니티 태권도 본관은 프놈펜 센속 구 Kouk Khleang에 있습니다. 화요일부터 일요일까지 오전·오후·저녁에 유아, 청소년, 성인 수업이 열립니다. 첫 수업은 무료입니다.',
+      },
+      'olympic-branch': {
+        title: '올림픽 스타디움',
+        accent: '태권도 수업',
+        intro:
+          '인피니티 태권도는 프놈펜 국가 올림픽 스타디움 단지에서도 수업합니다. 토요일과 일요일 오전에 수업이 있습니다. 첫 수업은 무료입니다.',
+      },
+    },
+    getThere: '오시는 길',
+    openMaps: 'Google 지도에서 열기',
+    learn: '배우는 내용',
+    learnIntro: '첫 수업 전에 무료 자료실에서 교육 내용을 미리 읽어 보세요.',
+    ctaTitle: '첫 수업 무료 체험',
+    ctaText: '수련할 분과 편한 요일을 알려 주시면 체험 수업을 확정해 드립니다.',
+    otherDojang: '다른 지점',
+  },
+}
+
+/** The library sections that match what is taught in class. */
+const LESSON_SECTIONS = ['poomsae', 'kicking-fundamentals', 'hosinsul', 'tricking-acrobatics']
+
+const headingClass = 'text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white'
+const panelClass = 'rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40'
+const textLinkClass =
+  'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white'
+
+export function BranchPageClient({ branchId }: { branchId: BranchPageId }) {
+  const { t, language, localizeList } = useLanguage()
+  const copy = COPY[language]
+  const page = copy.pages[branchId]
+
+  const branches = localizeList(dojangBranches)
+  const branch = branches.find((b) => b.id === branchId) ?? branches[0]
+  const other = branches.find((b) => b.id !== branchId)
+  const sections = localizeList(libraryCategoriesMeta).filter((c) => LESSON_SECTIONS.includes(c.id))
+  const trialHref = `/contact?subject=Free%20Trial%20Class%20Booking&branch=${encodeURIComponent(branch.name)}`
+
+  return (
+    <div className="pb-20 sm:pb-28">
+      <PageHero
+        eyebrow={branch.isHeadquarters ? t.common.headquarters : t.common.branch02}
+        eyebrowIcon={Building2}
+        title={page.title}
+        accent={page.accent}
+        description={page.intro}
+      >
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href={trialHref} className={buttonStyles({ variant: 'primary', size: 'lg' })}>
+            {t.locations.bookTrialAtBranch} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={branch.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonStyles({ variant: 'outline', size: 'lg' })}
+          >
+            <Navigation className="h-4 w-4" aria-hidden="true" /> {copy.openMaps}
+          </a>
+        </div>
+      </PageHero>
+
+      <div className="container mx-auto max-w-5xl space-y-14 px-4 sm:space-y-16 sm:px-6 lg:px-8">
+        <section aria-labelledby="class-times">
+          <h2 id="class-times" className={headingClass}>
+            {t.locations.operatingHours}
+          </h2>
+          <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+            {branch.scheduleGroups.map((group) => (
+              <li key={group.label} className={panelClass}>
+                <p className="flex items-start gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                  <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+                  {group.label}
+                </p>
+                <ul className="mt-3 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+                  {group.slots.map((slot) => (
+                    <li key={slot}>{slot}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="get-there">
+          <h2 id="get-there" className={headingClass}>
+            {copy.getThere}
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className={panelClass}>
+              <address className="text-base not-italic leading-relaxed text-zinc-700 dark:text-zinc-300">
+                {branch.address.street}
+                <br />
+                {branch.address.district}, {branch.address.city}, {branch.address.country}
+              </address>
+
+              <h3 className="mt-6 text-[11px] font-bold uppercase tracking-widest text-zinc-500">{t.locations.directContact}</h3>
+              <ul className="mt-2">
+                <li>
+                  <a href={`tel:${branch.phone.replace(/\s+/g, '')}`} className={textLinkClass}>
+                    <Phone className="h-4 w-4 text-zinc-400" aria-hidden="true" /> {branch.phone}
+                  </a>
+                </li>
+                <li>
+                  <a href={MESSAGING_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
+                    <MessageCircle className="h-4 w-4 text-zinc-400" aria-hidden="true" /> WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a href={MESSAGING_LINKS.telegram} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
+                    <Send className="h-4 w-4 text-zinc-400" aria-hidden="true" /> Telegram
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${branch.email}`} className={`${textLinkClass} break-all`}>
+                    <Mail className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" /> {branch.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950">
+              <iframe
+                src={branch.mapEmbedUrl}
+                width="100%"
+                height="320"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title={`${branch.name} Google Map`}
+                className="h-full min-h-[320px] w-full grayscale contrast-125 dark:invert dark:hue-rotate-180"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="learn">
+          <h2 id="learn" className={headingClass}>
+            {copy.learn}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{copy.learnIntro}</p>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {sections.map((section) => (
+              <li key={section.id}>
+                <Link
+                  href={`/library/${section.id}`}
+                  className={`${panelClass} group flex h-full items-start justify-between gap-3 transition-colors touch-press hover:border-zinc-400 dark:hover:border-zinc-600`}
+                >
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-zinc-900 dark:text-white">{section.title}</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-zinc-500">{section.subtitle}</span>
+                  </span>
+                  <ArrowRight
+                    className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-brand-red"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-4 flex flex-wrap gap-x-6">
+            {[
+              { href: '/academy', label: t.footer.syllabus },
+              { href: '/belt-journey', label: t.footer.beltJourney },
+              { href: '/pricing', label: t.footer.pricing },
+              { href: '/safeguarding', label: t.footer.safeguarding },
+            ].map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={textLinkClass}>
+                  {link.label} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <CtaBanner
+          title={copy.ctaTitle}
+          description={copy.ctaText}
+          href={trialHref}
+          label={t.nav.bookTrial}
+          secondary={other ? { href: branchPagePath(other.id), label: copy.otherDojang } : undefined}
+        />
+      </div>
+    </div>
+  )
+}

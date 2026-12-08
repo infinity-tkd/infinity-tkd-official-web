@@ -239,7 +239,7 @@ export function CollaborationShowcase() {
                           {partner.tier}
                         </span>
                         <span className="text-[11px] text-zinc-400 block mt-1 truncate">
-                          Est. {partner.establishedYear} &bull; Since {partner.partnershipSince}
+                          Est. {partner.establishedYear}
                         </span>
                       </div>
                     </div>
@@ -387,7 +387,7 @@ export function CollaborationShowcase() {
               </div>
 
               {/* Comprehensive Telemetry Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 min-w-0">
                   <span className="text-[11px] text-zinc-400 block mb-0.5 truncate">Location</span>
                   <strong className="text-zinc-900 dark:text-white font-bold block truncate" title={activeModalPartner.location}>{activeModalPartner.location}</strong>
@@ -398,12 +398,7 @@ export function CollaborationShowcase() {
                   <strong className="text-zinc-900 dark:text-white font-bold block truncate">Year {activeModalPartner.establishedYear}</strong>
                   <span className="text-[11px] text-zinc-500 block truncate">Founded</span>
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 min-w-0">
-                  <span className="text-[11px] text-zinc-400 block mb-0.5 truncate">Partner Since</span>
-                  <strong className="text-brand-red font-bold block truncate">Year {activeModalPartner.partnershipSince}</strong>
-                  <span className="text-[11px] text-zinc-500 block truncate">Official Alliance</span>
-                </div>
-                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 min-w-0">
+                <div className="col-span-2 sm:col-span-1 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 min-w-0">
                   <span className="text-[11px] text-zinc-400 block mb-0.5 truncate">Category</span>
                   <strong className="text-zinc-900 dark:text-white font-bold block uppercase truncate">{activeModalPartner.category}</strong>
                   <span className="text-[11px] text-zinc-500 block truncate" title={activeModalPartner.tier}>{activeModalPartner.tier}</span>

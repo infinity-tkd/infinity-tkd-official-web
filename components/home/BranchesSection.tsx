@@ -8,6 +8,7 @@ import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
 import { dojangBranches } from '@/data/locations'
+import { branchPagePath } from '@/data/branchPages'
 import { useLanguage } from '@/context/LanguageContext'
 
 export function BranchesSection() {
@@ -106,7 +107,11 @@ export function BranchesSection() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 pt-4">
-                    <Link href="/locations" className={buttonStyles({ variant: 'outline', size: 'md', className: 'px-3 text-xs' })}>
+                    <Link
+                      href={branchPagePath(branch.id)}
+                      aria-label={`${t.common.viewDetails}: ${branch.name}`}
+                      className={buttonStyles({ variant: 'outline', size: 'md', className: 'px-3 text-xs' })}
+                    >
                       <Navigation className="h-3 w-3" aria-hidden="true" /> {t.common.viewDetails}
                     </Link>
                     <Link

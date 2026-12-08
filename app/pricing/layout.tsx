@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/seo'
 import { pricingFaqs } from '@/data/pricing'
 
 export const metadata = pageMetadata({
-  title: 'Taekwondo Class Prices & Memberships',
+  title: 'Taekwondo Class Prices in Phnom Penh',
   description:
     'Infinity Taekwondo membership prices in Phnom Penh: monthly and annual plans, family discounts and a free trial class for kids, teens and adults.',
   path: '/pricing',

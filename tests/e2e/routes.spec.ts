@@ -26,7 +26,9 @@ for (const viewport of VIEWPORTS) {
         if (viewport.name === 'desktop') {
           const title = await page.title()
           expect(title.length, `title length of "${title}"`).toBeGreaterThanOrEqual(20)
-          expect(title.length, `title length of "${title}"`).toBeLessThanOrEqual(70)
+          // Search results show about 60 characters; an article's own headline may run a little longer.
+          const isArticle = /^\/blog\/(?!category\/)[^/]+$/.test(path)
+          expect(title.length, `title length of "${title}"`).toBeLessThanOrEqual(isArticle ? 70 : 60)
           const description = (await page.locator('meta[name="description"]').getAttribute('content')) ?? ''
           expect(description.length, 'description length').toBeGreaterThanOrEqual(110)
           expect(description.length, 'description length').toBeLessThanOrEqual(165)
@@ -52,12 +54,19 @@ test('an unknown URL returns the 404 page', async ({ page }) => {
   await expect(page.locator('main a[href="/"]').first()).toBeVisible()
 })
 
-test('robots.txt points at the sitemap, and the sitemap lists every page', async ({ request, baseURL }) => {
+test('robots.txt points at the sitemap, and the sitemap lists every page open to search', async ({ request, baseURL }) => {
   const robots = await (await request.get(`${baseURL}/robots.txt`)).text()
   expect(robots).toMatch(/Sitemap: .*\/sitemap\.xml/)
   const xml = await (await request.get(`${baseURL}/sitemap.xml`)).text()
   const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname)
   expect(new Set(listed).size, 'duplicate sitemap URLs').toBe(listed.length)
-  expect(ROUTES.filter((route) => !listed.includes(route)), 'pages missing from the sitemap').toEqual([])
   expect(listed.filter((route) => !ROUTES.includes(route)), 'sitemap URLs that are not pages').toEqual([])
+
+  // A page is left out of the sitemap exactly when it asks search engines not to list it (lib/indexing.ts).
+  const hidden: string[] = []
+  for (const route of ROUTES) {
+    const html = await (await request.get(`${baseURL}${route}`)).text()
+    if (/<meta name="robots" content="[^"]*noindex/.test(html)) hidden.push(route)
+  }
+  expect(ROUTES.filter((route) => !listed.includes(route)), 'pages missing from the sitemap').toEqual(hidden)
 })

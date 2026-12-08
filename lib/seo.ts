@@ -65,8 +65,8 @@ export function snippet(text: string, max = 158): string {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '')}…`
 }
 
-/** Search results show about 60 characters of a title and cut it off past about 70. */
-export const TITLE_MAX = 70
+/** Search results show about 60 characters of a title. A longer one drops the brand rather than being cut off. */
+export const TITLE_MAX = 60
 
 export const withBrand = (title: string) => `${title} | ${SITE_NAME}`
 
@@ -101,15 +101,28 @@ export interface PageSeo {
   /** Social card image; defaults to the brand picture (SHARE_IMAGE). */
   image?: SeoImage
   type?: 'website' | 'article'
+  /** Ask search engines not to list the page (see lib/indexing.ts). Its links are still followed. */
+  noindex?: boolean
 }
 
 /**
  * Complete metadata for a page: title, description, keywords, canonical URL, and Open Graph and
  * Twitter cards that always carry the brand name and an image.
  */
-export function pageMetadata({ title, titleCandidates, description, path, keywords = [], image, type = 'website' }: PageSeo): Metadata {
+export function pageMetadata({
+  title,
+  titleCandidates,
+  description,
+  path,
+  keywords = [],
+  image,
+  type = 'website',
+  noindex = false,
+}: PageSeo): Metadata {
   const socialTitle = withBrand(title)
   return {
+    // Only set when asked: an absent value keeps the site-wide "index, follow" from app/layout.tsx.
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     title: { absolute: fitTitle(titleCandidates ?? titleForms(title)) },
     description,
     keywords: [...new Set([...keywords, ...CORE_KEYWORDS])],

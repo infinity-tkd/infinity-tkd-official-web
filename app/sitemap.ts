@@ -2,7 +2,9 @@ import type { MetadataRoute } from 'next'
 import { libraryItems, libraryCategoriesMeta } from '@/data/library'
 import { siteSettings } from '@/config/siteSettings'
 import { newsItems } from '@/data/news'
+import { BRANCH_PAGES } from '@/data/branchPages'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
+import { isThinCategory, isThinNews } from '@/lib/indexing'
 
 type Entry = MetadataRoute.Sitemap[number]
 
@@ -24,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: Entry[] = [
     entry('', 1.0, 'weekly'),
     entry('/about', 0.9, 'monthly'),
+    entry('/about/facts', 0.6, 'monthly'),
     entry('/academy', 0.9, 'monthly'),
     entry('/belt-journey', 0.85, 'monthly'),
     entry('/library', 0.95, 'weekly'),
@@ -36,8 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/join-team', 0.7, 'monthly'),
     entry('/contact', 0.8, 'yearly'),
     entry('/blog', 0.85, 'weekly', latestPostDate),
-    // The newest announcement's date, when there is one.
-    entry('/news', 0.7, 'weekly', newsItems[0]?.date),
+    // Listed once there is an announcement (lib/indexing.ts), with the newest one's date.
+    ...(isThinNews(newsItems.length) ? [] : [entry('/news', 0.7, 'weekly', newsItems[0]?.date)]),
     entry('/safeguarding', 0.6, 'yearly'),
     entry('/anti-doping', 0.6, 'yearly'),
     entry('/equality', 0.6, 'yearly'),
@@ -45,12 +48,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/terms', 0.5, 'yearly'),
   ]
 
-  const blogCategoryRoutes = getCategories().map((category) => entry(`/blog/category/${category.slug}`, 0.6, 'weekly'))
+  const blogCategoryRoutes = getCategories()
+    .filter((category) => !isThinCategory(posts.filter((post) => post.categorySlug === category.slug).length))
+    .map((category) => entry(`/blog/category/${category.slug}`, 0.6, 'weekly'))
   const blogPostRoutes = posts.map((post) => entry(`/blog/${post.slug}`, 0.8, 'monthly', post.updated ?? post.date))
+  const branchRoutes = Object.values(BRANCH_PAGES).map((path) => entry(path, 0.85, 'monthly'))
 
   // Discipline hubs and technique dossiers
   const categoryRoutes = libraryCategoriesMeta.map((category) => entry(`/library/${category.id}`, 0.85, 'monthly'))
   const techniqueRoutes = libraryItems.map((item) => entry(`/library/${item.category}/${item.slug}`, 0.75, 'yearly'))
 
-  return [...staticRoutes, ...blogCategoryRoutes, ...blogPostRoutes, ...categoryRoutes, ...techniqueRoutes]
+  return [...staticRoutes, ...branchRoutes, ...blogCategoryRoutes, ...blogPostRoutes, ...categoryRoutes, ...techniqueRoutes]
 }

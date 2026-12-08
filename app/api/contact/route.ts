@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 
     const cleanName = sanitizeInput(name, 100)
     const cleanEmail = sanitizeEmail(email)
-    const cleanBranch = sanitizeInput(str(body.branch) || 'Olympic Branch (HQ)', 100)
+    const cleanBranch = sanitizeInput(str(body.branch) || 'Kouk Khleang Branch (HQ)', 100)
     const cleanSubject = sanitizeInput(str(body.subject) || 'General Inquiry', 100)
     const cleanMessage = sanitizeInput(message, 3000)
 

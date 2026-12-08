@@ -1,7 +1,8 @@
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'About Us: Story, Masters & Philosophy',
+  title: 'About Us: Our Story & Masters',
+  titleCandidates: ['About Infinity Taekwondo: Our Story & Masters'],
   description:
     'Founded in Phnom Penh in 2025 by SEA Games medallists Keo Moni and Chon Sovan, Infinity Taekwondo joins Kukkiwon tradition with sport science. Meet our masters.',
   path: '/about',
