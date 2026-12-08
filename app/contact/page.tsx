@@ -31,6 +31,8 @@ import {
 import { Card3D } from '@/components/ui/Card3D'
 import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
+import { siteSettings } from '@/config/siteSettings'
+import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -51,14 +53,24 @@ function TikTokIcon({ className }: { className?: string }) {
   )
 }
 
+/**
+ * Icons are matched by platform NAME, as in the footer, and cover the same networks as the footer's list, so an
+ * account added to `siteSettings.socials` shows in both (tests/unit/socialLinks.test.ts).
+ */
+const SOCIAL_ICONS: Record<string, React.ElementType> = {
+  Facebook,
+  Instagram,
+  LinkedIn: Linkedin,
+  TikTok: TikTokIcon,
+  YouTube: Youtube,
+}
+
 const socials = [
-  { name: 'WhatsApp', icon: MessageCircle, link: 'https://wa.me/85512220124?text=Hello%20Infinity%20Taekwondo%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20free%20trial%20class.' },
-  { name: 'Telegram', icon: Send, link: 'https://t.me/infinitytaekwondo' },
-  { name: 'Instagram', icon: Instagram, link: 'https://instagram.com/infinitytaekwondo' },
-  { name: 'YouTube', icon: Youtube, link: 'https://youtube.com/@infinitytaekwondo' },
-  { name: 'Facebook', icon: Facebook, link: 'https://facebook.com/infinitytaekwondo' },
-  { name: 'LinkedIn', icon: Linkedin, link: 'https://linkedin.com/company/infinitytaekwondo' },
-  { name: 'TikTok', icon: TikTokIcon, link: 'https://tiktok.com/@infinitytaekwondo' },
+  { name: 'WhatsApp', icon: MessageCircle, link: MESSAGING_LINKS.whatsapp },
+  { name: 'Telegram', icon: Send, link: MESSAGING_LINKS.telegram },
+  ...siteSettings.socials
+    .filter((social) => SOCIAL_ICONS[social.platform])
+    .map((social) => ({ name: social.platform, icon: SOCIAL_ICONS[social.platform], link: social.url })),
 ]
 
 /**
@@ -229,7 +241,7 @@ function ContactContent() {
         })
       }, 5000)
     } catch (err: any) {
-      setErrorMsg(err.message || 'An error occurred while sending your message. Please reach out via Telegram @infinitytaekwondo.')
+      setErrorMsg(err.message || `An error occurred while sending your message. Please reach out via Telegram ${TELEGRAM_HANDLE}.`)
     } finally {
       setIsSubmitting(false)
     }
@@ -277,7 +289,7 @@ function ContactContent() {
                   <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
                 </a>
                 <a
-                  href="https://t.me/infinitytaekwondo"
+                  href={MESSAGING_LINKS.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={buttonStyles({ variant: 'outline', className: 'w-full' })}
@@ -392,7 +404,7 @@ function ContactContent() {
 
                 <div className="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800">
                   <a
-                    href="https://t.me/infinitytaekwondo"
+                    href={MESSAGING_LINKS.telegram}
                     target="_blank"
                     rel="noopener noreferrer"
                     // Telegram blue, deepened where it carries small text: 4.9:1 on the tint, 5.5:1 under white.

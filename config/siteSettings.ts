@@ -38,7 +38,6 @@ export interface SiteSettings {
     keywords: string[]
     ogImage: string
     favicon: string
-    twitterHandle: string
     locale: string
   }
 
@@ -56,7 +55,7 @@ export interface SiteSettings {
       country: string
       mapLocationUrl: string
     }
-    bkk1BranchAddress: {
+    koukKhleangBranchAddress: {
       facilityName: string
       street: string
       district: string
@@ -141,7 +140,8 @@ export const siteSettings: SiteSettings = {
     chineseName: '无限跆拳道',
     tagline: 'Where Discipline Meets Limitless Potential',
     slogan: 'Elite Martial Arts & Sport Science Academy',
-    foundedYear: 2020,
+    // Founded on 16 August 2025 (lib/structuredData.ts gives the full date).
+    foundedYear: 2025,
     headquartersCity: 'Phnom Penh, Cambodia',
     // The address people share (infinitytkd.asia forwards to it, a Vercel domain setting). Canonical links, the
     // sitemap, robots.txt, the RSS feed, structured data and link previews are all built from it.
@@ -172,7 +172,6 @@ export const siteSettings: SiteSettings = {
     ],
     ogImage: '/logo.svg',
     favicon: '/favicon.svg',
-    twitterHandle: '@infinitytaekwondo',
     locale: 'en_US',
   },
 
@@ -194,7 +193,7 @@ export const siteSettings: SiteSettings = {
       mapLocationUrl: 'https://maps.app.goo.gl/Qw3aSuaBCGiFAR6k8',
     },
 
-    bkk1BranchAddress: {
+    koukKhleangBranchAddress: {
       facilityName: 'Kouk Khleang Branch',
       street: 'Kouk Khleang, Sen Sok',
       district: 'Khan Sen Sok',
@@ -203,46 +202,45 @@ export const siteSettings: SiteSettings = {
       mapLocationUrl: 'https://maps.app.goo.gl/QgYNFhQLwkuQB9LN8',
     },
 
+    // A summary of the class times in data/locations.ts (the source the Locations page and the structured data use).
     operatingHours: {
       weekdays: 'Tuesday – Friday: 09:00 AM – 08:00 PM (Kouk Khleang)',
-      saturday: 'Saturday: 09:00 AM – 08:00 PM (Olympic & Kouk Khleang)',
-      sunday: 'Sunday: 09:00 AM – 08:00 PM (Olympic & Kouk Khleang)',
+      saturday: 'Saturday: 09:00 AM – 10:00 AM (Olympic), 09:30 AM – 08:00 PM (Kouk Khleang)',
+      sunday: 'Sunday: 09:00 AM – 10:00 AM (Olympic), 09:30 AM – 08:00 PM (Kouk Khleang)',
     },
   },
 
   // ----------------------------------------------------------------------------
   // 6. SOCIAL MEDIA CHANNELS
   // ----------------------------------------------------------------------------
+  // Only accounts Infinity Taekwondo owns. The footer, the contact page and the structured data (`sameAs`, which tells
+  // Google and AI assistants which profiles are ours) are all built from this list. Other schools use the
+  // "infinitytaekwondo" handles (a school in Texas, one in Indonesia...): never link those. Add YouTube here once the
+  // channel exists (tests/unit/socialLinks.test.ts checks every address).
   socials: [
     {
-      platform: 'Instagram',
-      url: 'https://instagram.com/infinitytaekwondo',
-      handle: '@infinitytaekwondo',
-      ariaLabel: 'Follow Infinity Taekwondo on Instagram',
-    },
-    {
-      platform: 'YouTube',
-      url: 'https://youtube.com/@infinitytaekwondo',
-      handle: '@infinitytaekwondo',
-      ariaLabel: 'Subscribe to Infinity Taekwondo on YouTube',
-    },
-    {
       platform: 'Facebook',
-      url: 'https://facebook.com/infinitytaekwondo',
-      handle: 'Infinity Taekwondo Academy',
-      ariaLabel: 'Like Infinity Taekwondo on Facebook',
-    },
-    {
-      platform: 'LinkedIn',
-      url: 'https://linkedin.com/company/infinitytaekwondo',
-      handle: 'Infinity Taekwondo',
-      ariaLabel: 'Connect with Infinity Taekwondo on LinkedIn',
+      url: 'https://www.facebook.com/infinity.tkd.kh',
+      handle: 'infinity.tkd.kh',
+      ariaLabel: 'Follow Infinity Taekwondo on Facebook',
     },
     {
       platform: 'TikTok',
-      url: 'https://tiktok.com/@infinitytaekwondo',
-      handle: '@infinitytkd',
+      url: 'https://www.tiktok.com/@infinity.tkd',
+      handle: '@infinity.tkd',
       ariaLabel: 'Watch Infinity Taekwondo on TikTok',
+    },
+    {
+      platform: 'Instagram',
+      url: 'https://www.instagram.com/infinity.tkd/',
+      handle: '@infinity.tkd',
+      ariaLabel: 'Follow Infinity Taekwondo on Instagram',
+    },
+    {
+      platform: 'LinkedIn',
+      url: 'https://www.linkedin.com/company/infinity-tkd',
+      handle: 'infinity-tkd',
+      ariaLabel: 'Follow Infinity Taekwondo on LinkedIn',
     },
   ],
 

@@ -13,8 +13,11 @@ export function ClassScheduleTable() {
   const [selectedDay, setSelectedDay] = React.useState<string>('All')
   const [selectedDivision, setSelectedDivision] = React.useState<'all' | 'taekwondo' | 'science' | 'studio'>('all')
 
+  // Only the days that have classes: Monday is the dojang's rest day, and an empty "Monday" button would suggest
+  // otherwise. Adding a class on another day in content/schedule.json brings its button back.
   const days = React.useMemo(() => {
-    return ['All', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    const week = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    return ['All', ...week.filter((day) => weeklySchedule.some((slot) => slot.day === day))]
   }, [])
 
   const filteredSlots = React.useMemo(() => {
@@ -76,7 +79,10 @@ export function ClassScheduleTable() {
             { id: 'taekwondo', label: t.schedule.divDojang },
             { id: 'science', label: t.schedule.divScience },
             { id: 'studio', label: t.schedule.divStudio },
-          ].map((div) => (
+          ]
+            // Hide a division with no classes, as with the days above.
+            .filter((div) => div.id === 'all' || weeklySchedule.some((slot) => slot.division === div.id))
+            .map((div) => (
             <button
               key={div.id}
               onClick={() => setSelectedDivision(div.id as any)}

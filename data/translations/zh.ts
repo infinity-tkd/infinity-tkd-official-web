@@ -306,7 +306,7 @@ export const zh: Translations = {
     badge: '每周课程时间表',
     title1: '道馆',
     title2: '课程表',
-    subtitle: '查看金边总部道馆三大训练板块的详细开课时间。',
+    subtitle: '克良校区与奥林匹克校区的上课时间。周一为休息日。',
     bookTrial: '预约免费试课',
     allDays: '全部日期',
     allDivisions: '全部板块',
