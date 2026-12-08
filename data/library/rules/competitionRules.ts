@@ -15,7 +15,6 @@ export const competitionRulesItems: LibraryItem[] = [
     pdfUrl: ruleDocuments.kyorugi.file,
     sourceName: 'World Taekwondo Official Competition Rules (2026 Edition)',
     sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
-    videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     summary:
       'Official World Taekwondo (WT) competition sparring rules feature the Best-of-3 Rounds system, electronic PSS sensors, and distinct scoring values for linear vs spinning attacks.',
     meaning: 'Dynamic, spectator-friendly Olympic combat rewarding aggressive precision and high-altitude rotational kicking.',
