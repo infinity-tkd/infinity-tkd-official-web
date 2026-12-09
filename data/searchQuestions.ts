@@ -194,7 +194,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     delivery: 'answer-box',
     wanted: ['en'],
     answer: {
-      en: "Yes. Adults of any age can start Taekwondo, and many begin in their 30s, 40s or later. You don't need to be flexible or fit first, because classes build both gradually and you train at your own pace. If you have a medical condition or an old injury, check with your doctor before your first class.",
+      en: 'Yes. Adults of any age can start Taekwondo, and many begin in their 30s, 40s or later. Classes start at beginner level and build fitness and flexibility gradually, so you can train at your own pace. If you have a medical condition or an old injury, check with your doctor before your first class.',
     },
     related: ['beginners-first-class', 'black-belt-time', 'class-cost'],
     updated: CHECKED,
@@ -254,8 +254,8 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     pillar: 'A',
     answer: {
-      en: 'At Infinity Taekwondo, the typical time from a first class to a 1st Dan black belt is two years or more of regular training, passing through the color belts in order. Exact timing depends on attendance and on being ready at each test. A Kukkiwon black belt is a Dan rank certified by Kukkiwon, the World Taekwondo Headquarters in Seoul.',
-      km: 'នៅ Infinity Taekwondo ពេលវេលាធម្មតាពីថ្នាក់រៀនដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ Dan ទី ១ គឺពីរឆ្នាំ ឬច្រើនជាងនេះនៃការហាត់ទៀងទាត់ ដោយឆ្លងកាត់ខ្សែក្រវាត់ពណ៌តាមលំដាប់។ ពេលវេលាពិតប្រាកដអាស្រ័យលើការចូលរួមហាត់ និងការត្រៀមខ្លួននៅការប្រឡងនីមួយៗ។ ខ្សែក្រវាត់ខ្មៅ Kukkiwon ជាឋានៈ Dan ដែលបញ្ជាក់ដោយ Kukkiwon ជាទីស្នាក់ការកណ្តាល World Taekwondo នៅទីក្រុងសេអ៊ូល។',
+      en: 'The Infinity Taekwondo syllabus is planned around two years or more of regular training from a first class to a 1st Dan black belt, passing through the color belts in order. Exact timing depends on attendance and on being ready at each test. A Kukkiwon black belt is a Dan rank certified by Kukkiwon, the World Taekwondo Headquarters in Seoul.',
+      km: 'កម្មវិធីសិក្សារបស់ Infinity Taekwondo ត្រូវបានរៀបចំសម្រាប់ការហាត់ទៀងទាត់ពីរឆ្នាំ ឬច្រើនជាងនេះ ចាប់ពីថ្នាក់រៀនដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ Dan ទី ១ ដោយឆ្លងកាត់ខ្សែក្រវាត់ពណ៌តាមលំដាប់។ ពេលវេលាពិតប្រាកដអាស្រ័យលើការចូលរួមហាត់ និងការត្រៀមខ្លួននៅការប្រឡងនីមួយៗ។ ខ្សែក្រវាត់ខ្មៅ Kukkiwon ជាឋានៈ Dan ដែលបញ្ជាក់ដោយ Kukkiwon ជាទីស្នាក់ការកណ្តាល World Taekwondo នៅទីក្រុងសេអ៊ូល។',
     },
     related: ['poom-vs-dan', 'taegeuk-poomsae', 'class-cost'],
     updated: CHECKED,

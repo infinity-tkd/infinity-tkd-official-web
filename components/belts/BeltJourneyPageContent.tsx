@@ -33,7 +33,6 @@ export function BeltJourneyPageContent({ forms, answers = [] }: BeltJourneyPageC
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BeltProgressionGuide forms={forms} syncHash hideIntro />
-          <p className="type-meta mt-4 text-center">{copy.poomNote}</p>
         </div>
       </section>
 

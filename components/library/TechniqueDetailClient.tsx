@@ -84,6 +84,10 @@ export function TechniqueDetailClient({
   const localizeItem = useLibraryLocalizer()
   const item = React.useMemo(() => localizeItem(rawItem), [rawItem, localizeItem])
 
+  // A lesson whose text has no translation yet is read in English by Khmer, Chinese and Korean visitors: mark that text as English.
+  const translation = language === 'en' ? undefined : rawItem.translations?.[language]
+  const bodyLang = language !== 'en' && !translation?.blogContent && !translation?.sections ? 'en' : undefined
+
   const walkthrough = React.useMemo(
     () => (isPoomsae ? getWalkthrough(rawItem.id, item.steps.length) : null),
     [isPoomsae, rawItem.id, item.steps.length]
@@ -671,7 +675,7 @@ export function TechniqueDetailClient({
             )}
 
             {item.blogContent && item.blogContent.length > 0 ? (
-              <div className="space-y-4 text-zinc-700 dark:text-zinc-300 font-light leading-relaxed text-sm sm:text-base">
+              <div lang={bodyLang} className="space-y-4 text-zinc-700 dark:text-zinc-300 font-light leading-relaxed text-sm sm:text-base">
                 {item.blogContent.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
@@ -680,7 +684,7 @@ export function TechniqueDetailClient({
 
             {/* Parts of the article with their own headings, each ending in the pages that say more (links, never copies). */}
             {item.sections && item.sections.length > 0 ? (
-              <div className="space-y-8 pt-2">
+              <div lang={bodyLang} className="space-y-8 pt-2">
                 {item.sections.map((section, index) => {
                   const headingId = `${item.id}-section-${index}`
                   return (

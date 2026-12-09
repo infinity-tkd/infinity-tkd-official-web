@@ -93,18 +93,25 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks }:
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{say(program.groupsIntro)}</p>
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {groups.map((group) => (
-              <li key={group.id} className={panelClass}>
-                <p className="text-base font-bold text-zinc-900 dark:text-white">{group.name}</p>
-                <p className="mt-1 text-sm font-semibold text-brand-red">{group.ageRange}</p>
-                <p className="mt-3 flex items-center gap-1.5 text-xs text-zinc-500">
-                  <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    {ui.minutes}: {group.classDuration}
-                  </span>
-                </p>
-              </li>
-            ))}
+            {groups.map((group) => {
+              // The age range and class length come from content/ageDivisions.json. Where it has no Khmer for them, a Khmer page shows the English: say so.
+              const english = divisions.find((division) => division.id === group.id)
+              const langOf = (field: 'ageRange' | 'classDuration') => (km && english && english[field] === group[field] ? 'en' : undefined)
+              return (
+                <li key={group.id} className={panelClass}>
+                  <p className="text-base font-bold text-zinc-900 dark:text-white">{group.name}</p>
+                  <p lang={langOf('ageRange')} className="mt-1 text-sm font-semibold text-brand-red">
+                    {group.ageRange}
+                  </p>
+                  <p className="mt-3 flex items-center gap-1.5 text-xs text-zinc-500">
+                    <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {ui.minutes}: <span lang={langOf('classDuration')}>{group.classDuration}</span>
+                    </span>
+                  </p>
+                </li>
+              )
+            })}
           </ul>
           <p className="mt-4">
             <Link href="/academy" className={textLinkClass}>

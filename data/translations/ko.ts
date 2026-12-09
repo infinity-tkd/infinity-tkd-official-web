@@ -291,7 +291,6 @@ export const ko: Translations = {
     hasWalkthrough: '애니메이션 해설 있음',
     openFull: '전체 띠 승급 로드맵 보기',
     walkthroughNote: '태극 1–8장은 품새선 애니메이션 해설을 제공합니다',
-    poomNote: '15세 미만 수련생은 단 대신 같은 단계의 국기원 품(빨강·검정 품띠)을 받으며, 15세가 되면 해당 단으로 전환됩니다.',
     disciplinesEyebrow: '수련 종목',
     disciplinesTitle: '하나의 길,',
     disciplinesAccent: '다섯 가지 수련',

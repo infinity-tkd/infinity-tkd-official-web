@@ -293,8 +293,6 @@ export const km: Translations = {
     hasWalkthrough: 'មានការណែនាំជាចលនា',
     openFull: 'បើកដំណើរឡើងខ្សែក្រវាត់ពេញលេញ',
     walkthroughNote: 'Taegeuk 1–8 មានការណែនាំលំនាំជាន់ជាចលនា',
-    poomNote:
-      'សិស្សអាយុក្រោម ១៥ ឆ្នាំ ទទួលបាន Poom របស់ Kukkiwon (ខ្សែក្រវាត់ក្រហម-ខ្មៅ) ជំនួសឱ្យ Dan ហើយវាត្រូវប្តូរទៅជា Dan ដែលត្រូវគ្នានៅអាយុ ១៥ ឆ្នាំ។',
     disciplinesEyebrow: 'អ្វីដែលយើងហ្វឹកហាត់',
     disciplinesTitle: 'មាគ៌ាតែមួយ',
     disciplinesAccent: 'មុខវិជ្ជាប្រាំ',

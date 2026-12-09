@@ -11,7 +11,7 @@ Taekwondo develops leadership by giving students real responsibility as they pro
 
 ## What does leadership mean in Taekwondo?
 
-The tenets describe the character of a good leader as much as a good student: courtesy toward everyone, integrity when nobody is watching, perseverance when training is hard, self-control under pressure and an unbroken spirit. Our page on the [five tenets of Taekwondo](/library/history/taekwondo-philosophy-five-tenets-theory-of-power) sets out each one. A leader in the dojang is the student others can copy.
+The tenets describe the character of a good leader as much as a good student. Courtesy toward everyone, integrity when nobody is watching and self-control under pressure are the habits others notice first. Our page on the [five tenets of Taekwondo](/library/history/taekwondo-philosophy-five-tenets-theory-of-power) sets out all five. A leader in the dojang is the student others can copy.
 
 ## How do students practise leadership in class?
 

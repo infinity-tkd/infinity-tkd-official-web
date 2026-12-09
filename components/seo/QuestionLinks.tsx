@@ -32,7 +32,12 @@ export function QuestionLinks({
 
   return (
     <nav aria-labelledby={headingId} className={cn(className)}>
-      <h2 id={headingId} className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+      <h2
+        id={headingId}
+        // Chinese and Korean visitors read this label in English: mark it, like the questions below it.
+        lang={langAttribute(language === 'km' ? 'km' : 'en', language)}
+        className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500"
+      >
         {language === 'km' ? heading.km : heading.en}
       </h2>
       <ul className="mt-3 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">

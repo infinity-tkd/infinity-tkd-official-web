@@ -294,8 +294,6 @@ export const en = {
     hasWalkthrough: 'Has an animated walkthrough',
     openFull: 'Open the full belt journey',
     walkthroughNote: 'Taegeuk 1–8 have animated floor-pattern walkthroughs',
-    poomNote:
-      'Students under 15 receive the equivalent Kukkiwon Poom (red-and-black belt) instead of a Dan; it converts to the matching Dan at 15.',
     disciplinesEyebrow: 'What we train',
     disciplinesTitle: 'One path,',
     disciplinesAccent: 'five disciplines',

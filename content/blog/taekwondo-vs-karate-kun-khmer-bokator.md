@@ -7,7 +7,7 @@ category: Taekwondo Education
 tags: [karate, kun khmer, bokator, comparison, martial arts]
 ---
 
-Taekwondo is a Korean martial art best known for kicks, patterns and sparring. Karate is a martial art from Okinawa, Japan, that mixes hand strikes, blocks and kicks. Kun Khmer is Cambodia's full-contact kickboxing sport, and Bokator is an older Khmer martial art that includes strikes, grappling and weapons. They differ in origin, technique, training and competition.
+Taekwondo is a Korean martial art that puts kicking first. Karate is a martial art from Okinawa, Japan, that mixes hand strikes, blocks and kicks. Kun Khmer is Cambodia's full-contact kickboxing sport, and Bokator is an older Khmer martial art that includes strikes, grappling and weapons. They differ in origin, technique, training and competition.
 
 ## Where does each martial art come from?
 
@@ -18,7 +18,7 @@ Taekwondo is a Korean martial art best known for kicks, patterns and sparring. K
 
 ## How are the techniques different?
 
-| | Taekwondo | Karate | Kun Khmer | Bokator |
+| Compared on | Taekwondo | Karate | Kun Khmer | Bokator |
 | --- | --- | --- | --- | --- |
 | Country | Korea | Okinawa, Japan | Cambodia | Cambodia |
 | Known for | Fast, high and spinning kicks | Punches, strikes, blocks and kicks from firm stances | Punches, kicks, knees and elbows | Strikes, joint locks and weapons, with grappling |
