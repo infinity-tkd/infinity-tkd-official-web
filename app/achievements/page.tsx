@@ -32,7 +32,7 @@ import {
 } from '@/data/achievements'
 import { AnimatedCounter } from '@/components/AnimatedCounter'
 import { SafeGrid } from '@/components/SafeGrid'
-import { SafeImage } from '@/components/SafeImage'
+import { Avatar } from '@/components/ui/Avatar'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
 import { pressable, useDialogFocus } from '@/lib/a11y'
@@ -230,56 +230,72 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      {/* Metrics Banner (14px radius) */}
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16 max-w-7xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {achievementMetrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="p-5 sm:p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm text-center flex flex-col justify-center items-center transform transition-all duration-300 hover:border-brand-red/40"
+      {/* Metrics Banner (14px radius). Left out while data/achievements has no headline numbers. */}
+      {achievementMetrics.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16 max-w-7xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {achievementMetrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="p-5 sm:p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm text-center flex flex-col justify-center items-center transform transition-all duration-300 hover:border-brand-red/40"
+              >
+                <span className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-brand-red mb-1">
+                  <AnimatedCounter value={metric.value} duration={1800} />
+                </span>
+                <span className="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white mb-1.5 sm:mb-2 break-words">
+                  {metric.label}
+                </span>
+                <p className="text-[13px] text-zinc-500 leading-relaxed max-w-xs break-words">
+                  {metric.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* View Switcher Bar (12px radius). Shown only when there are student medalists to switch to. */}
+      {allStudentCompetitors.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 mb-8 max-w-4xl">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 p-1.5 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 max-w-lg mx-auto">
+            <button
+              onClick={() => setSelectedView('all')}
+              className={`flex-1 min-w-[120px] py-2.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
+                selectedView === 'all'
+                  ? 'bg-brand-red text-white'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+              }`}
             >
-              <span className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-brand-red mb-1">
-                <AnimatedCounter value={metric.value} duration={1800} />
-              </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white mb-1.5 sm:mb-2 break-words">
-                {metric.label}
-              </span>
-              <p className="text-[13px] text-zinc-500 leading-relaxed max-w-xs break-words">
-                {metric.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+              <Trophy className="w-3.5 h-3.5" /> All Trophies ({tournamentAchievements.length})
+            </button>
 
-      {/* View Switcher Bar (12px radius) */}
-      <section className="container mx-auto px-4 sm:px-6 mb-8 max-w-4xl">
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 p-1.5 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 max-w-lg mx-auto">
-          <button
-            onClick={() => setSelectedView('all')}
-            className={`flex-1 min-w-[120px] py-2.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
-              selectedView === 'all'
-                ? 'bg-brand-red text-white'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-            }`}
-          >
-            <Trophy className="w-3.5 h-3.5" /> All Trophies ({tournamentAchievements.length})
-          </button>
+            <button
+              onClick={() => setSelectedView('students')}
+              className={`flex-1 min-w-[120px] py-2.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
+                selectedView === 'students'
+                  ? 'bg-brand-red text-white'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+              }`}
+            >
+              <Users className="w-3.5 h-3.5" /> Student Medalists ({allStudentCompetitors.length})
+            </button>
+          </div>
+        </section>
+      )}
 
-          <button
-            onClick={() => setSelectedView('students')}
-            className={`flex-1 min-w-[120px] py-2.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
-              selectedView === 'students'
-                ? 'bg-brand-red text-white'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-            }`}
-          >
-            <Users className="w-3.5 h-3.5" /> Student Medalists ({allStudentCompetitors.length})
-          </button>
-        </div>
-      </section>
+      {/* Nothing to list yet: a calm note instead of an empty page. */}
+      {tournamentAchievements.length === 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl animate-fade-in">
+          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-10 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
+            <Trophy className="mx-auto mb-3 h-8 w-8 text-zinc-400" aria-hidden="true" />
+            <h2 className="mb-1 text-lg font-bold text-zinc-900 dark:text-white">{t.achievements.emptyTitle}</h2>
+            <p className="mx-auto max-w-md text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{t.achievements.emptyText}</p>
+          </div>
+        </section>
+      )}
 
       {/* MAIN CONTENT SECTION */}
+      {tournamentAchievements.length > 0 && (
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl animate-fade-in">
         {/* Controls Bar: Search, Category & Medal Filters */}
         <div className="flex flex-col gap-4 mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
@@ -332,8 +348,12 @@ export default function AchievementsPage() {
 
           {/* Secondary Filters Bar: Category & Medal Filter Pills */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-            {/* Category Pills (for Trophy View) */}
-            {selectedView !== 'students' ? (
+            {/* Category Pills (for Trophy View). With one category the pills would only repeat the total. */}
+            {selectedView === 'students' ? (
+              <div className="text-xs text-zinc-400">
+                Displaying individual student athletes across official tournaments
+              </div>
+            ) : dynamicCategories.length > 2 ? (
               <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
                 {dynamicCategories.map((cat) => (
                   <button
@@ -349,11 +369,7 @@ export default function AchievementsPage() {
                   </button>
                 ))}
               </div>
-            ) : (
-              <div className="text-xs text-zinc-400">
-                Displaying individual student athletes across official tournaments
-              </div>
-            )}
+            ) : null}
 
             {/* Medal Type Filter */}
             <div className="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
@@ -422,12 +438,12 @@ export default function AchievementsPage() {
                               <div className="flex items-center gap-2">
                                 <div className="flex -space-x-2 overflow-hidden">
                                   {record.studentCompetitors.slice(0, 3).map((student, idx) => (
-                                    <SafeImage
+                                    <Avatar
                                       key={idx}
-                                      src={student.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop'}
-                                      alt={student.name}
+                                      src={student.image}
+                                      name={student.name}
                                       sizes="24px"
-                                      className="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-zinc-900 object-cover"
+                                      className="inline-block h-6 w-6 rounded-full text-[9px] ring-2 ring-white dark:ring-zinc-900"
                                     />
                                   ))}
                                 </div>
@@ -472,7 +488,9 @@ export default function AchievementsPage() {
                   No Achievements Found
                 </h4>
                 <p className="text-[13px] text-zinc-500 mb-4">
-                  No championship records match &quot;{searchQuery}&quot;.
+                  {searchQuery.trim()
+                    ? `No championship records match "${searchQuery}".`
+                    : 'No championship records match the filters you chose.'}
                 </p>
                 <button
                   onClick={() => {
@@ -507,11 +525,11 @@ export default function AchievementsPage() {
                           {/* Student Avatar & Medal Header */}
                           <div className="flex items-center justify-between gap-3 mb-4">
                             <div className="flex items-center gap-3">
-                              <SafeImage
-                                src={student.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop'}
-                                alt={student.name}
+                              <Avatar
+                                src={student.image}
+                                name={student.name}
                                 sizes="48px"
-                                className="w-12 h-12 rounded-xl object-cover border-2 border-brand-red/40 shadow-sm group-hover:scale-105 transition-transform"
+                                className="w-12 h-12 rounded-xl text-sm border-2 border-brand-red/40 shadow-sm group-hover:scale-105 transition-transform"
                               />
                               <div>
                                 <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white group-hover:text-brand-red transition-colors">
@@ -575,7 +593,9 @@ export default function AchievementsPage() {
                   No Student Competitors Found
                 </h4>
                 <p className="text-[13px] text-zinc-500 mb-4">
-                  No student athlete matches &quot;{searchQuery}&quot;.
+                  {searchQuery.trim()
+                    ? `No student athlete matches "${searchQuery}".`
+                    : 'No student athlete matches the filters you chose.'}
                 </p>
                 <button
                   onClick={() => {
@@ -591,6 +611,7 @@ export default function AchievementsPage() {
           </div>
         )}
       </section>
+      )}
 
       {/* MODAL 1: TOURNAMENT TROPHY DETAIL (Responsive Sheet on Mobile, Centered on Desktop) */}
       {selectedTrophy && (
@@ -698,11 +719,11 @@ export default function AchievementsPage() {
                           className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-brand-red/50 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-3">
-                            <SafeImage
-                              src={student.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop'}
-                              alt={student.name}
+                            <Avatar
+                              src={student.image}
+                              name={student.name}
                               sizes="40px"
-                              className="w-10 h-10 rounded-xl object-cover border border-brand-red/30 shrink-0"
+                              className="w-10 h-10 rounded-xl text-xs border border-brand-red/30 shrink-0"
                             />
                             <div>
                               <div className="flex items-center gap-2">
@@ -843,11 +864,11 @@ export default function AchievementsPage() {
 
             <div className="p-6 sm:p-8 space-y-6">
               <div className="flex items-center gap-4">
-                <SafeImage
-                  src={selectedCompetitor.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop'}
-                  alt={selectedCompetitor.name}
+                <Avatar
+                  src={selectedCompetitor.image}
+                  name={selectedCompetitor.name}
                   sizes="80px"
-                  className="w-20 h-20 rounded-xl object-cover border-2 border-brand-red shrink-0"
+                  className="w-20 h-20 rounded-xl text-xl border-2 border-brand-red shrink-0"
                 />
                 <div>
                   <span

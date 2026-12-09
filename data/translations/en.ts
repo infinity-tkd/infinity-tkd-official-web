@@ -49,13 +49,15 @@ export const en = {
     pauseMotion: 'Pause logo animation',
     playMotion: 'Play logo animation',
   },
-  // Stats Banner
+  // Stats Banner (home page). A number left empty is not shown, and with all three empty the strip is left out. The
+  // earlier numbers (500+ students, 15+ years, 200+ competitions) had no records behind them and were emptied on
+  // 2026-12-09: type a real number back in all four languages only when it can be shown to be true.
   stats: {
-    students: '500+',
+    students: '',
     studentsLabel: 'Active Students',
-    experience: '15+',
+    experience: '',
     experienceLabel: 'Years of Experience',
-    competitions: '200+',
+    competitions: '',
     competitionsLabel: 'Total Competitions',
   },
   // Dojang Foundation
@@ -346,7 +348,10 @@ export const en = {
     heroTitle1: 'Coaches &',
     heroTitle2: 'Students',
     heroSubtitle:
-      'The heart and soul of Infinity Taekwondo. Discover our certified Kukkiwon Masters, dedicated coaches, and inspiring student athletes.',
+      'The people behind Infinity Taekwondo: our coaches, our students and the progress they make together.',
+    emptyTitle: 'Profiles coming soon',
+    emptyText:
+      'We are preparing our coach and student profiles. Until then, read our story on the About page or book a free trial class to meet the team.',
     tabAll: 'All Community',
     tabCoaches: 'Masters & Coaches',
     tabStudents: 'Student Spotlights',
@@ -373,7 +378,9 @@ export const en = {
     heroTitle1: 'Championship',
     heroTitle2: 'Legacy',
     heroSubtitle:
-      'Over 200 sanctioned competitions, 145+ podium medals, and 80+ Kukkiwon Black Belts. Explore our championship tournament records and hall of fame.',
+      'Medals and awards won by Infinity Taekwondo athletes, starting with our founders’ bronze medals at the 2023 SEA Games.',
+    emptyTitle: 'Results are being verified',
+    emptyText: 'We list a medal here only after checking it against the official results. Our verified results will appear soon.',
     catAll: 'All Tournaments',
     catNational: 'National Championships',
     catInternational: 'International Opens',

@@ -97,13 +97,13 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/community',
         label: (t) => t.footer.community,
-        description: 'Kukkiwon certified Master faculty & demo team',
+        description: 'Our coaches and students',
         icon: Users,
       },
       {
         href: '/achievements',
         label: (t) => t.footer.achievements,
-        description: 'National & international championship records',
+        description: 'Medals and awards won by our athletes',
         icon: Award,
       },
       {
@@ -123,7 +123,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/about',
         label: (t) => t.footer.philosophy,
-        description: 'Founding journey, core tenets & executive faculty',
+        description: 'Founding journey, values & core tenets',
         icon: Info,
       },
       {

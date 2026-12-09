@@ -53,11 +53,11 @@ export const ko: Translations = {
   },
   // Stats Banner
   stats: {
-    students: '500+',
+    students: '',
     studentsLabel: '활동 수련생',
-    experience: '15+',
+    experience: '',
     experienceLabel: '년 지도 경력',
-    competitions: '200+',
+    competitions: '',
     competitionsLabel: '대회 출전 실적',
   },
   // Dojang Foundation
@@ -344,7 +344,10 @@ export const ko: Translations = {
     heroTitle1: '지도진 &',
     heroTitle2: '수련생 스토리',
     heroSubtitle:
-      '인피니티 태권도의 심장이자 영혼. 공인 국기원 사범진, 열정적인 지도자, 그리고 자랑스러운 수련생들의 성장 스토리.',
+      '인피니티 태권도를 만드는 사람들: 지도자, 수련생, 그리고 함께 이루어 가는 성장.',
+    emptyTitle: '곧 공개됩니다',
+    emptyText:
+      '지도자와 수련생 소개를 준비하고 있습니다. 그동안 소개 페이지에서 도장 이야기를 읽어 보시거나 무료 체험 수업을 신청해 직접 만나 보세요.',
     tabAll: '전체 보기',
     tabCoaches: '사범진 및 지도자',
     tabStudents: '수련생 인터뷰',
@@ -371,7 +374,9 @@ export const ko: Translations = {
     heroTitle1: '챔피언십',
     heroTitle2: '헤리티지',
     heroSubtitle:
-      '200회 이상의 공식 대회 출전, 145개 이상의 입상 메달, 80명 이상의 국기원 검은띠 배출. 영광의 대회 기록을 확인하세요.',
+      '인피니티 태권도 선수들이 거둔 메달과 수상 기록입니다. 2023 동남아시안게임에서 창립자들이 따낸 동메달에서 시작합니다.',
+    emptyTitle: '성적 확인 중',
+    emptyText: '공식 기록과 대조해 확인한 메달만 이곳에 올립니다. 확인된 성적은 곧 공개됩니다.',
     catAll: '전체 대회',
     catNational: '전국 선수권 대회',
     catInternational: '국제 오픈 대회',

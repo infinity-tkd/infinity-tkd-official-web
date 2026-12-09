@@ -16,6 +16,17 @@ export const ROUTES: string[] = Object.keys(
   .sort()
 
 /**
+ * One list from the content the pages are built from (content/*.json), so a test can tell what the site has to show.
+ * Coaches, students and results start empty and fill up through the content editor; a test about what they look like
+ * runs only when there is something to look at, and a test about the empty page runs only when there is not.
+ */
+export function contentList(file: string, key: string): Record<string, unknown>[] {
+  const data = JSON.parse(readFileSync(path.join(process.cwd(), 'content', `${file}.json`), 'utf8')) as Record<string, unknown>
+  const list = data[key]
+  return Array.isArray(list) ? (list as Record<string, unknown>[]) : []
+}
+
+/**
  * Language and theme live in localStorage; set them before the page's own scripts run. A value the visitor has
  * already chosen is kept, so a test can change it and check that a reload remembers the choice.
  */

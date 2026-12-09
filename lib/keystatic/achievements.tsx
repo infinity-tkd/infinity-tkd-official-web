@@ -19,7 +19,7 @@ export const achievements = singleton({
     metrics: fields.array(
       fields.object({
         label: requiredText('Label', { description: 'For example Total Competitions' }),
-        value: requiredText('Number', { description: 'Shown big, for example 200+' }),
+        value: requiredText('Number', { description: 'Shown big, for example 12. Add a number only when you can show records that prove it.' }),
         description: requiredText('Description', { multiline: true }),
       }),
       {
@@ -46,7 +46,7 @@ export const achievements = singleton({
         division: requiredText('Division', { description: 'For example Senior Recognized Poomsae Team' }),
         athleteOrTeam: requiredText('Athlete or team'),
         location: requiredText('Place', { description: 'For example Phnom Penh, Cambodia' }),
-        score: optionalText('Score (optional)', { description: 'For example 8.64 / 10.0' }),
+        score: optionalText('Score (optional)', { description: 'For example 8.50 / 10.0. Only a score from the official results.' }),
         verifiedBy: optionalText('Confirmed by (optional)', { description: 'The organisation that confirms the result.' }),
         description: requiredText('Description', { multiline: true }),
         highlights: textList('Highlights', 'Highlight'),

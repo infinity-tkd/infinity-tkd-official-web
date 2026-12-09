@@ -15,6 +15,9 @@ export function RecordsSection() {
   // Localized so the featured records follow the selected language like the rest of the page.
   const records = React.useMemo(() => localizeList(tournamentAchievements).slice(0, FEATURED_COUNT), [localizeList])
 
+  // No section, and no link to an empty page, until there is a result to show.
+  if (records.length === 0) return null
+
   return (
     <section className="border-t border-zinc-200 bg-zinc-50 py-16 sm:py-20 lg:py-24 dark:border-zinc-900 dark:bg-zinc-950">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

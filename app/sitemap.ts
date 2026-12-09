@@ -2,9 +2,11 @@ import type { MetadataRoute } from 'next'
 import { libraryItems, libraryCategoriesMeta } from '@/data/library'
 import { siteSettings } from '@/config/siteSettings'
 import { newsItems } from '@/data/news'
+import { coachFaculty } from '@/data/coaches'
+import { athleteSpotlights } from '@/data/students'
 import { BRANCH_PAGES } from '@/data/branchPages'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
-import { isThinCategory, isThinNews } from '@/lib/indexing'
+import { isThinCategory, isThinCommunity, isThinNews } from '@/lib/indexing'
 
 type Entry = MetadataRoute.Sitemap[number]
 
@@ -34,7 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/pricing', 0.85, 'monthly'),
     entry('/achievements', 0.8, 'monthly'),
     entry('/collaborations', 0.8, 'monthly'),
-    entry('/community', 0.75, 'monthly'),
+    // Listed once a coach or student profile is on the page (lib/indexing.ts).
+    ...(isThinCommunity(coachFaculty.length + athleteSpotlights.length) ? [] : [entry('/community', 0.75, 'monthly')]),
     entry('/incubator', 0.7, 'monthly'),
     entry('/join-team', 0.7, 'monthly'),
     entry('/contact', 0.8, 'yearly'),

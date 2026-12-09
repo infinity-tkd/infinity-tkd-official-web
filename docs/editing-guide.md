@@ -22,9 +22,10 @@ The first time, someone has to finish a one-time setup so that you can log in. T
 below). Every Save is kept in GitHub as a saved version. Nothing is ever lost, and a developer can bring back an old
 version.
 
-> **Still to do by the owner: students' permission.** The 25 students who were already on the website
-> (6 spotlights, 4 promotions and 15 medal winners) are still shown, now as short entries with a first name only. Nobody
-> has confirmed their permission to publish yet. See **Students** below for what to do.
+> **The sample people were taken off the website on 2026-12-09.** The coaches, student spotlights, promotions, medal
+> winners, the numbers (500+ students and so on) and the quotes on the home page were samples with nothing behind them,
+> so they are gone, and a page with nothing real to show says so or leaves that part out. Add real ones below, each with a
+> **real photo** and, for a student, the **written permission** to show them. Never use a stock photo beside a name.
 
 ---
 
@@ -191,6 +192,12 @@ Each coach has a name, role, rank, team, years of experience, a **photo**, a sho
 **specialties** and **certifications**, a **philosophy** quote and optional social media addresses.
 The **ID** is made from the name: do not change it after the coach is published.
 
+The list is **empty for now**, so the Community page says the profiles are coming and search engines are asked not to
+list it yet. Add a coach only with a **real photo** of them and a rank and credentials you can show proof of (a
+certificate or a results sheet). The page fills itself in, and is listed in the sitemap, once there is one coach or student.
+(The "Leadership Faculty" tab on the About page is also left out while its list, `data/team.ts`, is empty. That list is
+in the code, so ask a developer to add a person.)
+
 ### News
 
 Short announcements: a grading date, a holiday closure, a tournament, a new class. Not articles (for those, write a
@@ -227,20 +234,29 @@ the result.
 entry without it. Tick it only when you have **written permission** to show that person's name and picture: from a
 **parent or guardian** if the student is under 18, or from the student. The tick is not shown on the website.
 
-**Still to do by the owner: confirm the permission of the 25 students who were already on the website**
-(6 spotlights, 4 promotions and 15 medal winners). They are shown, as short entries, because they were live before the
-tick existed, but **nobody has confirmed their permission yet**, and nothing in the project says they were confirmed. The pictures on these entries are stock photos from Unsplash, not photos of the students: if an entry was only ever a sample, remove it instead of asking for permission.
-In the editor their names carry the mark *(!) permission still to confirm*. For each one: ask the parent or guardian
-(or the student, if an adult), and when you have a yes, open the entry and **tick Permission to publish**. If you do
-not get a yes, **remove the entry**. The website build also prints how many are still waiting (in the build log on
-Vercel).
+**The lists are empty for now.** The 25 students who were on the website before (6 spotlights, 4 promotions and 15 medal
+winners) were samples with stock photos from Unsplash, not photos of real students, so they were removed on 2026-12-09
+(they are in the saved versions in GitHub if you ever need to look). Add a student only with a **real photo** and the
+permission above. If an entry is ever saved as *(!) permission still to confirm*, the website build prints how many are
+still waiting (in the build log on Vercel): ask for the yes, then tick the box, or remove the entry.
+
+While there are no students, the Community page shows no student section, no search and no tabs.
 
 ### Achievements and medals
 
-- **Headline numbers**: the four big numbers (for example *200+ Total Competitions*).
+- **Headline numbers**: the big numbers at the top of the page (for example *12 Medals*). **None for now**, and the
+  row is left out while there are none. Add a number only when you can show the records that prove it.
 - **Medals and awards**: one item per result. **The first ones are shown on the home page**, so keep the best at the
-  top. Inside each award, **Students who won** lists the athletes by a first name or initials (each needs
-  **Permission to publish**; see **Students** above for the 25 that still need confirming).
+  top. For now there are two, both checked against the published results: the **bronze medals of Keo Moni (men's
+  individual freestyle poomsae) and of Keo Moni and Chon Sovan (mixed team freestyle poomsae) at the 2023 SEA Games**.
+  Inside each award, **Students who won** lists the athletes by a first name or initials (each needs
+  **Permission to publish**; see **Students** above). The "Student medalists" switch on the page appears once an award
+  has one.
+
+The numbers strip on the **home page** (students, years, competitions) is in the code, in `stats` in
+`data/translations/en.ts` (and `km.ts`, `zh.ts`, `ko.ts`): a number left empty is not shown, and with none the whole strip
+is left out. The **quotes** at the bottom of the home page are in `data/testimonials.ts` and are left out while that list
+is empty. Ask a developer to fill either in, once you have real numbers and written consent for each quote.
 
 ### Age groups and class types
 
