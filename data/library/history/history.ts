@@ -2,6 +2,202 @@ import type { LibraryItem } from '../types'
 
 export const historyItems: LibraryItem[] = [
   {
+    // The plain-language starting point of the library: the one page that answers "What is Taekwondo?"
+    // (data/searchQuestions.ts). It comes first, so the history lessons open on it. Pages that say more
+    // about a part of it (the origins, the belts, the tenets) are linked from here, not copied.
+    id: 'hist-08',
+    slug: 'what-is-taekwondo',
+    name: 'What Is Taekwondo?',
+    koreanName: '태권도 · 跆拳道',
+    romanized: 'Taegwondo',
+    category: 'history',
+    difficulty: 'Beginner',
+    beltLevel: 'All Ranks',
+    badgeColor: '#EF2F38',
+    author: 'Infinity Taekwondo Coaching Team',
+    publishDate: 'December 2026',
+    readTime: '4 min read',
+    sourceName: 'World Taekwondo and Kukkiwon',
+    sourceUrl: 'https://www.worldtaekwondo.org',
+    answerId: 'what-is-taekwondo',
+    summary:
+      'A plain guide to Taekwondo: what the name means, what you practice in class, how the belts work and who can learn.',
+    seo: {
+      title: 'What Is Taekwondo? Meaning, Belts and Classes',
+      description:
+        'Taekwondo is a Korean martial art and Olympic sport built on kicks, patterns and sparring. Learn what the name means, what you practice and how belts work.',
+      keywords: ['what is taekwondo', 'taekwondo meaning', 'taekwondo for beginners', 'taekwondo belts', 'is taekwondo an olympic sport'],
+    },
+    blogContent: [
+      'Taekwondo (태권도) is a martial art from Korea. World Taekwondo, its international federation, counts more than 200 national member associations. Beyond physical training, classes teach etiquette, focus and perseverance.',
+      'At Infinity Taekwondo in Phnom Penh, classes follow the Kukkiwon curriculum, the standard syllabus used by Taekwondo schools around the world, and students train at their own pace.',
+    ],
+    sections: [
+      {
+        heading: 'What does the name Taekwondo mean?',
+        paragraphs: [
+          'Taekwondo is written 태권도 in Korean and has three parts. Tae (跆) means foot, or to kick. Kwon (拳) means fist, or to strike. Do (道) means the way: a path of study and character as well as technique.',
+          'Korean martial arts schools began to use the name in the 1950s, and it became the shared name of the art as those schools came together. The older roots of Taekwondo, and the story of how its styles were unified, are told in the history lessons of this library.',
+        ],
+        links: [
+          { href: '/library/history/ancient-korean-martial-origins-subak-taekkyeon', label: 'Ancient roots: Subak and Taekkyeon' },
+          { href: '/library/history/the-nine-original-kwans-unification-kta', label: 'The nine kwans and the unification of Taekwondo' },
+        ],
+      },
+      {
+        heading: 'What do you practice in a Taekwondo class?',
+        paragraphs: [
+          'A class combines a warm-up, conditioning and basic techniques with the main parts of the art. Kicks and strikes are practiced alone and with training equipment. Poomsae are set patterns of blocks, strikes and kicks performed against imaginary opponents. Kyorugi is sparring, done with protective gear and rules. Many schools also teach breaking (gyeokpa) and self-defense (hosinsul).',
+          'Classes also teach etiquette: bowing, respect for coaches and training partners, and the five tenets that guide students on the mat and in daily life.',
+        ],
+        links: [
+          { href: '/library/poomsae', label: 'Poomsae: the patterns' },
+          { href: '/library/kicking-fundamentals', label: 'Kicking fundamentals' },
+          { href: '/library/hosinsul', label: 'Self-defense (hosinsul)' },
+          { href: '/library/history/taekwondo-philosophy-five-tenets-theory-of-power', label: 'The five tenets of Taekwondo' },
+        ],
+      },
+      {
+        heading: 'Is Taekwondo an Olympic sport?',
+        paragraphs: [
+          'Yes. Taekwondo was a demonstration sport at the 1988 Seoul and 1992 Barcelona Olympic Games, and it became a full medal sport at Sydney 2000. World Taekwondo, the international federation recognized by the International Olympic Committee, sets the competition rules.',
+          'Kukkiwon, in Seoul, is the World Taekwondo Headquarters. It maintains the standard curriculum and issues the Poom and Dan certificates that black belts hold.',
+        ],
+        links: [
+          { href: '/library/history/olympic-integration-2018-kukki-national-sport', label: 'Olympic integration and national sport status' },
+          { href: '/library/history/world-organizations-itf-wt-kukkiwon-ata', label: 'WT, ITF and other Taekwondo organizations compared' },
+        ],
+      },
+      {
+        heading: 'How do the belts work?',
+        paragraphs: [
+          'Students start as white belts and move up through colored belts, passing a grading before each new belt. Each belt adds new patterns and techniques. The first black belt is 1st Dan, and black belt holders keep training for higher Dan ranks.',
+        ],
+        links: [{ href: '/belt-journey', label: 'The belt journey: every rank from white belt to 2nd Dan' }],
+      },
+      {
+        heading: 'Who can learn Taekwondo?',
+        paragraphs: [
+          'Children, teens and adults all train, and many students begin with no martial arts experience. Each student works at their own pace.',
+        ],
+        links: [
+          { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
+          { href: '/programs/adult-taekwondo', label: 'Taekwondo for adults and beginners' },
+          { href: '/contact?subject=Free%20Trial%20Booking', label: 'Book a free trial class' },
+        ],
+      },
+      {
+        heading: 'How is Taekwondo different from other martial arts?',
+        paragraphs: ['Taekwondo is best known for its kicks. How it compares with karate, Kun Khmer and Bokator has its own guide.'],
+        links: [{ href: '/blog/taekwondo-vs-karate-kun-khmer-bokator', label: 'Taekwondo vs karate, Kun Khmer and Bokator' }],
+      },
+    ],
+    steps: [
+      '1950s: Korean martial arts schools begin to use the name Taekwondo.',
+      '1972: Kukkiwon, the World Taekwondo Headquarters, opens in Seoul.',
+      '1973: The World Taekwondo Federation, now called World Taekwondo, is founded.',
+      '1988 and 1992: Taekwondo is shown as a demonstration sport at the Olympic Games.',
+      '2000: Taekwondo becomes a medal sport at the Sydney Olympic Games.',
+    ],
+    keyDetails: [
+      'The name: Tae (foot), Kwon (fist), Do (way).',
+      'The main parts: kicks and strikes, poomsae (patterns), kyorugi (sparring), gyeokpa (breaking) and hosinsul (self-defense).',
+      'The bodies: World Taekwondo runs the sport; Kukkiwon sets the curriculum and issues black belt certificates.',
+    ],
+    commonMistakes: [
+      'Thinking Taekwondo is only kicking. Patterns, balance, flexibility, discipline and basic self-defense are part of the art too.',
+      'Thinking Taekwondo is only for children. Adults train too, and many begin later in life.',
+    ],
+    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
+    translations: {
+      // Written for review: a native Khmer reader should check the wording before it is relied on.
+      km: {
+        name: 'តើតេក្វាន់ដូជាអ្វី?',
+        summary: 'ការណែនាំសាមញ្ញអំពីតេក្វាន់ដូ៖ អត្ថន័យនៃឈ្មោះ អ្វីដែលអ្នកហាត់ក្នុងថ្នាក់រៀន របៀបដែលខ្សែក្រវាត់ដំណើរការ និងអ្នកណាអាចរៀនបាន។',
+        blogContent: [
+          'តេក្វាន់ដូ (태권도) ជាក្បាច់គុនមកពីប្រទេសកូរ៉េ។ World Taekwondo ដែលជាសហព័ន្ធអន្តរជាតិរបស់វា មានសមាគមជាតិជាសមាជិកលើសពី ២០០។ ក្រៅពីការហ្វឹកហាត់រាងកាយ ថ្នាក់រៀនក៏បង្រៀនសុជីវធម៌ ការផ្តោតអារម្មណ៍ និងការតស៊ូផងដែរ។',
+          'នៅ Infinity Taekwondo ក្នុងទីក្រុងភ្នំពេញ ថ្នាក់រៀនធ្វើតាមកម្មវិធី Kukkiwon ដែលជាកម្មវិធីស្តង់ដារដែលសាលាតេក្វាន់ដូទូទាំងពិភពលោកប្រើ ហើយសិស្សហាត់តាមល្បឿនរៀងៗខ្លួន។',
+        ],
+        sections: [
+          {
+            heading: 'តើឈ្មោះតេក្វាន់ដូមានន័យដូចម្តេច?',
+            paragraphs: [
+              'ពាក្យតេក្វាន់ដូសរសេរជា 태권도 ជាភាសាកូរ៉េ ហើយមានបីផ្នែក។ Tae (跆) មានន័យថាជើង ឬការទាត់។ Kwon (拳) មានន័យថាកណ្តាប់ដៃ ឬការវាយ។ Do (道) មានន័យថាមាគ៌ា គឺជាផ្លូវនៃការសិក្សា និងចរិតលក្ខណៈ មិនត្រឹមតែបច្ចេកទេសប៉ុណ្ណោះទេ។',
+              'សាលាក្បាច់គុនកូរ៉េចាប់ផ្តើមប្រើឈ្មោះនេះក្នុងទសវត្សរ៍ ១៩៥០ ហើយវាបានក្លាយជាឈ្មោះរួមនៃក្បាច់គុននេះ នៅពេលដែលសាលាទាំងនោះរួមគ្នា។ ឫសគល់បុរាណនៃតេក្វាន់ដូ និងរឿងរ៉ាវនៃការបង្រួបបង្រួមរចនាបថរបស់វា ត្រូវបានរៀបរាប់នៅក្នុងមេរៀនប្រវត្តិសាស្ត្រនៃបណ្ណាល័យនេះ។',
+            ],
+            links: [
+              { href: '/library/history/ancient-korean-martial-origins-subak-taekkyeon', label: 'ឫសគល់បុរាណ៖ Subak និង Taekkyeon' },
+              { href: '/library/history/the-nine-original-kwans-unification-kta', label: 'Kwan ទាំង ៩ និងការបង្រួបបង្រួមតេក្វាន់ដូ' },
+            ],
+          },
+          {
+            heading: 'តើអ្នកហាត់អ្វីខ្លះក្នុងថ្នាក់តេក្វាន់ដូ?',
+            paragraphs: [
+              'ថ្នាក់មួយរួមមានការឡើងកម្តៅ ការហាត់ប្រាណ និងបច្ចេកទេសមូលដ្ឋាន ជាមួយផ្នែកសំខាន់ៗនៃក្បាច់គុន។ ការទាត់ និងការវាយត្រូវបានហាត់តែម្នាក់ឯង និងជាមួយឧបករណ៍ហ្វឹកហាត់។ មេគុន (Poomsae) ជាលំដាប់ក្បាច់រារាំង វាយ និងទាត់ដែលបានកំណត់ទុក ធ្វើប្រឆាំងនឹងគូប្រជែងស្រមៃ។ ការប្រកួតជាគូ (Kyorugi) ធ្វើជាមួយឧបករណ៍ការពារ និងច្បាប់ច្បាស់លាស់។ សាលាជាច្រើនក៏បង្រៀនការបំបែកក្តារ (Gyeokpa) និងការពារខ្លួន (Hosinsul) ដែរ។',
+              'ថ្នាក់រៀនក៏បង្រៀនសុជីវធម៌ផងដែរ៖ ការឱនគោរព ការគោរពគ្រូបង្វឹក និងដៃគូហាត់ និងគុណធម៌ទាំង ៥ ដែលណែនាំសិស្សទាំងលើកម្រាល និងក្នុងជីវិតប្រចាំថ្ងៃ។',
+            ],
+            links: [
+              { href: '/library/poomsae', label: 'មេគុន (Poomsae)' },
+              { href: '/library/kicking-fundamentals', label: 'មូលដ្ឋានក្បាច់ទាត់' },
+              { href: '/library/hosinsul', label: 'ការពារខ្លួន (Hosinsul)' },
+              { href: '/library/history/taekwondo-philosophy-five-tenets-theory-of-power', label: 'គុណធម៌ទាំង ៥ របស់តេក្វាន់ដូ' },
+            ],
+          },
+          {
+            heading: 'តើតេក្វាន់ដូជាកីឡាអូឡាំពិកឬទេ?',
+            paragraphs: [
+              'មែន។ តេក្វាន់ដូជាកីឡាបង្ហាញនៅអូឡាំពិកសេអ៊ូលឆ្នាំ ១៩៨៨ និងបាសេឡូនឆ្នាំ ១៩៩២ ហើយបានក្លាយជាកីឡាជាប់មេដាយពេញលេញនៅស៊ីដនីឆ្នាំ ២០០០។ World Taekwondo ជាសហព័ន្ធអន្តរជាតិដែលគណៈកម្មាធិការអូឡាំពិកអន្តរជាតិទទួលស្គាល់ ហើយជាអ្នកកំណត់ច្បាប់ប្រកួត។',
+              'Kukkiwon នៅទីក្រុងសេអ៊ូល គឺជាទីស្នាក់ការកណ្តាល World Taekwondo។ វាថែរក្សាកម្មវិធីស្តង់ដារ និងចេញវិញ្ញាបនបត្រ Poom និង Dan ដែលអ្នកកាន់ខ្សែក្រវាត់ខ្មៅកាន់។',
+            ],
+            links: [
+              { href: '/library/history/olympic-integration-2018-kukki-national-sport', label: 'ការបញ្ចូលអូឡាំពិក និងឋានៈកីឡាជាតិ' },
+              { href: '/library/history/world-organizations-itf-wt-kukkiwon-ata', label: 'ការប្រៀបធៀប WT, ITF និងអង្គការតេក្វាន់ដូផ្សេងទៀត' },
+            ],
+          },
+          {
+            heading: 'តើខ្សែក្រវាត់ដំណើរការយ៉ាងដូចម្តេច?',
+            paragraphs: [
+              'សិស្សចាប់ផ្តើមពីខ្សែក្រវាត់ស ហើយឡើងតាមខ្សែក្រវាត់ពណ៌ ដោយប្រឡងឡើងខ្សែក្រវាត់មុនពេលទទួលខ្សែថ្មីនីមួយៗ។ ខ្សែក្រវាត់នីមួយៗបន្ថែមមេគុន និងបច្ចេកទេសថ្មី។ ខ្សែក្រវាត់ខ្មៅដំបូងគឺ Dan ទី ១ ហើយអ្នកកាន់ខ្សែក្រវាត់ខ្មៅបន្តហាត់ដើម្បីឡើង Dan ខ្ពស់ជាង។',
+            ],
+            links: [{ href: '/belt-journey', label: 'ដំណើរឡើងខ្សែក្រវាត់៖ គ្រប់កម្រិតពីខ្សែក្រវាត់សដល់ Dan ទី ២' }],
+          },
+          {
+            heading: 'តើអ្នកណាអាចរៀនតេក្វាន់ដូបាន?',
+            paragraphs: [
+              'កុមារ យុវជន និងមនុស្សពេញវ័យសុទ្ធតែអាចហាត់បាន ហើយសិស្សជាច្រើនចាប់ផ្តើមដោយគ្មានបទពិសោធន៍ក្បាច់គុនពីមុន។ សិស្សម្នាក់ៗហាត់តាមល្បឿនរៀងៗខ្លួន។',
+            ],
+            links: [
+              { href: '/programs/kids-taekwondo', label: 'ថ្នាក់តេក្វាន់ដូសម្រាប់កុមារ' },
+              { href: '/programs/adult-taekwondo', label: 'តេក្វាន់ដូសម្រាប់មនុស្សពេញវ័យ និងអ្នកចាប់ផ្តើម' },
+              { href: '/contact?subject=Free%20Trial%20Booking', label: 'ចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ' },
+            ],
+          },
+          {
+            heading: 'តើតេក្វាន់ដូខុសពីក្បាច់គុនផ្សេងទៀតយ៉ាងដូចម្តេច?',
+            paragraphs: ['តេក្វាន់ដូល្បីខាងការទាត់។ ការប្រៀបធៀបជាមួយការ៉ាតេ គុនខ្មែរ និង Bokator មានមគ្គុទ្ទេសក៍ដាច់ដោយឡែក។'],
+            links: [{ href: '/blog/taekwondo-vs-karate-kun-khmer-bokator', label: 'តេក្វាន់ដូ ទល់នឹងការ៉ាតេ គុនខ្មែរ និង Bokator' }],
+          },
+        ],
+        steps: [
+          'ទសវត្សរ៍ ១៩៥០៖ សាលាក្បាច់គុនកូរ៉េចាប់ផ្តើមប្រើឈ្មោះតេក្វាន់ដូ។',
+          '១៩៧២៖ Kukkiwon ជាទីស្នាក់ការកណ្តាល World Taekwondo បើកនៅទីក្រុងសេអ៊ូល។',
+          '១៩៧៣៖ សហព័ន្ធតេក្វាន់ដូពិភពលោក (World Taekwondo Federation) ដែលឥឡូវហៅថា World Taekwondo ត្រូវបានបង្កើត។',
+          '១៩៨៨ និង ១៩៩២៖ តេក្វាន់ដូជាកីឡាបង្ហាញនៅអូឡាំពិក។',
+          '២០០០៖ តេក្វាន់ដូក្លាយជាកីឡាជាប់មេដាយនៅអូឡាំពិកស៊ីដនី។',
+        ],
+        keyDetails: [
+          'ឈ្មោះ៖ Tae (ជើង), Kwon (កណ្តាប់ដៃ), Do (មាគ៌ា)។',
+          'ផ្នែកសំខាន់ៗ៖ ការទាត់ និងការវាយ មេគុន (Poomsae) ការប្រកួតជាគូ (Kyorugi) ការបំបែកក្តារ (Gyeokpa) និងការពារខ្លួន (Hosinsul)។',
+          'ស្ថាប័ន៖ World Taekwondo គ្រប់គ្រងកីឡា ហើយ Kukkiwon កំណត់កម្មវិធី និងចេញវិញ្ញាបនបត្រខ្សែក្រវាត់ខ្មៅ។',
+        ],
+        commonMistakes: [
+          'គិតថាតេក្វាន់ដូគឺគ្រាន់តែជាការទាត់។ មេគុន ការរក្សាលំនឹង ភាពបត់បែន វិន័យ និងការពារខ្លួនមូលដ្ឋាន ក៏ជាផ្នែកនៃក្បាច់គុននេះដែរ។',
+          'គិតថាតេក្វាន់ដូសម្រាប់តែកុមារ។ មនុស្សពេញវ័យក៏ហាត់ដែរ ហើយច្រើននាក់ចាប់ផ្តើមនៅពេលក្រោយក្នុងជីវិត។',
+        ],
+      },
+    },
+  },
+  {
     id: 'hist-01',
     slug: 'ancient-korean-martial-origins-subak-taekkyeon',
     name: 'Ancient Roots & Dynastic Evolution (Subak, Taekkyeon & Muyedobotongji)',
@@ -262,6 +458,13 @@ export const historyItems: LibraryItem[] = [
     readTime: '8 min read',
     sourceName: 'World Taekwondo (WT) & International Taekwon-Do Federation (ITF) Charters',
     sourceUrl: 'http://www.worldtaekwondo.org',
+    // Search snippet for the "WT vs ITF" comparison people look for. This is the one page that answers it.
+    seo: {
+      title: 'WT vs ITF Taekwondo: Key Differences Explained',
+      description:
+        'WT and ITF are the two main styles of Taekwondo. WT is the Olympic style with Kukkiwon forms; ITF uses Chang Hon patterns and different sparring rules.',
+      keywords: ['WT vs ITF taekwondo', 'difference between WT and ITF', 'Kukkiwon vs ITF', 'World Taekwondo vs ITF', 'ATA taekwondo'],
+    },
     summary:
       'A comprehensive comparative analysis of the world’s major Taekwondo governing bodies: Kukkiwon & World Taekwondo (WT), International Taekwon-Do Federation (ITF), and American Taekwondo Association (ATA).',
     meaning: 'Understanding stylistic divergence, rulebook architectures, and pedagogical expressions.',
@@ -317,6 +520,14 @@ export const historyItems: LibraryItem[] = [
     readTime: '7 min read',
     sourceName: 'Kukkiwon Martial Textbook & Theory of Power Treatise',
     sourceUrl: 'http://www.kukkiwon.or.kr',
+    // The one page that answers "What are the five tenets of Taekwondo?" (data/searchQuestions.ts).
+    answerId: 'five-tenets',
+    seo: {
+      title: 'The Five Tenets of Taekwondo: Meaning and Korean Names',
+      description:
+        'The five tenets of Taekwondo are courtesy, integrity, perseverance, self-control and indomitable spirit. Learn their Korean names and what each one asks of you.',
+      keywords: ['five tenets of taekwondo', 'taekwondo tenets', 'taekwondo philosophy', 'yeui yeomchi innae geukgi baekjeolbulgul', 'taekwondo theory of power'],
+    },
     summary:
       'The foundational four pillars of Taekwondo curriculum, the Five Tenets (Courtesy, Integrity, Perseverance, Self-Control, Indomitable Spirit), and the biomechanical Theory of Power.',
     meaning: 'Harmonizing internal moral character with explosive biomechanical velocity.',

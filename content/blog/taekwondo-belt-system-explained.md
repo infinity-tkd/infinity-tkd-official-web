@@ -2,11 +2,13 @@
 title: "The Taekwondo Belt System Explained: From White to Black"
 description: How geup and dan ranks work, what the belt colours traditionally represent, and what to expect from grading as you move up the ladder.
 date: 2026-10-26
-updated: 2026-12-09
+updated: 2026-12-10
 author: Infinity Taekwondo Coaching Team
-category: Belts & Grading
+category: Taekwondo Education
 tags: [belts, grading, kukkiwon, geup, dan]
 ---
+
+Taekwondo ranks come in two families: geup, the student ranks counted down from 10th geup to 1st geup, and dan, the black belt degrees counted up from 1st dan. A student moves up by passing a grading, and Kukkiwon, the World Taekwondo Headquarters in Seoul, issues the internationally recognised Dan certificates.
 
 Belts are the most visible part of Taekwondo, but the system behind them is more than a colour chart. Each rank marks a stage of technical knowledge, physical development and character. Here is how the ladder works.
 
@@ -45,7 +47,7 @@ Internationally recognised Dan certificates are issued by **Kukkiwon**, the worl
 
 ## Poom ranks for younger students
 
-Younger students who pass a black belt level test usually receive a **Poom** rank rather than a Dan rank. Poom holders typically wear a distinct belt and convert to the equivalent Dan rank once they reach the age set by the governing body. The training is the same; only the title differs until then.
+Younger students who pass a black belt level test receive a **Poom** rank rather than a Dan rank. The [belt journey page](/belt-journey#poom-vs-dan) explains the difference between Poom and Dan.
 
 ## How grading works
 
@@ -66,4 +68,4 @@ Your instructor decides when you are ready to test. They look at technique, atte
 - **Ask questions.** Understanding *why* a movement works makes it easier to remember.
 - **Be patient with plateaus.** Everyone has them; they usually come just before a breakthrough.
 
-Curious about where you would start? Follow the [belt journey](/belt-journey) from white belt to 2nd Dan, explore the [academy programs](/academy), or read the full [curriculum library](/library) to see how techniques build from one level to the next.
+Curious about where you would start? Follow the [belt journey](/belt-journey) from white belt to 2nd Dan, which also answers [how long a Kukkiwon black belt takes](/belt-journey#black-belt-time). You can also explore the [academy programs](/academy), or read the full [curriculum library](/library) to see how techniques build from one level to the next.

@@ -5,6 +5,7 @@ import { newsItems } from '@/data/news'
 import { coachFaculty } from '@/data/coaches'
 import { athleteSpotlights } from '@/data/students'
 import { BRANCH_PAGES } from '@/data/branchPages'
+import { PROGRAM_IDS, programPath } from '@/data/programs'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
 import { isThinCategory, isThinCommunity, isThinNews } from '@/lib/indexing'
 
@@ -34,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/library', 0.95, 'weekly'),
     entry('/locations', 0.85, 'monthly'),
     entry('/pricing', 0.85, 'monthly'),
+    entry('/faq', 0.8, 'monthly'),
     entry('/achievements', 0.8, 'monthly'),
     entry('/collaborations', 0.8, 'monthly'),
     // Listed once a coach or student profile is on the page (lib/indexing.ts).
@@ -56,10 +58,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((category) => entry(`/blog/category/${category.slug}`, 0.6, 'weekly'))
   const blogPostRoutes = posts.map((post) => entry(`/blog/${post.slug}`, 0.8, 'monthly', post.updated ?? post.date))
   const branchRoutes = Object.values(BRANCH_PAGES).map((path) => entry(path, 0.85, 'monthly'))
+  const programRoutes = PROGRAM_IDS.map((id) => entry(programPath(id), 0.85, 'monthly'))
 
   // Discipline hubs and technique dossiers
   const categoryRoutes = libraryCategoriesMeta.map((category) => entry(`/library/${category.id}`, 0.85, 'monthly'))
   const techniqueRoutes = libraryItems.map((item) => entry(`/library/${item.category}/${item.slug}`, 0.75, 'yearly'))
 
-  return [...staticRoutes, ...branchRoutes, ...blogCategoryRoutes, ...blogPostRoutes, ...categoryRoutes, ...techniqueRoutes]
+  return [...staticRoutes, ...branchRoutes, ...programRoutes, ...blogCategoryRoutes, ...blogPostRoutes, ...categoryRoutes, ...techniqueRoutes]
 }

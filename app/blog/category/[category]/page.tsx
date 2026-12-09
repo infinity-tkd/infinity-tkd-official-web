@@ -6,7 +6,8 @@ import { PostCard } from '@/components/blog/PostCard'
 import { CategoryNav } from '@/components/blog/CategoryNav'
 import { getAllPostMetas, getCategories, getPostsByCategory } from '@/lib/blog'
 import { isThinCategory } from '@/lib/indexing'
-import { pageMetadata } from '@/lib/seo'
+import { pageMetadata, snippet } from '@/lib/seo'
+import { pillarByCategory } from '@/data/searchQuestions'
 
 // Unknown categories 404 instead of rendering an empty archive.
 export const dynamicParams = false
@@ -24,11 +25,18 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const category = getCategories().find((c) => c.slug === slug)
   if (!category) return { title: 'Category not found' }
 
+  // The five content pillars (data/searchQuestions.ts) are the blog's categories, so each has its own plain description.
+  const pillar = pillarByCategory(category.name)
+  // "Taekwondo Education Articles", not "Taekwondo Taekwondo Education Articles".
+  const label = category.name.toLowerCase().includes('taekwondo') ? category.name : `Taekwondo ${category.name}`
+
   return pageMetadata({
-    title: `Taekwondo ${category.name} Articles`,
-    description: `Infinity Taekwondo articles about ${category.name.toLowerCase()}: practical Taekwondo guides and advice from our coaching team in Phnom Penh.`,
+    title: `${label} Articles`,
+    description: pillar
+      ? snippet(`${pillar.description} Articles from the Infinity Taekwondo coaching team in Phnom Penh.`)
+      : `Infinity Taekwondo articles about ${category.name.toLowerCase()}: practical Taekwondo guides and advice from our coaching team in Phnom Penh.`,
     path: `/blog/category/${slug}`,
-    keywords: [`Taekwondo ${category.name.toLowerCase()}`, 'Taekwondo blog', 'Taekwondo guides'],
+    keywords: [label.toLowerCase(), 'Taekwondo blog', 'Taekwondo guides'],
     noindex: isThinCategory(getPostsByCategory(slug).length),
   })
 }
@@ -40,6 +48,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
   if (!category) notFound()
 
   const posts = getPostsByCategory(slug)
+  const pillar = pillarByCategory(category.name)
 
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
@@ -47,7 +56,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
         eyebrow="Martial Journal & Blog"
         eyebrowIcon={Newspaper}
         title={category.name}
-        description={`${posts.length} ${posts.length === 1 ? 'article' : 'articles'} in this category.`}
+        description={pillar ? pillar.description : `${posts.length} ${posts.length === 1 ? 'article' : 'articles'} in this category.`}
       />
 
       <section className="pb-16 sm:pb-24">

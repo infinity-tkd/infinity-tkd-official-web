@@ -49,17 +49,27 @@ const PoomsaeWalkthrough = dynamic(() => import('@/components/library/PoomsaeWal
 })
 import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
+import { AnswerBox } from '@/components/seo/AnswerBox'
+import { QuestionLinks } from '@/components/seo/QuestionLinks'
+import { prefetchFor } from '@/config/navigation'
+import type { AnswerEntry, QuestionLink } from '@/data/searchQuestions'
 
 interface TechniqueDetailClientProps {
   item: LibraryItem
   categoryMeta?: LibraryCategoryMeta
   relatedItems: LibraryItem[]
+  /** The short answer to the question this page answers (data/searchQuestions.ts), shown right under the title. */
+  answer?: AnswerEntry
+  /** Links to the questions a visitor is likely to ask next. */
+  questionLinks?: QuestionLink[]
 }
 
 export function TechniqueDetailClient({
   item: rawItem,
   categoryMeta,
   relatedItems,
+  answer,
+  questionLinks,
 }: TechniqueDetailClientProps) {
   const { t, language, localize } = useLanguage()
 
@@ -206,6 +216,9 @@ export function TechniqueDetailClient({
             </p>
           </div>
         </div>
+
+        {/* The short answer to the question this page answers, written once in data/searchQuestions.ts. */}
+        {answer && <AnswerBox entry={answer} pageTitle={item.name} className="mb-10" />}
 
         {/* ------------------------------------------------------------------ */}
         {/* KUKKIWON BLACK BELT DAN MASTERY SPECIFICATION (If Dan Poomsae)     */}
@@ -664,6 +677,42 @@ export function TechniqueDetailClient({
                 ))}
               </div>
             ) : null}
+
+            {/* Parts of the article with their own headings, each ending in the pages that say more (links, never copies). */}
+            {item.sections && item.sections.length > 0 ? (
+              <div className="space-y-8 pt-2">
+                {item.sections.map((section, index) => {
+                  const headingId = `${item.id}-section-${index}`
+                  return (
+                    <section key={section.heading} aria-labelledby={headingId}>
+                      <h2 id={headingId} className="mb-3 text-lg font-bold leading-snug text-zinc-900 sm:text-xl dark:text-white">
+                        {section.heading}
+                      </h2>
+                      <div className="space-y-3 text-sm font-light leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
+                        {section.paragraphs.map((paragraph, i) => (
+                          <p key={i}>{paragraph}</p>
+                        ))}
+                      </div>
+                      {section.links && section.links.length > 0 && (
+                        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-0.5">
+                          {section.links.map((link) => (
+                            <li key={link.href}>
+                              <Link
+                                href={link.href}
+                                prefetch={prefetchFor(link.href)}
+                                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:text-brand-red dark:text-white dark:decoration-zinc-700"
+                              >
+                                {link.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                  )
+                })}
+              </div>
+            ) : null}
           </div>
         ) : null}
 
@@ -891,6 +940,9 @@ export function TechniqueDetailClient({
             </div>
           )}
         </div>
+
+        {/* The questions a visitor is likely to ask next, each linking to the one page that answers it. */}
+        {questionLinks && questionLinks.length > 0 && <QuestionLinks links={questionLinks} className="mb-10" />}
 
         {/* External Reference Link (Automatically hidden if empty) */}
         {item.sourceUrl && (

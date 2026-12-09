@@ -1,0 +1,173 @@
+'use client'
+
+import * as React from 'react'
+import Link from 'next/link'
+import { ArrowRight, Building2, Clock, GraduationCap, MapPin } from 'lucide-react'
+import { PageHero } from '@/components/ui/PageHero'
+import { CtaBanner } from '@/components/ui/CtaBanner'
+import { buttonStyles } from '@/components/ui/Button'
+import { AnswerBox } from '@/components/seo/AnswerBox'
+import { QuestionLinks } from '@/components/seo/QuestionLinks'
+import { prefetchFor } from '@/config/navigation'
+import { useLanguage } from '@/context/LanguageContext'
+import { dojangBranches } from '@/data/locations'
+import { branchPagePath } from '@/data/branchPages'
+import type { StudentAgeDivision } from '@/data/ageDivisions'
+import type { Program } from '@/data/programs'
+import type { AnswerEntry, Localized, QuestionLink } from '@/data/searchQuestions'
+
+/** Words that belong to the template, not to one program. Chinese and Korean visitors read the English (see below). */
+const UI = {
+  en: {
+    groups: 'Age groups',
+    fullSyllabus: 'The full syllabus for every age group',
+    where: 'Where to train',
+    whereIntro: 'Classes run at two dojangs in Phnom Penh. Each dojang page has its address, map and timetable.',
+    bookTrial: 'Book a free trial',
+    minutes: 'Class length',
+  },
+  km: {
+    groups: 'ក្រុមអាយុ',
+    fullSyllabus: 'កម្មវិធីសិក្សាពេញលេញសម្រាប់គ្រប់ក្រុមអាយុ',
+    where: 'កន្លែងហាត់',
+    whereIntro: 'មានថ្នាក់នៅដូជាំង (Dojang) ពីរនៅភ្នំពេញ។ ទំព័រដូជាំងនីមួយៗមានអាសយដ្ឋាន ផែនទី និងកាលវិភាគ។',
+    bookTrial: 'ចុះឈ្មោះរៀនសាកល្បង',
+    minutes: 'រយៈពេលថ្នាក់',
+  },
+}
+
+const headingClass = 'text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white'
+const panelClass = 'rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40'
+const textLinkClass =
+  'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white'
+
+interface ProgramPageClientProps {
+  program: Program
+  /** The age groups the program names (content/ageDivisions.json), in English; the visitor's language is applied here. */
+  divisions: StudentAgeDivision[]
+  /** The answer to the question this page is the one home of, shown under the title. */
+  answer?: AnswerEntry
+  /** The questions a visitor may ask next, each linked to the page that answers it. */
+  questionLinks: QuestionLink[]
+}
+
+/**
+ * One program page (kids, adults). The page says who the classes are for and what is taught, shows the age groups from
+ * the academy's own data, and links to the pages that hold the details: prices, times, safety, what the first class is
+ * like. It repeats none of them. Khmer is written; Chinese and Korean visitors read the English, marked as English.
+ */
+export function ProgramPageClient({ program, divisions, answer, questionLinks }: ProgramPageClientProps) {
+  const { language, localizeList } = useLanguage()
+  const km = language === 'km'
+  const ui = km ? UI.km : UI.en
+  const say = (value: Localized) => (km && value.km ? value.km : value.en)
+  // The content of this page is English or Khmer. For a Chinese or Korean visitor it is English, and says so.
+  const contentLang = language === 'zh' || language === 'ko' ? 'en' : undefined
+
+  const groups = km ? localizeList(divisions) : divisions
+  const branches = km ? localizeList(dojangBranches) : dojangBranches
+  const trialHref = `/contact?subject=${encodeURIComponent(program.cta.subject)}`
+
+  return (
+    <div lang={contentLang} className="pb-20 sm:pb-28">
+      <PageHero
+        eyebrow={say(program.hero.eyebrow)}
+        eyebrowIcon={GraduationCap}
+        title={say(program.hero.title)}
+        accent={say(program.hero.accent)}
+        description={say(program.hero.intro)}
+      >
+        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href={trialHref} className={buttonStyles({ variant: 'primary', size: 'lg' })}>
+            {ui.bookTrial} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </PageHero>
+
+      <div className="container mx-auto max-w-5xl space-y-14 px-4 sm:space-y-16 sm:px-6 lg:px-8">
+        {answer && <AnswerBox entry={answer} className="mx-auto max-w-3xl" />}
+
+        <section aria-labelledby="age-groups">
+          <h2 id="age-groups" className={headingClass}>
+            {ui.groups}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{say(program.groupsIntro)}</p>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {groups.map((group) => (
+              <li key={group.id} className={panelClass}>
+                <p className="text-base font-bold text-zinc-900 dark:text-white">{group.name}</p>
+                <p className="mt-1 text-sm font-semibold text-brand-red">{group.ageRange}</p>
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-zinc-500">
+                  <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {ui.minutes}: {group.classDuration}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4">
+            <Link href="/academy" className={textLinkClass}>
+              {ui.fullSyllabus} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+            </Link>
+          </p>
+        </section>
+
+        {program.sections.map((section) => (
+          <section key={section.id} aria-labelledby={section.id}>
+            <h2 id={section.id} className={headingClass}>
+              {say(section.heading)}
+            </h2>
+            <div className="mt-3 max-w-3xl space-y-3 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {section.paragraphs.map((paragraph, index) => (
+                <p key={index}>{say(paragraph)}</p>
+              ))}
+            </div>
+            {section.links && section.links.length > 0 && (
+              <ul className="mt-3 flex flex-wrap gap-x-6">
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} prefetch={prefetchFor(link.href)} className={textLinkClass}>
+                      {say(link.label)} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        <section aria-labelledby="where-to-train">
+          <h2 id="where-to-train" className={headingClass}>
+            {ui.where}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{ui.whereIntro}</p>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {branches.map((branch) => (
+              <li key={branch.id}>
+                <Link
+                  href={branchPagePath(branch.id)}
+                  className={`${panelClass} group flex h-full items-start justify-between gap-3 transition-colors touch-press hover:border-zinc-400 dark:hover:border-zinc-600`}
+                >
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-sm font-bold text-zinc-900 dark:text-white">
+                      <Building2 className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" /> {branch.name}
+                    </span>
+                    <span className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {branch.address.district}, {branch.address.city}
+                    </span>
+                  </span>
+                  <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-brand-red" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <QuestionLinks links={questionLinks} />
+
+        <CtaBanner title={say(program.cta.title)} description={say(program.cta.text)} href={trialHref} label={ui.bookTrial} />
+      </div>
+    </div>
+  )
+}

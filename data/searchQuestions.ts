@@ -1,0 +1,489 @@
+/**
+ * ==============================================================================
+ * THE SEARCH MAP: every question people ask, and the ONE page that answers it
+ * ==============================================================================
+ * Two lists the academy works from, kept in one place so no question is answered twice:
+ *
+ *   1. "Search question opportunities": the questions parents and beginners type into Google and ask AI assistants,
+ *      each with the page that owns the answer. A question has exactly one home. Other pages may LINK to the
+ *      answer (`more`, `related`) but never repeat it: two pages answering the same question compete with each
+ *      other in search and read as copy-paste to an AI assistant.
+ *   2. "Content pillars and keyword clusters" (A to E): the five themes the blog is organised around. A blog post's
+ *      category is its pillar, and the pillar says which pages the post leads on to.
+ *
+ * Where an answer lives:
+ *   answer-box  a short answer box on the page (components/seo/AnswerBox.tsx), written here
+ *   faq         a question and answer on a page of questions (/faq, /belt-journey)
+ *   article     the first paragraph of a blog post (content/blog/<slug>.md); that paragraph is the direct answer
+ *
+ * tests/unit/searchQuestions.test.ts keeps this honest: every home is a real page, no two questions share a home
+ * and an anchor, answers are 30-70 words, no two answers share a sentence, every blog post belongs to a pillar.
+ *
+ * Wording rules (see the audit): a direct answer is 40-60 words and states only what can be shown to be true.
+ * Prices and ages are NOT typed into answers: prices come from content/pricing.json (lib/answers.ts), and ages are
+ * left out until the owner settles which minimum age is right (the site says 3, 4 and 5 in different places).
+ * Khmer text here needs a native speaker's read before it is relied on.
+ * ==============================================================================
+ */
+
+export type Lang = 'en' | 'km'
+
+/** Text in English and, where it exists, Khmer. A missing Khmer text shows the English one. */
+export interface Localized {
+  en: string
+  km?: string
+}
+
+export type PillarId = 'A' | 'B' | 'C' | 'D' | 'E'
+
+export const QUESTION_IDS = [
+  'learn-in-phnom-penh',
+  'class-cost',
+  'start-age',
+  'what-is-taekwondo',
+  'benefits-for-children',
+  'discipline-and-confidence',
+  'adults-and-beginners-over-30',
+  'taekwondo-vs-karate-kun-khmer-bokator',
+  'five-tenets',
+  'leadership',
+  'black-belt-time',
+  'poom-vs-dan',
+  'taegeuk-poomsae',
+  'beginners-first-class',
+  'child-safety',
+  'book-free-trial',
+] as const
+
+export type QuestionId = (typeof QUESTION_IDS)[number]
+
+export interface SearchQuestion {
+  id: QuestionId
+  /** Where the question came from: the owner's table of search questions, or a content pillar's keywords. */
+  source: 'search-table' | 'pillar'
+  question: Localized
+  /**
+   * The one page that answers it in full, from the site root. `#id` points at the answer on a page that answers
+   * several questions. For a blog post this is `/blog/<slug>`.
+   */
+  home: string
+  delivery: 'answer-box' | 'faq' | 'article'
+  /** The languages the owner's table asks for. Which of them exist today is told by `answer.km` and by the article. */
+  wanted: Lang[]
+  pillar?: PillarId
+  /**
+   * The direct answer, 40-60 words. `computed` means lib/answers.ts builds it from the site's own data (the cost
+   * question reads the plans in content/pricing.json, so a price change cannot leave a wrong answer behind).
+   * Articles have none here: their first paragraph is the answer.
+   */
+  answer?: Localized | 'computed'
+  /** Pages that carry the part the answer cannot (a branch's own timetable). Linked from the answer, never copied into it. */
+  more?: { href: string; label: Localized }[]
+  /** Other questions to offer next. Shown as links under the page; keep to three. */
+  related: QuestionId[]
+  /** The day the answer was last checked against the site's facts, YYYY-MM-DD. Shown with the answer. */
+  updated: string
+}
+
+const CHECKED = '2026-12-10'
+
+export const SEARCH_QUESTIONS: SearchQuestion[] = [
+  // ---- From "Search question opportunities" ------------------------------------------------------------------------
+  {
+    id: 'learn-in-phnom-penh',
+    source: 'search-table',
+    question: {
+      en: 'Where can I learn Taekwondo in Phnom Penh?',
+      km: 'តើខ្ញុំអាចរៀនតេក្វាន់ដូនៅភ្នំពេញនៅឯណា?',
+    },
+    home: '/#learn-in-phnom-penh',
+    delivery: 'answer-box',
+    wanted: ['en', 'km'],
+    answer: {
+      en: 'You can learn Taekwondo in Phnom Penh at Infinity Taekwondo, which teaches kids, teens and adults at two dojangs: the headquarters in Kouk Khleang, Sen Sok, and a branch at the National Olympic Stadium. Classes follow the Kukkiwon curriculum, and your first class is free.',
+      km: 'អ្នកអាចរៀនតេក្វាន់ដូនៅភ្នំពេញនៅ Infinity Taekwondo ដែលបង្រៀនកុមារ យុវជន និងមនុស្សពេញវ័យនៅដូជាំង (Dojang) ពីរ គឺទីស្នាក់ការកណ្តាលនៅគោកឃ្លាង ខណ្ឌសែនសុខ និងសាខានៅពហុកីឡដ្ឋានជាតិអូឡាំពិក។ ថ្នាក់រៀនតាមកម្មវិធី Kukkiwon ហើយថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃទេ។',
+    },
+    more: [
+      { href: '/locations/kouk-khleang-sen-sok', label: { en: 'Kouk Khleang (Sen Sok) dojang', km: 'សាខាគោកឃ្លាង (ខណ្ឌសែនសុខ)' } },
+      { href: '/locations/olympic-stadium', label: { en: 'Olympic Stadium dojang', km: 'សាខាពហុកីឡដ្ឋានជាតិអូឡាំពិក' } },
+    ],
+    related: ['class-cost', 'start-age', 'beginners-first-class'],
+    updated: CHECKED,
+  },
+  {
+    id: 'class-cost',
+    source: 'search-table',
+    question: {
+      en: 'How much do Taekwondo classes cost in Phnom Penh?',
+      km: 'តើថ្នាក់តេក្វាន់ដូនៅភ្នំពេញមានតម្លៃប៉ុន្មាន?',
+    },
+    home: '/pricing#class-cost',
+    delivery: 'answer-box',
+    wanted: ['en', 'km'],
+    answer: 'computed',
+    related: ['learn-in-phnom-penh', 'start-age', 'book-free-trial'],
+    updated: CHECKED,
+  },
+  {
+    id: 'start-age',
+    source: 'search-table',
+    question: {
+      en: 'What age can a child start Taekwondo?',
+      km: 'តើកុមារអាចចាប់ផ្តើមរៀនតេក្វាន់ដូនៅអាយុប៉ុន្មាន?',
+    },
+    home: '/faq#start-age',
+    delivery: 'faq',
+    wanted: ['en', 'km'],
+    pillar: 'C',
+    answer: {
+      en: 'There is no official minimum age, because each school sets its own. Many children start between ages 4 and 6, once they can follow simple instructions and take turns. Infinity Taekwondo has a Little Tigers group for the youngest children. Book a free trial class and the coaches can help you decide whether your child is ready.',
+      km: 'មិនមានអាយុអប្បបរមាផ្លូវការទេ ព្រោះសាលានីមួយៗកំណត់ដោយខ្លួនឯង។ កុមារជាច្រើនចាប់ផ្តើមនៅអាយុពី ៤ ទៅ ៦ ឆ្នាំ នៅពេលដែលពួកគេអាចធ្វើតាមការណែនាំសាមញ្ញ និងរង់ចាំវេនរបស់ខ្លួនបាន។ Infinity Taekwondo មានក្រុម Little Tigers សម្រាប់កុមារតូចជាងគេ។ សូមចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ ហើយគ្រូបង្វឹកអាចជួយអ្នកសម្រេចថាកូនរបស់អ្នករួចរាល់ឬនៅ។',
+    },
+    more: [{ href: '/programs/kids-taekwondo', label: { en: 'Kids Taekwondo classes and age groups', km: 'ថ្នាក់តេក្វាន់ដូសម្រាប់កុមារ និងក្រុមអាយុ' } }],
+    related: ['benefits-for-children', 'child-safety', 'beginners-first-class'],
+    updated: CHECKED,
+  },
+  {
+    id: 'what-is-taekwondo',
+    source: 'search-table',
+    question: { en: 'What is Taekwondo?', km: 'តើតេក្វាន់ដូជាអ្វី?' },
+    home: '/library/history/what-is-taekwondo',
+    delivery: 'answer-box',
+    wanted: ['en', 'km'],
+    pillar: 'A',
+    answer: {
+      en: 'Taekwondo is a Korean martial art and Olympic sport known for its kicks, its patterns (poomsae) and its sparring (kyorugi). The name means "the way of the foot and the fist". People of all ages can train, and students progress through colored belts up to black belt.',
+      km: 'តេក្វាន់ដូជាក្បាច់គុនកូរ៉េ និងកីឡាអូឡាំពិក ដែលស្គាល់ដោយការទាត់ មេគុន (Poomsae) និងការប្រកួតជាគូ (Kyorugi)។ ឈ្មោះនេះមានន័យថា «មាគ៌ានៃជើង និងកណ្តាប់ដៃ»។ មនុស្សគ្រប់វ័យអាចហាត់បាន ហើយសិស្សរីកចម្រើនតាមខ្សែក្រវាត់ពណ៌ រហូតដល់ខ្សែក្រវាត់ខ្មៅ។',
+    },
+    related: ['five-tenets', 'black-belt-time', 'taekwondo-vs-karate-kun-khmer-bokator'],
+    updated: CHECKED,
+  },
+  {
+    id: 'benefits-for-children',
+    source: 'search-table',
+    question: {
+      en: 'What are the benefits of Taekwondo for children?',
+      km: 'តើតេក្វាន់ដូមានអត្ថប្រយោជន៍អ្វីខ្លះសម្រាប់កុមារ?',
+    },
+    home: '/blog/benefits-of-taekwondo-for-children',
+    delivery: 'article',
+    wanted: ['en', 'km'],
+    pillar: 'C',
+    related: ['discipline-and-confidence', 'start-age', 'child-safety'],
+    updated: CHECKED,
+  },
+  {
+    id: 'discipline-and-confidence',
+    source: 'search-table',
+    question: {
+      en: 'How does Taekwondo develop discipline and confidence?',
+      km: 'តើតេក្វាន់ដូអភិវឌ្ឍវិន័យ និងទំនុកចិត្តដោយរបៀបណា?',
+    },
+    home: '/blog/taekwondo-discipline-and-confidence',
+    delivery: 'article',
+    wanted: ['en', 'km'],
+    pillar: 'B',
+    related: ['five-tenets', 'leadership', 'benefits-for-children'],
+    updated: CHECKED,
+  },
+  {
+    id: 'adults-and-beginners-over-30',
+    source: 'search-table',
+    question: { en: 'Is Taekwondo suitable for adults or beginners over 30?' },
+    home: '/programs/adult-taekwondo#adults-and-beginners-over-30',
+    delivery: 'answer-box',
+    wanted: ['en'],
+    answer: {
+      en: "Yes. Adults of any age can start Taekwondo, and many begin in their 30s, 40s or later. You don't need to be flexible or fit first, because classes build both gradually and you train at your own pace. If you have a medical condition or an old injury, check with your doctor before your first class.",
+    },
+    related: ['beginners-first-class', 'black-belt-time', 'class-cost'],
+    updated: CHECKED,
+  },
+  {
+    id: 'taekwondo-vs-karate-kun-khmer-bokator',
+    source: 'search-table',
+    question: {
+      en: 'How is Taekwondo different from karate, Kun Khmer or Bokator?',
+      km: 'តើតេក្វាន់ដូខុសពីការ៉ាតេ គុនខ្មែរ ឬ Bokator យ៉ាងដូចម្តេច?',
+    },
+    home: '/blog/taekwondo-vs-karate-kun-khmer-bokator',
+    delivery: 'article',
+    wanted: ['en', 'km'],
+    pillar: 'A',
+    related: ['what-is-taekwondo', 'taegeuk-poomsae', 'beginners-first-class'],
+    updated: CHECKED,
+  },
+  {
+    id: 'five-tenets',
+    source: 'search-table',
+    question: {
+      en: 'What are the five tenets of Taekwondo?',
+      km: 'តើគុណធម៌ទាំង ៥ របស់តេក្វាន់ដូជាអ្វីខ្លះ?',
+    },
+    home: '/library/history/taekwondo-philosophy-five-tenets-theory-of-power',
+    delivery: 'answer-box',
+    wanted: ['en', 'km'],
+    pillar: 'B',
+    answer: {
+      en: 'The five tenets of Taekwondo are Courtesy (Yeui), Integrity (Yeomchi), Perseverance (Innae), Self-Control (Geukgi) and Indomitable Spirit (Baekjeolbulgul). Together they form the moral code of the art, and students practice them in class and in everyday life, not only on the mat.',
+      km: 'គុណធម៌ទាំង ៥ របស់តេក្វាន់ដូគឺ ការគួរសម (Yeui) ភាពស្មោះត្រង់ (Yeomchi) ការអត់ធ្មត់ (Innae) ការទប់ចិត្ត (Geukgi) និងស្មារតីមិនចុះចាញ់ (Baekjeolbulgul)។ គុណធម៌ទាំងនេះជាក្រមសីលធម៌នៃក្បាច់គុន ហើយសិស្សអនុវត្តទាំងក្នុងថ្នាក់ និងក្នុងជីវិតប្រចាំថ្ងៃ មិនមែនតែលើកម្រាលប៉ុណ្ណោះទេ។',
+    },
+    related: ['discipline-and-confidence', 'leadership', 'what-is-taekwondo'],
+    updated: CHECKED,
+  },
+  {
+    id: 'leadership',
+    source: 'search-table',
+    question: { en: 'How does Taekwondo develop leadership?' },
+    home: '/blog/taekwondo-leadership',
+    delivery: 'article',
+    wanted: ['en'],
+    pillar: 'B',
+    related: ['five-tenets', 'discipline-and-confidence', 'black-belt-time'],
+    updated: CHECKED,
+  },
+  {
+    id: 'black-belt-time',
+    source: 'search-table',
+    question: {
+      en: 'How long does it take to get a Kukkiwon black belt?',
+      km: 'តើត្រូវចំណាយពេលប៉ុន្មានដើម្បីទទួលបានខ្សែក្រវាត់ខ្មៅ Kukkiwon?',
+    },
+    home: '/belt-journey#black-belt-time',
+    delivery: 'faq',
+    wanted: ['en', 'km'],
+    pillar: 'A',
+    answer: {
+      en: 'At Infinity Taekwondo, the typical time from a first class to a 1st Dan black belt is two years or more of regular training, passing through the color belts in order. Exact timing depends on attendance and on being ready at each test. A Kukkiwon black belt is a Dan rank certified by Kukkiwon, the World Taekwondo Headquarters in Seoul.',
+      km: 'នៅ Infinity Taekwondo ពេលវេលាធម្មតាពីថ្នាក់រៀនដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ Dan ទី ១ គឺពីរឆ្នាំ ឬច្រើនជាងនេះនៃការហាត់ទៀងទាត់ ដោយឆ្លងកាត់ខ្សែក្រវាត់ពណ៌តាមលំដាប់។ ពេលវេលាពិតប្រាកដអាស្រ័យលើការចូលរួមហាត់ និងការត្រៀមខ្លួននៅការប្រឡងនីមួយៗ។ ខ្សែក្រវាត់ខ្មៅ Kukkiwon ជាឋានៈ Dan ដែលបញ្ជាក់ដោយ Kukkiwon ជាទីស្នាក់ការកណ្តាល World Taekwondo នៅទីក្រុងសេអ៊ូល។',
+    },
+    related: ['poom-vs-dan', 'taegeuk-poomsae', 'class-cost'],
+    updated: CHECKED,
+  },
+  {
+    id: 'poom-vs-dan',
+    source: 'search-table',
+    question: { en: 'What is the difference between Poom and Dan?' },
+    home: '/belt-journey#poom-vs-dan',
+    delivery: 'faq',
+    wanted: ['en'],
+    pillar: 'A',
+    answer: {
+      en: 'Poom and Dan are both Kukkiwon black belt ranks. Poom is the rank for students under 15 and is shown by a red-and-black belt. Dan is the rank from age 15, shown by a black belt. A Poom holder can apply to convert to the matching Dan after turning 15, and Kukkiwon issues both certificates.',
+    },
+    related: ['black-belt-time', 'taegeuk-poomsae', 'start-age'],
+    updated: CHECKED,
+  },
+  {
+    id: 'taegeuk-poomsae',
+    source: 'search-table',
+    question: { en: 'What are the Taegeuk poomsae?', km: 'តើ Taegeuk Poomsae ជាអ្វី?' },
+    home: '/library/poomsae#taegeuk-poomsae',
+    delivery: 'answer-box',
+    wanted: ['en', 'km'],
+    pillar: 'A',
+    answer: {
+      en: 'The Taegeuk poomsae are the eight standard forms, Taegeuk 1 to 8, that every Kukkiwon and World Taekwondo student learns on the way to black belt. Each form is named after one of eight trigrams and is learned in order through the color belts, building stances, blocks, strikes and kicks.',
+      km: 'Taegeuk Poomsae ជាមេគុនស្តង់ដារទាំងប្រាំបី គឺ Taegeuk ១ ដល់ ៨ ដែលសិស្ស Kukkiwon និង World Taekwondo គ្រប់រូបរៀនតាមផ្លូវទៅកាន់ខ្សែក្រវាត់ខ្មៅ។ មេគុននីមួយៗយកឈ្មោះតាមត្រីគ្រាមមួយក្នុងចំណោមប្រាំបី ហើយរៀនតាមលំដាប់តាមខ្សែក្រវាត់ពណ៌ ដើម្បីបណ្តុះជំហរ ការរារាំង ការវាយ និងការទាត់។',
+    },
+    related: ['black-belt-time', 'poom-vs-dan', 'what-is-taekwondo'],
+    updated: CHECKED,
+  },
+  {
+    id: 'beginners-first-class',
+    source: 'search-table',
+    question: {
+      en: 'What should beginners know before their first class?',
+      km: 'តើអ្នកចាប់ផ្តើមគួរដឹងអ្វីខ្លះមុនថ្នាក់ដំបូង?',
+    },
+    home: '/blog/what-to-expect-at-your-first-taekwondo-class',
+    delivery: 'article',
+    wanted: ['en', 'km'],
+    pillar: 'C',
+    related: ['start-age', 'adults-and-beginners-over-30', 'book-free-trial'],
+    updated: CHECKED,
+  },
+
+  // ---- From the content pillars: questions the keyword clusters point at, not in the table above -------------------
+  {
+    id: 'child-safety',
+    source: 'pillar',
+    question: {
+      en: 'Is Taekwondo safe for children?',
+      km: 'តើតេក្វាន់ដូមានសុវត្ថិភាពសម្រាប់កុមារឬទេ?',
+    },
+    home: '/faq#child-safety',
+    delivery: 'faq',
+    wanted: ['en', 'km'],
+    pillar: 'C',
+    answer: {
+      en: "Taekwondo is a contact sport, so bumps and bruises can happen, but a well-run children's class keeps the risk low. Look for a proper warm-up, supervised drills, protective gear for any sparring, and coaches who stop unsafe play. You can read how we approach child protection on our Safeguarding page.",
+      km: 'តេក្វាន់ដូជាកីឡាដែលមានការប៉ះពាល់ខ្លួន ដូច្នេះអាចមានការជាំ ឬរបួសស្រាលៗ ប៉ុន្តែថ្នាក់កុមារដែលគ្រប់គ្រងបានល្អរក្សាហានិភ័យឱ្យទាប។ សូមរកមើលការឡើងកម្តៅរាងកាយត្រឹមត្រូវ ការហាត់ក្រោមការត្រួតពិនិត្យ ឧបករណ៍ការពារសម្រាប់ការប្រកួតហាត់ និងគ្រូបង្វឹកដែលបញ្ឈប់ការលេងគ្រោះថ្នាក់។ អ្នកអាចអានអំពីរបៀបដែលយើងការពារកុមារនៅទំព័រ Safeguarding។',
+    },
+    more: [{ href: '/safeguarding', label: { en: 'Safeguarding & Safe Sport policy', km: 'គោលការណ៍ Safeguarding និងកីឡាមានសុវត្ថិភាព' } }],
+    related: ['start-age', 'benefits-for-children', 'book-free-trial'],
+    updated: CHECKED,
+  },
+  {
+    id: 'book-free-trial',
+    source: 'pillar',
+    question: {
+      en: 'How do I book a free Taekwondo trial class?',
+      km: 'តើខ្ញុំអាចចុះឈ្មោះរៀនសាកល្បងតេក្វាន់ដូឥតគិតថ្លៃដោយរបៀបណា?',
+    },
+    home: '/faq#book-free-trial',
+    delivery: 'faq',
+    wanted: ['en', 'km'],
+    pillar: 'C',
+    answer: {
+      en: 'Message us through the contact page, WhatsApp or Telegram and tell us which dojang is closer to you. We will confirm a class time, and your first session is free with no commitment to join.',
+      km: 'សូមផ្ញើសារមកយើងតាមទំព័រទំនាក់ទំនង WhatsApp ឬ Telegram ហើយប្រាប់យើងថាដូជាំង (Dojang) មួយណាជិតអ្នក។ យើងនឹងបញ្ជាក់ម៉ោងសិក្សា ហើយវគ្គដំបូងរបស់អ្នកមិនគិតថ្លៃ ដោយមិនចាំបាច់ចុះឈ្មោះបន្តទេ។',
+    },
+    more: [{ href: '/contact?subject=Free%20Trial%20Booking', label: { en: 'Book a free trial class', km: 'ចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ' } }],
+    related: ['beginners-first-class', 'class-cost', 'learn-in-phnom-penh'],
+    updated: CHECKED,
+  },
+]
+
+export const QUESTIONS_BY_ID: Record<QuestionId, SearchQuestion> = Object.fromEntries(
+  SEARCH_QUESTIONS.map((question) => [question.id, question])
+) as Record<QuestionId, SearchQuestion>
+
+/** The page a question lives on, without the #anchor. */
+export const homePath = (question: Pick<SearchQuestion, 'home'>) => question.home.split('#')[0]
+
+/* -------------------------------------------------------------------------------------------
+ * Content pillars
+ * ----------------------------------------------------------------------------------------- */
+
+export interface Pillar {
+  id: PillarId
+  /** The pillar's name is also the blog category its posts carry (the owner's wording, so the category page and its address match the plan). */
+  name: string
+  /** The owner's note on what the pillar is for. Internal: it is never shown on the site. */
+  purpose: string
+  /** What a visitor reads at the top of the pillar's blog category page. Plain statements only: no numbers, no claims about results. */
+  description: string
+  /** Keyword clusters: the search phrase and the ONE page that targets it (null = no page yet, the next article). */
+  clusters: { keyword: string; home: string | null }[]
+  /** Where a post in this pillar leads on to, shown under the post. */
+  linksInto: { href: string; label: string }[]
+}
+
+export const PILLARS: Pillar[] = [
+  {
+    id: 'A',
+    name: 'Taekwondo Education',
+    purpose: 'Answer "what is" and comparison questions',
+    description: 'Plain answers to what Taekwondo is, how belts and Kukkiwon certificates work, and how it compares with other martial arts.',
+    clusters: [
+      { keyword: 'what is taekwondo', home: '/library/history/what-is-taekwondo' },
+      { keyword: 'kukkiwon certificate', home: '/belt-journey#black-belt-time' },
+      { keyword: 'poom vs dan', home: '/belt-journey#poom-vs-dan' },
+      { keyword: 'wt vs itf', home: '/library/history/world-organizations-itf-wt-kukkiwon-ata' },
+      { keyword: 'taekwondo vs karate', home: '/blog/taekwondo-vs-karate-kun-khmer-bokator' },
+    ],
+    linksInto: [
+      { href: '/library', label: 'Taekwondo Library: techniques, forms and history' },
+      { href: '/belt-journey', label: 'Belt journey: every rank from white belt to 2nd Dan' },
+    ],
+  },
+  {
+    id: 'B',
+    name: 'Personal Development',
+    purpose: 'Show the outcomes parents pay for',
+    description: 'How Taekwondo training builds discipline, confidence, self-control and leadership, on the mat and in everyday life.',
+    clusters: [
+      { keyword: 'taekwondo discipline', home: '/blog/taekwondo-discipline-and-confidence' },
+      { keyword: 'taekwondo confidence', home: '/blog/taekwondo-discipline-and-confidence' },
+      { keyword: 'taekwondo self-control', home: '/blog/taekwondo-discipline-and-confidence' },
+      { keyword: 'goal setting for kids', home: '/blog/taekwondo-discipline-and-confidence' },
+      { keyword: 'taekwondo leadership', home: '/blog/taekwondo-leadership' },
+    ],
+    linksInto: [
+      { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
+      { href: '/academy', label: 'Age groups for teens and adults (Academy)' },
+    ],
+  },
+  {
+    id: 'C',
+    name: 'Children and Family',
+    purpose: 'Win the parent decision',
+    description: 'For parents deciding whether Taekwondo is right for their child: what children gain, the best age to start, safety, and what a first class is like.',
+    clusters: [
+      { keyword: 'is taekwondo good for kids', home: '/blog/benefits-of-taekwondo-for-children' },
+      { keyword: 'best age to start', home: '/faq#start-age' },
+      { keyword: 'is taekwondo safe', home: '/faq#child-safety' },
+      { keyword: 'after school activities phnom penh', home: '/programs/kids-taekwondo' },
+    ],
+    linksInto: [
+      { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
+      { href: '/faq', label: 'Parent questions, answered' },
+      { href: '/contact?subject=Free%20Trial%20Booking', label: 'Book a free trial class' },
+    ],
+  },
+  {
+    id: 'D',
+    name: 'Training and Performance',
+    purpose: 'Serve current students, attract practitioners',
+    description: 'Training advice for students and practitioners: stretching, kicking technique and preparing for poomsae competition.',
+    clusters: [
+      { keyword: 'taekwondo stretching', home: null },
+      { keyword: 'how to kick higher', home: null },
+      { keyword: 'poomsae competition tips', home: null },
+    ],
+    linksInto: [
+      { href: '/library', label: 'Taekwondo Library: techniques, forms and history' },
+      { href: '/achievements', label: 'Results and medals' },
+    ],
+  },
+  {
+    id: 'E',
+    name: 'Brand and Community',
+    purpose: 'Proof and personality',
+    description: 'The story, the coaches, grading days and results of the Infinity Taekwondo community in Phnom Penh.',
+    clusters: [
+      { keyword: 'founder story', home: '/about' },
+      { keyword: 'coach profiles', home: null },
+      { keyword: 'grading days', home: null },
+      { keyword: 'real results', home: '/achievements' },
+    ],
+    linksInto: [
+      { href: '/about', label: 'About Infinity Taekwondo' },
+      { href: '/about/facts', label: 'Fact sheet: founders, dojangs and hours' },
+      { href: '/achievements', label: 'Results and medals' },
+    ],
+  },
+]
+
+export const pillarByCategory = (category: string) => PILLARS.find((pillar) => pillar.name === category)
+
+/**
+ * Topics from the content audit's list of 50 blog posts that are NOT written as separate posts, because one page
+ * already answers them. Writing them again would put two pages against each other for the same search.
+ */
+export const COVERED_ELSEWHERE: { topic: string; by: string }[] = [
+  { topic: 'What is Taekwondo?', by: '/library/history/what-is-taekwondo' },
+  { topic: 'Poom vs Dan: junior black belt ranks explained', by: '/belt-journey#poom-vs-dan' },
+  { topic: 'WT vs ITF Taekwondo: the real differences', by: '/library/history/world-organizations-itf-wt-kukkiwon-ata' },
+  { topic: 'Taekwondo vs karate: which suits your child?', by: '/blog/taekwondo-vs-karate-kun-khmer-bokator' },
+  { topic: 'Taekwondo, Kun Khmer and Bokator: how they differ', by: '/blog/taekwondo-vs-karate-kun-khmer-bokator' },
+  { topic: 'Is Taekwondo good for kids?', by: '/blog/benefits-of-taekwondo-for-children' },
+  { topic: 'How Taekwondo builds discipline / Confidence through Taekwondo', by: '/blog/taekwondo-discipline-and-confidence' },
+]
+
+/** What an answer box needs, with the text already built. Built on the server (lib/answers.ts), passed to the client. */
+export interface AnswerEntry {
+  id: QuestionId
+  question: Localized
+  answer: Localized
+  updated: string
+  more: { href: string; label: Localized }[]
+}
+
+/** A link to a question's home, for "related questions". */
+export interface QuestionLink {
+  id: QuestionId
+  question: Localized
+  href: string
+}

@@ -6,6 +6,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { FOOTER_COLUMNS, NAV_GROUPS, getFooterColumns, getNavGroups } from '@/config/navigation'
+import { PROGRAM_IDS, programPath } from '@/data/programs'
 import { en } from '@/data/translations/en'
 
 const menuLinks = (groups: ReturnType<typeof getNavGroups>) => groups.flatMap((group) => [group.href, ...group.items.map((item) => item.href)])
@@ -47,6 +48,23 @@ describe('menu while Coaches & Students has nobody to show', () => {
     assert.equal(columns.length, FOOTER_COLUMNS.length)
     for (const column of columns) assert.ok(column.links.length > 0, 'an empty footer column')
   })
+})
+
+describe('menu and footer lead to the pages that answer parents\' questions', () => {
+  // The FAQ and each program page (data/programs.ts) are the homes of the questions in data/searchQuestions.ts, so a visitor
+  // on any page can reach them, whether or not Coaches & Students is linked.
+  const required = ['/faq', ...PROGRAM_IDS.map(programPath)]
+
+  for (const communityLinked of [false, true]) {
+    it(`link to the FAQ and every program page (Coaches & Students ${communityLinked ? 'linked' : 'not linked'})`, () => {
+      const menu = menuLinks(getNavGroups(communityLinked))
+      const footer = footerLinks(getFooterColumns(communityLinked))
+      for (const href of required) {
+        assert.ok(menu.includes(href), `${href} is missing from the menu`)
+        assert.ok(footer.includes(href), `${href} is missing from the footer`)
+      }
+    })
+  }
 })
 
 describe('menu once Coaches & Students has someone to show', () => {

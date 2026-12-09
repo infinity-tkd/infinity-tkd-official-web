@@ -8,7 +8,9 @@
 import {
   Award,
   Briefcase,
+  CircleHelp,
   CreditCard,
+  Dumbbell,
   Milestone,
   GraduationCap,
   HeartHandshake,
@@ -18,6 +20,7 @@ import {
   Megaphone,
   Newspaper,
   ShoppingBag,
+  Smile,
   Users,
   type LucideIcon,
 } from 'lucide-react'
@@ -58,6 +61,19 @@ export const NAV_GROUPS: NavGroup[] = [
         label: (t) => t.footer.syllabus,
         description: 'Age divisions, belts & weekly class formats',
         icon: GraduationCap,
+      },
+      // The two program pages (data/programs.ts). Short descriptions keep this menu short enough for a laptop screen.
+      {
+        href: '/programs/kids-taekwondo',
+        label: (t) => t.footer.kidsProgram,
+        description: 'Classes for children, by age group',
+        icon: Smile,
+      },
+      {
+        href: '/programs/adult-taekwondo',
+        label: (t) => t.footer.adultProgram,
+        description: 'Adult classes, beginners welcome',
+        icon: Dumbbell,
       },
       {
         href: '/belt-journey',
@@ -141,6 +157,12 @@ export const NAV_GROUPS: NavGroup[] = [
         label: (t) => t.footer.branchesLink,
         description: 'Facility specifications, schedules & interactive maps',
         icon: MapPin,
+      },
+      {
+        href: '/faq',
+        label: (t) => t.footer.faq,
+        description: 'Ages, safety and trying a free class',
+        icon: CircleHelp,
       },
       {
         href: '/news',
@@ -231,8 +253,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: (t) => t.footer.colAcademy,
     links: [
       { href: '/academy', label: (t) => t.footer.syllabus },
+      { href: '/programs/kids-taekwondo', label: (t) => t.footer.kidsProgram },
+      { href: '/programs/adult-taekwondo', label: (t) => t.footer.adultProgram },
       { href: '/library', label: (t) => t.nav.library },
       { href: '/pricing', label: (t) => t.footer.pricing },
+      { href: '/faq', label: (t) => t.footer.faq },
       { href: '/incubator', label: (t) => t.footer.incubator },
       { href: '/blog', label: (t) => t.footer.blog },
     ],

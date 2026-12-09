@@ -2,14 +2,16 @@
 title: What to Expect at Your First Taekwondo Class
 description: A calm, practical walkthrough of a first class — what to wear, how the session flows, dojang etiquette, and how to help a nervous child (or adult) feel at ease.
 date: 2026-10-12
-updated: 2026-12-09
+updated: 2026-12-10
 author: Infinity Taekwondo Coaching Team
-category: Getting Started
+category: Children and Family
 tags: [beginners, kids, etiquette, first class]
 cover: https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1600&auto=format&fit=crop
 coverAlt: Students bowing together on the training mat before class
 featured: true
 ---
+
+Before your first Taekwondo class, wear comfortable sportswear, bring water, arrive ten to fifteen minutes early and expect a bow-in, a warm-up, basic techniques and a bow-out. You do not need to be flexible or buy a uniform, and beginners are never expected to keep up with advanced students.
 
 Walking into a new dojang can feel a little intimidating — new people, new vocabulary, and a room full of students who seem to know exactly what they are doing. The good news: every black belt in the room once stood exactly where you are. This guide explains what a first Taekwondo class usually looks like, so you can arrive relaxed and ready to enjoy it.
 
@@ -59,10 +61,10 @@ Many children are shy at first. A few things that help:
 
 **Do I need to be flexible?** No. Flexibility is *built* through training, not required for it.
 
-**Is it safe?** Classes are structured and supervised, and beginners start with controlled technique. Mats, pads and spotting are used for partner drills, tricking and board breaking, which come later.
+**Is it safe?** Classes are structured and supervised, and beginners start with controlled technique. Mats, pads and spotting are used for partner drills, tricking and board breaking, which come later. Parents can read more in [is Taekwondo safe for children?](/faq#child-safety)
 
 **How soon will I see progress?** Most students feel more coordinated and confident within a few weeks of regular practice, and belt progression gives clear milestones to aim for.
 
 ## Ready to try it?
 
-The best way to know whether Taekwondo suits you or your child is to step on the mat. [Book a free trial class](/contact?subject=Free%20Trial%20Booking) and we will get you started, see our [class programs](/academy), or browse our [class schedule and branches](/locations) to find the most convenient dojang.
+The best way to know whether Taekwondo suits you or your child is to step on the mat. [Book a free trial class](/contact?subject=Free%20Trial%20Booking) and we will get you started. You can also read about our [kids Taekwondo classes](/programs/kids-taekwondo) or our [adult Taekwondo classes](/programs/adult-taekwondo), see the [class programs](/academy), or browse our [class schedule and branches](/locations) to find the most convenient dojang. Our [FAQ](/faq) answers the questions parents ask most.

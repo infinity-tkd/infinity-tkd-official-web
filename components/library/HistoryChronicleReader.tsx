@@ -84,8 +84,8 @@ export function HistoryChronicleReader() {
           </div>
         </div>
 
-        {/* 7 Lesson Selector Buttons */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 mt-6 pt-6 border-t border-zinc-100 dark:border-zinc-800">
+        {/* One selector button per lesson (eight now that "What Is Taekwondo?" opens the series). */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-2 mt-6 pt-6 border-t border-zinc-100 dark:border-zinc-800">
           {historyItems.map((item, idx) => {
             const isSelected = selectedLessonIndex === idx
             return (

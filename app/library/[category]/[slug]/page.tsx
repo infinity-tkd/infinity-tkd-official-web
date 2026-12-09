@@ -5,7 +5,8 @@ import { libraryItems, libraryCategoriesMeta, type LibraryItem } from '@/data/li
 import { TechniqueDetailClient } from '@/components/library/TechniqueDetailClient'
 import { toLibraryCardStub } from '@/lib/libraryCards'
 import { LIBRARY_DISCIPLINE, pageMetadata, snippet, titleForms, withoutAsides } from '@/lib/seo'
-import { buildBreadcrumbJsonLd, buildTechniqueJsonLd, jsonLdString } from '@/lib/structuredData'
+import { getAnswerEntry, relatedLinks } from '@/lib/answers'
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildTechniqueJsonLd, jsonLdString } from '@/lib/structuredData'
 
 export function generateStaticParams() {
   return libraryItems.map((item) => ({
@@ -30,6 +31,17 @@ const findItem = (category: string, slug: string) =>
  */
 function techniqueSeo(item: LibraryItem) {
   const discipline = LIBRARY_DISCIPLINE[item.category] ?? 'Technique'
+  // A snippet written by hand wins: some pages answer a question people search in their own words ("What is Taekwondo?",
+  // "WT vs ITF"), and the generated "<name>: Taekwondo History Guide" would not match them.
+  if (item.seo) {
+    return {
+      discipline,
+      title: item.seo.title,
+      titleCandidates: titleForms(item.seo.title),
+      description: item.seo.description,
+      keywords: item.seo.keywords ?? [item.name],
+    }
+  }
   const title = `${item.name}: Taekwondo ${discipline} Guide`
   // Long names give up the brand first (the Korean term is worth more in search), then their bracketed
   // asides, then "Guide", then everything after their first clause, then the discipline.
@@ -90,6 +102,9 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
   const seo = techniqueSeo(item)
   const path = `/library/${item.category}/${item.slug}`
   const collectionPath = `/library/${item.category}`
+  // The question this page is the one home of, answered under the title, and the questions to read next.
+  const answer = item.answerId ? getAnswerEntry(item.answerId) : undefined
+  const questionLinks = item.answerId ? relatedLinks(item.answerId) : undefined
   const jsonLd = [
     buildTechniqueJsonLd({
       name: item.name,
@@ -108,6 +123,8 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
       { name: categoryMeta?.title ?? seo.discipline, path: collectionPath },
       { name: item.name, path },
     ]),
+    // Only the question and answer the page shows in its answer box, word for word.
+    ...(answer ? [buildFaqJsonLd([{ question: answer.question.en, answer: answer.answer.en }], path)] : []),
   ]
 
   return (
@@ -115,7 +132,13 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
       {jsonLd.map((data, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
       ))}
-      <TechniqueDetailClient item={item} categoryMeta={categoryMeta} relatedItems={relatedItems} />
+      <TechniqueDetailClient
+        item={item}
+        categoryMeta={categoryMeta}
+        relatedItems={relatedItems}
+        answer={answer}
+        questionLinks={questionLinks}
+      />
     </>
   )
 }
