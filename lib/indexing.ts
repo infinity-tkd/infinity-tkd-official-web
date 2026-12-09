@@ -11,5 +11,8 @@ export const isThinCategory = (postCount: number) => postCount < MIN_POSTS_PER_C
 /** The news page is listed once it has an announcement. */
 export const isThinNews = (announcementCount: number) => announcementCount === 0
 
-/** The coaches and students page is listed once it shows at least one coach or student (data/coaches.ts, data/students.ts). */
+/**
+ * The coaches and students page is listed once it shows at least one coach or student (data/coaches.ts, data/students.ts).
+ * The same rule decides whether the menu and footer link to it (app/layout.tsx, config/navigation.ts).
+ */
 export const isThinCommunity = (profileCount: number) => profileCount === 0

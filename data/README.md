@@ -29,7 +29,7 @@ npm run test:unit    # fast tests: picture links, upload helpers, Markdown table
 | `/pricing` (the "Memberships" page) | `content/pricing.json`, `content/ageDivisions.json` |
 | `/locations` | `locations.ts` |
 | `/achievements` | `content/achievements.json` |
-| `/community` | `content/coaches.json`, `content/students.json` |
+| `/community` | `content/coaches.json`, `content/students.json` (left out of the menu, footer and sitemap until there is a coach or student: `isThinCommunity` in `lib/indexing.ts`) |
 | `/about` | `team.ts` (the "Leadership Faculty" tab, left out while the list is empty), `collaborations.ts` |
 | `/collaborations` | `collaborations.ts` (partner logos live in `public/Collaboration/`) |
 | `/library/...` | `library/` (see below) |

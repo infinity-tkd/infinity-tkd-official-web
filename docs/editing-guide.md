@@ -194,7 +194,8 @@ The **ID** is made from the name: do not change it after the coach is published.
 
 The list is **empty for now**, so the Community page says the profiles are coming and search engines are asked not to
 list it yet. Add a coach only with a **real photo** of them and a rank and credentials you can show proof of (a
-certificate or a results sheet). The page fills itself in, and is listed in the sitemap, once there is one coach or student.
+certificate or a results sheet). The page fills itself in, and is listed in the sitemap and linked in the menu and the
+footer, once there is one coach or student. Until then the menu group that would hold it is called **Achievements**.
 (The "Leadership Faculty" tab on the About page is also left out while its list, `data/team.ts`, is empty. That list is
 in the code, so ask a developer to add a person.)
 

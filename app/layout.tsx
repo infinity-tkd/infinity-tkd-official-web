@@ -11,6 +11,9 @@ import { AutoErrorHandler } from '@/components/AutoErrorHandler'
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { BackToTop } from '@/components/ui/BackToTop'
+import { coachFaculty } from '@/data/coaches'
+import { athleteSpotlights } from '@/data/students'
+import { isThinCommunity } from '@/lib/indexing'
 import { buildSiteJsonLd, jsonLdString } from '@/lib/structuredData'
 import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, SHARE_DESCRIPTION, SHARE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo'
 import './globals.css'
@@ -119,6 +122,10 @@ export const metadata: Metadata = {
   },
 }
 
+// The menu and footer link to Coaches & Students only once it has someone to show: the same rule that lists the page
+// in the sitemap and lets search engines index it (lib/indexing.ts). The link appears by itself with the first profile.
+const communityLinked = !isThinCommunity(coachFaculty.length + athleteSpotlights.length)
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -149,12 +156,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <AutoErrorHandler />
                     <ServiceWorkerRegister />
                     <ScrollProgressBar />
-                    <Navbar />
+                    <Navbar communityLinked={communityLinked} />
                   </>
                 }
                 after={
                   <>
-                    <Footer />
+                    <Footer communityLinked={communityLinked} />
                     <MobileBottomNav />
                     <BackToTop />
                   </>

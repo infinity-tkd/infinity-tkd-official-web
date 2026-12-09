@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Facebook, Instagram, Linkedin, MessageCircle, Rss, Send, Youtube } from 'lucide-react'
 import { InfinityLogo } from './InfinityLogo'
 import { siteSettings } from '@/config/siteSettings'
-import { FOOTER_COLUMNS, MESSAGING_LINKS, prefetchFor } from '@/config/navigation'
+import { getFooterColumns, MESSAGING_LINKS, prefetchFor } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { cn } from '@/lib/utils'
 
@@ -41,8 +41,10 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
 const iconLinkClass =
   'flex h-11 w-11 min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-brand-red hover:text-white touch-press'
 
-export function Footer() {
+/** `communityLinked`: the Coaches & Students page has someone to show, so the footer links to it (see getNavGroups). */
+export function Footer({ communityLinked }: { communityLinked: boolean }) {
   const { t } = useLanguage()
+  const columns = getFooterColumns(communityLinked)
 
   const channels = [
     { label: 'WhatsApp', href: MESSAGING_LINKS.whatsapp, icon: MessageCircle },
@@ -86,7 +88,7 @@ export function Footer() {
           </div>
 
           {/* Link columns */}
-          {FOOTER_COLUMNS.map((column) => (
+          {columns.map((column) => (
             <div
               key={column.title(t)}
               className={cn('space-y-3', column.wide ? 'sm:col-span-2 lg:col-span-3' : 'lg:col-span-2')}

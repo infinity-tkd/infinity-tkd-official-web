@@ -34,7 +34,7 @@ export interface NavItem {
 }
 
 export interface NavGroup {
-  id: 'academy' | 'library' | 'community' | 'about'
+  id: 'academy' | 'library' | 'community' | 'achievements' | 'about'
   href: string
   label: Label
   /** `mega` groups render a custom panel (the library discipline grid); items are still used on mobile. */
@@ -42,6 +42,10 @@ export interface NavGroup {
   items: NavItem[]
 }
 
+/**
+ * The whole menu, with every page linked. The site shows `getNavGroups(...)` instead, which leaves the
+ * Coaches & Students page out while it has nobody to show.
+ */
 export const NAV_GROUPS: NavGroup[] = [
   {
     id: 'academy',
@@ -154,6 +158,28 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ]
 
+/**
+ * The menu groups to show. The Coaches & Students page (/community) is linked only when it has someone to show:
+ * `app/layout.tsx` decides with `isThinCommunity`, the rule that also keeps the page out of the sitemap and asks search
+ * engines to skip it. Until then its group is called "Achievements" and holds the other pages, so no link leads to a
+ * page that says "Profiles coming soon". The link comes back by itself when the first coach or student is published.
+ */
+export function getNavGroups(communityLinked: boolean): NavGroup[] {
+  if (communityLinked) return NAV_GROUPS
+  return NAV_GROUPS.map(
+    (group): NavGroup =>
+      group.id === 'community'
+        ? {
+            ...group,
+            id: 'achievements',
+            href: '/achievements',
+            label: (t) => t.nav.achievements,
+            items: group.items.filter((item) => item.href !== '/community'),
+          }
+        : group
+  )
+}
+
 /** Strips any query/hash so `/contact?subject=x` can be compared with a pathname. */
 function pathOf(href: string): string {
   return href.split(/[?#]/)[0]
@@ -199,6 +225,7 @@ export interface FooterColumn {
   links: FooterLink[]
 }
 
+/** Every footer link. The site shows `getFooterColumns(...)`, which leaves the Coaches & Students link out (see `getNavGroups`). */
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: (t) => t.footer.colAcademy,
@@ -235,6 +262,15 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
 ]
+
+/** The footer columns to show: without the Coaches & Students link until that page has someone to show. */
+export function getFooterColumns(communityLinked: boolean): FooterColumn[] {
+  if (communityLinked) return FOOTER_COLUMNS
+  return FOOTER_COLUMNS.map((column) => ({
+    ...column,
+    links: column.links.filter((link) => link.href !== '/community'),
+  }))
+}
 
 /** Direct-message channels shown beside the social icons. */
 export const MESSAGING_LINKS = {

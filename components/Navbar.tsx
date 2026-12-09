@@ -9,7 +9,7 @@ import { InfinityLogo } from './InfinityLogo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLanguage } from '@/context/LanguageContext'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
-import { NAV_GROUPS, isGroupActive, prefetchFor, type NavGroup } from '@/config/navigation'
+import { getNavGroups, isGroupActive, prefetchFor, type NavGroup } from '@/config/navigation'
 // The small categories module, not the '@/data/library' barrel (which assembles the full technique list).
 import { libraryCategoriesMeta } from '@/data/library/categories'
 import { cn } from '@/lib/utils'
@@ -20,8 +20,10 @@ const categoryIcons: Record<string, React.ElementType> = { BookOpen, Zap, Flame,
 const triggerClass =
   'relative flex items-center gap-1.5 py-2 whitespace-nowrap text-xs font-bold uppercase tracking-wider transition-colors duration-300 hover:text-brand-red'
 
-export function Navbar() {
+/** `communityLinked`: the Coaches & Students page has someone to show, so the menu links to it (see getNavGroups). */
+export function Navbar({ communityLinked }: { communityLinked: boolean }) {
   const { isNavVisible, isScrolled, isMobileMenuOpen, setIsMobileMenuOpen } = useScrollNavContext()
+  const navGroups = React.useMemo(() => getNavGroups(communityLinked), [communityLinked])
   const [openMenu, setOpenMenu] = React.useState<NavGroup['id'] | null>(null)
   const menuWasOpenOnTouch = React.useRef(true)
   const pathname = usePathname()
@@ -139,7 +141,7 @@ export function Navbar() {
 
           {/* Desktop navigation */}
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
-            {NAV_GROUPS.map((group) => {
+            {navGroups.map((group) => {
               const isOpen = openMenu === group.id
               const active = isGroupActive(pathname, group)
               const isMega = group.kind === 'mega'
@@ -315,7 +317,7 @@ export function Navbar() {
         >
           <nav aria-label="Mobile" className="container mx-auto space-y-6 px-4 py-6">
             <div className="divide-y divide-zinc-100 dark:divide-zinc-900">
-              {NAV_GROUPS.filter((group) => group.kind !== 'mega').map((group) => (
+              {navGroups.filter((group) => group.kind !== 'mega').map((group) => (
                 <div key={group.id} className="space-y-1 py-2">
                   <span className="block px-3 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
                     {group.label(t)}
