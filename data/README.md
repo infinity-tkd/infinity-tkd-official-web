@@ -23,14 +23,14 @@ npm run test:unit    # fast tests: picture links, upload helpers, Markdown table
 
 | Page | Content |
 | --- | --- |
-| Home | `belts.ts` (Road to Black Belt), `content/achievements.json` (records), `locations.ts` (branches), latest posts from `content/blog/`, latest announcements from `content/news.json` |
+| Home | `belts.ts` (Road to Black Belt), `content/achievements.json` (records), `locations.ts` (branches), `stats` in `translations/*.ts` (the numbers strip, left out while empty), `testimonials.ts` (quotes, left out while empty), latest posts from `content/blog/`, latest announcements from `content/news.json` |
 | `/news` | `content/news.json` |
 | `/academy` | `academy.ts` (programs), `content/ageDivisions.json` (age groups and class formats, via `ageDivisions.ts`), `content/schedule.json` (timetable) |
 | `/pricing` (the "Memberships" page) | `content/pricing.json`, `content/ageDivisions.json` |
 | `/locations` | `locations.ts` |
 | `/achievements` | `content/achievements.json` |
 | `/community` | `content/coaches.json`, `content/students.json` |
-| `/about` | `team.ts`, `collaborations.ts` |
+| `/about` | `team.ts` (the "Leadership Faculty" tab, left out while the list is empty), `collaborations.ts` |
 | `/collaborations` | `collaborations.ts` (partner logos live in `public/Collaboration/`) |
 | `/library/...` | `library/` (see below) |
 | `/blog/...` | `content/blog/*.md` |

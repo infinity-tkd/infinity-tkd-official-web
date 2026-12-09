@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'Taekwondo Competition Results & Medals',
   description:
-    'The Infinity Taekwondo tournament record: national and Southeast Asian Poomsae, freestyle and demonstration medals won by our athletes from Phnom Penh.',
+    'Medals and awards won by Infinity Taekwondo athletes from Phnom Penh, starting with our founders’ bronze medals in freestyle poomsae at the 2023 SEA Games.',
   path: '/achievements',
   keywords: ['Taekwondo competition Cambodia', 'Poomsae championship', 'Taekwondo medals', 'Cambodia Taekwondo athletes'],
 })

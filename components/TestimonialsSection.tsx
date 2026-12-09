@@ -3,52 +3,16 @@
 import * as React from 'react'
 import { Quote, Star } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
-import { SafeImage } from '@/components/SafeImage'
 import { SafeGrid } from '@/components/SafeGrid'
+import { Avatar } from '@/components/ui/Avatar'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { testimonials } from '@/data/testimonials'
 
-interface Testimonial {
-  name: string
-  role: string
-  rank: string
-  quote: string
-  avatar: string
-  rating: number
-}
-
-// Sample testimonials: replace with real, consented quotes and photos before launch.
-const testimonials: Testimonial[] = [
-  {
-    name: 'Sokha Rith',
-    role: 'National Poomsae Medalist',
-    rank: '2nd Dan Black Belt',
-    quote:
-      'The biomechanical coaching at Infinity Taekwondo took my Recognized Poomsae accuracy to an international standard. Master Sovan and Master Moni diagnose stance angles down to the millimeter.',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop',
-    rating: 5,
-  },
-  {
-    name: 'Dara Chan',
-    role: 'Action Actor & Stunt Performer',
-    rank: 'Freestyle Tricker',
-    quote:
-      'Training in the Acrobatic Spring Pit and collaborating with the Creative Studio opened opportunities for major film productions across Southeast Asia. The energy in this Dojang is unmatched.',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop',
-    rating: 5,
-  },
-  {
-    name: 'Vannak Heng',
-    role: 'Parent of Little Warrior Student',
-    rank: 'Junior Blue Belt Parent',
-    quote:
-      'My 9-year-old son gained tremendous focus, discipline, and confidence within months of joining Infinity TKD. The values of perseverance and respect carry over directly into his schoolwork.',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=2787&auto=format&fit=crop',
-    rating: 5,
-  },
-]
-
+/** The quotes live in data/testimonials.ts. With none there, this section is left out of the home page. */
 export function TestimonialsSection() {
   const { t } = useLanguage()
+
+  if (testimonials.length === 0) return null
 
   return (
     <section className="border-t border-zinc-200 bg-zinc-50 py-16 sm:py-20 lg:py-24 dark:border-zinc-900 dark:bg-zinc-950">
@@ -81,11 +45,12 @@ export function TestimonialsSection() {
               </div>
 
               <figcaption className="mt-6 flex items-center gap-3.5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                <SafeImage
+                <Avatar
                   src={item.avatar}
+                  name={item.name}
                   alt=""
                   sizes="44px"
-                  className="h-11 w-11 rounded-xl border border-zinc-200 object-cover dark:border-zinc-800"
+                  className="h-11 w-11 rounded-xl border border-zinc-200 text-sm dark:border-zinc-800"
                 />
                 <div>
                   <p className="text-sm font-black uppercase leading-none tracking-tight text-zinc-900 dark:text-white">{item.name}</p>

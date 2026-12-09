@@ -53,11 +53,11 @@ export const zh: Translations = {
   },
   // Stats Banner
   stats: {
-    students: '500+',
+    students: '',
     studentsLabel: '活跃学员',
-    experience: '15+',
+    experience: '',
     experienceLabel: '年教学经验',
-    competitions: '200+',
+    competitions: '',
     competitionsLabel: '赛事参与',
   },
   // Dojang Foundation
@@ -344,7 +344,9 @@ export const zh: Translations = {
     heroTitle1: '教练与',
     heroTitle2: '学员专区',
     heroSubtitle:
-      '无限跆拳道的心脏与灵魂。探索认证国技院大师、资深教练团队与杰出学员的成长故事。',
+      'Infinity 跆拳道背后的人：我们的教练、学员，以及大家一起取得的进步。',
+    emptyTitle: '资料即将上线',
+    emptyText: '我们正在整理教练与学员的介绍。在此期间，欢迎阅读“关于我们”，或预约免费试课与团队见面。',
     tabAll: '全员专区',
     tabCoaches: '大师与教练',
     tabStudents: '学员风采榜',
@@ -371,7 +373,9 @@ export const zh: Translations = {
     heroTitle1: '冠军荣耀',
     heroTitle2: '与传承',
     heroSubtitle:
-      '历经200多场官方赛事，斩获145多枚领奖台奖牌，培养80多位国技院黑带。探索我们的冠军赛事纪录与名人堂。',
+      'Infinity 跆拳道运动员获得的奖牌与荣誉，从创始人在2023年东南亚运动会上夺得的铜牌开始。',
+    emptyTitle: '成绩核实中',
+    emptyText: '我们只会在对照官方成绩核实之后，才在这里列出奖牌。经核实的成绩将很快上线。',
     catAll: '所有赛事',
     catNational: '全国锦标赛',
     catInternational: '国际公开赛',

@@ -25,7 +25,7 @@ export const students = singleton({
         beltRank: requiredText('Belt rank', { description: 'For example 2nd Dan Black Belt, or Red Belt' }),
         beltHex: beltColour(),
         category: fields.select({ label: 'Group', options: options(STUDENT_CATEGORIES), defaultValue: 'Athlete of the Month' }),
-        image: picture('students', 'Photo', { isRequired: true }),
+        image: picture('students', 'Photo', { isRequired: true, description: 'A real photo of this student, taken with permission. Never a stock photo.' }),
         note: fields.text({
           label: 'Short note',
           description: 'One or two short sentences about this student, under 200 characters. No surname, age or school.',

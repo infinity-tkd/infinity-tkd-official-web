@@ -454,7 +454,7 @@ export default function AboutPage() {
     },
   ]
 
-  const tabs = [
+  const allTabs = [
               {
                 id: 'story',
                 label: language === 'km' ? 'និមិត្តសញ្ញា & អត្តសញ្ញាណ' : language === 'zh' ? '品牌标志与理念' : language === 'ko' ? '브랜드 로고 및 상징' : 'Logo & Identity',
@@ -491,6 +491,9 @@ export default function AboutPage() {
                 icon: Users,
               },
   ] as { id: AboutTab; label: string; icon: React.ElementType }[]
+
+  // The leadership tab shows only while data/team.ts holds profiles that can be shown (it is empty until real ones are added).
+  const tabs = allTabs.filter((tab) => tab.id !== 'faculty' || teamMembers.length > 0)
 
   // Switching section from deep inside a long one brings the new section's top into view.
   const selectTab = (tab: AboutTab) => {

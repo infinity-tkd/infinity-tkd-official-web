@@ -37,9 +37,18 @@ import { SafeImage } from '@/components/SafeImage'
 import { Card3D } from '@/components/ui/Card3D'
 import { pressable, useDialogFocus } from '@/lib/a11y'
 
+type CommunityTab = 'all' | 'coaches' | 'students' | 'promotions'
+
+// Each part of the page shows only when it has something to show. The lists stay empty until real profiles are added
+// (content/coaches.json, content/students.json), and with all three empty the page says the profiles are coming.
+const HAS_COACHES = coachFaculty.length > 0
+const HAS_STUDENTS = athleteSpotlights.length > 0
+const HAS_PROMOTIONS = recentPromotions.length > 0
+const PART_COUNT = [HAS_COACHES, HAS_STUDENTS, HAS_PROMOTIONS].filter(Boolean).length
+
 export default function CommunityPage() {
   const { t, localizeList } = useLanguage()
-  const [activeTab, setActiveTab] = React.useState<'all' | 'coaches' | 'students' | 'promotions'>('all')
+  const [activeTab, setActiveTab] = React.useState<CommunityTab>('all')
 
   const localizedCoaches = React.useMemo(() => {
     return localizeList(coachFaculty)
@@ -156,32 +165,59 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* Main Tab Switcher (12px radius, responsive scroll on mobile) */}
-      <section className="container mx-auto px-4 sm:px-6 mb-10 sm:mb-14 max-w-7xl">
-        <div className="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x -mx-4 px-4 sm:mx-0 sm:px-0">
-          {[
-            { id: 'all', label: `${t.community.tabAll} (${coachFaculty.length + athleteSpotlights.length})` },
-            { id: 'coaches', label: `${t.community.tabCoaches} (${coachFaculty.length})` },
-            { id: 'students', label: `${t.community.tabStudents} (${athleteSpotlights.length})` },
-            { id: 'promotions', label: `${t.community.tabPromotions} (${recentPromotions.length})` },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`px-4 sm:px-5 py-2 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest transition-all duration-300 touch-press cursor-pointer shrink-0 snap-center whitespace-nowrap ${
-                activeTab === tab.id
-                  ? 'bg-brand-red text-white'
-                  : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </section>
+      {/* Nothing to show yet: a calm note with the two useful next steps, instead of an empty page. */}
+      {PART_COUNT === 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl animate-fade-in">
+          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center sm:p-12 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <Users className="mx-auto mb-3 h-8 w-8 text-zinc-400" aria-hidden="true" />
+            <h2 className="mb-1 text-lg font-bold text-zinc-900 dark:text-white">{t.community.emptyTitle}</h2>
+            <p className="mx-auto mb-6 max-w-md text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{t.community.emptyText}</p>
+            <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/about"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-zinc-300 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-700 transition-colors hover:border-brand-red hover:text-brand-red dark:border-zinc-700 dark:text-zinc-300"
+              >
+                {t.nav.about}
+              </Link>
+              <Link
+                href="/contact?subject=Free%20Trial%20Class%20Booking"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand-red px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-700"
+              >
+                {t.nav.bookTrial} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Main Tab Switcher (12px radius, responsive scroll on mobile). Only useful with more than one part to switch between. */}
+      {PART_COUNT > 1 && (
+        <section className="container mx-auto px-4 sm:px-6 mb-10 sm:mb-14 max-w-7xl">
+          <div className="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x -mx-4 px-4 sm:mx-0 sm:px-0">
+            {[
+              { id: 'all', label: `${t.community.tabAll} (${coachFaculty.length + athleteSpotlights.length})` },
+              ...(HAS_COACHES ? [{ id: 'coaches', label: `${t.community.tabCoaches} (${coachFaculty.length})` }] : []),
+              ...(HAS_STUDENTS ? [{ id: 'students', label: `${t.community.tabStudents} (${athleteSpotlights.length})` }] : []),
+              ...(HAS_PROMOTIONS ? [{ id: 'promotions', label: `${t.community.tabPromotions} (${recentPromotions.length})` }] : []),
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as CommunityTab)}
+                className={`px-4 sm:px-5 py-2 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest transition-all duration-300 touch-press cursor-pointer shrink-0 snap-center whitespace-nowrap ${
+                  activeTab === tab.id
+                    ? 'bg-brand-red text-white'
+                    : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* SECTION 1: MASTERS & COACHES */}
-      {(activeTab === 'all' || activeTab === 'coaches') && (
+      {HAS_COACHES && (activeTab === 'all' || activeTab === 'coaches') && (
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 max-w-7xl animate-fade-in">
           {/* Header & Controls Bar */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-4 border-b border-zinc-200 dark:border-zinc-800">
@@ -212,22 +248,24 @@ export default function CommunityPage() {
                 />
               </div>
 
-              {/* Division Filter Pills */}
-              <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
-                {coachDivisions.map((div) => (
-                  <button
-                    key={div.id}
-                    onClick={() => setSelectedCoachDivision(div.id)}
-                    className={`px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 touch-press cursor-pointer shrink-0 snap-center whitespace-nowrap ${
-                      selectedCoachDivision === div.id
-                        ? 'bg-brand-red text-white'
-                        : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
-                    }`}
-                  >
-                    {div.label} ({div.count})
-                  </button>
-                ))}
-              </div>
+              {/* Division Filter Pills (with a single division they would only repeat the total) */}
+              {coachDivisions.length > 2 && (
+                <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
+                  {coachDivisions.map((div) => (
+                    <button
+                      key={div.id}
+                      onClick={() => setSelectedCoachDivision(div.id)}
+                      className={`px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 touch-press cursor-pointer shrink-0 snap-center whitespace-nowrap ${
+                        selectedCoachDivision === div.id
+                          ? 'bg-brand-red text-white'
+                          : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
+                      }`}
+                    >
+                      {div.label} ({div.count})
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -327,7 +365,7 @@ export default function CommunityPage() {
       )}
 
       {/* SECTION 2: STUDENT SPOTLIGHTS */}
-      {(activeTab === 'all' || activeTab === 'students') && (
+      {HAS_STUDENTS && (activeTab === 'all' || activeTab === 'students') && (
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 max-w-7xl animate-fade-in">
           {/* Header & Controls Bar */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-4 border-b border-zinc-200 dark:border-zinc-800">
@@ -358,22 +396,24 @@ export default function CommunityPage() {
                 />
               </div>
 
-              {/* Category Filter Pills */}
-              <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
-                {studentCategories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedStudentCategory(cat.id)}
-                    className={`px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
-                      selectedStudentCategory === cat.id
-                        ? 'bg-brand-red text-white'
-                        : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
-                    }`}
-                  >
-                    {cat.label} ({cat.count})
-                  </button>
-                ))}
-              </div>
+              {/* Category Filter Pills (with a single category they would only repeat the total) */}
+              {studentCategories.length > 2 && (
+                <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
+                  {studentCategories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      onClick={() => setSelectedStudentCategory(cat.id)}
+                      className={`px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
+                        selectedStudentCategory === cat.id
+                          ? 'bg-brand-red text-white'
+                          : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
+                      }`}
+                    >
+                      {cat.label} ({cat.count})
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -436,7 +476,7 @@ export default function CommunityPage() {
       )}
 
       {/* SECTION 3: RECENT BELT PROMOTIONS (14px radius) */}
-      {(activeTab === 'all' || activeTab === 'promotions') && (
+      {HAS_PROMOTIONS && (activeTab === 'all' || activeTab === 'promotions') && (
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 max-w-7xl animate-fade-in">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-zinc-200 dark:border-zinc-800">
             <div>

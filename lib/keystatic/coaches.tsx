@@ -18,7 +18,7 @@ export const coaches = singleton({
         danRank: requiredText('Rank or title', { description: 'For example 4th Dan Black Belt (Kukkiwon)' }),
         division: fields.select({ label: 'Team', options: options(COACH_DIVISIONS), defaultValue: 'The Dojang' }),
         experience: requiredText('Experience', { description: 'For example 14+ Years' }),
-        image: picture('coaches', 'Photo', { isRequired: true }),
+        image: picture('coaches', 'Photo', { isRequired: true, description: 'A real photo of this person, never a stock photo.' }),
         bio: requiredText('About', { multiline: true }),
         specialties: textList('Specialties', 'Specialty'),
         certifications: textList('Certifications', 'Certification'),

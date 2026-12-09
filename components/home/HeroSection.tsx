@@ -89,8 +89,8 @@ export function HeroSection() {
       </div>
 
       <a
-        href="#brand-stats"
-        aria-label="Scroll to dojang overview and statistics"
+        href="#overview"
+        aria-label="Scroll to the dojang overview"
         className="absolute bottom-6 left-1/2 z-20 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-zinc-500 dark:hover:text-white"
       >
         <ChevronDown className="h-6 w-6" aria-hidden="true" />

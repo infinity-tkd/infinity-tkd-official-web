@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { expectDialogFocusFlow, setPrefs } from './helpers'
+import { contentList, expectDialogFocusFlow, setPrefs } from './helpers'
+
+// Coaches start empty (see tests/unit/placeholders.test.ts); what a coach's profile does is tested once there is one.
+const coaches = contentList('coaches', 'coaches').length
 
 test.describe('navigation', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -101,15 +104,16 @@ test.describe('dialogs', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
   const cards = (page: Page) => page.locator('main [role="button"]').first()
-  const DIALOGS: { name: string; path: string; opener: (page: Page) => ReturnType<Page['locator']> }[] = [
+  const DIALOGS: { name: string; path: string; opener: (page: Page) => ReturnType<Page['locator']>; skipWhen?: string }[] = [
     { name: 'course syllabus', path: '/academy', opener: (page) => page.getByRole('button', { name: /view syllabus/i }).first() },
-    { name: 'coach profile', path: '/community', opener: cards },
+    { name: 'coach profile', path: '/community', opener: cards, skipWhen: coaches === 0 ? 'no coach profile is published yet' : undefined },
     { name: 'trophy record', path: '/achievements', opener: cards },
     { name: 'history milestone', path: '/library/history', opener: cards },
   ]
 
   for (const dialog of DIALOGS) {
     test(`${dialog.name} (${dialog.path})`, async ({ page }) => {
+      test.skip(Boolean(dialog.skipWhen), dialog.skipWhen)
       await setPrefs(page)
       await page.goto(dialog.path)
       await expectDialogFocusFlow(page, dialog.opener(page))
@@ -120,7 +124,8 @@ test.describe('dialogs', () => {
 test.describe('search and empty states', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test('a search with no match shows an empty state, and Reset brings the list back', async ({ page }) => {
+  test('a search with no match shows an empty state, and Reset brings the list back (coaches)', async ({ page }) => {
+    test.skip(coaches === 0, 'no coach profile is published yet')
     await setPrefs(page)
     await page.goto('/community')
     const search = page.getByLabel('Search coaches and specialties')
@@ -129,5 +134,34 @@ test.describe('search and empty states', () => {
     await page.getByRole('button', { name: /reset filters/i }).click()
     await expect(page.getByRole('heading', { name: 'No Coaches Found' })).toBeHidden()
     await expect(search).toHaveValue('')
+  })
+
+  test('a search with no match shows an empty state, and Reset brings the list back (achievements)', async ({ page }) => {
+    await setPrefs(page)
+    await page.goto('/achievements')
+    const search = page.getByLabel('Search tournament records and student competitors')
+    const cardCount = await page.locator('main [role="button"]').count()
+    expect(cardCount, 'result cards').toBeGreaterThan(0)
+    await search.fill('zzzzzzzz')
+    await expect(page.getByRole('heading', { name: 'No Achievements Found' })).toBeVisible()
+    await expect(page.getByText('No championship records match "zzzzzzzz".')).toBeVisible()
+    await page.getByRole('button', { name: /reset filters/i }).click()
+    await expect(page.getByRole('heading', { name: 'No Achievements Found' })).toBeHidden()
+    await expect(search).toHaveValue('')
+    await expect(page.locator('main [role="button"]')).toHaveCount(cardCount)
+  })
+
+  test('a medal filter with no result says so without quoting an empty search', async ({ page }) => {
+    // A medal that no result has (the Grand Champion title counts as Gold). Skipped once every kind has a result.
+    const present = new Set(contentList('achievements', 'records').map((record) => (record.medal === 'Grand Champion' ? 'Gold' : record.medal)))
+    const missing = ['Gold', 'Silver', 'Special Honor'].find((medal) => !present.has(medal))
+    test.skip(!missing, 'every medal has a result')
+    const label = missing === 'Gold' ? '🥇 Gold' : missing === 'Silver' ? '🥈 Silver' : 'Special Honor'
+
+    await setPrefs(page)
+    await page.goto('/achievements')
+    await page.getByRole('button', { name: label, exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'No Achievements Found' })).toBeVisible()
+    await expect(page.getByText('No championship records match the filters you chose.')).toBeVisible()
   })
 })

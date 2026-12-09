@@ -3,7 +3,12 @@
 import { AnimatedCounter } from '@/components/AnimatedCounter'
 import { useLanguage } from '@/context/LanguageContext'
 
-/** Three headline numbers on a quiet strip under the hero; they count up once when seen. */
+/**
+ * Up to three headline numbers on a quiet strip under the hero; they count up once when seen. The numbers live in
+ * data/translations/*.ts (`stats`). A number left empty is not shown, and with none the whole strip is left out: the
+ * earlier numbers (500+ students, 15+ years, 200+ competitions) had no records behind them, so they were emptied on
+ * 2026-12-09. Type a real number back in all four languages only when it can be shown to be true.
+ */
 export function StatsBanner() {
   const { t } = useLanguage()
 
@@ -11,7 +16,9 @@ export function StatsBanner() {
     { value: t.stats.students, label: t.stats.studentsLabel, duration: 2000 },
     { value: t.stats.experience, label: t.stats.experienceLabel, duration: 1600 },
     { value: t.stats.competitions, label: t.stats.competitionsLabel, duration: 2200 },
-  ]
+  ].filter((stat) => stat.value.trim() !== '')
+
+  if (stats.length === 0) return null
 
   return (
     <section
