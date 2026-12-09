@@ -279,9 +279,6 @@ export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorSc
             <Link href="/academy" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
               Curriculum &amp; Belts
             </Link>
-            <Link href="/community" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
-              Coaches &amp; Students
-            </Link>
             <Link href="/achievements" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
               Trophy Wall
             </Link>
