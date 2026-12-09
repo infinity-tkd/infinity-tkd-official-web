@@ -41,7 +41,7 @@ const components: Components = {
   h2: ({ children }) => (
     <h2
       id={headingId(textOf(children))}
-      className="scroll-mt-28 mt-12 mb-5 flex items-center gap-3 text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white"
+      className="scroll-mt-10 mt-12 mb-5 flex items-center gap-3 text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white"
     >
       <span aria-hidden="true" className="block w-1.5 h-6 sm:h-7 rounded-full bg-brand-red shrink-0" />
       {children}
@@ -50,7 +50,7 @@ const components: Components = {
   h3: ({ children }) => (
     <h3
       id={headingId(textOf(children))}
-      className="scroll-mt-28 mt-8 mb-3 text-lg sm:text-xl font-bold text-zinc-900 dark:text-white"
+      className="scroll-mt-10 mt-8 mb-3 text-lg sm:text-xl font-bold text-zinc-900 dark:text-white"
     >
       {children}
     </h3>

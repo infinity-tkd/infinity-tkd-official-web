@@ -17,9 +17,10 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
   const dropdownRef = React.useRef<HTMLDivElement>(null)
   const buttonRef = React.useRef<HTMLButtonElement>(null)
 
-  // Close the dropdown on an outside click, or on Escape (focus goes back to the button).
+  // Close the dropdown on an outside click or tap, or on Escape (focus goes back to the button). `pointerdown`, not
+  // `mousedown`: a tap on an empty part of the page sends no mouse events on iOS, so the list would stay open.
   React.useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = (event: PointerEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false)
       }
@@ -30,10 +31,10 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
         buttonRef.current?.focus()
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('pointerdown', handleClickOutside)
     document.addEventListener('keydown', handleEscape)
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('pointerdown', handleClickOutside)
       document.removeEventListener('keydown', handleEscape)
     }
   }, [])
@@ -103,7 +104,8 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
         // The name starts with the visible language name (WCAG 2.5.3), then says what the button does.
         aria-label={`${currentLanguageOption.nativeName} - Select language / ជ្រើសរើសភាសា / 选择语言 / 언어 선택`}
       >
-        <Globe className="w-3.5 h-3.5 text-zinc-500 shrink-0" aria-hidden="true" />
+        {/* The globe is only decoration: it makes way on the narrowest phones and in the tight desktop header (1024-1279px). */}
+        <Globe className="w-3.5 h-3.5 text-zinc-500 shrink-0 max-[21.25em]:hidden lg:max-xl:hidden" aria-hidden="true" />
         <span className="mr-0.5" aria-hidden="true">{currentLanguageOption.flag}</span>
         <span className="hidden sm:inline-block font-semibold">{currentLanguageOption.nativeName}</span>
         <ChevronDown

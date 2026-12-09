@@ -57,7 +57,7 @@ export function PillarsSection() {
   return (
     <section
       id="pillars"
-      className="scroll-mt-20 border-y border-zinc-200 bg-zinc-50 py-16 sm:py-20 lg:py-24 dark:border-zinc-900 dark:bg-zinc-950"
+      className="scroll-mt-2 border-y border-zinc-200 bg-zinc-50 py-16 sm:py-20 lg:py-24 dark:border-zinc-900 dark:bg-zinc-950"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

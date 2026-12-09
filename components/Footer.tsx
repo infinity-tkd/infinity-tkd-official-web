@@ -60,7 +60,7 @@ export function Footer({ communityLinked }: { communityLinked: boolean }) {
         <div className="grid grid-cols-1 gap-8 border-b border-zinc-200/80 dark:border-zinc-900 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           {/* Brand + channels */}
           <div className="space-y-4 sm:col-span-2 lg:col-span-4">
-            <Link href="/" className="group inline-block" aria-label="Infinity Taekwondo Home">
+            <Link href="/" className="group inline-flex items-center coarse:min-h-[44px]" aria-label="Infinity Taekwondo Home">
               <InfinityLogo
                 variant="full"
                 className="h-8 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
@@ -96,10 +96,11 @@ export function Footer({ communityLinked }: { communityLinked: boolean }) {
               <span className="block text-[11px] font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
                 {column.title(t)}
               </span>
-              <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+              {/* Touch screens: each link is a full 44px row (the gaps move into the links), so a thumb never misses. */}
+              <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-400 coarse:space-y-0">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} prefetch={prefetchFor(link.href)} className="block py-1.5 transition-colors hover:text-brand-red dark:hover:text-white">
+                    <Link href={link.href} prefetch={prefetchFor(link.href)} className="block py-1.5 transition-colors hover:text-brand-red dark:hover:text-white coarse:py-3.5">
                       {link.label(t)}
                     </Link>
                   </li>
@@ -109,8 +110,9 @@ export function Footer({ communityLinked }: { communityLinked: boolean }) {
           ))}
         </div>
 
-        {/* On phones the side padding keeps these lines clear of the floating back-to-top button at the page end. */}
-        <div className="flex flex-col items-center justify-between gap-3 px-14 pt-8 text-center text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:px-0 sm:text-left">
+        {/* The side padding keeps these lines clear of the floating back-to-top button at the page end: it sits in the
+            bottom-right corner on every screen size (phones: both sides, so the centred lines stay centred). */}
+        <div className="flex flex-col items-center justify-between gap-3 px-14 pt-8 text-center text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:pl-0 sm:pr-16 sm:text-left">
           <p>
             © {new Date().getFullYear()} Infinity Taekwondo. {t.footer.copyright}
           </p>

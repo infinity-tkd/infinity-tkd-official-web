@@ -96,7 +96,7 @@ export default function AcademyPage() {
   }, [selectedDivision, searchQuery, localizedCourses])
 
   return (
-    <div className="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-white min-h-screen pt-20 sm:pt-24 pb-20 font-sans selection:bg-brand-red selection:text-white transition-colors duration-500 overflow-x-hidden">
+    <div className="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-white min-h-screen pt-20 sm:pt-24 pb-20 font-sans selection:bg-brand-red selection:text-white transition-colors duration-500 clip-x">
       {/* Hero Header */}
       <section className="relative pt-4 pb-10 sm:pb-14 px-4 sm:px-6 text-center overflow-hidden">
 
@@ -115,8 +115,8 @@ export default function AcademyPage() {
         </div>
       </section>
 
-      {/* Main View Switcher Bar (12px radius, responsive scroll on mobile) */}
-      <section className="py-3.5 sm:py-5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-950/95 sticky top-16 sm:top-20 z-30 backdrop-blur-xl">
+      {/* Main View Switcher Bar (12px radius, responsive scroll on mobile). Stays under the header while reading. */}
+      <section className="py-3.5 sm:py-5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-950/95 sticky-under-header z-30 backdrop-blur-xl">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           <div className="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x -mx-4 px-4 sm:mx-0 sm:px-0">
             <button

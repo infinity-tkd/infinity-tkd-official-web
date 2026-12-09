@@ -682,7 +682,7 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
                 key={belt.id}
                 id={`journey-${belt.id}`}
                 data-journey-card
-                className="relative scroll-mt-28 p-6 sm:p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-brand-red/40 transition-colors duration-300"
+                className="relative scroll-mt-10 p-6 sm:p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-brand-red/40 transition-colors duration-300"
               >
                 {/* Node on the line */}
                 <div

@@ -47,7 +47,31 @@
     --color-brand-glow: rgba(239, 47, 56, 0.5);
   }
 
+  /* Where a bar that sticks under the header sits (the section switchers on About, Academy and the Poomsae library):
+     below the 64px header and the notch. Phones and tablets tuck the header away while the page scrolls down (the
+     Navbar sets data-header="hidden"); the bar then slides up to the top edge instead of leaving a strip of page above
+     it. From 1024px the header never hides. */
+  :root {
+    --sticky-top: calc(4rem + env(safe-area-inset-top, 0px));
+  }
+  @media not all and (min-width: 64em) {
+    :root[data-header='hidden'] {
+      --sticky-top: env(safe-area-inset-top, 0px);
+    }
+    /* The tab bar covers the bottom of the window on phones and tablets: scrolled-into-view links stop above it. */
+    html {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
   html {
+    /* Keeps the room for the scrollbar when the page stops scrolling (menu drawer or dialog open): on a window with a
+       classic scrollbar, the header's buttons no longer jump sideways. */
+    scrollbar-gutter: stable;
+    /* The fixed header covers the top 65px of the window. Anything the browser scrolls into view (a link reached with
+       Shift+Tab, a jump from a contents list, scrollIntoView in the page's scripts) now stops below it, not behind it.
+       Sections that want more room, such as the ones under a sticky bar, add their own scroll-margin on top of this. */
+    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -778,10 +802,32 @@
   transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.card-glass-hover:hover {
-  border-color: rgba(239, 47, 56, 0.45);
-  box-shadow: 0 14px 34px -18px rgba(239, 47, 56, 0.45);
-  translate: 0 -2px;
+/* Only where the device can hover: a tap on a phone must not leave the card lifted. */
+@media (hover: hover) {
+  .card-glass-hover:hover {
+    border-color: rgba(239, 47, 56, 0.45);
+    box-shadow: 0 14px 34px -18px rgba(239, 47, 56, 0.45);
+    translate: 0 -2px;
+  }
+}
+
+/* Cuts off anything that sticks out sideways without making the element a scroll container. `overflow-x: hidden` does
+   make it one, and a `position: sticky` bar inside a scroll container never sticks to the page (that container does not
+   scroll). Browsers without `clip` keep `hidden`. */
+.clip-x {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  .clip-x {
+    overflow-x: clip;
+  }
+}
+
+/* A bar that stays under the header while the page scrolls (see --sticky-top at the top of this file). */
+.sticky-under-header {
+  position: sticky;
+  top: var(--sticky-top);
+  transition: top 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .touch-press {
@@ -802,7 +848,8 @@
 
 /* Legal Layout Typography */
 .legal-article h2 {
-  @apply text-2xl md:text-3xl font-black uppercase tracking-tight mt-12 md:mt-16 mb-6 md:mb-8 text-zinc-900 dark:text-white flex items-center gap-3 md:gap-4;
+  /* The contents list jumps to these headings: they land below the fixed header (html's scroll-padding) with a little air. */
+  @apply scroll-mt-6 text-2xl md:text-3xl font-black uppercase tracking-tight mt-12 md:mt-16 mb-6 md:mb-8 text-zinc-900 dark:text-white flex items-center gap-3 md:gap-4;
 }
 .legal-article h2::before {
   content: '';
