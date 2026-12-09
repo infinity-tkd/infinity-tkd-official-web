@@ -115,6 +115,15 @@ const nextConfig = {
     // Browsers, link previews and crawlers still ask for /favicon.ico by default; answer with the PNG icon.
     return [{ source: '/favicon.ico', destination: '/icons/favicon-32.png' }]
   },
+  async redirects() {
+    // The blog's categories are now the five content pillars (data/searchQuestions.ts). The three old category
+    // addresses lead to the pillar their post moved to, so no old link ends on a missing page.
+    return [
+      { source: '/blog/category/getting-started', destination: '/blog/category/children-and-family', permanent: true },
+      { source: '/blog/category/belts-grading', destination: '/blog/category/taekwondo-education', permanent: true },
+      { source: '/blog/category/training', destination: '/blog/category/taekwondo-education', permanent: true },
+    ]
+  },
 }
 
 export default nextConfig

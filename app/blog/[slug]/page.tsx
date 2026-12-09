@@ -6,12 +6,18 @@ import { PostBody } from '@/components/blog/PostBody'
 import { PostCard } from '@/components/blog/PostCard'
 import { ShareButtons } from '@/components/blog/ShareButtons'
 import { TableOfContents } from '@/components/blog/TableOfContents'
+import { PillarLinks } from '@/components/blog/PillarLinks'
+import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { metadataImageUrl } from '@/lib/imageUrl'
 import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, toMeta } from '@/lib/blog'
-import { buildArticleJsonLd, buildBreadcrumbJsonLd, jsonLdString } from '@/lib/structuredData'
+import { DEFAULT_AUTHOR } from '@/lib/blogParse'
+import { faqItemsOf } from '@/lib/blogFaq'
+import { relatedLinks } from '@/lib/answers'
+import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, jsonLdString } from '@/lib/structuredData'
 import { SHARE_IMAGE, fitTitle, titleForms } from '@/lib/seo'
+import { SEARCH_QUESTIONS, pillarByCategory } from '@/data/searchQuestions'
 import { siteSettings } from '@/config/siteSettings'
 
 // Unknown slugs 404 immediately instead of rendering on demand.
@@ -86,6 +92,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const path = `/blog/${post.slug}`
   const absoluteUrl = `${siteSettings.brand.canonicalDomain}${path}`
 
+  // The content pillar the post belongs to (its category), and the search question it is the one home of, if any.
+  const pillar = pillarByCategory(post.category)
+  const question = SEARCH_QUESTIONS.find((q) => q.delivery === 'article' && q.home === path)
+  const faqItems = faqItemsOf(post.content)
+
   const jsonLd = [
     buildArticleJsonLd({
       title: post.title,
@@ -95,6 +106,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       publishedAt: post.date,
       updatedAt: post.updated,
       author: post.author,
+      // Posts by the coaching team are credited to the academy itself, not to a person who does not exist.
+      authorIsTeam: post.author === DEFAULT_AUTHOR,
       section: post.category,
       keywords: post.tags,
     }),
@@ -103,6 +116,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       { name: 'Blog', path: '/blog' },
       { name: post.title, path },
     ]),
+    // The questions written in the post's question blocks, word for word.
+    ...(faqItems.length > 0 ? [buildFaqJsonLd(faqItems, path)] : []),
   ]
 
   // "On this page": automatic from 3 headings up, or always / never when the editor says so.
@@ -207,6 +222,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   ))}
                 </ul>
               )}
+
+              {/* The questions to read next, then the pages this kind of post leads on to. Both only link: nothing is repeated. */}
+              {question && <QuestionLinks links={relatedLinks(question.id)} className="mt-10" />}
+              {pillar && <PillarLinks pillar={pillar} />}
 
               <div className="mt-8 flex flex-col gap-4 border-t border-zinc-200 dark:border-zinc-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <ShareButtons url={absoluteUrl} title={post.title} />

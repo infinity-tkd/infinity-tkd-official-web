@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { libraryCategoriesMeta, libraryItems } from '@/data/library'
 import { CategoryViewClient } from '@/components/library/CategoryViewClient'
 import { pageMetadata, snippet, titleForms, withBrand } from '@/lib/seo'
-import { buildBreadcrumbJsonLd, buildCollectionJsonLd, jsonLdString } from '@/lib/structuredData'
+import { answersHomedOn } from '@/lib/answers'
+import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildFaqJsonLd, jsonLdString } from '@/lib/structuredData'
 
 interface CategoryPageProps {
   params: Promise<{
@@ -66,6 +67,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const path = `/library/${category}`
+  // The question this section is the one home of (the Taegeuk poomsae, on /library/poomsae), answered under the title.
+  const [answer] = answersHomedOn(path)
   const jsonLd = [
     buildCollectionJsonLd({
       name: seo.title,
@@ -78,6 +81,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       { name: 'Taekwondo Library', path: '/library' },
       { name: seo.categoryMeta.title, path },
     ]),
+    // Only the question and answer the page shows in its answer box, word for word.
+    ...(answer ? [buildFaqJsonLd([{ question: answer.question.en, answer: answer.answer.en }], path)] : []),
   ]
 
   return (
@@ -85,7 +90,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {jsonLd.map((data, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
       ))}
-      <CategoryViewClient category={category} />
+      <CategoryViewClient category={category} answer={answer} />
     </>
   )
 }

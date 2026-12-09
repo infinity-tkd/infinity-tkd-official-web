@@ -2,9 +2,9 @@
 title: "Poomsae vs. Kyorugi: The Two Sides of Taekwondo"
 description: Patterns or sparring? Understand what each discipline trains, how each is scored in World Taekwondo competition, and where Infinity Taekwondo focuses its training.
 date: 2026-11-03
-updated: 2026-12-09
+updated: 2026-12-10
 author: Infinity Taekwondo Coaching Team
-category: Training
+category: Taekwondo Education
 tags: [poomsae, kyorugi, sparring, competition]
 ---
 

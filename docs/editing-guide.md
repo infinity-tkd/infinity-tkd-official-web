@@ -141,7 +141,7 @@ the left (on a phone: the details first, then the text).
 | **Publish date** | The date shown on the post. |
 | **Last updated** | Fill in when you change a post that is already published. |
 | **Author** | Leave empty to show "Infinity Taekwondo Coaching Team". |
-| **Category** | For example *Getting Started*. Posts with the same category are listed together. |
+| **Category** | One of the five: *Taekwondo Education*, *Personal Development*, *Children and Family*, *Training and Performance* or *Brand and Community*. Type it exactly like that. Posts with the same category are listed together. |
 | **Tags** | Short words about the topic (optional). |
 | **Cover picture** | The big picture at the top and on the post's card. |
 | **Cover picture description** | Says what is in the picture, for people who cannot see it. |

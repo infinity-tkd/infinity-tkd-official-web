@@ -333,7 +333,9 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
   React.useEffect(() => {
     if (!syncHash) return
     const hash = `#${belts[selectedIndex]?.id}`
-    if (window.location.hash !== hash && (selectedIndex > 0 || window.location.hash)) {
+    // Another link on the page (#poom-vs-dan, #black-belt-time) is not a belt: leave it in the address bar.
+    const isBeltHash = belts.some((belt) => `#${belt.id}` === window.location.hash)
+    if (window.location.hash !== hash && (selectedIndex > 0 || isBeltHash)) {
       window.history.replaceState(null, '', hash)
     }
   }, [syncHash, selectedIndex, belts])

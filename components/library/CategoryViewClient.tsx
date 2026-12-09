@@ -9,6 +9,8 @@ import {
   type LibraryItem,
 } from '@/data/library'
 import dynamic from 'next/dynamic'
+import { AnswerBox } from '@/components/seo/AnswerBox'
+import type { AnswerEntry } from '@/data/searchQuestions'
 import {
   PoomsaeCard,
   StanceCard,
@@ -115,9 +117,11 @@ const iconMap: Record<string, React.ElementType> = {
 
 interface CategoryViewClientProps {
   category: string
+  /** The short answer to a question this section is the home of (data/searchQuestions.ts), shown under the title. */
+  answer?: AnswerEntry
 }
 
-export function CategoryViewClient({ category }: CategoryViewClientProps) {
+export function CategoryViewClient({ category, answer }: CategoryViewClientProps) {
   const { t, language, localize } = useLanguage()
   const localizeItem = useLibraryLocalizer()
   const [viewMode, setViewMode] = React.useState<'detailed' | 'highlight'>('detailed')
@@ -224,6 +228,8 @@ export function CategoryViewClient({ category }: CategoryViewClientProps) {
             <span>{categoryMeta.subtitle}</span>
           </p>
         </header>
+
+        {answer && <AnswerBox entry={answer} pageTitle={categoryMeta.title} className="mb-12 max-w-4xl" />}
 
         {/* DEDICATED SPECIALIZED SUITE READERS */}
         {isCompetitionRulesCategory && (

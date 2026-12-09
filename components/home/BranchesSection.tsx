@@ -7,11 +7,18 @@ import { SafeGrid } from '@/components/SafeGrid'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
+import { AnswerBox } from '@/components/seo/AnswerBox'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
+import type { AnswerEntry } from '@/data/searchQuestions'
 import { useLanguage } from '@/context/LanguageContext'
 
-export function BranchesSection() {
+interface BranchesSectionProps {
+  /** "Where can I learn Taekwondo in Phnom Penh?", answered above the branches (app/page.tsx). */
+  answer?: AnswerEntry
+}
+
+export function BranchesSection({ answer }: BranchesSectionProps) {
   const { t, localizeList } = useLanguage()
   const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
 
@@ -24,8 +31,10 @@ export function BranchesSection() {
           title={t.locations.heroTitle1}
           accent={t.locations.heroTitle2}
           description={t.locations.heroSubtitle}
-          className="mb-12 sm:mb-16"
+          className={answer ? 'mb-8 sm:mb-10' : 'mb-12 sm:mb-16'}
         />
+
+        {answer && <AnswerBox entry={answer} as="h3" className="mx-auto mb-12 max-w-3xl sm:mb-16" />}
 
         <SafeGrid className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {branches.map((branch) => (

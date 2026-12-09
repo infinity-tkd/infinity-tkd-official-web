@@ -16,7 +16,7 @@
  *   date             (required) Publish date, YYYY-MM-DD
  *   updated          (optional) Last-updated date, YYYY-MM-DD
  *   author           (optional) Defaults to "Infinity Taekwondo Coaching Team"
- *   category         (required) e.g. "Getting Started"
+ *   category         (required) one of the five content pillars in data/searchQuestions.ts, e.g. "Children and Family"
  *   tags             (optional) list of strings
  *   cover            (optional) image URL or /public path
  *   coverAlt         (optional) alt text for the cover (defaults to the title)

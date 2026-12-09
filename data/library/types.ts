@@ -3,6 +3,7 @@
  * CURRICULUM LIBRARY - SHARED TYPES & INTERFACES
  * ==============================================================================
  */
+import type { QuestionId } from '@/data/searchQuestions'
 
 export type LibraryCategory =
   | 'poomsae'
@@ -83,6 +84,23 @@ export interface NewPoomsaeSpecInfo {
   etymologyOrigin?: string // e.g. Yongbieocheonga, Baekgisintongbigakssul, Hongik Ingan
 }
 
+/** A part of a history article with its own heading (shown as an h2) and, where useful, links to read next. */
+export interface LibrarySection {
+  heading: string
+  paragraphs: string[]
+  /** Pages to read next, shown as a short list of links under the paragraphs. */
+  links?: Array<{ href: string; label: string }>
+}
+
+/** A search snippet written by hand, for a page whose generated one would not match what people search for. */
+export interface LibrarySeo {
+  /** Without the brand; " | Infinity Taekwondo" is added when it still fits in 60 characters. */
+  title: string
+  /** 110 to 165 characters, starting with the answer. */
+  description: string
+  keywords?: string[]
+}
+
 export interface LibraryItem {
   id: string
   slug: string
@@ -126,6 +144,11 @@ export interface LibraryItem {
   readTime?: string // e.g. "5 min read"
   publishDate?: string // e.g. "August 2026"
   blogContent?: string[] // Full article paragraphs for blog reading mode
+  sections?: LibrarySection[] // History articles written in parts: each part has its own heading, shown after blogContent
+  /** The question this page answers (data/searchQuestions.ts). Its short answer box is shown right under the title. */
+  answerId?: QuestionId
+  /** Replaces the search snippet the page would generate from its name and summary. */
+  seo?: LibrarySeo
   image: string
   // Fundamental & Advanced Kicking Master Template Fields
   kickTrajectory?: 'linear' | 'rotational' | 'thrust' | 'downward' | 'airborne' | 'multi-strike' | 'scissor' | string

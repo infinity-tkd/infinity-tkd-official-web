@@ -157,6 +157,8 @@ export interface ArticleJsonLdInput {
   publishedAt: string
   updatedAt?: string
   author: string
+  /** The author is the academy's team rather than one person (the default "Infinity Taekwondo Coaching Team"). */
+  authorIsTeam?: boolean
   section?: string
   keywords?: string[]
 }
@@ -164,6 +166,11 @@ export interface ArticleJsonLdInput {
 /** BlogPosting schema for a single article page. */
 export function buildArticleJsonLd(post: ArticleJsonLdInput) {
   const url = `${SITE_URL}${post.path}`
+  // A team is an organization, not a person: marking it as a Person tells search engines a person called "Infinity
+  // Taekwondo Coaching Team" wrote the article.
+  const author = post.authorIsTeam
+    ? { '@type': 'Organization', '@id': ORG_ID, name: 'Infinity Taekwondo', url: SITE_URL }
+    : { '@type': 'Person', name: post.author }
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -175,8 +182,9 @@ export function buildArticleJsonLd(post: ArticleJsonLdInput) {
     image: post.image ? [post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`] : [`${SITE_URL}${SHARE_IMAGE.url}`],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
-    author: { '@type': 'Person', name: post.author },
+    author,
     publisher: { '@id': ORG_ID },
+    about: { '@type': 'Thing', name: 'Taekwondo' },
     articleSection: post.section,
     keywords: post.keywords?.join(', '),
     inLanguage: 'en',
@@ -275,6 +283,54 @@ export function buildTechniqueJsonLd(input: TechniqueJsonLdInput) {
     isPartOf: { '@id': `${absolute(input.collectionPath)}#collection` },
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
+  }
+}
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+/**
+ * FAQPage schema. Use it only for questions and answers that are written on the same page, word for word:
+ * search engines and AI assistants compare the markup with what the visitor can read.
+ */
+export function buildFaqJsonLd(items: FaqItem[], path?: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    ...(path ? { '@id': `${absolute(path)}#faq`, url: absolute(path), inLanguage: 'en' } : {}),
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+}
+
+export interface CourseJsonLdInput {
+  name: string
+  description: string
+  path: string
+  /** Who the classes are for, in a few words ("Children", "Adults"). */
+  audience: string
+}
+
+/** A group of classes at the academy, as a schema.org Course provided by the organization. */
+export function buildCourseJsonLd({ name, description, path, audience }: CourseJsonLdInput) {
+  const url = absolute(path)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    '@id': `${url}#course`,
+    name,
+    description,
+    url,
+    inLanguage: 'en',
+    teaches: 'Taekwondo',
+    about: { '@type': 'Thing', name: 'Taekwondo' },
+    audience: { '@type': 'Audience', audienceType: audience },
+    provider: { '@type': 'Organization', '@id': ORG_ID, name: 'Infinity Taekwondo', url: SITE_URL },
   }
 }
 

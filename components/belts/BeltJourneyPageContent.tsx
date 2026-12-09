@@ -8,12 +8,20 @@ import { PageHero } from '@/components/ui/PageHero'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
+import { AnswerBox } from '@/components/seo/AnswerBox'
 import { TRAINING_DISCIPLINES } from '@/data/belts'
+import type { AnswerEntry } from '@/data/searchQuestions'
 import type { BeltFormLink } from '@/lib/beltForms'
 import { useLanguage } from '@/context/LanguageContext'
 
+interface BeltJourneyPageContentProps {
+  forms: Record<string, BeltFormLink>
+  /** The belt questions this page is the one home of: how long a black belt takes, and Poom versus Dan (app/belt-journey/page.tsx). */
+  answers?: AnswerEntry[]
+}
+
 /** Body of /belt-journey, rendered in the visitor's language (the page itself keeps the metadata). */
-export function BeltJourneyPageContent({ forms }: { forms: Record<string, BeltFormLink> }) {
+export function BeltJourneyPageContent({ forms, answers = [] }: BeltJourneyPageContentProps) {
   const { t, localizeList } = useLanguage()
   const copy = t.beltJourney
   const disciplines = React.useMemo(() => localizeList(TRAINING_DISCIPLINES), [localizeList])
@@ -25,9 +33,21 @@ export function BeltJourneyPageContent({ forms }: { forms: Record<string, BeltFo
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BeltProgressionGuide forms={forms} syncHash hideIntro />
-          <p className="type-meta mt-4 text-center">{copy.poomNote}</p>
         </div>
       </section>
+
+      {/* Belt questions people ask search engines, each answered once, here. Other pages link to these anchors. */}
+      {answers.length > 0 && (
+        <section className="border-t border-zinc-200 py-16 sm:py-20 dark:border-zinc-900">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2">
+              {answers.map((answer) => (
+                <AnswerBox key={answer.id} entry={answer} className="h-full" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="border-t border-zinc-200 bg-zinc-50 py-16 sm:py-20 lg:py-24 dark:border-zinc-900 dark:bg-zinc-950">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
