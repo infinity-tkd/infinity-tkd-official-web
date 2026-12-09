@@ -506,7 +506,7 @@ export default function AboutPage() {
   }
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="clip-x">
       <PageHero
         eyebrow={t.about.badge}
         eyebrowIcon={InfinitySymbol}
@@ -516,7 +516,7 @@ export default function AboutPage() {
       />
 
       {/* Section switcher: stays under the navbar while reading. */}
-      <div className="sticky top-16 z-30 border-y border-zinc-200 bg-white/90 py-2.5 backdrop-blur-md sm:top-20 dark:border-zinc-800 dark:bg-black/85">
+      <div className="sticky-under-header z-30 border-y border-zinc-200 bg-white/90 py-2.5 backdrop-blur-md dark:border-zinc-800 dark:bg-black/85">
         <div className="container mx-auto flex max-w-7xl justify-center px-4 sm:px-6 lg:px-8">
           <SegmentedControl
             semantics="tabs"
@@ -543,7 +543,7 @@ export default function AboutPage() {
         id="about-panel"
         role="tabpanel"
         aria-labelledby={`about-tab-${activeTab}`}
-        className="container mx-auto max-w-6xl scroll-mt-32 px-4 py-16 sm:scroll-mt-36 sm:px-6 sm:py-24 lg:px-8"
+        className="container mx-auto max-w-6xl scroll-mt-14 px-4 py-16 sm:scroll-mt-[4.5rem] sm:px-6 sm:py-24 lg:px-8"
       >
         {/* ================================================================== */}
         {/* LOGO & IDENTITY */}

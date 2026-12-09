@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import plugin from 'tailwindcss/plugin'
 
 /**
  * Infinity Taekwondo design tokens.
@@ -24,6 +25,9 @@ const config: Config = {
     './lib/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   darkMode: 'class',
+  // `hover:` styles apply only on a device that can really hover. Without this, a tap on a phone or an iPad leaves the
+  // tapped button looking hovered until the next tap somewhere else.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     // Breakpoints in em, not px: media queries then follow the visitor's default text size, so with larger text
     // the layout switches to its narrower variants sooner and nothing is pushed off-screen (WCAG 1.4.4, 1.4.10).
@@ -138,7 +142,14 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Follow the pointer, not the screen width: an iPad in landscape is as wide as a laptop but is used with a finger.
+    //   coarse:  a touch screen (finger-sized targets)       fine:  a mouse, trackpad or pen
+    plugin(({ addVariant }) => {
+      addVariant('coarse', '@media (pointer: coarse)')
+      addVariant('fine', '@media (pointer: fine)')
+    }),
+  ],
 }
 
 export default config

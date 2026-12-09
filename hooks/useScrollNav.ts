@@ -7,6 +7,11 @@ export interface ScrollNavState {
   isNavVisible: boolean
   /** True when user has scrolled past the initial offset (> 15px) */
   isScrolled: boolean
+  /**
+   * Brings the navigation back on screen now. Called when keyboard focus (or a screen reader's cursor) lands on the
+   * header or the tab bar while they are tucked away: a focused control must never be out of sight.
+   */
+  revealNav: () => void
 }
 
 export interface UseScrollNavOptions {
@@ -35,6 +40,12 @@ export function useScrollNav(options?: UseScrollNavOptions): ScrollNavState {
 
   const lastScrollYRef = React.useRef(0)
   const tickingRef = React.useRef(false)
+
+  const revealNav = React.useCallback(() => {
+    // Measure from here, so the next small scroll does not hide it straight away.
+    lastScrollYRef.current = Math.max(0, window.scrollY)
+    setIsNavVisible(true)
+  }, [])
 
   React.useEffect(() => {
     if (disabled) {
@@ -81,5 +92,5 @@ export function useScrollNav(options?: UseScrollNavOptions): ScrollNavState {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [downThreshold, upThreshold, minScrollY, disabled])
 
-  return { isNavVisible, isScrolled }
+  return { isNavVisible, isScrolled, revealNav }
 }

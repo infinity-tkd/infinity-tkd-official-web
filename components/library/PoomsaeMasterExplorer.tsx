@@ -417,7 +417,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
       {/* ==================================================================== */}
       {/* SECTION SWITCHER: one row of tabs that stays under the navbar while reading */}
       {/* ==================================================================== */}
-      <div className="sticky top-16 z-30 -mx-4 bg-white/90 px-4 py-2.5 backdrop-blur-md sm:top-20 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 dark:bg-black/85">
+      <div className="sticky-under-header z-30 -mx-4 bg-white/90 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 dark:bg-black/85">
         <div className="flex justify-center">
           <SegmentedControl
             semantics="tabs"
@@ -444,7 +444,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
         id="poomsae-section-panel"
         role="tabpanel"
         aria-labelledby={`poomsae-section-tab-${activeMasterTab}`}
-        className="scroll-mt-36 sm:scroll-mt-40"
+        className="scroll-mt-[4.5rem] sm:scroll-mt-[5.5rem]"
       >
       {/* ==================================================================== */}
       {/* SECTION 1: POOMSAE CATALOG (ALL 27 PATTERNS) */}

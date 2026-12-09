@@ -149,7 +149,7 @@ export function CategoryViewClient({ category }: CategoryViewClientProps) {
     isKickingAdvancedCategory
 
   return (
-    <div className="overflow-x-hidden pb-20 pt-24 sm:pb-28 sm:pt-28">
+    <div className="clip-x pb-20 pt-24 sm:pb-28 sm:pt-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-4">

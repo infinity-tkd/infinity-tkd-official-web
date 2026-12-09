@@ -25,7 +25,7 @@ export default function HomePage() {
       <HeroSection />
 
       {/* Where the arrow under the hero lands. It always exists, so the arrow still works while the stats strip below is empty. */}
-      <div id="overview" className="scroll-mt-20" />
+      <div id="overview" className="scroll-mt-2" />
       <StatsBanner />
 
       {/* Short announcements; shows nothing until the first one is added in the content editor. */}

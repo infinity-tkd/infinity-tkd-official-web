@@ -17,19 +17,87 @@ import { useDialogFocus } from '@/lib/a11y'
 
 const categoryIcons: Record<string, React.ElementType> = { BookOpen, Zap, Flame, Shield, Layers, Sparkles }
 
+// coarse: this header also shows on an iPad held sideways, where the titles are pressed with a finger.
+// The `after:` strip is an invisible 16px bridge under each title: the library panel starts at the bottom of the header,
+// and without the bridge the pointer crossed a dead gap on its way down and the panel closed under it.
 const triggerClass =
-  'relative flex items-center gap-1.5 py-2 whitespace-nowrap text-xs font-bold uppercase tracking-wider transition-colors duration-300 hover:text-brand-red'
+  "relative flex items-center gap-1.5 py-2 whitespace-nowrap text-xs font-bold uppercase tracking-wider transition-colors duration-300 hover:text-brand-red coarse:min-h-[44px] after:absolute after:inset-x-0 after:top-full after:h-4 after:content-['']"
 
 /** `communityLinked`: the Coaches & Students page has someone to show, so the menu links to it (see getNavGroups). */
 export function Navbar({ communityLinked }: { communityLinked: boolean }) {
-  const { isNavVisible, isScrolled, isMobileMenuOpen, setIsMobileMenuOpen } = useScrollNavContext()
+  const { isNavVisible, isScrolled, revealNav, isMobileMenuOpen, setIsMobileMenuOpen } = useScrollNavContext()
   const navGroups = React.useMemo(() => getNavGroups(communityLinked), [communityLinked])
   const [openMenu, setOpenMenu] = React.useState<NavGroup['id'] | null>(null)
   const menuWasOpenOnTouch = React.useRef(true)
+  const navRef = React.useRef<HTMLElement>(null)
+  const triggerRefs = React.useRef<Partial<Record<NavGroup['id'], HTMLAnchorElement | null>>>({})
+  const menuTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+  const restoringFocus = React.useRef(false)
   const pathname = usePathname()
   const { t, localizeList } = useLanguage()
 
   const categories = React.useMemo(() => localizeList(libraryCategoriesMeta), [localizeList])
+
+  // How the menus follow a mouse. A menu opens at once when none is open. Closing waits a moment after the pointer
+  // leaves (it may be crossing a gap on its way to the panel). Switching from one open menu to the next waits until
+  // the pointer slows down on the new title: a mouse heading for a link at the far end of the "Library" panel passes
+  // over the title beside it, and must not swap the menu under itself. Keyboard focus and taps outside act at once.
+  const openMenuRef = React.useRef<NavGroup['id'] | null>(null)
+  React.useEffect(() => {
+    openMenuRef.current = openMenu
+  }, [openMenu])
+
+  const clearTimer = React.useCallback(() => {
+    if (menuTimer.current) clearTimeout(menuTimer.current)
+    menuTimer.current = null
+  }, [])
+  const openGroup = React.useCallback(
+    (id: NavGroup['id']) => {
+      clearTimer()
+      setOpenMenu(id)
+    },
+    [clearTimer]
+  )
+  // Where the pointer is, kept in a ref: no re-render for every mouse move.
+  const pointer = React.useRef({ x: 0, y: 0 })
+  const trackPointer = React.useCallback((event: React.MouseEvent) => {
+    pointer.current = { x: event.clientX, y: event.clientY }
+  }, [])
+  const hoverGroup = React.useCallback(
+    (id: NavGroup['id'], event: React.MouseEvent) => {
+      clearTimer()
+      const current = openMenuRef.current
+      if (!current || current === id) {
+        setOpenMenu(id)
+        return
+      }
+      // Another menu is open: look every 100ms and swap only once the pointer has moved less than 7px since the last
+      // look (the usual "hover intent" check). A tap on a touch screen does not move, so it swaps after 100ms.
+      trackPointer(event)
+      let last = pointer.current
+      const look = () => {
+        const now = pointer.current
+        if (Math.hypot(now.x - last.x, now.y - last.y) < 7) {
+          menuTimer.current = null
+          setOpenMenu(id)
+        } else {
+          last = now
+          menuTimer.current = setTimeout(look, 100)
+        }
+      }
+      menuTimer.current = setTimeout(look, 100)
+    },
+    [clearTimer, trackPointer]
+  )
+  const closeGroupNow = React.useCallback(() => {
+    clearTimer()
+    setOpenMenu(null)
+  }, [clearTimer])
+  const closeGroupSoon = React.useCallback(() => {
+    clearTimer()
+    menuTimer.current = setTimeout(() => setOpenMenu(null), 200)
+  }, [clearTimer])
+  React.useEffect(() => clearTimer, [clearTimer])
 
   // Close every menu on navigation.
   React.useEffect(() => {
@@ -58,12 +126,51 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
     }
   }, [setIsMobileMenuOpen])
 
+  // A tap or click anywhere outside the menu bar closes an open panel. A touch screen has no pointer that "leaves", and
+  // iOS does not send mouse events for a tap on an empty part of the page, so this is the one way to dismiss it.
+  React.useEffect(() => {
+    if (!openMenu) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) closeGroupNow()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [openMenu, closeGroupNow])
+
   // Lock page scroll while the mobile drawer is open.
   React.useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
+  }, [isMobileMenuOpen])
+
+  // Say whether the header is on screen: bars that stick under it (`--sticky-top`, globals.css) slide up with it, so no
+  // strip of page shows between the top edge and the bar while the header is tucked away on phones and tablets.
+  React.useEffect(() => {
+    const root = document.documentElement
+    if (!isNavVisible && !isMobileMenuOpen) root.dataset.header = 'hidden'
+    else delete root.dataset.header
+    return () => {
+      delete root.dataset.header
+    }
+  }, [isNavVisible, isMobileMenuOpen])
+
+  // While the drawer is open, the page behind it cannot be reached with the keyboard or a screen reader (Tab used to
+  // walk into the covered page). Everything on the page except the header, which holds the drawer, goes inert.
+  React.useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const behind = Array.from(document.body.children).filter(
+      (element): element is HTMLElement =>
+        element instanceof HTMLElement &&
+        element.tagName !== 'HEADER' &&
+        // Scripts and styles, and widgets the framework or the host adds (custom elements), are left alone.
+        !/^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(element.tagName) &&
+        !element.tagName.includes('-') &&
+        !element.hasAttribute('inert')
+    )
+    behind.forEach((element) => element.setAttribute('inert', ''))
+    return () => behind.forEach((element) => element.removeAttribute('inert'))
   }, [isMobileMenuOpen])
 
   // Opening the drawer moves focus to its first link; closing it returns focus to the menu button.
@@ -104,7 +211,7 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
           href={`/library/${cat.id}`}
           prefetch={false}
           onClick={closeMobile}
-          className="flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-2.5"
+          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-2.5"
         >
           <div className="shrink-0 rounded-md bg-zinc-100 p-1 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,6 +223,8 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
 
   return (
     <header
+      // Keyboard focus (or a screen reader's cursor) reaching a header control brings the header back if it is tucked away.
+      onFocus={revealNav}
       className={cn(
         'fixed inset-x-0 top-0 z-50 pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] pt-[env(safe-area-inset-top,0px)] border-b transition-[background-color,border-color,transform] duration-300 ease-out-expo',
         isScrolled
@@ -124,23 +233,25 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
         !isNavVisible && !isMobileMenuOpen ? '-translate-y-full lg:translate-y-0' : 'translate-y-0'
       )}
     >
-      <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Side padding steps down on the very narrowest screens (a Galaxy Fold's cover display is 280px wide). */}
+      <div className="container relative mx-auto max-w-7xl px-3 min-[21.25em]:px-4 sm:px-6 lg:px-8">
         {/* 64px bar at every breakpoint: slimmer and calmer than the old 80px desktop header. */}
         <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
+          {/* Logo: the link is 44px tall for a finger, the picture inside stays the same size. */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2 transition-transform duration-300 hover:scale-[1.02] sm:gap-3"
+            className="group flex min-h-[44px] shrink-0 items-center gap-2 transition-transform duration-300 hover:scale-[1.02] sm:gap-3"
             aria-label="Infinity Taekwondo Home"
           >
             <InfinityLogo
               variant="full"
-              className="h-8 w-auto transition-opacity duration-300 group-hover:opacity-90 sm:h-9"
+              className="h-7 w-auto transition-opacity duration-300 group-hover:opacity-90 min-[21.25em]:h-8 sm:h-9"
             />
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          {/* Tighter titles from 1024px: Khmer titles are long and used to touch the logo and the language button. */}
+          <nav ref={navRef} aria-label="Primary" className="hidden items-center gap-4 lg:flex min-[68.75em]:gap-6 xl:gap-8">
             {navGroups.map((group) => {
               const isOpen = openMenu === group.id
               const active = isGroupActive(pathname, group)
@@ -152,14 +263,31 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
                   // The mega menu is positioned against the header container (not its trigger),
                   // so its wrapper must not establish a containing block.
                   className={isMega ? 'static' : 'relative'}
-                  onMouseEnter={() => setOpenMenu(group.id)}
-                  onMouseLeave={() => setOpenMenu(null)}
-                  onFocus={() => setOpenMenu(group.id)}
+                  onMouseEnter={(event) => hoverGroup(group.id, event)}
+                  onMouseMove={trackPointer}
+                  onMouseLeave={closeGroupSoon}
+                  onFocus={() => {
+                    if (!restoringFocus.current) openGroup(group.id)
+                  }}
                   onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpenMenu(null)
+                    if (!event.currentTarget.contains(event.relatedTarget as Node)) closeGroupNow()
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Escape' || openMenu !== group.id) return
+                    closeGroupNow()
+                    const title = triggerRefs.current[group.id]
+                    if (title && document.activeElement !== title) {
+                      // Focus was inside the panel, which is about to go: hand it back to the title (without reopening).
+                      restoringFocus.current = true
+                      title.focus()
+                      restoringFocus.current = false
+                    }
                   }}
                 >
                   <Link
+                    ref={(element) => {
+                      triggerRefs.current[group.id] = element
+                    }}
                     href={group.href}
                     prefetch={prefetchFor(group.href)}
                     aria-expanded={isOpen}
@@ -171,7 +299,12 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
                       if (event.pointerType === 'touch') menuWasOpenOnTouch.current = openMenu === group.id
                     }}
                     onClick={(event) => {
-                      if (!menuWasOpenOnTouch.current) event.preventDefault()
+                      if (!menuWasOpenOnTouch.current) {
+                        event.preventDefault()
+                        // Open it here too: Safari on an iPad sends no emulated hover when its last "mouse" position was
+                        // already this title (after a tap on an empty part of the page), and the tap did nothing at all.
+                        openGroup(group.id)
+                      }
                       menuWasOpenOnTouch.current = true
                     }}
                     className={cn(
@@ -267,7 +400,7 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
             <ThemeToggle />
             <Link
               href="/contact"
-              className="group flex min-h-[40px] items-center gap-1.5 rounded-xl bg-brand-red px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-brand-700 touch-press"
+              className="group flex min-h-[40px] items-center gap-1.5 rounded-xl bg-brand-red px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-brand-700 touch-press coarse:min-h-[44px]"
             >
               {t.nav.bookTrial}
               <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -296,11 +429,20 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" />
               ) : (
-                <span className="flex w-4 flex-col gap-1" aria-hidden="true">
-                  <span className="h-0.5 w-full rounded-full bg-current" />
-                  <span className="h-0.5 w-full rounded-full bg-current" />
-                  <span className="h-0.5 w-3/4 self-end rounded-full bg-current" />
-                </span>
+                // Drawn as lines, not as filled boxes: Windows high-contrast mode repaints every background, which
+                // used to leave this button empty. Strokes keep the text colour there.
+                <svg
+                  width="16"
+                  height="14"
+                  viewBox="0 0 16 14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 1H15M1 7H15M5 13H15" />
+                </svg>
               )}
             </button>
           </div>
@@ -330,7 +472,7 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
                         href={item.href}
                         prefetch={prefetchFor(item.href)}
                         onClick={closeMobile}
-                        className="flex items-center gap-2.5 rounded-xl p-3 text-xs font-bold uppercase text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:text-sm"
+                        className="flex min-h-[44px] items-center gap-2.5 rounded-xl p-3 text-xs font-bold uppercase text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:text-sm"
                       >
                         <Icon className="h-4 w-4 text-zinc-400" aria-hidden="true" />
                         {item.label(t)}
@@ -351,7 +493,7 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
                   href="/library"
                   prefetch={false}
                   onClick={closeMobile}
-                  className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-brand-red"
+                  className="-mr-2 inline-flex min-h-[44px] items-center px-2 text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-brand-red"
                 >
                   View all →
                 </Link>

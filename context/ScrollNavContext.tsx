@@ -14,11 +14,11 @@ export function ScrollNavProvider({ children }: { children: React.ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
 
   // Navigation never hides while the mobile drawer is open.
-  const { isNavVisible, isScrolled } = useScrollNav({ disabled: isMobileMenuOpen })
+  const { isNavVisible, isScrolled, revealNav } = useScrollNav({ disabled: isMobileMenuOpen })
 
   const value = React.useMemo<ScrollNavContextValue>(
-    () => ({ isNavVisible, isScrolled, isMobileMenuOpen, setIsMobileMenuOpen }),
-    [isNavVisible, isScrolled, isMobileMenuOpen]
+    () => ({ isNavVisible, isScrolled, revealNav, isMobileMenuOpen, setIsMobileMenuOpen }),
+    [isNavVisible, isScrolled, revealNav, isMobileMenuOpen]
   )
 
   return <ScrollNavContext.Provider value={value}>{children}</ScrollNavContext.Provider>

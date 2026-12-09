@@ -20,9 +20,9 @@ const variantStyles: Record<ButtonVariant, string> = {
     'bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 hover:text-brand-red dark:hover:text-brand-red border border-transparent',
 }
 
-// Heights: sm 36 / md 44 (minimum comfortable touch target) / lg 48. Radius: 8px (rounded-xl token).
+// Heights: sm 36 (44 on a touch screen) / md 44 (minimum comfortable touch target) / lg 48. Radius: 8px (rounded-xl token).
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'min-h-[36px] px-3.5 py-1.5 text-xs uppercase tracking-wider rounded-xl',
+  sm: 'min-h-[36px] coarse:min-h-[44px] px-3.5 py-1.5 text-xs uppercase tracking-wider rounded-xl',
   md: 'min-h-[44px] px-5 py-2.5 text-xs uppercase tracking-widest rounded-xl',
   lg: 'min-h-[48px] px-7 py-3 text-xs sm:text-[13px] uppercase tracking-widest rounded-xl',
   icon: 'w-11 h-11 min-w-[44px] min-h-[44px] p-2.5 rounded-xl',

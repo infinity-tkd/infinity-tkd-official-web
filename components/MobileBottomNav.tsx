@@ -18,7 +18,7 @@ import { useScrollNavContext } from '@/context/ScrollNavContext'
 export function MobileBottomNav() {
   const pathname = usePathname()
   const { language } = useLanguage()
-  const { isNavVisible } = useScrollNavContext()
+  const { isNavVisible, revealNav } = useScrollNavContext()
 
   // Labels per language for bottom tabs
   const labels = {
@@ -73,6 +73,8 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
+      // Keyboard focus on a tab brings the bar back if it is tucked away.
+      onFocus={revealNav}
       className={cn(
         'lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200/70 dark:border-white/[0.06] bg-white/85 dark:bg-black/80 backdrop-blur-xl backdrop-saturate-150 pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] transition-transform duration-300 ease-out-expo',
         isNavVisible ? 'translate-y-0' : 'translate-y-full'
@@ -81,8 +83,9 @@ export function MobileBottomNav() {
       <div className="mx-auto grid h-14 max-w-lg grid-cols-5 items-center px-1">
         {navItems.map((item) => {
           const Icon = item.icon
+          // 10px under 340px wide (a Galaxy Fold's cover display): "Academy" and "Locations" no longer end in "...".
           const labelClass = cn(
-            'mt-1 max-w-full truncate px-1 text-[11px] font-semibold leading-none transition-colors',
+            'mt-1 max-w-full truncate px-1 text-[11px] font-semibold leading-none transition-colors max-[21.25em]:px-0 max-[21.25em]:text-[10px]',
             item.isActive ? 'text-brand-red' : 'text-zinc-500 dark:text-zinc-400'
           )
 
@@ -94,6 +97,7 @@ export function MobileBottomNav() {
               aria-current={item.isActive ? 'page' : undefined}
               className="group flex min-h-[44px] cursor-pointer flex-col items-center justify-center touch-press"
             >
+              {/* Every icon sits in the same 28px box, so all five labels share one baseline. */}
               {item.isSpecial ? (
                 <span
                   className={cn(
@@ -104,14 +108,16 @@ export function MobileBottomNav() {
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
               ) : (
-                <Icon
-                  aria-hidden="true"
-                  className={cn(
-                    'h-[22px] w-[22px] transition-colors duration-200',
-                    item.isActive ? 'text-brand-red' : 'text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white'
-                  )}
-                  strokeWidth={item.isActive ? 2.25 : 1.75}
-                />
+                <span className="flex h-7 w-7 items-center justify-center">
+                  <Icon
+                    aria-hidden="true"
+                    className={cn(
+                      'h-[22px] w-[22px] transition-colors duration-200',
+                      item.isActive ? 'text-brand-red' : 'text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white'
+                    )}
+                    strokeWidth={item.isActive ? 2.25 : 1.75}
+                  />
+                </span>
               )}
               <span className={labelClass}>{item.label}</span>
             </Link>

@@ -23,7 +23,7 @@ export function StatsBanner() {
   return (
     <section
       id="brand-stats"
-      className="scroll-mt-20 border-y border-zinc-200 bg-zinc-50 py-8 sm:py-10 dark:border-zinc-900 dark:bg-zinc-950"
+      className="scroll-mt-2 border-y border-zinc-200 bg-zinc-50 py-8 sm:py-10 dark:border-zinc-900 dark:bg-zinc-950"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <dl className="grid grid-cols-1 divide-y divide-zinc-200 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-zinc-800">

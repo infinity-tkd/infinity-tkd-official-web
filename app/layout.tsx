@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Montserrat, Kantumruy_Pro } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { ThemeColorSync } from '@/components/ThemeColorSync'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { Navbar } from '@/components/Navbar'
 import { MobileBottomNav } from '@/components/MobileBottomNav'
@@ -14,6 +15,7 @@ import { BackToTop } from '@/components/ui/BackToTop'
 import { coachFaculty } from '@/data/coaches'
 import { athleteSpotlights } from '@/data/students'
 import { isThinCommunity } from '@/lib/indexing'
+import { THEME_COLOR } from '@/lib/themeColor'
 import { buildSiteJsonLd, jsonLdString } from '@/lib/structuredData'
 import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, SHARE_DESCRIPTION, SHARE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo'
 import './globals.css'
@@ -35,8 +37,8 @@ const kantumruy = Kantumruy_Pro({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLOR.light },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLOR.dark },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -148,6 +150,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <ThemeColorSync />
           <LanguageProvider>
             <ScrollNavProvider>
               <SiteChrome
