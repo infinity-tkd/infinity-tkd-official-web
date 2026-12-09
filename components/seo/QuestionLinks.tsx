@@ -19,14 +19,18 @@ const HEADING = { en: 'Related questions', km: 'សំណួរពាក់ព�
 export function QuestionLinks({
   links,
   heading = HEADING,
+  lang,
   className,
 }: {
   links: QuestionLink[]
   /** The label above the list, when "Related questions" is not the right one. */
   heading?: { en: string; km: string }
+  /** For a page written in one language (a Khmer article): the list is in it from the first paint, whatever the menus say. */
+  lang?: 'en' | 'km'
   className?: string
 }) {
-  const { language } = useLanguage()
+  const { language: chosen } = useLanguage()
+  const language = lang ?? chosen
   const headingId = React.useId()
   if (links.length === 0) return null
 
@@ -43,11 +47,12 @@ export function QuestionLinks({
       <ul className="mt-3 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
         {links.map((link) => {
           const question = pick(link.question, language)
+          const href = (language === 'km' && link.hrefKm) || link.href
           return (
             <li key={link.id}>
               <Link
-                href={link.href}
-                prefetch={prefetchFor(link.href)}
+                href={href}
+                prefetch={prefetchFor(href)}
                 lang={langAttribute(question.lang, language)}
                 className="group flex min-h-[52px] items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 hover:text-brand-red sm:text-base dark:text-white dark:hover:bg-zinc-900/60"
               >

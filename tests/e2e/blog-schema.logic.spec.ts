@@ -3,6 +3,8 @@ import { BLOCKS } from '@/lib/blogBlocks'
 import { BLOG_FIELDS, TABLE_OF_CONTENTS_MODES } from '@/lib/blogParse'
 import { postBlocks } from '@/lib/keystatic/blocks'
 import { posts } from '@/lib/keystatic/blog'
+import { postsKm } from '@/lib/keystatic/blogKm'
+import { KHMER_FIELDS } from '@/lib/khmerPostParse'
 
 /**
  * The content editor and the website must say the same thing: the fields a post can have, and the blocks it can hold.
@@ -22,6 +24,11 @@ test.describe('blog fields', () => {
 
   test('the table of contents dropdown offers exactly the modes the website understands', () => {
     expect(valuesOf(posts.schema.tableOfContents).sort()).toEqual([...TABLE_OF_CONTENTS_MODES].sort())
+  })
+
+  test('the editor for Khmer versions offers exactly the front matter fields the website reads', () => {
+    const editorFields = Object.keys(postsKm.schema).filter((name) => name !== 'content')
+    expect([...editorFields].sort()).toEqual([...KHMER_FIELDS].sort())
   })
 })
 

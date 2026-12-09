@@ -7,6 +7,7 @@ import { Navbar } from '@/components/Navbar'
 import { MobileBottomNav } from '@/components/MobileBottomNav'
 import { Footer } from '@/components/Footer'
 import { SiteChrome } from '@/components/SiteChrome'
+import { HtmlDocument } from '@/components/HtmlDocument'
 import { ScrollNavProvider } from '@/context/ScrollNavContext'
 import { AutoErrorHandler } from '@/components/AutoErrorHandler'
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister'
@@ -78,9 +79,9 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: 'sports',
-  // Note: no site-wide `alternates`. Language is switched client-side on the same URL, so there
-  // are no per-language URLs to declare, and a root canonical would be inherited by every page.
-  // Each page sets its own canonical.
+  // Note: no site-wide canonical or language links, which every page would inherit. Language is switched in the browser
+  // on one address, so only articles with a Khmer version (/km/blog/...) have per-language addresses; they declare them
+  // themselves. Each page sets its own canonical.
   robots: {
     index: true,
     follow: true,
@@ -130,28 +131,25 @@ const communityLinked = !isThinCommunity(coachFaculty.length + athleteSpotlights
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${montserrat.variable} ${kantumruy.variable}`}
-    >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdString(buildSiteJsonLd()) }}
-        />
-      </head>
-      <body className="min-h-screen flex flex-col font-sans selection:bg-brand-red selection:text-white">
-        {/* Skip to Main Content Link (WCAG 2.4.1 Bypass Blocks) */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-[calc(1rem+env(safe-area-inset-top,0px))] focus:left-[calc(1rem+env(safe-area-inset-left,0px))] focus:z-50 focus:px-4 focus:py-2.5 focus:bg-brand-red focus:text-white focus:font-bold focus:rounded-xl focus:shadow-xl focus:outline-none"
-        >
-          Skip to main content
-        </a>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <ThemeColorSync />
-          <LanguageProvider>
+    // The language provider is outside <html> so that the element's own `lang` can follow it (components/HtmlDocument.tsx).
+    <LanguageProvider>
+      <HtmlDocument className={`${montserrat.variable} ${kantumruy.variable}`}>
+        <head>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: jsonLdString(buildSiteJsonLd()) }}
+          />
+        </head>
+        <body className="min-h-screen flex flex-col font-sans selection:bg-brand-red selection:text-white">
+          {/* Skip to Main Content Link (WCAG 2.4.1 Bypass Blocks) */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-[calc(1rem+env(safe-area-inset-top,0px))] focus:left-[calc(1rem+env(safe-area-inset-left,0px))] focus:z-50 focus:px-4 focus:py-2.5 focus:bg-brand-red focus:text-white focus:font-bold focus:rounded-xl focus:shadow-xl focus:outline-none"
+          >
+            Skip to main content
+          </a>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <ThemeColorSync />
             <ScrollNavProvider>
               <SiteChrome
                 before={
@@ -173,9 +171,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {children}
               </SiteChrome>
             </ScrollNavProvider>
-          </LanguageProvider>
-        </ThemeProvider>
-      </body>
-    </html>
+          </ThemeProvider>
+        </body>
+      </HtmlDocument>
+    </LanguageProvider>
   )
 }

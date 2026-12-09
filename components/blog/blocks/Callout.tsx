@@ -12,14 +12,26 @@ const KINDS: Record<CalloutKind, { label: string; Icon: LucideIcon; box: string;
 }
 
 /** A highlighted box: a note, a tip, a warning or a safety reminder. Its text is Markdown, rendered by the caller. */
-export function Callout({ kind, title, children }: { kind: CalloutKind; title?: string; children?: React.ReactNode }) {
+export function Callout({
+  kind,
+  title,
+  kindLabel,
+  children,
+}: {
+  kind: CalloutKind
+  title?: string
+  /** The name of the kind in the article's language, used when the box has no title of its own. */
+  kindLabel?: string
+  children?: React.ReactNode
+}) {
   const { label, Icon, box, icon } = KINDS[kind]
+  const heading = title || kindLabel || label
   return (
-    <aside aria-label={title || label} className={cn('my-8 rounded-2xl border p-5 sm:p-6', box)}>
+    <aside aria-label={heading} className={cn('my-8 rounded-2xl border p-5 sm:p-6', box)}>
       <div className="flex items-start gap-3">
         <Icon className={cn('mt-0.5 h-5 w-5 shrink-0', icon)} aria-hidden="true" />
         <div className="min-w-0 flex-1">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white">{title || label}</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white">{heading}</p>
           {children && <div className="[&>*:last-child]:mb-0 [&_p]:text-base [&_p]:leading-7 [&_ul]:text-base [&_ol]:text-base">{children}</div>}
         </div>
       </div>

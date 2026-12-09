@@ -16,39 +16,50 @@ import {
   type PostSegment,
 } from '@/lib/blogBlocks'
 import { youtubeVideoId } from '@/lib/imageUrl'
+import { KHMER_ARTICLE_TEXT } from '@/data/khmerArticle'
+
+type ArticleLanguage = 'en' | 'km'
 
 const oneOf = <T extends string>(list: readonly T[], value: string | undefined, fallback: T): T => (list.find((item) => item === value) ?? fallback)
 
 /** A block's own text (Markdown, and blocks inside blocks, up to MAX_BLOCK_DEPTH levels). */
-function Inner({ text, depth }: { text: string; depth: number }) {
-  return text.trim() ? <PostBody depth={depth + 1}>{text}</PostBody> : null
+function Inner({ text, depth, lang }: { text: string; depth: number; lang: ArticleLanguage }) {
+  return text.trim() ? (
+    <PostBody depth={depth + 1} lang={lang}>
+      {text}
+    </PostBody>
+  ) : null
 }
 
-function renderBlock(block: PostBlock, depth: number): React.ReactNode {
+function renderBlock(block: PostBlock, depth: number, lang: ArticleLanguage): React.ReactNode {
   const { attributes } = block
+  // The few words the blocks add themselves (the English ones are each block's own default).
+  const khmer = lang === 'km' ? KHMER_ARTICLE_TEXT : undefined
   switch (block.name) {
-    case 'callout':
+    case 'callout': {
+      const kind = oneOf<CalloutKind>(CALLOUT_KINDS, attributes.kind, 'note')
       return (
-        <Callout kind={oneOf<CalloutKind>(CALLOUT_KINDS, attributes.kind, 'note')} title={attributes.title?.trim() || undefined}>
-          <Inner text={block.inner} depth={depth} />
+        <Callout kind={kind} title={attributes.title?.trim() || undefined} kindLabel={khmer?.callouts[kind]}>
+          <Inner text={block.inner} depth={depth} lang={lang} />
         </Callout>
       )
+    }
     case 'pullquote':
       return (
         <PullQuote cite={attributes.cite?.trim() || undefined}>
-          <Inner text={block.inner} depth={depth} />
+          <Inner text={block.inner} depth={depth} lang={lang} />
         </PullQuote>
       )
     case 'faq':
       return (
-        <FaqItem question={attributes.question?.trim() || 'Question'}>
-          <Inner text={block.inner} depth={depth} />
+        <FaqItem question={attributes.question?.trim() || khmer?.question || 'Question'}>
+          <Inner text={block.inner} depth={depth} lang={lang} />
         </FaqItem>
       )
     case 'video': {
       // A link that is not a YouTube video shows nothing (the build check reports it before it can go live).
       const id = youtubeVideoId(attributes.url)
-      return id ? <YouTubeEmbed id={id} title={attributes.title?.trim() || 'Video'} /> : null
+      return id ? <YouTubeEmbed id={id} title={attributes.title?.trim() || khmer?.video.title || 'Video'} labels={khmer?.video} /> : null
     }
     case 'button':
       return attributes.label?.trim() && attributes.href ? (
@@ -61,7 +72,7 @@ function renderBlock(block: PostBlock, depth: number): React.ReactNode {
  * A post's text: Markdown, with the content blocks the editor can insert (callouts, videos, buttons, quotes, questions).
  * A post with no blocks goes straight to the Markdown reader, exactly as before.
  */
-export function PostBody({ children, depth = 0 }: { children: string; depth?: number }) {
+export function PostBody({ children, depth = 0, lang = 'en' }: { children: string; depth?: number; lang?: ArticleLanguage }) {
   // Past the depth limit a tag is shown as the text it is (the build check refuses such a post anyway).
   const { segments } = depth >= MAX_BLOCK_DEPTH ? { segments: [{ type: 'markdown', text: children } as PostSegment] } : splitBlocks(children)
 
@@ -69,7 +80,13 @@ export function PostBody({ children, depth = 0 }: { children: string; depth?: nu
   for (let i = 0; i < segments.length; i += 1) {
     const segment = segments[i]
     if (segment.type === 'markdown') {
-      if (segment.text.trim()) items.push(<MarkdownContent key={i}>{segment.text}</MarkdownContent>)
+      if (segment.text.trim()) {
+        items.push(
+          <MarkdownContent key={i} tableName={lang === 'km' ? KHMER_ARTICLE_TEXT.table : undefined}>
+            {segment.text}
+          </MarkdownContent>
+        )
+      }
     } else if (segment.block.name === 'faq') {
       // Questions that follow each other (only blank lines between them) are one list.
       const group: PostBlock[] = [segment.block]
@@ -88,12 +105,12 @@ export function PostBody({ children, depth = 0 }: { children: string; depth?: nu
       items.push(
         <FaqGroup key={i}>
           {group.map((block) => (
-            <React.Fragment key={block.line}>{renderBlock(block, depth)}</React.Fragment>
+            <React.Fragment key={block.line}>{renderBlock(block, depth, lang)}</React.Fragment>
           ))}
         </FaqGroup>
       )
     } else {
-      items.push(<React.Fragment key={i}>{renderBlock(segment.block, depth)}</React.Fragment>)
+      items.push(<React.Fragment key={i}>{renderBlock(segment.block, depth, lang)}</React.Fragment>)
     }
   }
   return <>{items}</>

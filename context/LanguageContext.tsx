@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { usePathname } from 'next/navigation'
 import {
   isLanguage,
   languages,
@@ -11,6 +12,7 @@ import {
   type Translations,
 } from '@/data/translations'
 import { getLocalizedField, getLocalizedItem, getLocalizedList } from '@/lib/i18n'
+import { isKhmerAddress } from '@/lib/khmerAddress'
 
 const STORAGE_KEY = 'infinity_tkd_lang'
 const PRETENDARD_STYLESHEET_ID = 'pretendard-css'
@@ -64,7 +66,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       const dictionary = await loadTranslations(lang)
       if (requestId !== latestRequest.current) return // a newer selection superseded this one
       if (lang === 'ko') ensurePretendardLoaded()
-      document.documentElement.lang = lang
+      // <html lang> follows this state (components/HtmlDocument.tsx).
       setState({ language: lang, t: dictionary })
     } catch (err) {
       console.error(`[i18n] Failed to load "${lang}" dictionary; keeping current language.`, err)
@@ -88,6 +90,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     },
     [applyLanguage]
   )
+
+  // A Khmer address (/km/...) asks for Khmer, so the menus and buttons follow the article. It is remembered only for a
+  // visitor who has never chosen a language: following a link does not overwrite a choice, and leaving the Khmer page
+  // goes back to it. (Declared after the effect above, so on a Khmer address this one has the last word.)
+  const pathname = usePathname()
+  const onKhmerAddress = React.useRef(false)
+  React.useEffect(() => {
+    const wasOnKhmerAddress = onKhmerAddress.current
+    onKhmerAddress.current = isKhmerAddress(pathname)
+    const saved = readSavedLanguage()
+    if (onKhmerAddress.current) {
+      if (saved) void applyLanguage('km')
+      else setLanguage('km')
+    } else if (wasOnKhmerAddress && saved) {
+      void applyLanguage(saved)
+    }
+  }, [pathname, applyLanguage, setLanguage])
 
   const { language, t } = state
 

@@ -30,6 +30,8 @@
  *   seoDescription   (optional) the description search engines and link previews show
  *   socialImage      (optional) the picture link previews show instead of the cover
  * The text can hold content blocks (callout, video, button, pull quote, question): see lib/blogBlocks.ts.
+ *
+ * A post can also have a Khmer version in content/blog-km/<slug>.md, shown at /km/blog/<slug>: see lib/khmerPosts.ts.
  */
 
 import 'server-only'
@@ -37,6 +39,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { readPost, slugify, type BlogPost, type BlogPostMeta, type BlogCategory } from '@/lib/blogParse'
 import { categoriesOf, listedPosts, relatedPosts } from '@/lib/blogQuery'
+import { metadataImageUrl } from '@/lib/imageUrl'
 
 export { slugify }
 export type { BlogHeading, BlogPost, BlogPostMeta, BlogCategory } from '@/lib/blogParse'
@@ -121,6 +124,14 @@ export function getPostsByCategory(categorySlug: string): BlogPostMeta[] {
 /** Posts to suggest after this one: the ones chosen by hand first, then similar ones (see lib/blogQuery.ts). */
 export function getRelatedPosts(post: BlogPostMeta, limit = 3): BlogPostMeta[] {
   return relatedPosts(post, getAllPostMetas(), limit)
+}
+
+/**
+ * The picture for link previews and structured data: the one picked for sharing, else the cover, if it can serve there
+ * (it needs the direct picture address, not a Drive or Dropbox share page).
+ */
+export function shareImageUrl(post: { socialImage?: string; cover?: { src: string } }): string | undefined {
+  return (post.socialImage ? metadataImageUrl(post.socialImage) : undefined) ?? (post.cover ? metadataImageUrl(post.cover.src) : undefined)
 }
 
 export function formatPostDate(iso: string, locale = 'en-GB'): string {

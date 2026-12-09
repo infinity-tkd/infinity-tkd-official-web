@@ -15,6 +15,8 @@ import {
   type QuestionLink,
 } from '@/data/searchQuestions'
 import { pricingPlans, type PricingPlan } from '@/data/pricing'
+import { englishArticlePath, khmerArticlePath } from '@/lib/khmerAddress'
+import { getPublishedKhmerPosts } from '@/lib/khmerPosts'
 
 const dollars = (amount: number) => `$${amount}`
 
@@ -79,20 +81,39 @@ export function answersHomedOn(path: string): AnswerEntry[] {
   return SEARCH_QUESTIONS.filter((question) => homePath(question) === path && answerOf(question.id)).map((question) => getAnswerEntry(question.id))
 }
 
+/** Articles that have a published Khmer version: the English article's address, and the Khmer title. */
+export type KhmerTitles = ReadonlyMap<string, string>
+
+const publishedKhmerTitles = (): KhmerTitles =>
+  new Map(getPublishedKhmerPosts().map((post) => [englishArticlePath(post.slug), post.title]))
+
 /**
- * The languages the page that answers a question can be read in today. Blog articles are English only until their
- * Khmer versions are written, so a question homed on one is English only, whatever the table of questions asks for.
+ * The languages the page that answers a question can be read in today. A blog article is readable in Khmer once its
+ * Khmer version is published (content/blog-km, lib/khmerPosts.ts), whatever the table of questions asks for.
  */
-export function readableIn(id: QuestionId): Lang[] {
-  const { delivery } = QUESTIONS_BY_ID[id]
-  if (delivery === 'article') return ['en']
-  return answerOf(id)?.km ? ['en', 'km'] : ['en']
+export function readableIn(id: QuestionId, khmer: KhmerTitles = publishedKhmerTitles()): Lang[] {
+  const { delivery, home } = QUESTIONS_BY_ID[id]
+  const hasKhmer = delivery === 'article' ? khmer.has(home) : Boolean(answerOf(id)?.km)
+  return hasKhmer ? ['en', 'km'] : ['en']
+}
+
+/** The link to a question's one answer, given which articles have a Khmer version. */
+export function linkTo(id: QuestionId, khmer: KhmerTitles): QuestionLink {
+  const { question, home, delivery } = QUESTIONS_BY_ID[id]
+  // A Khmer label on a link to an English page would promise something the page cannot keep.
+  if (!readableIn(id, khmer).includes('km')) return { id, question: { en: question.en }, href: home }
+  if (delivery !== 'article') return { id, question, href: home }
+  // An article's Khmer version has an address of its own, so a Khmer reader is sent there.
+  return {
+    id,
+    question: { en: question.en, km: question.km ?? khmer.get(home) },
+    href: home,
+    hrefKm: khmerArticlePath(home.slice(englishArticlePath('').length)),
+  }
 }
 
 export function questionLink(id: QuestionId): QuestionLink {
-  const { question, home } = QUESTIONS_BY_ID[id]
-  // A Khmer label on a link to an English page would promise something the page cannot keep.
-  return { id, question: readableIn(id).includes('km') ? question : { en: question.en }, href: home }
+  return linkTo(id, publishedKhmerTitles())
 }
 
 /** The questions a visitor may want next, as links to their one answer. */

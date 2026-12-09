@@ -25,6 +25,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { Translations } from '@/data/translations'
+import { withoutKhmerPrefix } from '@/lib/khmerAddress'
 
 type Label = (t: Translations) => string
 
@@ -211,7 +212,9 @@ export function isPathActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false
   const target = pathOf(href)
   if (target === '/') return pathname === '/'
-  return pathname === target || pathname.startsWith(`${target}/`)
+  // A Khmer article (/km/blog/...) belongs to the same menu entry as the English one.
+  const current = withoutKhmerPrefix(pathname)
+  return current === target || current.startsWith(`${target}/`)
 }
 
 export function isGroupActive(pathname: string | null, group: NavGroup): boolean {

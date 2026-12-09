@@ -8,16 +8,19 @@ import { ShareButtons } from '@/components/blog/ShareButtons'
 import { TableOfContents } from '@/components/blog/TableOfContents'
 import { PillarLinks } from '@/components/blog/PillarLinks'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
+import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
-import { metadataImageUrl } from '@/lib/imageUrl'
-import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, toMeta } from '@/lib/blog'
+import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, shareImageUrl, toMeta } from '@/lib/blog'
 import { DEFAULT_AUTHOR } from '@/lib/blogParse'
 import { faqItemsOf } from '@/lib/blogFaq'
 import { relatedLinks } from '@/lib/answers'
+import { articleLanguages, khmerArticlePath } from '@/lib/khmerAddress'
+import { getKhmerPost } from '@/lib/khmerPosts'
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, jsonLdString } from '@/lib/structuredData'
 import { SHARE_IMAGE, fitTitle, titleForms } from '@/lib/seo'
 import { SEARCH_QUESTIONS, pillarByCategory } from '@/data/searchQuestions'
+import { READ_IN_KHMER } from '@/data/khmerArticle'
 import { siteSettings } from '@/config/siteSettings'
 
 // Unknown slugs 404 immediately instead of rendering on demand.
@@ -46,6 +49,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   // What search engines and link previews show can be set apart from what the page shows.
   const searchTitle = post.seoTitle ?? post.title
   const searchDescription = post.seoDescription ?? post.description
+  // A published Khmer version is named as this article in Khmer (and it names this one back), so search engines show
+  // each language its own page instead of seeing two answers to one question.
+  const translated = !post.unlisted && getKhmerPost(post.slug)?.status === 'live'
 
   return {
     // Long post titles drop the brand suffix rather than being cut off in search results.
@@ -53,7 +59,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     description: searchDescription,
     authors: [{ name: post.author }],
     keywords: post.tags,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(translated ? { languages: articleLanguages(post.slug) } : {}) },
     // A post hidden from the blog list is also kept out of search engines (it is not secret: anyone with the link can open it).
     ...(post.unlisted ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
@@ -77,11 +83,6 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 }
 
-/** The picture for link previews and structured data: the one picked for sharing, else the cover, if it can serve there. */
-function shareImageUrl(post: { socialImage?: string; cover?: { src: string } }): string | undefined {
-  return (post.socialImage ? metadataImageUrl(post.socialImage) : undefined) ?? (post.cover ? metadataImageUrl(post.cover.src) : undefined)
-}
-
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params
   const post = getPostBySlug(slug)
@@ -96,6 +97,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const pillar = pillarByCategory(post.category)
   const question = SEARCH_QUESTIONS.find((q) => q.delivery === 'article' && q.home === path)
   const faqItems = faqItemsOf(post.content)
+  // The same article in Khmer: published, or a draft while previewing.
+  const khmer = getKhmerPost(post.slug)
 
   const jsonLd = [
     buildArticleJsonLd({
@@ -170,6 +173,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 {post.readingMinutes} min read
               </span>
             </div>
+            {khmer && (
+              <LanguageVersionLink
+                href={khmerArticlePath(post.slug)}
+                lang="km"
+                label={khmer.status === 'live' ? READ_IN_KHMER : `${READ_IN_KHMER} (draft)`}
+                className="mt-3"
+              />
+            )}
           </header>
 
           {/* Cover */}
