@@ -52,6 +52,7 @@ on Vercel and look at **Deployments**: a green dot is live, a red one is a faile
 | Menu | What you change | Where visitors see it |
 | --- | --- | --- |
 | **Writing > Blog posts** | Articles | Blog page, home page, search engines |
+| **Writing > Blog posts in Khmer** | The Khmer version of an article | A Khmer page of its own, once a native speaker has checked it |
 | **Writing > News** | Short announcements: a grading date, a closure, an event | News page, home page |
 | **People > Coaches and team** | Coach photos and details | Community page |
 | **People > Students** | Student spotlights and recent promotions (short entries) | Community page |
@@ -122,6 +123,9 @@ Many items have a **Translations (optional)** list at the bottom:
 
 Anything you leave empty is shown in English. You can add one language now and the others later.
 
+**Blog articles work differently:** an article's Khmer version is a page of its own, written in its own screen. See
+[Blog posts in Khmer](#blog-posts-in-khmer).
+
 ---
 
 ## Each screen, field by field
@@ -185,6 +189,49 @@ first (the website update warns above 1 MB and stops above 3 MB), or use a link 
 Tips for the text: use **Heading 2** for the main parts and **Heading 3** inside them. Only pictures can be uploaded
 inside the text; links work for the cover picture, the picture for sharing, and the pictures of coaches, students,
 awards and age groups.
+
+### Blog posts in Khmer
+
+An article can have a **Khmer version** with a web address of its own, so that someone who searches in Khmer can find
+it. The English article `www.infinitytkd.asia/blog/benefits-of-taekwondo-for-children` has its Khmer version at
+`www.infinitytkd.asia/km/blog/benefits-of-taekwondo-for-children`. It is the same article in a second language, so the
+date, author, category and cover picture come from the English post: you only write the words.
+
+**Nothing in Khmer goes on the live website until a native Khmer speaker has checked it.** Until the box **Checked by a
+native Khmer speaker** is ticked, the Khmer version has no page, no link and no place in Google.
+
+**Four are waiting to be checked.** They were written by an AI and nobody who speaks Khmer has read them yet: *benefits
+of Taekwondo for children*, *discipline and confidence*, *Taekwondo, karate, Kun Khmer and Bokator*, and *what to
+expect at your first class*. The fixed words on those pages (the buttons and the invitation to a free class) were
+written the same way. They are in the file `data/khmerArticle.ts`: show your checker those too, and ask a developer to
+make any change.
+
+**To check one and publish it:**
+
+1. Open **Writing > Blog posts in Khmer** and click the article. Your checker can read it right there, with the English
+   post open in another tab.
+2. Correct anything that sounds wrong.
+3. When your checker is happy with the whole article, tick **Checked by a native Khmer speaker** and click **Save**.
+4. A few minutes later the Khmer page is live, and the English article shows a link to it.
+
+To take it off the website again, untick the box and Save.
+
+**To add a Khmer version to another article:** open the English post in **Blog posts** and copy its **Web address of
+the post**. Then open **Blog posts in Khmer**, click **Create** and fill in:
+
+| Field | What it means |
+| --- | --- |
+| **Title in Khmer** | The headline. |
+| **Web address of the English post** | Paste what you copied. This is how the website knows which article it is. |
+| **Checked by a native Khmer speaker** | Leave it empty until someone has checked the article. |
+| **Short summary in Khmer** | One or two sentences, shown under the title and in Google. Aim for 110 to 160 characters. |
+| **Last updated** | Fill in when you change a Khmer article that is already published. |
+| **Cover picture description** and **caption** | Optional. The picture itself is the English post's. |
+| **Title** and **Description for Google** | Optional. Leave empty to use the title and the short summary. |
+| **Article in Khmer** | The text, with the same bar and blocks as an English post. Keep the same links: a link to an English article goes to its Khmer version by itself, when there is one. |
+
+If you change an English article later, change its Khmer version too: it does not update by itself. The list of
+articles on the Blog page still shows the English ones.
 
 ### Coaches and team
 

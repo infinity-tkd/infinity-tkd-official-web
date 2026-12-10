@@ -8,6 +8,8 @@ import { BRANCH_PAGES } from '@/data/branchPages'
 import { PROGRAM_IDS, programPath } from '@/data/programs'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
 import { isThinCategory, isThinCommunity, isThinNews } from '@/lib/indexing'
+import { articleSitemapEntries } from '@/lib/khmerPostParse'
+import { getListedKhmerPosts } from '@/lib/khmerPosts'
 
 type Entry = MetadataRoute.Sitemap[number]
 
@@ -56,7 +58,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogCategoryRoutes = getCategories()
     .filter((category) => !isThinCategory(posts.filter((post) => post.categorySlug === category.slug).length))
     .map((category) => entry(`/blog/category/${category.slug}`, 0.6, 'weekly'))
-  const blogPostRoutes = posts.map((post) => entry(`/blog/${post.slug}`, 0.8, 'monthly', post.updated ?? post.date))
+  // Each article, and its Khmer version where one is published.
+  const blogPostRoutes = articleSitemapEntries(baseUrl, posts, getListedKhmerPosts())
   const branchRoutes = Object.values(BRANCH_PAGES).map((path) => entry(path, 0.85, 'monthly'))
   const programRoutes = PROGRAM_IDS.map((id) => entry(programPath(id), 0.85, 'monthly'))
 

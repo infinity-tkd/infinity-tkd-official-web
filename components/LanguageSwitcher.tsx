@@ -1,9 +1,11 @@
 'use client'
 
 import * as React from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import { Globe, ChevronDown, Check } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { type Language } from '@/data/translations'
+import { isKhmerAddress, withoutKhmerPrefix } from '@/lib/khmerAddress'
 import { cn } from '@/lib/utils'
 
 interface LanguageSwitcherProps {
@@ -11,8 +13,22 @@ interface LanguageSwitcherProps {
   className?: string
 }
 
+/**
+ * An article with a Khmer version has one address per language, so choosing a language there also goes to that
+ * language's address. Every other page has a single address and changes language where it is (null).
+ */
+function addressFor(language: Language, pathname: string): string | null {
+  if (isKhmerAddress(pathname)) return language === 'km' ? null : withoutKhmerPrefix(pathname)
+  if (language !== 'km') return null
+  // Only a page with a published Khmer version names one in its <head>.
+  const khmer = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="km"]')
+  return khmer ? new URL(khmer.href).pathname : null
+}
+
 export function LanguageSwitcher({ variant = 'header', className }: LanguageSwitcherProps) {
   const { language, setLanguage, currentLanguageOption, availableLanguages } = useLanguage()
+  const router = useRouter()
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = React.useState(false)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
   const buttonRef = React.useRef<HTMLButtonElement>(null)
@@ -39,6 +55,12 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
     }
   }, [])
 
+  const choose = (code: Language) => {
+    const address = addressFor(code, pathname)
+    setLanguage(code)
+    if (address) router.push(address)
+  }
+
   if (variant === 'mobile') {
     return (
       <div className={cn('w-full grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800', className)}>
@@ -48,7 +70,7 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
             type="button"
             lang={lang.code}
             aria-pressed={language === lang.code}
-            onClick={() => setLanguage(lang.code)}
+            onClick={() => choose(lang.code)}
             className={cn(
               'min-h-[44px] py-2 px-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer touch-press',
               language === lang.code
@@ -76,7 +98,7 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
             type="button"
             lang={lang.code}
             aria-pressed={language === lang.code}
-            onClick={() => setLanguage(lang.code)}
+            onClick={() => choose(lang.code)}
             className={cn(
               'px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-300 flex items-center gap-1 cursor-pointer touch-press',
               language === lang.code
@@ -125,7 +147,7 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
                 lang={lang.code}
                 aria-pressed={isSelected}
                 onClick={() => {
-                  setLanguage(lang.code)
+                  choose(lang.code)
                   setIsOpen(false)
                 }}
                 className={cn(

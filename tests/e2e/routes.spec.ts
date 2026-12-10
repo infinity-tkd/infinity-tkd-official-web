@@ -27,7 +27,7 @@ for (const viewport of VIEWPORTS) {
           const title = await page.title()
           expect(title.length, `title length of "${title}"`).toBeGreaterThanOrEqual(20)
           // Search results show about 60 characters; an article's own headline may run a little longer.
-          const isArticle = /^\/blog\/(?!category\/)[^/]+$/.test(path)
+          const isArticle = /^(\/km)?\/blog\/(?!category\/)[^/]+$/.test(path)
           expect(title.length, `title length of "${title}"`).toBeLessThanOrEqual(isArticle ? 70 : 60)
           const description = (await page.locator('meta[name="description"]').getAttribute('content')) ?? ''
           expect(description.length, 'description length').toBeGreaterThanOrEqual(110)

@@ -152,13 +152,13 @@ export function readingMinutes(markdown: string): number {
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 
-function toIsoDate(value: unknown): string | null {
+export function toIsoDate(value: unknown): string | null {
   // gray-matter parses unquoted YAML dates into Date objects.
   const iso = value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'string' ? value.trim() : ''
   return ISO_DATE.test(iso) && !Number.isNaN(Date.parse(iso)) ? iso : null
 }
 
-function nonEmptyString(value: unknown): string | null {
+export function nonEmptyString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null
 }
 

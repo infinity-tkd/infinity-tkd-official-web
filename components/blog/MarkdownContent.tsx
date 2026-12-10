@@ -35,6 +35,22 @@ function onlyPicture(children: React.ReactNode): React.ReactElement<PictureProps
   return items.length === 1 && React.isValidElement<PictureProps>(only) && only.type === contentImage ? only : null
 }
 
+/** A table in a box that scrolls sideways on phones, named for screen readers in the article's language. */
+const tableNamed = (name: string) =>
+  function Table({ children }: { children?: React.ReactNode }) {
+    return (
+      // Focusable so keyboard users can scroll it sideways on phones.
+      <div
+        role="region"
+        aria-label={name}
+        tabIndex={0}
+        className="my-8 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+      >
+        <table className="w-full min-w-[420px] border-collapse text-left text-sm sm:text-base">{children}</table>
+      </div>
+    )
+  }
+
 // Links in a post are text that people write and paste: only the ones lib/safeHref.ts allows become links.
 // The text is not raw HTML either: react-markdown has no HTML support here, so <script> and onclick="..." in a post are shown as plain text.
 const components: Components = {
@@ -133,17 +149,7 @@ const components: Components = {
     </pre>
   ),
   img: contentImage,
-  table: ({ children }) => (
-    // Focusable so keyboard users can scroll it sideways on phones.
-    <div
-      role="region"
-      aria-label="Table"
-      tabIndex={0}
-      className="my-8 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-    >
-      <table className="w-full min-w-[420px] border-collapse text-left text-sm sm:text-base">{children}</table>
-    </div>
-  ),
+  table: tableNamed('Table'),
   thead: ({ children }) => <thead className="bg-zinc-50 dark:bg-zinc-900">{children}</thead>,
   th: ({ children }) => (
     <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">{children}</th>
@@ -161,9 +167,13 @@ const components: Components = {
  */
 const urlTransform = (url: string) => (/^tel:/i.test(url) ? url : defaultUrlTransform(url))
 
-export function MarkdownContent({ children }: { children: string }) {
+export function MarkdownContent({ children, tableName }: { children: string; tableName?: string }) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} urlTransform={urlTransform}>
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={tableName ? { ...components, table: tableNamed(tableName) } : components}
+      urlTransform={urlTransform}
+    >
       {children}
     </ReactMarkdown>
   )

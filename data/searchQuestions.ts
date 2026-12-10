@@ -14,7 +14,9 @@
  * Where an answer lives:
  *   answer-box  a short answer box on the page (components/seo/AnswerBox.tsx), written here
  *   faq         a question and answer on a page of questions (/faq, /belt-journey)
- *   article     the first paragraph of a blog post (content/blog/<slug>.md); that paragraph is the direct answer
+ *   article     the first paragraph of a blog post (content/blog/<slug>.md); that paragraph is the direct answer.
+ *               Its Khmer version (content/blog-km/<slug>.md, at /km/blog/<slug>) is the same article in another
+ *               language, not a second answer: the two pages name each other as translations (hreflang).
  *
  * tests/unit/searchQuestions.test.ts keeps this honest: every home is a real page, no two questions share a home
  * and an anchor, answers are 30-70 words, no two answers share a sentence, every blog post belongs to a pillar.
@@ -68,7 +70,7 @@ export interface SearchQuestion {
    */
   home: string
   delivery: 'answer-box' | 'faq' | 'article'
-  /** The languages the owner's table asks for. Which of them exist today is told by `answer.km` and by the article. */
+  /** The languages the owner's table asks for. Which of them exist today is told by `answer.km`, and for an article by its published Khmer version. */
   wanted: Lang[]
   pillar?: PillarId
   /**
@@ -486,4 +488,6 @@ export interface QuestionLink {
   id: QuestionId
   question: Localized
   href: string
+  /** Where a Khmer reader is sent instead: set when the answer has a Khmer page of its own (an article's /km/ address). */
+  hrefKm?: string
 }

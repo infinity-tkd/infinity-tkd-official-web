@@ -11,7 +11,16 @@ import { SafeImage } from '@/components/SafeImage'
  * JavaScript the "Watch on YouTube" link still works. The Content-Security-Policy already allows frames from
  * youtube-nocookie.com (config/siteSettings.ts).
  */
-export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
+export function YouTubeEmbed({
+  id,
+  title,
+  labels = { play: 'Play video:', watch: 'Watch on YouTube', newTab: '(opens in a new tab)' },
+}: {
+  id: string
+  title: string
+  /** The words around the video, in the article's language. */
+  labels?: { play: string; watch: string; newTab: string }
+}) {
   const [playing, setPlaying] = React.useState(false)
   const watchUrl = `https://www.youtube.com/watch?v=${id}`
   const thumbnail = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
@@ -32,7 +41,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            aria-label={`Play video: ${title}`}
+            aria-label={`${labels.play} ${title}`}
             className="group absolute inset-0 flex h-full w-full items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red"
           >
             <SafeImage src={thumbnail} alt="" fallbackSrc="" className="absolute inset-0 h-full w-full object-cover" />
@@ -47,7 +56,8 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
         {title}
         {' · '}
         <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-brand-red">
-          Watch on YouTube<span className="sr-only"> (opens in a new tab)</span>
+          {labels.watch}
+          <span className="sr-only"> {labels.newTab}</span>
         </a>
       </figcaption>
     </figure>

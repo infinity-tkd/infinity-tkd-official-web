@@ -3,9 +3,9 @@
 import * as React from 'react'
 import { usePathname } from 'next/navigation'
 
-/** Blog articles only (/blog/<slug>): elsewhere the back-to-top ring already shows scroll progress. */
+/** Blog articles only (/blog/<slug> and its Khmer address): elsewhere the back-to-top ring already shows scroll progress. */
 const isArticle = (pathname: string | null) =>
-  !!pathname && /^\/blog\/[^/]+$/.test(pathname) && !pathname.endsWith('.xml')
+  !!pathname && /^(\/km)?\/blog\/[^/]+$/.test(pathname) && !pathname.endsWith('.xml')
 
 /**
  * Thin reading-progress line under the top edge of a blog article.

@@ -20,13 +20,13 @@ const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July
 const KM_MONTHS = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ']
 const KM_DIGITS = '០១២៣៤៥៦៧៨៩'
 
+/** 12 as "១២". */
+export const khmerDigits = (value: number) => String(value).replace(/\d/g, (digit) => KM_DIGITS[Number(digit)])
+
 /** "2026-12-10" as "10 December 2026" or "ថ្ងៃទី ១០ ខែធ្នូ ឆ្នាំ ២០២៦". Plain tables, so the server and the browser always agree. */
 export function formatDay(iso: string, lang: 'en' | 'km'): string {
   const [year, month, day] = iso.split('-').map(Number)
   if (!year || !month || !day) return iso
-  if (lang === 'km') {
-    const khmer = (value: number) => String(value).replace(/\d/g, (digit) => KM_DIGITS[Number(digit)])
-    return `ថ្ងៃទី ${khmer(day)} ខែ${KM_MONTHS[month - 1]} ឆ្នាំ ${khmer(year)}`
-  }
+  if (lang === 'km') return `ថ្ងៃទី ${khmerDigits(day)} ខែ${KM_MONTHS[month - 1]} ឆ្នាំ ${khmerDigits(year)}`
   return `${day} ${EN_MONTHS[month - 1]} ${year}`
 }

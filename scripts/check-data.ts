@@ -9,6 +9,8 @@
  *   - belts listing a form id that does not exist in the poomsae library
  *   - belt translations missing a field or with a different number of list items (warning only)
  *   - blog posts with missing front matter or a missing cover image
+ *   - Khmer versions of posts (content/blog-km) that cannot be read or match no English post, and how many still wait
+ *     for a native Khmer speaker to check them (warning only)
  *   - UI dictionary keys present in English but missing in km / zh / ko (warning only)
  *
  * Content edited in the content editor (/keystatic) is covered too. Every data module reads its content/*.json
@@ -36,6 +38,7 @@ import { BLOG_FIELDS, findMarkdownLinks, readPost, slugify, splitFrontMatter } f
 import { looksLikeFullName } from '@/lib/content/names'
 import { countToConfirm } from '@/lib/content/permission'
 import { describeImage } from '@/lib/imageUrl'
+import { KHMER_FIELDS, readKhmerText } from '@/lib/khmerPostParse'
 import { MAX_UPLOAD_BYTES } from '@/lib/keystatic/prepareUpload'
 import { isSafeHref } from '@/lib/safeHref'
 
@@ -222,6 +225,33 @@ if (english) {
 // The fields the content editor knows (lib/keystatic/blog.tsx). It refuses to open a post with any other.
 const KNOWN_BLOG_FIELDS = new Set<string>(BLOG_FIELDS)
 
+/**
+ * Content blocks (callout, video, button, pull quote, question): known, closed, and with usable options.
+ * Counted on the text the website reads (tables already turned into tables), so line numbers can drift by a few after a table.
+ */
+function checkBlocks(file: string, content: string) {
+  for (const problem of collectBlocks(content).problems) {
+    const message = `${rel(file)}: around line ${problem.line} of the text: ${problem.message}`
+    if (problem.level === 'error') error(message)
+    else warn(message)
+  }
+}
+
+/** Pictures inside the text: ![description](address), and links: [text](address) */
+function checkTextLinks(file: string, body: string) {
+  for (const { image, address, line } of findMarkdownLinks(body)) {
+    if (image) {
+      if (address.startsWith('/uploads/')) usedUploads.add(address)
+      if (address.startsWith('/') && ASSET.test(address) && !publicFileExists(address)) error(`${rel(file)}: picture "${address}" is not in public/`)
+      const problem = describeImage(address).problem
+      if (problem) error(`${rel(file)}: picture "${address.slice(0, 60)}" is not a usable picture link. ${problem}`)
+    } else if (!isSafeHref(address)) {
+      // Not dangerous (the website shows it as plain text), but the reader would find text where they expected a link.
+      warn(`${rel(file)}: line ${line}: the link "${address.slice(0, 60)}" is not allowed, so it shows as plain text. Links start with https://, mailto:, tel: or /`)
+    }
+  }
+}
+
 const slugs = new Set<string>()
 const postState = new Map<string, { draft: boolean; unlisted: boolean }>()
 const relatedChoices: { file: string; slug: string; target: string }[] = []
@@ -253,13 +283,7 @@ for (const file of listFiles(path.join(root, 'content', 'blog'), '.md')) {
     if (read.post.seoTitle && read.post.seoTitle.length > 70) warn(`${rel(file)}: the title for Google is ${read.post.seoTitle.length} characters; Google usually shows about 60`)
     if (read.post.seoDescription && read.post.seoDescription.length > 170) warn(`${rel(file)}: the description for Google is ${read.post.seoDescription.length} characters; Google usually shows about 160`)
 
-    // Content blocks (callout, video, button, pull quote, question): known, closed, and with usable options.
-    // Counted on the text the website reads (tables already turned into tables), so line numbers can drift by a few after a table.
-    for (const problem of collectBlocks(read.post.content).problems) {
-      const message = `${rel(file)}: around line ${problem.line} of the text: ${problem.message}`
-      if (problem.level === 'error') error(message)
-      else warn(message)
-    }
+    checkBlocks(file, read.post.content)
   }
   for (const key of Object.keys(data)) {
     if (!KNOWN_BLOG_FIELDS.has(key)) warn(`${rel(file)}: front matter "${key}" is not a field the content editor knows, so it will refuse to open this post`)
@@ -275,19 +299,7 @@ for (const file of listFiles(path.join(root, 'content', 'blog'), '.md')) {
     }
   }
 
-  // Pictures inside the text: ![description](address), and links: [text](address)
-  for (const { image, address, line } of findMarkdownLinks(body)) {
-    if (image) {
-      if (address.startsWith('/uploads/')) usedUploads.add(address)
-      if (address.startsWith('/') && ASSET.test(address) && !publicFileExists(address)) error(`${rel(file)}: picture "${address}" is not in public/`)
-      const problem = describeImage(address).problem
-      if (problem) error(`${rel(file)}: picture "${address.slice(0, 60)}" is not a usable picture link. ${problem}`)
-    } else if (!isSafeHref(address)) {
-      // Not dangerous (the website shows it as plain text), but the reader would find text where they expected a link.
-      warn(`${rel(file)}: line ${line}: the link "${address.slice(0, 60)}" is not allowed, so it shows as plain text. Links start with https://, mailto:, tel: or /`)
-    }
-  }
-
+  checkTextLinks(file, body)
 }
 
 // "Read next" choices must be posts that exist, and ones visitors can reach.
@@ -297,6 +309,52 @@ for (const { file, slug, target } of relatedChoices) {
   else if (!slugs.has(target)) error(`${rel(file)}: "Read next" lists "${target}", which is not a post (it may have been renamed or deleted)`)
   else if (state?.draft) warn(`${rel(file)}: "Read next" lists "${target}", which is a draft, so it is left out on the live website`)
   else if (state?.unlisted) warn(`${rel(file)}: "Read next" lists "${target}", which is hidden from the blog list, so it is left out`)
+}
+
+// Khmer versions of posts (content/blog-km/*.md). Each belongs to the English post with the same file name.
+const KNOWN_KHMER_FIELDS = new Set<string>(KHMER_FIELDS)
+const KHMER_LETTER = /[ក-៿]/
+let khmerCount = 0
+let khmerWaiting = 0
+for (const file of listFiles(path.join(root, 'content', 'blog-km'), '.md')) {
+  const slug = path.basename(file, '.md')
+  const raw = readFileSync(file, 'utf8')
+  const front = splitFrontMatter(raw)
+  if (!front.ok) {
+    error(`${rel(file)}: ${front.reason}`)
+    continue
+  }
+  khmerCount += 1
+  const read = readKhmerText(slug, raw)
+  if (!read.ok) {
+    error(`${rel(file)}: ${read.reason}. The website skips this Khmer version`)
+    continue
+  }
+  const { text } = read
+  const english = postState.get(slug)
+  if (!english) {
+    // A checked one would silently be missing from the website, so that stops the build; an unchecked draft only warns.
+    const message = `${rel(file)}: there is no English post content/blog/${slug}.md. The file name must be the web address of the English post`
+    if (text.checked) error(message)
+    else warn(message)
+  } else if (text.checked && english.draft) {
+    warn(`${rel(file)}: it is ticked as checked, but the English post is a draft, so neither is on the live website`)
+  }
+  if (!text.checked) khmerWaiting += 1
+
+  const tick = front.data.checkedByNativeSpeaker
+  if (tick !== undefined && typeof tick !== 'boolean') {
+    warn(`${rel(file)}: "checkedByNativeSpeaker" must be true or false, without quotes. It counts as false, so this Khmer version is not on the live website`)
+  }
+  for (const key of Object.keys(front.data)) {
+    if (!KNOWN_KHMER_FIELDS.has(key)) warn(`${rel(file)}: front matter "${key}" is not a field the content editor knows, so it will refuse to open this file`)
+  }
+  if (!KHMER_LETTER.test(text.title) || !KHMER_LETTER.test(text.content)) warn(`${rel(file)}: the title or the text has no Khmer letters`)
+  checkBlocks(file, text.content)
+  checkTextLinks(file, front.body)
+}
+if (khmerWaiting > 0) {
+  warn(`${khmerWaiting} Khmer article(s) are waiting for a native Khmer speaker to check them, so they are not on the live website (docs/editing-guide.md)`)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -361,7 +419,7 @@ if (toConfirm > 0) {
 }
 
 // ---------------------------------------------------------------------------------------------
-console.log(`Checked ${modules.size} data modules, ${slugs.size} blog posts and ${uploadCount} uploaded picture(s).`)
+console.log(`Checked ${modules.size} data modules, ${slugs.size} blog posts, ${khmerCount} Khmer version(s) and ${uploadCount} uploaded picture(s).`)
 for (const message of warnings) console.log(`  warning  ${message}`)
 for (const message of errors) console.log(`  ERROR    ${message}`)
 if (errors.length) {

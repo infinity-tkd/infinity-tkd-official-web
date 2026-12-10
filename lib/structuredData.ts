@@ -161,6 +161,10 @@ export interface ArticleJsonLdInput {
   authorIsTeam?: boolean
   section?: string
   keywords?: string[]
+  /** The language the article is written in (default English). */
+  lang?: 'en' | 'km'
+  /** For a translation: the address of the article it translates. */
+  translationOf?: string
 }
 
 /** BlogPosting schema for a single article page. */
@@ -187,7 +191,8 @@ export function buildArticleJsonLd(post: ArticleJsonLdInput) {
     about: { '@type': 'Thing', name: 'Taekwondo' },
     articleSection: post.section,
     keywords: post.keywords?.join(', '),
-    inLanguage: 'en',
+    inLanguage: post.lang ?? 'en',
+    ...(post.translationOf ? { translationOfWork: { '@type': 'BlogPosting', '@id': `${SITE_URL}${post.translationOf}#article` } } : {}),
   }
 }
 
@@ -295,11 +300,11 @@ export interface FaqItem {
  * FAQPage schema. Use it only for questions and answers that are written on the same page, word for word:
  * search engines and AI assistants compare the markup with what the visitor can read.
  */
-export function buildFaqJsonLd(items: FaqItem[], path?: string) {
+export function buildFaqJsonLd(items: FaqItem[], path?: string, lang: 'en' | 'km' = 'en') {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    ...(path ? { '@id': `${absolute(path)}#faq`, url: absolute(path), inLanguage: 'en' } : {}),
+    ...(path ? { '@id': `${absolute(path)}#faq`, url: absolute(path), inLanguage: lang } : {}),
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
