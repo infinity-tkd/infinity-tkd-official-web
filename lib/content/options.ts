@@ -16,21 +16,6 @@ export const SCHEDULE_DIVISION_LABELS: Record<(typeof SCHEDULE_DIVISIONS)[number
   studio: 'Creative Studio',
 }
 
-/** Membership plans. `all` is a plan that covers every programme. */
-export const PLAN_DIVISIONS = ['taekwondo', 'science', 'studio', 'all'] as const
-export const PLAN_DIVISION_LABELS: Record<(typeof PLAN_DIVISIONS)[number], string> = {
-  ...SCHEDULE_DIVISION_LABELS,
-  all: 'All programmes',
-}
-
-export const PLAN_BADGE_TYPES = ['popular', 'beginner', 'master', 'family'] as const
-export const PLAN_BADGE_LABELS: Record<(typeof PLAN_BADGE_TYPES)[number], string> = {
-  popular: 'Popular (highlighted)',
-  beginner: 'Beginner',
-  master: 'Master',
-  family: 'Family',
-}
-
 export const COACH_DIVISIONS = ['The Dojang', 'Sport Science', 'Creative Studio', 'Executive'] as const
 
 export const STUDENT_CATEGORIES = ['Athlete of the Month', 'Black Belt Graduate', 'Junior Champion', 'Transformation'] as const

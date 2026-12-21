@@ -7,6 +7,7 @@ import { siteSettings } from '@/config/siteSettings'
 import { dojangBranches } from '@/data/locations'
 import { BRANCH_PAGES } from '@/data/branchPages'
 import { openingHoursFor } from '@/lib/openingHours'
+import type { MembershipPrices } from '@/lib/membership'
 import { SHARE_IMAGE } from '@/lib/seo'
 
 const SITE_URL = siteSettings.brand.canonicalDomain
@@ -48,7 +49,7 @@ export function buildSiteJsonLd() {
         '@type': ['SportsClub', 'EducationalOrganization'],
         '@id': ORG_ID,
         name: 'Infinity Taekwondo',
-        alternateName: ['Infinity Taekwondo Academy', 'Infinity TKD', '태권도 INFINITY', 'អ៊ីនហ្វីនីធី តេក្វាន់ដូ', '无限跆拳道'],
+        alternateName: ['Infinity Taekwondo Academy', 'Infinity TKD', '태권도 INFINITY', 'អុីនហ្វីនីធី តេក្វាន់ដូ', '无限跆拳道'],
         url: SITE_URL,
         // A square PNG: Google does not use an SVG favicon as an organization logo.
         logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },
@@ -310,6 +311,52 @@ export function buildFaqJsonLd(items: FaqItem[], path?: string, lang: 'en' | 'km
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
+  }
+}
+
+/**
+ * What membership costs, as schema.org offers from the academy: the registration, the monthly price and each pay-ahead
+ * deal. Use it only on the page that shows the same prices (/pricing).
+ */
+export function buildMembershipJsonLd({ registration, monthly, prepay, offerOpen }: MembershipPrices, path = '/pricing') {
+  const url = absolute(path)
+  const offer = (name: string, price: number, extra: object = {}) => ({
+    '@type': 'Offer',
+    name,
+    price,
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url,
+    ...extra,
+  })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#membership`,
+    name: 'Taekwondo membership in Phnom Penh',
+    serviceType: 'Taekwondo classes',
+    url,
+    provider: { '@id': ORG_ID },
+    areaServed: { '@type': 'City', name: 'Phnom Penh' },
+    offers: [
+      offer(
+        'New student registration',
+        registration.now,
+        offerOpen ? { description: 'Registration, a white Taekwondo uniform and the first month of training.' } : {}
+      ),
+      offer('Monthly membership, from the second month', monthly.now, {
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: monthly.now,
+          priceCurrency: 'USD',
+          unitCode: 'MON',
+          unitText: 'month',
+        },
+      }),
+      ...prepay.map((deal) =>
+        offer(`${deal.totalMonths} months of training: pay for ${deal.paidMonths}, get ${deal.freeMonths} free`, deal.total)
+      ),
+    ],
   }
 }
 

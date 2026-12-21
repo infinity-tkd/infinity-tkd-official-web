@@ -61,7 +61,7 @@ const errorConfigs: Record<ErrorType, ErrorConfig> = {
     message:
       'The technique or page you are looking for has been moved, renamed, or does not exist on the Infinity Taekwondo platform.',
     messageKo: '찾으시는 품새 또는 페이지가 이동되었거나 삭제되어 도장 매트 위에 존재하지 않습니다.',
-    messageKm: 'ទំព័រដែលអ្នកកំពុងស្វែងរកត្រូវបានផ្លាស់ប្តូរ ឬមិនមាននៅលើប្រព័ន្ធ Infinity Taekwondo ឡើយ។',
+    messageKm: 'ទំព័រដែលអ្នកកំពុងស្វែងរកត្រូវបានផ្លាស់ប្តូរ ឬមិនមាននៅលើប្រព័ន្ធ អុីនហ្វីនីធី តេក្វាន់ដូ ឡើយ។',
     messageZh: '您请求的技术文档或页面已迁移、更名，或不存在于 Infinity Taekwondo 官方平台中。',
     icon: Compass,
     actionType: 'home',
@@ -169,7 +169,7 @@ const errorConfigs: Record<ErrorType, ErrorConfig> = {
     message:
       'Unable to establish a secure websocket handshake with Infinity Taekwondo master host. Please check your network or try again.',
     messageKo: '인피니티 태권도 메인 호스트 서버와 통신할 수 없습니다. 네트워크 연결 상태를 확인해 주세요.',
-    messageKm: 'មិនអាចបង្កើតការតភ្ជាប់ទៅកាន់ម៉ាស៊ីនមេមេរបស់ Infinity Taekwondo បានទេ។ សូមព្យាយាមម្តងទៀត។',
+    messageKm: 'មិនអាចបង្កើតការតភ្ជាប់ទៅកាន់ម៉ាស៊ីនមេមេរបស់ អុីនហ្វីនីធី តេក្វាន់ដូ បានទេ។ សូមព្យាយាមម្តងទៀត។',
     messageZh: '无法与 Infinity Taekwondo 主机建立网络握手连接。请检查您的网络或稍后重试。',
     icon: WifiOff,
     actionType: 'retry',

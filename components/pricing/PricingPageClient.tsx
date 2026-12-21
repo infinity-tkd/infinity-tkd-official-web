@@ -2,432 +2,255 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import {
-  Activity,
-  ArrowRight,
-  Award,
-  Camera,
-  Check,
-  ChevronDown,
-  Gift,
-  Minus,
-  RefreshCw,
-  Shield,
-  Sparkles,
-  Users,
-} from 'lucide-react'
-import { pricingPlans, pricingComparison, pricingFaqs } from '@/data/pricing'
-import { AnimatedCounter } from '@/components/AnimatedCounter'
-import { AgeDivisionsAndFormats } from '@/components/AgeDivisionsAndFormats'
-import { BorderTrace } from '@/components/ui/BorderTrace'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { PageHero } from '@/components/ui/PageHero'
-import { SectionHeader } from '@/components/ui/SectionHeader'
-import { CtaBanner } from '@/components/ui/CtaBanner'
-import { buttonStyles } from '@/components/ui/Button'
+import { ArrowRight, Check, ChevronDown, Flag, Globe, Medal } from 'lucide-react'
+import { NewStudentPass } from '@/components/pricing/NewStudentPass'
+import { PaymentChoices } from '@/components/pricing/PaymentChoices'
+import { StudentAppSection } from '@/components/pricing/StudentAppSection'
 import { AnswerBox } from '@/components/seo/AnswerBox'
+import { buttonStyles } from '@/components/ui/Button'
+import { CtaBanner } from '@/components/ui/CtaBanner'
+import { Eyebrow } from '@/components/ui/PageHero'
+import { SectionHeader } from '@/components/ui/SectionHeader'
+import { ACADEMY_APPS } from '@/config/academyApps'
 import { useLanguage } from '@/context/LanguageContext'
+import type { PricingFaq } from '@/data/pricing'
 import type { AnswerEntry } from '@/data/searchQuestions'
+import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 import { cn } from '@/lib/utils'
 
-const iconMap: Record<string, React.ElementType> = {
-  taekwondo: Shield,
-  science: Activity,
-  studio: Camera,
-  all: Sparkles,
-}
-
-const ANNUAL_SAVINGS = 20
-const FAMILY_SAVINGS = 25
-
-const assurances = [
-  { icon: Gift, title: '100% Free Trial', text: 'First session free with zero lock-in commitment.' },
-  { icon: Award, title: 'Kukkiwon Standard', text: 'Internationally recognized belt credentials.' },
-  { icon: RefreshCw, title: 'Freeze Anytime', text: 'Pause up to 30 days for exams or vacations.' },
-  { icon: Users, title: 'Sibling Savings', text: `${FAMILY_SAVINGS}% automatic discount for family bundles.` },
-]
-
-/** Small savings tag inside the membership switch. */
-function SavingsTag({ percent }: { percent: number }) {
-  return (
-    <span className="rounded-md bg-brand-red px-1.5 py-0.5 text-[11px] font-bold tracking-normal text-white">
-      -{percent}%
-    </span>
-  )
-}
-
-/** One cell of the comparison table: a tick, a dash, or a short value. */
-function MatrixCell({ value, featured }: { value: boolean | string; featured?: boolean }) {
-  if (value === true || value === false) {
-    const Icon = value ? Check : Minus
-    return (
-      <>
-        <Icon
-          aria-hidden="true"
-          className={cn(
-            'mx-auto h-4 w-4',
-            !value ? 'text-zinc-300 dark:text-zinc-700' : featured ? 'text-brand-red' : 'text-zinc-700 dark:text-zinc-300'
-          )}
-        />
-        <span className="sr-only">{value ? 'Included' : 'Not included'}</span>
-      </>
-    )
-  }
-  return (
-    <span className={cn('font-semibold', featured ? 'text-zinc-900 dark:text-white' : 'text-zinc-700 dark:text-zinc-300')}>
-      {value}
-    </span>
-  )
-}
+const TRIAL_HREF = '/contact?subject=Free%20Trial%20Booking'
+const textLinkClass =
+  'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-brand-red dark:text-white dark:decoration-zinc-700'
 
 interface PricingPageClientProps {
-  /** "How much do Taekwondo classes cost in Phnom Penh?", worked out on the server from the plans below (app/pricing/page.tsx). */
+  /** Worked out on the server from content/pricing.json (app/pricing/page.tsx). */
+  prices: MembershipPrices
+  faqs: PricingFaq[]
+  /** "How much do Taekwondo classes cost in Phnom Penh?", from the same prices. */
   answer: AnswerEntry
 }
 
-export function PricingPageClient({ answer }: PricingPageClientProps) {
-  const { t, localizeList } = useLanguage()
-  const [billingCycle, setBillingCycle] = React.useState<'monthly' | 'annual'>('monthly')
-  const [membershipType, setMembershipType] = React.useState<'individual' | 'family'>('individual')
-  const [openFaq, setOpenFaq] = React.useState<number | null>(null)
+export function PricingPageClient({ prices, faqs, answer }: PricingPageClientProps) {
+  const { t, language } = useLanguage()
+  const { offerOpen } = prices
+  const words = { registration: dollars(prices.registration.now), monthly: dollars(prices.monthly.now) }
 
-  const localizedPlans = React.useMemo(() => localizeList(pricingPlans), [localizeList])
-
-  const family = membershipType === 'family'
-  const annual = billingCycle === 'annual'
-  const savingsNote =
-    family && annual
-      ? `Family (${FAMILY_SAVINGS}%) and annual (${ANNUAL_SAVINGS}%) discounts applied to every plan.`
-      : family
-        ? `Family sibling discount: ${FAMILY_SAVINGS}% savings applied across all plans.`
-        : annual
-          ? `Annual commitment: ${ANNUAL_SAVINGS}% discount applied, with 2 months free.`
-          : null
+  const steps = [
+    { title: t.pricing.step1Title, text: t.pricing.step1Text },
+    { title: fill(t.pricing.step2Title, words), text: offerOpen ? t.pricing.step2Text : t.pricing.step2TextRegular },
+    { title: t.pricing.step3Title, text: fill(t.pricing.step3Text, words) },
+  ]
 
   return (
     <div className="overflow-x-hidden pb-20 sm:pb-28">
-      <PageHero
-        eyebrow={t.pricing.badge}
-        eyebrowIcon={Sparkles}
-        title={t.pricing.heroTitle1}
-        accent={t.pricing.heroTitle2}
-        description={t.pricing.heroSubtitle}
-      >
-        {/* Billing and membership switches: the highlight slides to the chosen option. */}
-        <div className="flex w-full flex-col items-center gap-3">
-          {/* Both switches share a row where they fit (about 760px of controls) and wrap onto two rows where they do not; on a phone each fills the width and its labels wrap. They used to overflow both edges and be cut off. */}
-          <div className="flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <SegmentedControl
-              label="Billing period"
-              value={billingCycle}
-              onChange={setBillingCycle}
-              wrap
-              className="w-full max-w-xl justify-center sm:w-auto sm:max-w-full"
-              options={[
-                { value: 'monthly', label: t.common.monthly },
-                // The annual label already states the saving in every language.
-                { value: 'annual', label: t.common.annual },
-              ]}
-            />
-            <SegmentedControl
-              label="Membership type"
-              value={membershipType}
-              onChange={setMembershipType}
-              wrap
-              className="w-full max-w-xl justify-center sm:w-auto sm:max-w-full"
-              options={[
-                { value: 'individual', label: 'Single Student' },
-                {
-                  value: 'family',
-                  label: (
-                    <>
-                      <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Family Pack</span>
-                      <SavingsTag percent={FAMILY_SAVINGS} />
-                    </>
-                  ),
-                },
-              ]}
-            />
-          </div>
-          {/* The line keeps its height when empty, so switching never moves the plans. */}
-          <p aria-live="polite" className="flex min-h-[1.5rem] max-w-xl items-center justify-center gap-1.5 text-sm text-zinc-500">
-            {savingsNote && (
-              <>
-                <Check className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
-                <span>{savingsNote}</span>
-              </>
-            )}
-          </p>
-        </div>
-      </PageHero>
-
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* The plain answer to the price question, ahead of the plans that show the detail. */}
-        <AnswerBox entry={answer} className="mx-auto mb-10 max-w-3xl sm:mb-12" />
+        {/* The offer, with the pass that shows what the first payment covers. */}
+        <section className="grid grid-cols-1 items-center gap-10 pb-16 pt-24 sm:pb-20 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16 lg:pt-32">
+          <div>
+            <Eyebrow className="mb-4 sm:mb-5">{offerOpen ? t.pricing.badge : t.pricing.badgeRegular}</Eyebrow>
+            <h1 className="break-words text-4xl font-black uppercase leading-[1] tracking-tight text-zinc-900 [text-wrap:balance] sm:text-6xl xl:text-7xl dark:text-white">
+              {fill(t.pricing.heroTitle1, words)}{' '}
+              <span className="block text-brand-red [text-wrap:balance]">{fill(offerOpen ? t.pricing.heroTitle2 : t.pricing.heroTitle2Regular, words)}</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+              {fill(offerOpen ? t.pricing.heroText : t.pricing.heroTextRegular, words)}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={ACADEMY_APPS.registration} className={buttonStyles({ variant: 'primary', size: 'lg' })}>
+                {fill(t.pricing.registerCta, words)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <Link href={TRIAL_HREF} className={buttonStyles({ variant: 'outline', size: 'lg' })}>
+                {t.pricing.trialCta}
+              </Link>
+            </div>
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              {[t.pricing.firstClassFree, t.pricing.noLock].map((promise) => (
+                <li key={promise} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                  {promise}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Plans */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {localizedPlans.map((plan) => {
-            const Icon = iconMap[plan.division] || Sparkles
-            const featured = Boolean(plan.popular)
-
-            let price: number | null = null
-            if (plan.monthlyIndividualPrice !== null) {
-              price = family
-                ? annual
-                  ? plan.annualFamilyPrice
-                  : plan.monthlyFamilyPrice
-                : annual
-                  ? plan.annualIndividualPrice
-                  : plan.monthlyIndividualPrice
-            }
-
-            return (
-              <article
-                key={plan.id}
-                className={cn(
-                  'relative flex h-full flex-col rounded-2xl border bg-white p-6 sm:p-8 dark:bg-zinc-900/40',
-                  featured ? 'border-brand-red/35' : 'border-zinc-200 dark:border-zinc-800'
-                )}
-              >
-                {/* Featured plan: a short light runs around its edge when it comes into view and on hover. */}
-                {featured && <BorderTrace />}
-
-                {/* The badge row keeps its height, so plan titles line up across the cards. */}
-                <div className="flex min-h-[26px] items-start">
-                  {plan.badge && (
-                    <span
-                      className={cn(
-                        'rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider',
-                        featured ? 'bg-brand-red text-white' : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
-                      )}
-                    >
-                      {plan.badge}
-                    </span>
-                  )}
-                </div>
-
-                <h2 className="mt-4 text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white">
-                  {plan.name}
-                </h2>
-                <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold leading-snug text-zinc-500">
-                  <Icon className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{plan.targetAudience}</span>
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{plan.description}</p>
-
-                {/* Price */}
-                <div className="mt-6 flex min-h-[5.5rem] flex-col justify-center border-y border-zinc-200 py-5 dark:border-zinc-800">
-                  {price === null ? (
-                    <span className="text-3xl font-black tracking-tight text-zinc-900 sm:text-4xl dark:text-white">Custom VIP</span>
-                  ) : (
-                    <>
-                      <span className="flex flex-wrap items-baseline gap-x-1.5">
-                        <span className="text-4xl font-black tracking-tight text-zinc-900 sm:text-5xl dark:text-white">
-                          $<AnimatedCounter value={price} duration={500} countUp={false} />
-                        </span>
-                        <span className="text-sm font-medium text-zinc-500">/ {annual ? 'mo, billed annually' : 'month'}</span>
-                      </span>
-                      <span className="mt-1 text-xs text-zinc-500">
-                        {family ? 'Per family student' : 'Standard tuition rate'}
-                        {annual && ' · Paid annually'}
-                      </span>
-                    </>
-                  )}
-                </div>
-
-                {/* What is included */}
-                <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Plan inclusions</p>
-                <ul className="mt-3 space-y-2.5">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
-                      <Check
-                        aria-hidden="true"
-                        className={cn('mt-0.5 h-4 w-4 shrink-0', featured ? 'text-brand-red' : 'text-zinc-400 dark:text-zinc-500')}
-                      />
-                      <span className="leading-snug">{feature}</span>
-                    </li>
-                  ))}
-                  {plan.notIncluded?.map((feature, idx) => (
-                    <li key={`not-${idx}`} className="flex items-start gap-2.5 text-sm text-zinc-400 dark:text-zinc-500">
-                      <Minus aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span className="leading-snug">
-                        {feature}
-                        <span className="sr-only"> (not included)</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-8">
-                  <Link
-                    href={`/contact?subject=${encodeURIComponent(plan.ctaSubject)}`}
-                    className={buttonStyles({ variant: featured ? 'primary' : 'outline', className: 'w-full' })}
-                  >
-                    {plan.ctaText} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-
-        {/* Membership assurances */}
-        <ul className="mt-6 grid grid-cols-1 gap-6 rounded-2xl border border-zinc-200 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4 dark:border-zinc-800">
-          {assurances.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-3">
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
-              <div>
-                <p className="text-sm font-bold text-zinc-900 dark:text-white">{title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        {/* Ages and class formats */}
-        <div className="mt-24 sm:mt-32">
-          <AgeDivisionsAndFormats />
-        </div>
-
-        {/* Comparison */}
-        <section className="mx-auto mt-24 max-w-5xl sm:mt-32">
-          <SectionHeader
-            size="md"
-            eyebrowStyle="text"
-            eyebrow="Detailed feature matrix"
-            title={t.pricing.compareTitle1}
-            accent={t.pricing.compareTitle2}
-          />
-          {/* Focusable so keyboard users can scroll the matrix sideways on phones. */}
-          <div
-            role="region"
-            aria-label={`${t.pricing.compareTitle1} ${t.pricing.compareTitle2}`}
-            tabIndex={0}
-            className="mt-10 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-          >
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-zinc-200 dark:border-zinc-800">
-                  <th scope="col" className="p-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 sm:px-6">
-                    Feature &amp; benefit
-                  </th>
-                  <th scope="col" className="p-4 text-center text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
-                    Junior Warriors
-                  </th>
-                  <th scope="col" className="bg-brand-red/[0.05] p-4 text-center text-xs font-bold uppercase tracking-wider text-brand-red">
-                    Pro Athlete
-                    <span className="mt-0.5 block text-[11px] font-semibold normal-case tracking-normal text-zinc-500">
-                      Most popular
-                    </span>
-                  </th>
-                  <th scope="col" className="p-4 text-center text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
-                    Private Master
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {pricingComparison.map((cat) => (
-                  <React.Fragment key={cat.category}>
-                    <tr className="bg-zinc-50 dark:bg-zinc-900/60">
-                      <th
-                        scope="colgroup"
-                        colSpan={4}
-                        className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 sm:px-6"
-                      >
-                        {cat.category}
-                      </th>
-                    </tr>
-                    {cat.features.map((feat) => (
-                      <tr key={feat.name} className="border-t border-zinc-100 dark:border-zinc-800/70">
-                        <th scope="row" className="p-4 font-medium text-zinc-700 sm:px-6 dark:text-zinc-300">
-                          {feat.name}
-                        </th>
-                        <td className="p-4 text-center">
-                          <MatrixCell value={feat.junior} />
-                        </td>
-                        <td className="bg-brand-red/[0.05] p-4 text-center">
-                          <MatrixCell value={feat.athlete} featured />
-                        </td>
-                        <td className="p-4 text-center">
-                          <MatrixCell value={feat.master} />
-                        </td>
-                      </tr>
-                    ))}
-                  </React.Fragment>
-                ))}
-              </tbody>
-            </table>
+          <div className="flex justify-center lg:justify-end">
+            {offerOpen ? <NewStudentPass prices={prices} /> : <RegularPrices prices={prices} />}
           </div>
         </section>
 
-        {/* Questions */}
-        <section className="mx-auto mt-24 max-w-3xl sm:mt-32">
+        {/* From the second month */}
+        <section className="mt-8 sm:mt-12">
           <SectionHeader
             size="md"
-            eyebrowStyle="text"
-            eyebrow="Frequently asked questions"
-            title={t.pricing.faqTitle1}
-            accent={t.pricing.faqTitle2}
+            title={t.pricing.payTitle1}
+            accent={t.pricing.payTitle2}
+            description={fill(t.pricing.payText, words)}
           />
-          <div className="mt-10 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-            {pricingFaqs.map((faq, idx) => {
-              const open = openFaq === idx
-              return (
-                <div key={faq.q}>
-                  <h3>
-                    <button
-                      type="button"
-                      id={`faq-question-${idx}`}
-                      onClick={() => setOpenFaq(open ? null : idx)}
-                      aria-expanded={open}
-                      aria-controls={`faq-answer-${idx}`}
-                      className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 sm:px-6 sm:text-base dark:text-white dark:hover:bg-zinc-900/60"
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={cn(
-                          'h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-300 ease-out-expo',
-                          open && 'rotate-180'
-                        )}
-                      />
-                    </button>
-                  </h3>
-                  {/* Opens smoothly: the row animates from 0fr to 1fr; closed answers are inert. */}
-                  <div
-                    className={cn(
-                      'grid transition-[grid-template-rows] duration-300 ease-out-expo motion-reduce:transition-none',
-                      open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                    )}
-                  >
-                    <div
-                      id={`faq-answer-${idx}`}
-                      role="region"
-                      aria-labelledby={`faq-question-${idx}`}
-                      inert={!open}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-5 pb-5 text-sm leading-relaxed text-zinc-600 sm:px-6 dark:text-zinc-400">{faq.a}</p>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
+          <div className="mt-10">
+            <PaymentChoices prices={prices} />
           </div>
+        </section>
+
+        {/* What a member gets */}
+        <section className="mt-24 sm:mt-32">
+          <SectionHeader size="md" title={t.pricing.benefitsTitle1} accent={t.pricing.benefitsTitle2} />
+          <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+            <article className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/40">
+              <h3 className="text-xl font-bold text-zinc-900 sm:text-2xl dark:text-white">{t.pricing.competeTitle}</h3>
+              <p className="mt-2 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{t.pricing.competeText}</p>
+              <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[
+                  { icon: Flag, name: t.pricing.competeNational },
+                  { icon: Globe, name: t.pricing.competeInternational },
+                ].map(({ icon: Icon, name }) => (
+                  <li
+                    key={name}
+                    className="flex items-center gap-3 rounded-xl bg-zinc-100 p-4 text-sm font-bold text-zinc-900 sm:flex-col sm:items-start sm:gap-5 sm:p-5 sm:text-base dark:bg-zinc-800/70 dark:text-white"
+                  >
+                    <Icon className="h-5 w-5 shrink-0 text-brand-red sm:h-7 sm:w-7" aria-hidden="true" />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+              {/* Checked: Wikipedia, "Taekwondo at the 2023 SEA Games" (see lib/structuredData.ts). */}
+              <p className="mt-auto flex items-start gap-2.5 pt-6 text-sm font-semibold text-zinc-900 dark:text-zinc-200">
+                <Medal className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                {t.pricing.competeProof}
+              </p>
+            </article>
+
+            <article className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/40">
+              <h3 className="text-xl font-bold text-zinc-900 sm:text-2xl dark:text-white">{t.pricing.transcriptTitle}</h3>
+              <p className="mt-2 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{t.pricing.transcriptText}</p>
+              <ul className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+                {t.pricing.transcriptItems.map((item) => (
+                  <li key={item} className="flex items-center gap-3 py-3 text-sm font-semibold text-zinc-900 dark:text-white">
+                    <Check className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <div className="mt-24 sm:mt-32">
+          <StudentAppSection />
+        </div>
+
+        {/* How to join */}
+        <section className="mt-24 sm:mt-32">
+          <SectionHeader size="md" title={t.pricing.joinTitle1} accent={t.pricing.joinTitle2} />
+          <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
+            {steps.map((step, index) => (
+              <li key={step.title} className="border-t-2 border-zinc-900 pt-5 dark:border-white">
+                <span aria-hidden="true" className="text-5xl font-black tabular-nums tracking-tight text-brand-red">
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 text-lg font-bold text-zinc-900 dark:text-white">{step.title}</h3>
+                <p className="mt-1.5 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 flex flex-col gap-x-8 gap-y-3 md:flex-row md:items-center">
+            <a href={ACADEMY_APPS.registration} className={buttonStyles({ variant: 'primary', size: 'lg', className: 'shrink-0' })}>
+              {fill(t.pricing.registerCta, words)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <div className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p>{t.pricing.ageNote}</p>
+              {/* The age groups and class types have their home on the Academy page; they are linked, not repeated. */}
+              <Link href="/academy" className={textLinkClass}>
+                {t.pricing.agesLink} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Questions: the price question first, whole and in plain words, then the rest. */}
+        <section className="mx-auto mt-24 max-w-3xl sm:mt-32">
+          <SectionHeader size="md" title={t.pricing.faqTitle1} accent={t.pricing.faqTitle2} />
+          <AnswerBox entry={answer} as="h3" className="mt-10" />
+          <Questions faqs={faqs} language={language} />
         </section>
 
         <div className="mt-24 sm:mt-32">
           <CtaBanner
-            eyebrow="Complimentary Dojang Pass"
-            title="Experience The Dojang First"
-            description="Step onto the mats, meet our coaches and try a class with no financial obligation."
-            href="/contact?subject=Free%20Trial%20Booking"
-            label="Claim Free Trial Pass"
+            title={fill(offerOpen ? t.pricing.closeTitle : t.pricing.closeTitleRegular, words)}
+            description={offerOpen ? t.pricing.closeText : t.pricing.closeTextRegular}
+            href={ACADEMY_APPS.registration}
+            label={fill(t.pricing.registerCta, words)}
+            secondary={{ href: TRIAL_HREF, label: t.pricing.trialCta }}
           />
         </div>
       </div>
+    </div>
+  )
+}
+
+/** While no offer is running: the two prices, and nothing the regular registration is not known to include. */
+function RegularPrices({ prices }: { prices: MembershipPrices }) {
+  const { t } = useLanguage()
+  return (
+    <dl className="w-full max-w-md divide-y divide-zinc-200 rounded-2xl border border-zinc-200 px-6 sm:px-8 dark:divide-zinc-800 dark:border-zinc-800">
+      {[
+        { name: t.pricing.passRegistration, amount: prices.registration.now, unit: null },
+        { name: t.pricing.passThen, amount: prices.monthly.now, unit: t.pricing.perMonth },
+      ].map(({ name, amount, unit }) => (
+        <div key={name} className="py-7">
+          <dt className="text-sm text-zinc-600 dark:text-zinc-400">{name}</dt>
+          <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
+            <span className="text-7xl font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">{dollars(amount)}</span>
+            {unit && <span className="text-base text-zinc-600 dark:text-zinc-400">{unit}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Questions({ faqs, language }: { faqs: PricingFaq[]; language: string }) {
+  const [openFaq, setOpenFaq] = React.useState<number | null>(null)
+  return (
+    <div className="mt-5 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+      {faqs.map((faq, idx) => {
+        const open = openFaq === idx
+        const translated = language === 'en' ? undefined : faq.translations?.[language as 'km' | 'zh' | 'ko']
+        // A question the editor has not translated is shown in English, and says so.
+        const mark = (text: string | undefined) => (language !== 'en' && !text ? 'en' : undefined)
+        return (
+          <div key={faq.q}>
+            <h3>
+              <button
+                type="button"
+                id={`faq-question-${idx}`}
+                onClick={() => setOpenFaq(open ? null : idx)}
+                aria-expanded={open}
+                aria-controls={`faq-answer-${idx}`}
+                className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red sm:px-6 sm:text-base dark:text-white dark:hover:bg-zinc-900/60"
+              >
+                <span lang={mark(translated?.q)}>{translated?.q ?? faq.q}</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn('h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-300 ease-out-expo', open && 'rotate-180')}
+                />
+              </button>
+            </h3>
+            {/* Opens smoothly: the row animates from 0fr to 1fr; closed answers are inert. */}
+            <div
+              className={cn(
+                'grid transition-[grid-template-rows] duration-300 ease-out-expo motion-reduce:transition-none',
+                open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+              )}
+            >
+              <div id={`faq-answer-${idx}`} role="region" aria-labelledby={`faq-question-${idx}`} inert={!open} className="overflow-hidden">
+                <p lang={mark(translated?.a)} className="px-5 pb-5 text-sm leading-relaxed text-zinc-600 sm:px-6 dark:text-zinc-400">
+                  {translated?.a ?? faq.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        )
+      })}
     </div>
   )
 }

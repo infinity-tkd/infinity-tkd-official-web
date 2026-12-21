@@ -14,50 +14,35 @@ import {
   type QuestionId,
   type QuestionLink,
 } from '@/data/searchQuestions'
-import { pricingPlans, type PricingPlan } from '@/data/pricing'
+import { membership } from '@/data/pricing'
 import { englishArticlePath, khmerArticlePath } from '@/lib/khmerAddress'
 import { getPublishedKhmerPosts } from '@/lib/khmerPosts'
-
-const dollars = (amount: number) => `$${amount}`
+import { dollars, membershipPrices, type MembershipPrices } from '@/lib/membership'
 
 /**
- * "How much do Taekwondo classes cost in Phnom Penh?" answered from the plans in content/pricing.json, so a price
- * changed in the content editor changes this answer too, and it can never disagree with the plans beside it.
- * Percentages are left out on purpose: the plans do not all give the same percentage off. The sentence about lower
- * family and annual rates is only written when the data shows they ARE lower.
+ * "How much do Taekwondo classes cost in Phnom Penh?" answered from the numbers in content/pricing.json, so a price
+ * changed in the content editor changes this answer too, and it can never disagree with the page around it. When the
+ * new student offer is switched off, the answer gives the regular prices and no longer promises what the offer includes.
  */
-export function costAnswer(plans: PricingPlan[] = pricingPlans): Localized {
-  const children = plans.find((plan) => plan.id === 'junior-warriors')
-  const allAccess = plans.find((plan) => plan.id === 'pro-athlete')
-  const childrenMonthly = children?.monthlyIndividualPrice ?? null
-  const allAccessMonthly = allAccess?.monthlyIndividualPrice ?? null
+export function costAnswer(prices: MembershipPrices = membershipPrices(membership)): Localized {
+  const { registration, monthly, prepay } = prices
+  const start = dollars(registration.now)
+  const month = dollars(monthly.now)
 
-  // The sentence about lower rates is true only if every plan with a monthly price also has cheaper family and annual prices.
-  const cheaper = [children, allAccess].every(
-    (plan) =>
-      !plan ||
-      !plan.monthlyIndividualPrice ||
-      ((plan.annualIndividualPrice ?? Infinity) < plan.monthlyIndividualPrice &&
-        (plan.monthlyFamilyPrice ?? Infinity) < plan.monthlyIndividualPrice)
-  )
+  const enDeals = prepay.map(({ paidMonths, freeMonths }, index) => `${index ? 'pay for' : 'Pay for'} ${paidMonths} months ${index ? 'to' : 'and'} get ${freeMonths} free`)
+  const kmDeals = prepay.map(({ paidMonths, freeMonths }) => `បង់ ${paidMonths} ខែ ថែម ${freeMonths} ខែ`)
+  const en = [...(enDeals.length ? [`${enDeals.join(', or ')}.`] : []), 'Your first class is free, so you can try before you register.']
+  const km = [...(kmDeals.length ? [`${kmDeals.join(' ឬ')}។`] : []), 'ថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃទេ ដូច្នេះអ្នកអាចសាកល្បងមុនពេលចុះឈ្មោះ។']
 
-  const enTail = cheaper
-    ? 'Family and annual rates are lower, private coaching is priced individually, and your first class is free.'
-    : 'Private coaching is priced individually, and your first class is free.'
-  const kmTail = cheaper
-    ? 'តម្លៃសម្រាប់គ្រួសារ និងការបង់រយៈពេលមួយឆ្នាំមានតម្លៃទាបជាង ការបង្វឹកឯកជនកំណត់តម្លៃដោយឡែក ហើយថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃទេ។'
-    : 'ការបង្វឹកឯកជនកំណត់តម្លៃដោយឡែក ហើយថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃទេ។'
-
-  if (childrenMonthly && allAccessMonthly) {
+  if (registration.was && monthly.was) {
     return {
-      en: `Monthly membership at Infinity Taekwondo costs ${dollars(childrenMonthly)} for children's classes and ${dollars(allAccessMonthly)} for teens and adults on the all-access Pro Athlete plan, which includes unlimited classes. ${enTail}`,
-      km: `ថ្លៃសមាជិកភាពប្រចាំខែនៅ Infinity Taekwondo គឺ ${dollars(childrenMonthly)} សម្រាប់ថ្នាក់កុមារ និង ${dollars(allAccessMonthly)} សម្រាប់យុវជន និងមនុស្សពេញវ័យលើកញ្ចប់ Pro Athlete ដែលអាចចូលរួមបានគ្រប់ថ្នាក់មិនកំណត់។ ${kmTail}`,
+      en: `New students join Infinity Taekwondo in Phnom Penh for ${start} instead of ${dollars(registration.was)}, with a white uniform and the first month of training included. From the second month, membership is ${month} a month for life instead of ${dollars(monthly.was)}. ${en.join(' ')}`,
+      km: `សិស្សថ្មីចូលរៀននៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញត្រឹម ${start} ជំនួសឱ្យ ${dollars(registration.was)} រួមបញ្ចូលឯកសណ្ឋានពណ៌ស និងការហ្វឹកហាត់ខែដំបូង។ ចាប់ពីខែទីពីរ ថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ ពេញមួយជីវិត ជំនួសឱ្យ ${dollars(monthly.was)}។ ${km.join(' ')}`,
     }
   }
-  // A plan was renamed or removed in the content editor: say less rather than guess.
   return {
-    en: `Infinity Taekwondo offers monthly and annual memberships for children, teens and adults. ${enTail} The plans on this page show what each one includes.`,
-    km: `Infinity Taekwondo មានសមាជិកភាពប្រចាំខែ និងប្រចាំឆ្នាំសម្រាប់កុមារ យុវជន និងមនុស្សពេញវ័យ។ ${kmTail} គម្រោងនៅលើទំព័រនេះបង្ហាញពីអ្វីដែលនីមួយៗរួមបញ្ចូល។`,
+    en: `Registration at Infinity Taekwondo in Phnom Penh costs ${start}, paid once, and membership is ${month} a month. ${en.join(' ')}`,
+    km: `ថ្លៃចុះឈ្មោះនៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញគឺ ${start} បង់តែម្តង ហើយថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ។ ${km.join(' ')}`,
   }
 }
 

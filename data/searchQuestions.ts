@@ -75,7 +75,7 @@ export interface SearchQuestion {
   pillar?: PillarId
   /**
    * The direct answer, 40-60 words. `computed` means lib/answers.ts builds it from the site's own data (the cost
-   * question reads the plans in content/pricing.json, so a price change cannot leave a wrong answer behind).
+   * question reads the prices in content/pricing.json, so a price change cannot leave a wrong answer behind).
    * Articles have none here: their first paragraph is the answer.
    */
   answer?: Localized | 'computed'
@@ -103,7 +103,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     answer: {
       en: 'You can learn Taekwondo in Phnom Penh at Infinity Taekwondo, which teaches kids, teens and adults at two dojangs: the headquarters in Kouk Khleang, Sen Sok, and a branch at the National Olympic Stadium. Classes follow the Kukkiwon curriculum, and your first class is free.',
-      km: 'អ្នកអាចរៀនតេក្វាន់ដូនៅភ្នំពេញនៅ Infinity Taekwondo ដែលបង្រៀនកុមារ យុវជន និងមនុស្សពេញវ័យនៅដូជាំង (Dojang) ពីរ គឺទីស្នាក់ការកណ្តាលនៅគោកឃ្លាង ខណ្ឌសែនសុខ និងសាខានៅពហុកីឡដ្ឋានជាតិអូឡាំពិក។ ថ្នាក់រៀនតាមកម្មវិធី Kukkiwon ហើយថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃទេ។',
+      km: 'អ្នកអាចរៀនតេក្វាន់ដូនៅភ្នំពេញនៅ អុីនហ្វីនីធី តេក្វាន់ដូ ដែលបង្រៀនកុមារ យុវជន និងមនុស្សពេញវ័យនៅដូជាំង (Dojang) ពីរ គឺទីស្នាក់ការកណ្តាលនៅគោកឃ្លាង ខណ្ឌសែនសុខ និងសាខានៅពហុកីឡដ្ឋានជាតិអូឡាំពិក។ ថ្នាក់រៀនតាមកម្មវិធី Kukkiwon ហើយថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃទេ។',
     },
     more: [
       { href: '/locations/kouk-khleang-sen-sok', label: { en: 'Kouk Khleang (Sen Sok) dojang', km: 'សាខាគោកឃ្លាង (ខណ្ឌសែនសុខ)' } },
@@ -124,7 +124,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     answer: 'computed',
     related: ['learn-in-phnom-penh', 'start-age', 'book-free-trial'],
-    updated: CHECKED,
+    updated: '2026-12-21',
   },
   {
     id: 'start-age',
@@ -139,7 +139,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     pillar: 'C',
     answer: {
       en: 'There is no official minimum age, because each school sets its own. Many children start between ages 4 and 6, once they can follow simple instructions and take turns. Infinity Taekwondo has a Little Tigers group for the youngest children. Book a free trial class and the coaches can help you decide whether your child is ready.',
-      km: 'មិនមានអាយុអប្បបរមាផ្លូវការទេ ព្រោះសាលានីមួយៗកំណត់ដោយខ្លួនឯង។ កុមារជាច្រើនចាប់ផ្តើមនៅអាយុពី ៤ ទៅ ៦ ឆ្នាំ នៅពេលដែលពួកគេអាចធ្វើតាមការណែនាំសាមញ្ញ និងរង់ចាំវេនរបស់ខ្លួនបាន។ Infinity Taekwondo មានក្រុម Little Tigers សម្រាប់កុមារតូចជាងគេ។ សូមចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ ហើយគ្រូបង្វឹកអាចជួយអ្នកសម្រេចថាកូនរបស់អ្នករួចរាល់ឬនៅ។',
+      km: 'មិនមានអាយុអប្បបរមាផ្លូវការទេ ព្រោះសាលានីមួយៗកំណត់ដោយខ្លួនឯង។ កុមារជាច្រើនចាប់ផ្តើមនៅអាយុពី ៤ ទៅ ៦ ឆ្នាំ នៅពេលដែលពួកគេអាចធ្វើតាមការណែនាំសាមញ្ញ និងរង់ចាំវេនរបស់ខ្លួនបាន។ អុីនហ្វីនីធី តេក្វាន់ដូ មានក្រុម Little Tigers សម្រាប់កុមារតូចជាងគេ។ សូមចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ ហើយគ្រូបង្វឹកអាចជួយអ្នកសម្រេចថាកូនរបស់អ្នករួចរាល់ឬនៅ។',
     },
     more: [{ href: '/programs/kids-taekwondo', label: { en: 'Kids Taekwondo classes and age groups', km: 'ថ្នាក់តេក្វាន់ដូសម្រាប់កុមារ និងក្រុមអាយុ' } }],
     related: ['benefits-for-children', 'child-safety', 'beginners-first-class'],
@@ -257,7 +257,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     pillar: 'A',
     answer: {
       en: 'The Infinity Taekwondo syllabus is planned around two years or more of regular training from a first class to a 1st Dan black belt, passing through the color belts in order. Exact timing depends on attendance and on being ready at each test. A Kukkiwon black belt is a Dan rank certified by Kukkiwon, the World Taekwondo Headquarters in Seoul.',
-      km: 'កម្មវិធីសិក្សារបស់ Infinity Taekwondo ត្រូវបានរៀបចំសម្រាប់ការហាត់ទៀងទាត់ពីរឆ្នាំ ឬច្រើនជាងនេះ ចាប់ពីថ្នាក់រៀនដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ Dan ទី ១ ដោយឆ្លងកាត់ខ្សែក្រវាត់ពណ៌តាមលំដាប់។ ពេលវេលាពិតប្រាកដអាស្រ័យលើការចូលរួមហាត់ និងការត្រៀមខ្លួននៅការប្រឡងនីមួយៗ។ ខ្សែក្រវាត់ខ្មៅ Kukkiwon ជាឋានៈ Dan ដែលបញ្ជាក់ដោយ Kukkiwon ជាទីស្នាក់ការកណ្តាល World Taekwondo នៅទីក្រុងសេអ៊ូល។',
+      km: 'កម្មវិធីសិក្សារបស់ អុីនហ្វីនីធី តេក្វាន់ដូ ត្រូវបានរៀបចំសម្រាប់ការហាត់ទៀងទាត់ពីរឆ្នាំ ឬច្រើនជាងនេះ ចាប់ពីថ្នាក់រៀនដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ Dan ទី ១ ដោយឆ្លងកាត់ខ្សែក្រវាត់ពណ៌តាមលំដាប់។ ពេលវេលាពិតប្រាកដអាស្រ័យលើការចូលរួមហាត់ និងការត្រៀមខ្លួននៅការប្រឡងនីមួយៗ។ ខ្សែក្រវាត់ខ្មៅ Kukkiwon ជាឋានៈ Dan ដែលបញ្ជាក់ដោយ Kukkiwon ជាទីស្នាក់ការកណ្តាល World Taekwondo នៅទីក្រុងសេអ៊ូល។',
     },
     related: ['poom-vs-dan', 'taegeuk-poomsae', 'class-cost'],
     updated: CHECKED,

@@ -1,117 +1,85 @@
 /**
  * ==============================================================================
- * PRICING & MEMBERSHIP PLANS DATA
+ * MEMBERSHIP PRICES
  * ==============================================================================
- * The plans, the comparison table and the questions on /pricing. The content lives in content/pricing.json, which
- * the content editor (/keystatic) saves; this module checks that file and hands the pages the same lists as always.
- * The same plans, as tuition prices, family discounts and annual savings, are shown to visitors on /pricing.
+ * One membership for every student: a registration (which includes the first month and a uniform), then a monthly
+ * price, with free months for paying ahead. New students get a better price while the new student offer is open.
+ *
+ * The numbers live in content/pricing.json, which the content editor (/keystatic) saves; this module checks that file.
+ * lib/membership.ts turns them into the prices to show. No price is typed anywhere else on the website
+ * (tests/unit/membership.test.ts checks), so a change in the editor changes every page at once.
  * ==============================================================================
  */
 import raw from '../content/pricing.json' with { type: 'json' }
-import { PLAN_BADGE_TYPES, PLAN_DIVISIONS } from '@/lib/content/options'
 import { compact, file, translationsOf, type Node } from '@/lib/content/validate'
 
-export interface PricingPlan {
-  id: string
-  name: string
-  division: 'taekwondo' | 'science' | 'studio' | 'all'
-  badge: string
-  badgeType?: 'popular' | 'beginner' | 'master' | 'family'
-  accentColor: string
-  monthlyIndividualPrice: number | null
-  annualIndividualPrice: number | null
-  monthlyFamilyPrice: number | null // Discounted rate for family bundles
-  annualFamilyPrice: number | null
-  priceDisplay?: string
-  period: string
-  popular?: boolean
-  description: string
-  targetAudience: string
-  features: string[]
-  notIncluded?: string[]
-  ctaText: string
-  ctaSubject: string
-  translations?: {
-    km?: Partial<Omit<PricingPlan, 'id' | 'division' | 'translations'>>
-    zh?: Partial<Omit<PricingPlan, 'id' | 'division' | 'translations'>>
-    ko?: Partial<Omit<PricingPlan, 'id' | 'division' | 'translations'>>
-  }
+/** A price in US dollars, with the price new students get while the offer is open. */
+export interface OfferPrice {
+  regular: number
+  offer: number
 }
 
-export interface PricingComparisonCategory {
-  category: string
-  features: {
-    name: string
-    junior: boolean | string
-    athlete: boolean | string
-    master: boolean | string
-  }[]
+/** Pay for `paidMonths` at once and train `freeMonths` more. */
+export interface PrepayDeal {
+  paidMonths: number
+  freeMonths: number
 }
 
-/** A comparison cell is saved as a tick, a cross or text; the page wants true, false or the text. */
-function readCell(cell: Node): boolean | string {
-  const kind = cell.get('discriminant').oneOf(['yes', 'no', 'text'] as const)
-  return kind === 'text' ? cell.get('value').text() : kind === 'yes'
+export interface Membership {
+  /** The new student offer is running: new students see the offer prices, with the regular ones crossed out. */
+  offerOpen: boolean
+  registration: OfferPrice
+  monthly: OfferPrice
+  /** Shortest first. */
+  prepay: PrepayDeal[]
+}
+
+export interface PricingFaq {
+  q: string
+  a: string
+  translations?: Partial<Record<'km' | 'zh' | 'ko', { q?: string; a?: string }>>
+}
+
+/** An offer that is not cheaper than the regular price would cross out a lower number and promise a saving there is not. */
+function readPrice(node: Node): OfferPrice {
+  const price = { regular: node.get('regularPrice').number(), offer: node.get('offerPrice').number() }
+  if (price.regular <= 0 || price.offer <= 0) node.fail('prices must be more than 0')
+  if (price.offer >= price.regular) node.fail('the new student price must be lower than the regular price')
+  return price
+}
+
+function readDeal(node: Node): PrepayDeal {
+  const deal = { paidMonths: node.get('paidMonths').number(), freeMonths: node.get('freeMonths').number() }
+  if (!Number.isInteger(deal.paidMonths) || deal.paidMonths < 2) node.get('paidMonths').fail('must be a whole number of months, 2 or more')
+  if (!Number.isInteger(deal.freeMonths) || deal.freeMonths < 1) node.get('freeMonths').fail('must be a whole number of months, 1 or more')
+  return deal
 }
 
 const content = file('content/pricing.json', raw)
 
-export const pricingPlans: PricingPlan[] = content
-  .get('plans')
-  .items()
-  .map((plan): PricingPlan => {
-    const badgeType = plan.get('badgeType').oneOf(['none', ...PLAN_BADGE_TYPES] as const)
-    const notIncluded = plan.get('notIncluded').textList()
-    return compact({
-      id: plan.get('name').get('slug').text(),
-      name: plan.get('name').get('name').text(),
-      division: plan.get('division').oneOf(PLAN_DIVISIONS),
-      badge: plan.get('badge').text(),
-      badgeType: badgeType === 'none' ? undefined : badgeType,
-      accentColor: plan.get('accentColor').text(),
-      monthlyIndividualPrice: plan.get('monthlyIndividualPrice').optionalNumber() ?? null,
-      annualIndividualPrice: plan.get('annualIndividualPrice').optionalNumber() ?? null,
-      monthlyFamilyPrice: plan.get('monthlyFamilyPrice').optionalNumber() ?? null,
-      annualFamilyPrice: plan.get('annualFamilyPrice').optionalNumber() ?? null,
-      priceDisplay: plan.get('priceDisplay').optionalText(),
-      period: plan.get('period').text(),
-      popular: plan.get('popular').bool() ? true : undefined,
-      description: plan.get('description').text(),
-      targetAudience: plan.get('targetAudience').text(),
-      features: plan.get('features').textList(),
-      notIncluded: notIncluded.length ? notIncluded : undefined,
-      ctaText: plan.get('ctaText').text(),
-      ctaSubject: plan.get('ctaSubject').text(),
-      translations: translationsOf(plan.get('translations'), {
-        name: 'text',
-        badge: 'text',
-        description: 'text',
-        targetAudience: 'text',
-        ctaText: 'text',
-      }) as PricingPlan['translations'],
-    })
-  })
+export const membership: Membership = {
+  offerOpen: content.get('offerOpen').bool(),
+  registration: readPrice(content.get('registration')),
+  monthly: readPrice(content.get('monthly')),
+  prepay: content
+    .get('prepay')
+    .items()
+    .map(readDeal)
+    .sort((a, b) => a.paidMonths - b.paidMonths),
+}
 
-export const pricingComparison: PricingComparisonCategory[] = content
-  .get('comparison')
-  .items()
-  .map((group) => ({
-    category: group.get('category').text(),
-    features: group
-      .get('features')
-      .items()
-      .map((row) => ({
-        name: row.get('name').text(),
-        junior: readCell(row.get('junior')),
-        athlete: readCell(row.get('athlete')),
-        master: readCell(row.get('master')),
-      })),
-  }))
-
-export const pricingFaqs = content
+export const pricingFaqs: PricingFaq[] = content
   .get('faqs')
   .items()
-  .map((faq) => ({
-    q: faq.get('question').text(),
-    a: faq.get('answer').text(),
-  }))
+  .map((faq) => {
+    const translated = translationsOf(faq.get('translations'), { question: 'text', answer: 'text' })
+    return compact({
+      q: faq.get('question').text(),
+      a: faq.get('answer').text(),
+      translations:
+        translated &&
+        (Object.fromEntries(
+          Object.entries(translated).map(([language, text]) => [language, compact({ q: text?.question, a: text?.answer })])
+        ) as PricingFaq['translations']),
+    })
+  })

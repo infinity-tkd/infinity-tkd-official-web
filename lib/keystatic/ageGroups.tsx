@@ -6,8 +6,7 @@ const accentColour = (label: string, defaultValue: (typeof ACCENT_COLOURS)[numbe
   fields.select({ label, options: ACCENT_COLOURS.map(({ label: name, value }) => ({ label: name, value })), defaultValue })
 
 /**
- * content/ageDivisions.json, read by data/ageDivisions.ts: the age groups and class types shown on the Memberships
- * page (/pricing) and on /academy.
+ * content/ageDivisions.json, read by data/ageDivisions.ts: the age groups and class types shown on /academy.
  */
 export const ageGroups = singleton({
   label: 'Age groups and class types',
