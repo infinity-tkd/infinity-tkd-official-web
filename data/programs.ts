@@ -70,7 +70,7 @@ export const PROGRAMS: Record<ProgramId, Program> = {
       accent: { en: 'in Phnom Penh', km: 'នៅភ្នំពេញ' },
       intro: {
         en: "Infinity Taekwondo teaches children in Phnom Penh at two dojangs. Kids train in age groups, learn the Kukkiwon curriculum step by step and earn a new belt as they progress. Your child's first class is free.",
-        km: 'Infinity Taekwondo បង្រៀនកុមារនៅភ្នំពេញនៅដូជាំង (Dojang) ពីរ។ កុមារហាត់តាមក្រុមអាយុ រៀនកម្មវិធី Kukkiwon ជាបណ្តើរៗ ហើយទទួលបានខ្សែក្រវាត់ថ្មីនៅពេលរីកចម្រើន។ ថ្នាក់រៀនដំបូងរបស់កូនអ្នកមិនគិតថ្លៃ។',
+        km: 'អុីនហ្វីនីធី តេក្វាន់ដូ បង្រៀនកុមារនៅភ្នំពេញនៅដូជាំង (Dojang) ពីរ។ កុមារហាត់តាមក្រុមអាយុ រៀនកម្មវិធី Kukkiwon ជាបណ្តើរៗ ហើយទទួលបានខ្សែក្រវាត់ថ្មីនៅពេលរីកចម្រើន។ ថ្នាក់រៀនដំបូងរបស់កូនអ្នកមិនគិតថ្លៃ។',
       },
     },
     groupsIntro: {
@@ -129,7 +129,7 @@ export const PROGRAMS: Record<ProgramId, Program> = {
       accent: { en: 'in Phnom Penh', km: 'នៅភ្នំពេញ' },
       intro: {
         en: 'Infinity Taekwondo welcomes adult beginners and returning students in Phnom Penh. Classes build fitness, flexibility and focus, and you train at your own pace toward colored belts. Your first class is free.',
-        km: 'Infinity Taekwondo ស្វាគមន៍មនុស្សពេញវ័យដែលចាប់ផ្តើមថ្មី និងអ្នកត្រឡប់មកហាត់វិញនៅភ្នំពេញ។ ថ្នាក់រៀនបណ្តុះកាយសម្បទា ភាពបត់បែន និងការផ្តោតអារម្មណ៍ ហើយអ្នកហាត់តាមល្បឿនរៀងខ្លួនឆ្ពោះទៅរកខ្សែក្រវាត់ពណ៌។ ថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃ។',
+        km: 'អុីនហ្វីនីធី តេក្វាន់ដូ ស្វាគមន៍មនុស្សពេញវ័យដែលចាប់ផ្តើមថ្មី និងអ្នកត្រឡប់មកហាត់វិញនៅភ្នំពេញ។ ថ្នាក់រៀនបណ្តុះកាយសម្បទា ភាពបត់បែន និងការផ្តោតអារម្មណ៍ ហើយអ្នកហាត់តាមល្បឿនរៀងខ្លួនឆ្ពោះទៅរកខ្សែក្រវាត់ពណ៌។ ថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃ។',
       },
     },
     groupsIntro: {

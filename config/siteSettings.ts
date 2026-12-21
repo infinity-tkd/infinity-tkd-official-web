@@ -136,7 +136,7 @@ export const siteSettings: SiteSettings = {
   brand: {
     name: 'Infinity Taekwondo',
     koreanName: '태권도 INFINITY',
-    khmerName: 'អ៊ីនហ្វីនីធី តេក្វាន់ដូ',
+    khmerName: 'អុីនហ្វីនីធី តេក្វាន់ដូ',
     chineseName: '无限跆拳道',
     tagline: 'Traditional Taekwondo and freestyle poomsae in Phnom Penh',
     slogan: 'Endless self-improvement',
