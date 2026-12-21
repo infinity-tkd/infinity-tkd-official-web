@@ -25,24 +25,26 @@ import { dollars, membershipPrices, type MembershipPrices } from '@/lib/membersh
  * new student offer is switched off, the answer gives the regular prices and no longer promises what the offer includes.
  */
 export function costAnswer(prices: MembershipPrices = membershipPrices(membership)): Localized {
-  const { registration, monthly, prepay } = prices
+  const { registration, monthly, classesPerWeek, prepay } = prices
   const start = dollars(registration.now)
   const month = dollars(monthly.now)
 
   const enDeals = prepay.map(({ paidMonths, freeMonths }, index) => `${index ? 'pay for' : 'Pay for'} ${paidMonths} months ${index ? 'to' : 'and'} get ${freeMonths} free`)
   const kmDeals = prepay.map(({ paidMonths, freeMonths }) => `បង់ ${paidMonths} ខែ ថែម ${freeMonths} ខែ`)
-  const en = [...(enDeals.length ? [`${enDeals.join(', or ')}.`] : []), 'Your first class is free, so you can try before you register.']
+  const enClasses = `with ${classesPerWeek} classes a week`
+  const kmClasses = `ដោយរៀន ${classesPerWeek} ដងក្នុងមួយសប្តាហ៍`
+  const en = [...(enDeals.length ? [`${enDeals.join(', or ')}.`] : []), 'Your first class is free, so try before registering.']
   const km = [...(kmDeals.length ? [`${kmDeals.join(' ឬ')}។`] : []), 'ថ្នាក់រៀនដំបូងរបស់អ្នកមិនគិតថ្លៃទេ ដូច្នេះអ្នកអាចសាកល្បងមុនពេលចុះឈ្មោះ។']
 
   if (registration.was && monthly.was) {
     return {
-      en: `New students join Infinity Taekwondo in Phnom Penh for ${start} instead of ${dollars(registration.was)}, with a white uniform and the first month of training included. From the second month, membership is ${month} a month for life instead of ${dollars(monthly.was)}. ${en.join(' ')}`,
-      km: `សិស្សថ្មីចូលរៀននៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញត្រឹម ${start} ជំនួសឱ្យ ${dollars(registration.was)} រួមបញ្ចូលឯកសណ្ឋានពណ៌ស និងការហ្វឹកហាត់ខែដំបូង។ ចាប់ពីខែទីពីរ ថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ ពេញមួយជីវិត ជំនួសឱ្យ ${dollars(monthly.was)}។ ${km.join(' ')}`,
+      en: `New students join Infinity Taekwondo in Phnom Penh for ${start} instead of ${dollars(registration.was)}, with a white uniform and the first month of training included. From the second month, membership is ${month} a month for life instead of ${dollars(monthly.was)}, ${enClasses}. ${en.join(' ')}`,
+      km: `សិស្សថ្មីចូលរៀននៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញត្រឹម ${start} ជំនួសឱ្យ ${dollars(registration.was)} រួមបញ្ចូលឯកសណ្ឋានពណ៌ស និងការហ្វឹកហាត់ខែដំបូង។ ចាប់ពីខែទីពីរ ថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ ពេញមួយជីវិត ជំនួសឱ្យ ${dollars(monthly.was)} ${kmClasses}។ ${km.join(' ')}`,
     }
   }
   return {
-    en: `Registration at Infinity Taekwondo in Phnom Penh costs ${start}, paid once, and membership is ${month} a month. ${en.join(' ')}`,
-    km: `ថ្លៃចុះឈ្មោះនៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញគឺ ${start} បង់តែម្តង ហើយថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ។ ${km.join(' ')}`,
+    en: `Registration at Infinity Taekwondo in Phnom Penh costs ${start}, paid once, and membership is ${month} a month, ${enClasses}. ${en.join(' ')}`,
+    km: `ថ្លៃចុះឈ្មោះនៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញគឺ ${start} បង់តែម្តង ហើយថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ ${kmClasses}។ ${km.join(' ')}`,
   }
 }
 

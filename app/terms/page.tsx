@@ -1,4 +1,5 @@
 import { LegalLayout } from '@/components/LegalLayout'
+import { membership } from '@/data/pricing'
 import { pageMetadata } from '@/lib/seo'
 import { Shield, Award, AlertTriangle, CreditCard, Scale, CheckCircle2, MapPin } from 'lucide-react'
 
@@ -175,6 +176,9 @@ export default function TermsPage() {
         </li>
         <li>
           <strong>New Student Price:</strong> A student who joins during a new student offer keeps that monthly price for as long as their membership continues. A student who ends their membership and joins again later pays the standard monthly price at that time. A pause agreed under section 6 does not end a membership.
+        </li>
+        <li>
+          <strong>Classes:</strong> A membership includes {membership.classesPerWeek} classes a week. This is the same for students of every age.
         </li>
         <li>
           <strong>Access Rights:</strong> Tuition guarantees class access according to the student&rsquo;s membership regardless of the student&rsquo;s individual attendance rate. Missed classes cannot be carried over as monetary deductions.

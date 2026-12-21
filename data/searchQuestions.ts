@@ -124,7 +124,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     answer: 'computed',
     related: ['learn-in-phnom-penh', 'start-age', 'book-free-trial'],
-    updated: '2026-12-21',
+    updated: '2026-12-22',
   },
   {
     id: 'start-age',

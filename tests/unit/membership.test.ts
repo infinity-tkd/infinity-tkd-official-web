@@ -12,6 +12,7 @@ import { en } from '@/data/translations/en'
 import { km } from '@/data/translations/km'
 import { ko } from '@/data/translations/ko'
 import { zh } from '@/data/translations/zh'
+import { costAnswer } from '@/lib/answers'
 import { dollars, fill, membershipPrices } from '@/lib/membership'
 import { buildMembershipJsonLd } from '@/lib/structuredData'
 
@@ -21,6 +22,7 @@ const SAMPLE: Membership = {
   offerOpen: true,
   registration: { regular: 99, offer: 79 },
   monthly: { regular: 50, offer: 45 },
+  classesPerWeek: 2,
   prepay: [
     { paidMonths: 6, freeMonths: 1 },
     { paidMonths: 12, freeMonths: 3 },
@@ -54,7 +56,7 @@ describe('the prices to show', () => {
 })
 
 describe('the words around the prices', () => {
-  const values = { registration: '$79', monthly: '$45', paid: 6, free: 1, months: 7, each: '$38.57', saved: '$45', day: '$1.50' }
+  const values = { registration: '$79', monthly: '$45', classes: 2, paid: 6, free: 1, months: 7, each: '$38.57', saved: '$45', day: '$1.50' }
 
   it('fill every {name} they use, in every language', () => {
     for (const [language, t] of Object.entries(translations)) {
@@ -111,6 +113,23 @@ describe('content/pricing.json', () => {
   it('has no old plan, family or annual discount left in anything a visitor reads', () => {
     const text = JSON.stringify([translations, pricingFaqs, JSON.parse(readFileSync('content/ageDivisions.json', 'utf8'))])
     assert.doesNotMatch(text, /Pro Athlete Membership|Save 20%|Unlimited Membership|family discount|sibling/i)
+  })
+})
+
+describe('the classes a week', () => {
+  it('come from the price file, in every language, in the price answer and in the search data', () => {
+    const prices = membershipPrices({ ...SAMPLE, classesPerWeek: 3 })
+    for (const [language, t] of Object.entries(translations)) {
+      assert.match(fill(t.pricing.classesAWeek, { classes: prices.classesPerWeek }), /3/, language)
+    }
+    const answer = costAnswer(prices)
+    assert.match(answer.en, /3 classes a week/)
+    assert.match(answer.km ?? '', /3 ដងក្នុងមួយសប្តាហ៍/)
+    assert.match(JSON.stringify(buildMembershipJsonLd(prices)), /3 classes a week/)
+  })
+
+  it('are not typed into a question, where they would stay the same when the number changes', () => {
+    for (const faq of pricingFaqs) assert.doesNotMatch(faq.a, /\b(\d+|two|three|four) (classes|times) (a|per) week/i, faq.q)
   })
 })
 

@@ -11,7 +11,13 @@ import { dollars, membershipPrices } from '../../lib/membership'
  */
 const saved = JSON.parse(readFileSync(path.join(process.cwd(), 'content', 'pricing.json'), 'utf8'))
 const price = ({ regularPrice, offerPrice }: { regularPrice: number; offerPrice: number }) => ({ regular: regularPrice, offer: offerPrice })
-const membership: Membership = { offerOpen: saved.offerOpen, registration: price(saved.registration), monthly: price(saved.monthly), prepay: saved.prepay }
+const membership: Membership = {
+  offerOpen: saved.offerOpen,
+  registration: price(saved.registration),
+  monthly: price(saved.monthly),
+  classesPerWeek: saved.classesPerWeek,
+  prepay: saved.prepay,
+}
 const prices = membershipPrices(membership)
 const start = dollars(prices.registration.now)
 const month = dollars(prices.monthly.now)
@@ -47,6 +53,15 @@ test.describe('the membership page', () => {
       expect(errors).toEqual([])
     })
   }
+
+  test('says how many classes a week the price includes, and the Terms say the same', async ({ page }) => {
+    await setPrefs(page)
+    await page.goto('/pricing')
+    // Beside the price, in the payment section and in the price answer.
+    expect((await mainText(page)).split(`${prices.classesPerWeek} classes a week`).length - 1).toBe(3)
+    await page.goto('/terms')
+    await expect(page.locator('main')).toContainText(`${prices.classesPerWeek} classes a week`)
+  })
 
   test('sends new students to the registration form and members to the student portal', async ({ page }) => {
     await setPrefs(page)

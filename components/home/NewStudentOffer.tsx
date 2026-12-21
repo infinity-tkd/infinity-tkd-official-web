@@ -16,8 +16,8 @@ export function NewStudentOffer({ prices }: { prices: MembershipPrices }) {
   const { t } = useLanguage()
   if (!prices.offerOpen) return null
 
-  const { registration, monthly } = prices
-  const words = { registration: dollars(registration.now), monthly: dollars(monthly.now) }
+  const { registration, monthly, classesPerWeek } = prices
+  const words = { registration: dollars(registration.now), monthly: dollars(monthly.now), classes: classesPerWeek }
 
   return (
     <section aria-labelledby="new-student-offer" className="bg-white pt-16 sm:pt-20 dark:bg-black">

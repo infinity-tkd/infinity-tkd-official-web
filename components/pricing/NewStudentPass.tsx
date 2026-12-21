@@ -13,7 +13,7 @@ import { dollars, fill, type MembershipPrices } from '@/lib/membership'
  */
 export function NewStudentPass({ prices }: { prices: MembershipPrices }) {
   const { t } = useLanguage()
-  const { registration, monthly } = prices
+  const { registration, monthly, classesPerWeek } = prices
   const covered = [
     { name: t.pricing.passRegistration },
     { name: t.pricing.passUniform },
@@ -61,7 +61,8 @@ export function NewStudentPass({ prices }: { prices: MembershipPrices }) {
             <Price price={monthly} className="text-3xl" wasClassName="text-lg" />
             <span className="text-base text-zinc-300">{t.pricing.perMonth}</span>
           </p>
-          <p className="mt-1 text-sm font-semibold text-white">{t.pricing.passForLife}</p>
+          <p className="mt-2 text-base font-semibold text-white">{fill(t.pricing.classesAWeek, { classes: classesPerWeek })}</p>
+          <p className="mt-0.5 text-sm text-zinc-300">{t.pricing.passForLife}</p>
         </div>
 
         {registration.was !== undefined && monthly.was !== undefined && (

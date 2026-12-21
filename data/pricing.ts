@@ -30,6 +30,8 @@ export interface Membership {
   offerOpen: boolean
   registration: OfferPrice
   monthly: OfferPrice
+  /** How many classes a week a membership includes, the same for every age. */
+  classesPerWeek: number
   /** Shortest first. */
   prepay: PrepayDeal[]
 }
@@ -55,12 +57,20 @@ function readDeal(node: Node): PrepayDeal {
   return deal
 }
 
+/** At least 2, because every page writes "classes". */
+function readClassesPerWeek(node: Node): number {
+  const classes = node.number()
+  if (!Number.isInteger(classes) || classes < 2 || classes > 14) node.fail('must be a whole number of classes, from 2 to 14')
+  return classes
+}
+
 const content = file('content/pricing.json', raw)
 
 export const membership: Membership = {
   offerOpen: content.get('offerOpen').bool(),
   registration: readPrice(content.get('registration')),
   monthly: readPrice(content.get('monthly')),
+  classesPerWeek: readClassesPerWeek(content.get('classesPerWeek')),
   prepay: content
     .get('prepay')
     .items()

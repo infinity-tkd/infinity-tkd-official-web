@@ -30,6 +30,11 @@ export const pricing = singleton({
       },
       { label: 'Monthly price (from the second month)' }
     ),
+    classesPerWeek: fields.integer({
+      label: 'Classes a week',
+      description: 'How many classes a week the monthly price includes, the same for every age. 2 or more.',
+      validation: { isRequired: true, min: 2, max: 14 },
+    }),
     prepay: fields.array(
       fields.object({
         paidMonths: months('Months paid', 2),

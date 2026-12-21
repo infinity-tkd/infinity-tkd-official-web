@@ -328,6 +328,8 @@ Every price on the website comes from this one screen, so you change a price onc
   the screen too, and change any answer that was only true during the offer (for example *What does "for life" mean?*).
 - **Registration** and **Monthly price**: the regular price and the new student price. The new student price must be the
   lower one.
+- **Classes a week**: how many classes a week the monthly price includes, the same for every age. The Memberships page, the
+  home page and the Terms all show this number.
 - **Pay ahead, get free months**: for example pay 6 months, get 1 free. The website works out the totals and the price for
   each month by itself.
 - **Frequently asked questions**: question and answer. Do not write a price in an answer: it would stay the same when you
