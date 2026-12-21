@@ -125,7 +125,7 @@ export function LegalLayout({
                 {title}
               </h1>
               <div className="flex items-center gap-2 text-zinc-500 text-xs mt-2">
-                <span>Last Revised:</span>
+                <span>Last updated:</span>
                 <span className="font-bold text-zinc-800 dark:text-zinc-200 px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
                   {lastUpdated}
                 </span>
@@ -140,7 +140,7 @@ export function LegalLayout({
                 onClick={handlePrint}
                 className="px-4 py-2.5 min-h-[44px] rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 touch-press cursor-pointer border border-zinc-200 dark:border-zinc-700"
               >
-                <Printer className="w-3.5 h-3.5 text-zinc-500" /> Print Document
+                <Printer className="w-3.5 h-3.5 text-zinc-500" /> Print
               </button>
             </div>
           </div>
@@ -154,9 +154,8 @@ export function LegalLayout({
             <div className="hidden lg:block p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm">
               <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-200 dark:border-zinc-800">
                 <span className="font-bold uppercase tracking-widest text-xs text-zinc-400">
-                  Navigation Index
+                  On this page
                 </span>
-                <span className="text-[11px] text-zinc-400">Jump To Section</span>
               </div>
               <nav className="space-y-1">{sidebar}</nav>
             </div>
@@ -169,7 +168,7 @@ export function LegalLayout({
               >
                 <span className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-brand-red" />
-                  Table of Contents
+                  On this page
                 </span>
                 {isTocOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
@@ -184,10 +183,10 @@ export function LegalLayout({
             {/* Governance Contact Card */}
             <div className="dark p-5 rounded-2xl bg-zinc-900 text-white border border-zinc-800 space-y-3">
               <span className="text-[11px] font-bold uppercase tracking-widest text-brand-red block">
-                Compliance &amp; Ethics Desk
+                Questions?
               </span>
               <p className="text-[13px] text-zinc-400 leading-relaxed">
-                Have questions regarding safeguarding, anti-doping, or equal access at Infinity TKD?
+                Write to us about anything on this page.
               </p>
               <a
                 href="mailto:infinity.tkd.kh@gmail.com?subject=Policy%20question"

@@ -8,7 +8,7 @@ export interface TimelineMilestone {
   keyFigures: string
   summary: string
   details: string[]
-  image: string
+  image?: string
   tagColor: string
 }
 
@@ -29,9 +29,8 @@ export const historyTimelineData: TimelineMilestone[] = [
     details: [
       'Martial arts served as a primary means of personal social advancement and national tribal survival.',
       'Ritual martial tournaments were held during agricultural festivals such as Yeonggo and Dongmaeng.',
-      'Laid the cultural bedrock linking physical martial prowess with spiritual character cultivation.',
+      'Linked physical martial skill with spiritual character cultivation.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     tagColor: '#EF2F38',
   },
   {
@@ -49,7 +48,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Warriors studied classical literature, history, ethics, and martial combat simultaneously.',
       'Subak served as the primary physical training foundation for northern frontier defense.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     tagColor: '#EF2F38',
   },
   {
@@ -67,7 +65,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'These five secular commandments became the direct moral foundation for the modern 5 Tenets of Taekwondo.',
       'Hwarang military discipline catalyzed the historic unification of the Three Kingdoms of Korea.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
     tagColor: '#A05B00',
   },
 
@@ -90,7 +87,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Distinguished martial artists were promoted directly to general and minister officer ranks.',
       'Widely practiced not only by palace soldiers, but also celebrated as athletic folk games among the public.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     tagColor: '#09BB00',
   },
 
@@ -108,11 +104,10 @@ export const historyTimelineData: TimelineMilestone[] = [
     summary:
       'Following wartime upheavals, military martial arts such as Kwonbeop (art of the fist) were compiled in the 1790 Muyedobotongji, while Taekkyeon emerged as a popular folk game.',
     details: [
-      'King Chongjo commissioned the definitive four-volume illustrated military treatise documenting Korean Kwonbeop.',
+      'King Chongjo commissioned the four-volume illustrated military treatise documenting Korean Kwonbeop.',
       'Popular culture venerated kicking games, enabling Taekkyeon to flourish across villages.',
       'Palace royal guards in the Ue Hung Bu were tested on empty-hand striking geometry.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     tagColor: '#0042EA',
   },
   {
@@ -124,13 +119,12 @@ export const historyTimelineData: TimelineMilestone[] = [
     koreanTitle: '일제강점기 무예 탄압 & 해외 유학 당수·권법 수련',
     keyFigures: 'Lee Won-kuk, Hwang Kee, Ro Byung-jik, Yoon Byung-in',
     summary:
-      'During the colonial occupation, indigenous martial arts were banned. Koreans learned Judo/Kendo locally, studied Manchurian Quanfa, or studied Karate (Tangsoo) in Japan—creating a crucial turning point for modern martial synthesis.',
+      'During the colonial occupation, indigenous martial arts were banned. Koreans learned Judo/Kendo locally, studied Manchurian Quanfa, or studied Karate (Tangsoo) in Japan—creating an important turning point for modern martial synthesis.',
     details: [
       'Pioneers trained in Tokyo universities under Shotokan (Gichin Funakoshi) and Shito-Ryu masters.',
       'Masters studied Chinese martial systems in Manchuria and Shanghai.',
       'Synthesized foreign linear hand basics with indigenous Korean dynamic kicking trajectories.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
     tagColor: '#A855F7',
   },
 
@@ -152,7 +146,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Developed high-velocity jumping and spinning kicks distinct from rigid Japanese karate.',
       'The early movement toward forming an integrated martial association was initiated.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     tagColor: '#EF2F38',
   },
   {
@@ -171,7 +164,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Do (道): The philosophical way, moral art, or discipline.',
       'Replaced "Su" (hand) with "Kwon" (fist) while preserving phonetic harmony with ancestral Taekkyeon.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     tagColor: '#09BB00',
   },
 
@@ -193,7 +185,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Independent sparring matches debuted as official medal events in the 1963 44th National Sports Festival.',
       'Standardized Poomsae forms were enacted at the association level for unified rank testing.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
     tagColor: '#0042EA',
   },
   {
@@ -211,7 +202,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Introduced chest protectors (Hogu) and safety equipment for fast, dynamic sparring.',
       'Solidified Taekwondo’s international reputation as the premier kicking martial art.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
     tagColor: '#A855F7',
   },
 
@@ -233,7 +223,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Dedicated Kukkiwon as the permanent world research, education, and supreme Dan certification dojang.',
       'Unified all 9 Kwans into Kukkiwon’s standardized Dan certification registry.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     tagColor: '#EF2F38',
   },
   {
@@ -252,7 +241,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Universities established dedicated Taekwondo Department majors for scholarly research and elite coaching.',
       'Recognized by the International Olympic Committee (IOC) at the 83rd Session in 1980.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     tagColor: '#A05B00',
   },
 
@@ -270,11 +258,10 @@ export const historyTimelineData: TimelineMilestone[] = [
     summary:
       'Taekwondo was staged as an official medal event at the 1986 Seoul Asian Games and as an electric demonstration sport at the 1988 Seoul Summer Olympics before 80,000 spectators.',
     details: [
-      'Demonstrated high-altitude board breaks, synchronized forms, and full-contact Olympic sparring.',
+      'Demonstrated high board breaks, synchronized forms, and full-contact Olympic sparring.',
       'Captured worldwide television audiences and catalyzed IOC medal sport discussions.',
       'Repeated as an official demonstration sport at the 1992 Barcelona Olympic Games.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     tagColor: '#09BB00',
   },
   {
@@ -292,7 +279,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'The World Taekwondo Hanmadang was created as a global festival celebrating breaking, forms, and martial spirit.',
       'Selected as one of South Korea’s Top 10 Cultural Symbols representing the nation to the world.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
     tagColor: '#0042EA',
   },
 
@@ -314,7 +300,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Pioneered electronic Protector and Scoring Systems (PSS) and 4-corner video review for referee transparency.',
       'Established Parataekwondo, debuting as a Paralympic medal sport at Tokyo 2020.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
     tagColor: '#A855F7',
   },
   {
@@ -332,7 +317,6 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Affirmed Taekwondo as a global martial sport for self-defense, health, mental training, and lifetime success.',
       'Practiced by over 100 million people across 213 Member National Associations worldwide.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     tagColor: '#EF2F38',
   },
 ]

@@ -32,7 +32,11 @@ describe('public pages: Content-Security-Policy', () => {
 
   it('keeps everything else closed: no other host for scripts, fetches, frames, forms or plugins', () => {
     assert.ok(csp['script-src'].every((source) => !source.startsWith('http') && source !== 'https:'), 'script-src has a remote host')
-    assert.deepEqual(csp['connect-src'], ["'self'", 'https://cdn.jsdelivr.net'])
+    assert.deepEqual(csp['connect-src'], ["'self'"])
+    // jsDelivr hands out anybody's files, so only the one Korean font's folder is allowed.
+    for (const name of ['style-src', 'font-src']) {
+      for (const source of csp[name].filter((value) => value.startsWith('http'))) assert.match(source, /\/pretendard@v[\d.]+\/$/, name)
+    }
     assert.deepEqual(csp['frame-ancestors'], ["'none'"])
     assert.deepEqual(csp['form-action'], ["'self'"])
     assert.deepEqual(csp['object-src'], ["'none'"])

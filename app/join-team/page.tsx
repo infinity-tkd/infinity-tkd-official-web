@@ -10,8 +10,6 @@ import {
   ShieldCheck,
   Send,
   HeartHandshake,
-  DollarSign,
-  Globe2,
   GraduationCap,
   Users,
   Loader2,
@@ -45,84 +43,46 @@ interface JobOpening {
 const jobOpenings: JobOpening[] = [
   {
     id: 'tkd-instructor',
-    title: 'Head / Assistant Taekwondo Master Instructor',
-    type: 'Full-Time / Part-Time',
-    branch: 'Kouk Khleang HQ & Olympic Branch',
+    title: 'Taekwondo Instructor',
+    type: 'Full-time or part-time',
+    branch: 'Kouk Khleang & Olympic branches',
     minDan: 'Kukkiwon 2nd Dan or higher',
-    description:
-      'Lead daily classes for junior warriors and adult athletes. Emphasize recognized and freestyle poomsae, demonstration, hosinsul, and respectful dojang etiquette.',
-    responsibilities: [
-      'Conduct dynamic, structured 60-minute classes according to the Infinity curriculum',
-      'Assess student readiness for quarterly color belt and Dan promotion examinations',
-      'Maintain strong communication with parents regarding student progress and conduct',
-      'Assist in national competition training camps and demonstrations',
-    ],
-    requirements: [
-      'Official Kukkiwon Dan certification (2nd Dan minimum)',
-      'Minimum 2+ years experience teaching children and youth',
-      'Positive leadership presence and fluent spoken English (Khmer/Korean is a plus)',
-    ],
+    description: 'Teach classes for children, teenagers and adults: basics, recognized and freestyle poomsae, hosinsul and good manners in the dojang.',
+    responsibilities: ['Teach the class and keep it safe', 'Help students get ready for their belt test', 'Tell parents how their child is doing'],
+    requirements: ['A Kukkiwon Dan certificate (2nd Dan or higher)', 'Two years or more teaching children or teenagers', 'English for class. Khmer or Korean is a plus'],
   },
   {
     id: 'tricking-coach',
-    title: 'Freestyle Tricking & Acrobatic Coach',
-    type: 'Part-Time (Evenings & Weekends)',
-    branch: 'Kouk Khleang Branch (HQ)',
-    minDan: 'Black Belt or Proven Acrobatics Track Record',
-    description:
-      'Guide students safely through gymnastic foundations, springboard launches, 540/720 kicks, and foam pit landing mechanics.',
-    responsibilities: [
-      'Coach safe progression drills on spring mats and air tracks',
-      'Spot students through twists, flips, and high-altitude martial kicks',
-      'Choreograph high-energy freestyle demonstration routines',
-    ],
-    requirements: [
-      'Strong acrobatic tricking repertoire (corkscrews, 540s, Webster, aerials)',
-      'Expertise in safety spotting and injury prevention drills',
-      'Enthusiasm for youth athletic development',
-    ],
-  },
-  {
-    id: 'physio-coach',
-    title: 'Sports Physiotherapist & Biomechanics Specialist',
-    type: 'Part-Time / Clinical Contract',
-    branch: 'Kouk Khleang Branch (HQ)',
-    minDan: 'Physical Therapy / Sports Medicine Degree',
-    description:
-      'Provide musculoskeletal screenings, tendon pre-hab, mobility conditioning, and recovery support for elite competition athletes.',
-    responsibilities: [
-      'Perform baseline joint mobility and jump force sensor testing',
-      'Design individual pre-hab and recovery routines for athletes',
-      'Collaborate with master instructors to optimize kicking biomechanics',
-    ],
-    requirements: [
-      'Certified physiotherapist, kinesiologist, or sports medicine graduate',
-      'Familiarity with martial arts kicking kinetics is an advantage',
-      'Dedication to science-backed athlete longevity',
-    ],
+    title: 'Freestyle & Tricking Coach',
+    type: 'Part-time, evenings and weekends',
+    branch: 'Kouk Khleang branch',
+    minDan: 'Black belt, or proven tricking experience',
+    description: 'Teach jumping, spinning and acrobatic kicks one step at a time, and help students build a freestyle routine.',
+    responsibilities: ['Teach every kick from its simplest version up', 'Spot students while they learn to land', 'Help students put a routine to music'],
+    requirements: ['You can show 540 kicks and basic tricks yourself', 'You know how to spot and how to prevent injuries', 'You enjoy teaching young people'],
   },
 ]
 
 const coachPerks = [
   {
-    icon: DollarSign,
-    title: 'Competitive Compensation',
-    desc: 'Above-market hourly rates and full-time salary packages with performance bonuses.',
+    icon: Users,
+    title: 'Teach at two branches',
+    desc: 'Kouk Khleang in Sen Sok, and the National Olympic Stadium.',
   },
   {
     icon: GraduationCap,
-    title: 'Kukkiwon Dan Sponsorship',
-    desc: 'Full sponsorship for higher Dan promotion exams, international referee seminars, and coaching certificates.',
+    title: 'Keep learning',
+    desc: 'Train with our founders, SEA Games medallists Keo Moni and Chon Sovan.',
   },
   {
-    icon: Globe2,
-    title: 'International Tournaments',
-    desc: 'Travel with the Infinity Competition Team to regional and global World Taekwondo championships.',
+    icon: Award,
+    title: 'Prepare athletes',
+    desc: 'Help students get ready for competitions in Cambodia and abroad.',
   },
   {
     icon: HeartHandshake,
-    title: 'Olympic Facility Access',
-    desc: 'Free 24/7 access to all training mats, calisthenics rigs, spring floors, and performance recovery labs.',
+    title: 'Agree it together',
+    desc: 'We talk about hours and pay at the interview, before you decide.',
   },
 ]
 
@@ -288,7 +248,7 @@ export default function JoinTeamPage() {
                 {t.joinTeam.openPositions}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white mt-1">
-                Faculty Openings
+                Who we are looking for
               </h2>
             </div>
 
@@ -322,10 +282,10 @@ export default function JoinTeamPage() {
                       <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block">
                         {t.joinTeam.keyResponsibilities}:
                       </span>
-                      {job.responsibilities.slice(0, 2).map((resp, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                          <span className="truncate">{resp}</span>
+                      {job.responsibilities.map((resp, i) => (
+                        <div key={i} className="flex items-start gap-2 text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-red" aria-hidden="true" />
+                          <span>{resp}</span>
                         </div>
                       ))}
                     </div>
@@ -333,7 +293,7 @@ export default function JoinTeamPage() {
                     <div className="pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between text-xs">
                       <span className="text-zinc-500 font-medium">Rank: {job.minDan}</span>
                       <span className="font-bold text-brand-red uppercase text-[11px]">
-                        {isSelected ? 'Selected' : 'Click to Apply'}
+                        {isSelected ? 'Selected' : 'Choose'}
                       </span>
                     </div>
                   </div>
@@ -360,10 +320,10 @@ export default function JoinTeamPage() {
               {submitted ? (
                 <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
                   <h4 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                    Application Received!
+                    We have your application
                   </h4>
                   <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
-                    Our Master Faculty committee will review your credentials and reach out for an audition and interview.
+                    Thank you. We will read it and get in touch about an interview and a trial class.
                   </p>
                 </div>
               ) : (
@@ -401,7 +361,7 @@ export default function JoinTeamPage() {
                       autoComplete="name"
                       aria-required="true"
                       aria-invalid={!!errorMsg}
-                      placeholder="Master John Doe"
+                      placeholder="Your full name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 text-zinc-900 dark:text-white"

@@ -1,4 +1,5 @@
 import { SITE_URL, pageMetadata } from '@/lib/seo'
+import { jsonLdString } from '@/lib/structuredData'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
 
@@ -39,7 +40,7 @@ export default function LocationsLayout({ children }: { children: React.ReactNod
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(locationsSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(locationsSchema) }}
       />
       {children}
     </>

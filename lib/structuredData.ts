@@ -67,7 +67,7 @@ export function buildSiteJsonLd() {
           'Taekwondo kicks',
           'Hosinsul self-defense',
           'Martial arts tricking',
-          'Sport science',
+          'Taekwondo science',
         ],
         areaServed: [
           { '@type': 'City', name: 'Phnom Penh' },

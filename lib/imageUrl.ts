@@ -58,6 +58,9 @@ export interface ImageSource {
 /** The address Next.js serves resized pictures from. */
 export const OPTIMIZER_PATH = '/_next/image'
 
+/** Shown when a picture cannot be loaded: a plain dark mat with the Infinity loop, served by this site. */
+export const PHOTO_FALLBACK = '/photo-fallback.svg'
+
 /**
  * Widths the optimizer accepts: the union of Next's default `deviceSizes` and `imageSizes`. The site does not change
  * those, so a width outside this list would be refused (HTTP 400). tests/unit/imageUrl.test.ts checks the list.

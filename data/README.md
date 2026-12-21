@@ -127,12 +127,12 @@ the picture:
 - **Share links** become the picture itself: Google Drive (`file/d/<id>/view`, `open?id=`, `uc?id=`), Dropbox
   (`?dl=0`), Imgur pages, OneDrive, YouTube video links (their thumbnail). Facebook, Instagram, folders, albums and web
   pages cannot work: the editor says so, and `check:data` fails the build if one is saved.
-- **Where it is served from**: hosts in `config/imageHosts.mjs` (Unsplash, YouTube thumbnails, Google Drive and
+- **Where it is served from**: hosts in `config/imageHosts.mjs` (YouTube thumbnails, Google Drive and
   Photos, Dropbox, Imgur, OneDrive) go through Vercel's image optimizer: fetched once, resized and cached for a week.
   That list is also `images.remotePatterns`. **Never add a wildcard host**: it would make the site an open image proxy.
   Any other `https` host is shown straight from its own host with no referrer.
 - **Google Drive** files must be shared as "Anyone with the link". If one address fails, SafeImage tries the next
-  (resized copy, then the picture's own host), and finally the fallback photo.
+  (resized copy, then the picture's own host), and finally the plain `public/photo-fallback.svg`.
 - **Content-Security-Policy**: `img-src` allows any `https` address (see the comment in `config/siteSettings.ts` for the
   trade-off); scripts and `connect-src` stay closed to other hosts.
 

@@ -33,7 +33,6 @@ import { cn } from '@/lib/utils'
 const iconMap: Record<string, React.ElementType> = {
   taekwondo: Shield,
   science: Activity,
-  studio: Camera,
   all: Sparkles,
 }
 

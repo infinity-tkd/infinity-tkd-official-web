@@ -8,12 +8,10 @@ import { BeltProgressionGuide } from '@/components/BeltProgressionGuide'
 import { ClassScheduleTable } from '@/components/ClassScheduleTable'
 import { AgeDivisionsAndFormats } from '@/components/AgeDivisionsAndFormats'
 import { SafeGrid } from '@/components/SafeGrid'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { useLanguage } from '@/context/LanguageContext'
 import {
   BookOpen,
-  Clock,
-  Calendar,
   CheckCircle2,
   X,
   ArrowRight,
@@ -71,11 +69,6 @@ export default function AcademyPage() {
         label: t.academy.biomechanics,
         count: localizedCourses.filter((c) => c.division === 'science').length,
       },
-      {
-        id: 'studio',
-        label: t.academy.trickingDemo,
-        count: localizedCourses.filter((c) => c.division === 'studio').length,
-      },
     ]
   }, [t, localizedCourses])
 
@@ -89,7 +82,6 @@ export default function AcademyPage() {
         course.title.toLowerCase().includes(q) ||
         course.subtitle.toLowerCase().includes(q) ||
         course.description.toLowerCase().includes(q) ||
-        course.instructor.toLowerCase().includes(q) ||
         course.learningObjectives.some((obj) => obj.toLowerCase().includes(q))
       return matchesDivision && matchesSearch
     })
@@ -217,8 +209,9 @@ export default function AcademyPage() {
                         <div>
                           {/* Image Header with Badge Overlay */}
                           <div className="relative h-48 sm:h-52 w-full overflow-hidden">
-                            <SafeImage
+                            <PhotoOrPlate
                               src={course.image}
+                              plateName={course.plate}
                               alt={course.title}
                               // The first row is on screen at load: fetch it early (it is the page's largest image).
                               priority={index < 3}
@@ -254,16 +247,7 @@ export default function AcademyPage() {
                               {course.description}
                             </p>
 
-                            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 text-xs">
-                              <div className="flex items-center gap-2 text-zinc-500 min-w-0">
-                                <Clock className="w-4 h-4 text-zinc-400 shrink-0" />
-                                <span className="truncate">{course.duration}</span>
-                              </div>
-                              <div className="flex items-center gap-2 text-zinc-500 min-w-0">
-                                <Calendar className="w-4 h-4 text-zinc-400 shrink-0" />
-                                <span className="truncate">{course.sessionsPerWeek}</span>
-                              </div>
-                            </div>
+                            <p className="border-t border-zinc-100 pt-3 text-xs font-semibold text-zinc-500 dark:border-zinc-800">{course.level}</p>
                           </div>
                         </div>
 
@@ -355,8 +339,9 @@ export default function AcademyPage() {
 
             {/* Modal Header */}
             <div className="relative h-56 sm:h-72 w-full overflow-hidden shrink-0">
-              <SafeImage
+              <PhotoOrPlate
                 src={activeCourse.image}
+                plateName={activeCourse.plate}
                 alt={activeCourse.title}
                 className="w-full h-full object-cover"
               />
@@ -390,7 +375,7 @@ export default function AcademyPage() {
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6 touch-scroll">
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">
-                  Course Overview
+                  About this course
                 </h4>
                 <p className="text-[13px] sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
                   {activeCourse.description}
@@ -401,7 +386,7 @@ export default function AcademyPage() {
               {activeCourse.learningObjectives && activeCourse.learningObjectives.length > 0 && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">
-                    Curriculum Learning Outcomes
+                    What you learn
                   </h4>
                   <div className="space-y-2.5">
                     {activeCourse.learningObjectives.map((obj, i) => (
@@ -417,37 +402,36 @@ export default function AcademyPage() {
                 </div>
               )}
 
-              {/* Schedule, Prerequisites & Instructor */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-                <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block mb-1">
-                    Lead Instructor
-                  </span>
-                  <p className="font-bold text-zinc-900 dark:text-white break-words">
-                    {activeCourse.instructor}
-                  </p>
+              {/* Who it is for, and where the class times are */}
+              <div className="grid grid-cols-1 gap-3 pt-2 text-xs sm:grid-cols-2">
+                <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">Before you start</span>
+                  <p className="break-words font-bold text-zinc-900 dark:text-white">{activeCourse.prerequisites}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block mb-1">
-                    Class Schedule
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCourse(null)
+                    setCurrentView('schedule')
+                    window.scrollTo({ top: 0 })
+                  }}
+                  className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-left font-bold text-zinc-900 transition-colors hover:border-zinc-400 touch-press dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:border-zinc-600"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <CalendarRange className="h-4 w-4 text-zinc-400" aria-hidden="true" /> {t.academy.tabSchedule}
                   </span>
-                  <p className="font-bold text-zinc-900 dark:text-white break-words">
-                    {activeCourse.schedule}
-                  </p>
-                </div>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
               </div>
 
               {/* Modal Action CTA */}
-              <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <span className="text-xs text-zinc-500">
-                  Program ID: {activeCourse.id}
-                </span>
+              <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-end gap-4">
                 <Link
                   href={`/contact?subject=Enrollment%20in%20${encodeURIComponent(activeCourse.title)}`}
                   className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all text-center flex items-center justify-center gap-2"
                 >
-                  Enroll In Program <ArrowRight className="w-3.5 h-3.5" />
+                  Ask about this course <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>

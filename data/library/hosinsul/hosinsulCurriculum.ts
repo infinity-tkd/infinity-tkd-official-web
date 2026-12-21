@@ -1712,7 +1712,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
     textColor: '#FFFFFF',
     borderColor: '#3F3F46',
     defensiveObjective:
-      'Seamlessly blend striking, joint manipulation, and throws; control multiple assailants via angular positioning (Funneling); apply non-lethal law-enforcement compliance controls and vital point (Geupso) disruption.',
+      'Smoothly blend striking, joint manipulation, and throws; control multiple assailants via angular positioning (Funneling); apply non-lethal law-enforcement compliance controls and vital point (Geupso) disruption.',
     categories: [
       {
         id: 'blb-hands',
@@ -1746,7 +1746,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
             romanized: 'Yang Sonbadak Kwanjanori Chigi',
             mechanics:
               'Strike both sides of the attacker\'s temples simultaneously with cup-shaped palms to disorient and collapse their consciousness.',
-            category: 'Concussive Disorientation',
+            category: 'Risk of concussion',
             targetArea: 'Pterion & temporal fossa (Bilateral)',
           },
         ],

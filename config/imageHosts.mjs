@@ -16,9 +16,7 @@
  * @type {ReadonlyArray<{ hostname: string, pathname?: string }>}
  */
 export const OPTIMIZED_IMAGE_HOSTS = [
-  // Stock photos and video thumbnails the site has always used.
-  { hostname: 'images.unsplash.com' },
-  { hostname: 'source.unsplash.com' },
+  // Video thumbnails. (Stock photo sites are left out on purpose: the site shows its own photos.)
   { hostname: 'i.ytimg.com' },
   { hostname: 'img.youtube.com' },
 

@@ -2,9 +2,7 @@
 
 import * as React from 'react'
 import Image, { type ImageProps } from 'next/image'
-import { describeImage, imageAttempts } from '@/lib/imageUrl'
-
-const DEFAULT_FALLBACK = 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1200&auto=format&fit=crop'
+import { describeImage, imageAttempts, PHOTO_FALLBACK } from '@/lib/imageUrl'
 
 type OptimizedImageProps = Omit<ImageProps, 'src'> & {
   src: string
@@ -39,7 +37,7 @@ function attemptsFor(src: string): Attempt[] {
  * the rendered size, instead of shipping a 2000px+ original into a 300px card.
  * Always pass `sizes` for `fill` images so the browser picks the right candidate.
  */
-export function OptimizedImage({ src, fallbackSrc = DEFAULT_FALLBACK, alt, unoptimized, referrerPolicy, ...props }: OptimizedImageProps) {
+export function OptimizedImage({ src, fallbackSrc = PHOTO_FALLBACK, alt, unoptimized, referrerPolicy, ...props }: OptimizedImageProps) {
   const attempts = React.useMemo(() => attemptsFor(src), [src])
   const [attempt, setAttempt] = React.useState(0)
 

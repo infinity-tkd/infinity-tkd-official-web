@@ -205,7 +205,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Failing to retract the leg before landing, causing loss of balance.',
       'Landing stiff-legged with knees locked.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -405,7 +404,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Poor chamber or pivot before releasing the strike.',
       'Leaning back excessively during mid-air flight.',
     ],
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -427,7 +425,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Knife Foot Blade (Balnal) / Direct Heel (Dwikkumchi)',
     targetArea: 'Sternum, Solar Plexus, Ribs, High Suspended Board',
     summary:
-      'The definitive flying side kick of Taekwondo. The practitioner launches into the air—either from a stationary takeoff or a multi-step run-up—tucks the non-kicking leg tightly underneath the body, and fires a brutal linear piston thrust through the target with the knife-edge blade of the foot.',
+      'The classic flying side kick of Taekwondo. The practitioner launches into the air—either from a stationary takeoff or a multi-step run-up—tucks the non-kicking leg tightly underneath the body, and fires a brutal linear piston thrust through the target with the knife-edge blade of the foot.',
     meaning:
       'Linear airborne devastation, aerodynamic horizontal glide, compact aerial chambering, unyielding bone-alignment at impact, and controlled landing absorption.',
     balanceAndPosture:
@@ -563,7 +561,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     performanceAndApplication: {
       competition:
         'Iconic distance-closing technique in traditional martial arts; prime demonstration technique in freestyle competitions.',
-      poomsae: 'Expresses ultimate martial power, focus, and projectile momentum in advanced demonstrations.',
+      poomsae: 'Shows power, focus and momentum in advanced demonstrations.',
       demonstration:
         'The absolute centerpiece of Taekwondo demonstration teams: obstacle flights, high board breaking, and power penetration.',
       combinations: [
@@ -602,7 +600,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Turning chest toward the ceiling or toward the floor rather than sideways.',
       'Landing heavily on a straight leg without knee cushioning.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -624,9 +621,9 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Back of Heel (Dwikkumchi) / Sole (Balbadak)',
     targetArea: 'Temple, Jaw, Helmet Face-Shield Axis',
     summary:
-      'A blinding, high-altitude 360° airborne spinning hook kick. The athlete leaps vertically while spinning, acquires visual target lock mid-air, and violently whips the heel through the opponent’s head-height target at the flight apex before snapping the leg back for a pristine landing.',
+      'A fast, high 360° spinning hook kick. The athlete leaps vertically while spinning, acquires visual target lock mid-air, and violently whips the heel through the opponent’s head-height target at the flight apex before snapping the leg back for a pristine landing.',
     meaning:
-      'Centrifugal aerial momentum, lightning mid-air head spotting, surgical heel hooking, dynamic gyroscopic balance, and poised combat recovery.',
+      'Centrifugal aerial momentum, quick head spotting in the air, accurate heel hooking, dynamic rotational balance, and poised combat recovery.',
     balanceAndPosture:
       'Keep head aligned on central vertical rotational axis; spot target BEFORE releasing hook; counterbalance with tight guard arms.',
     corePrinciples: [
@@ -643,7 +640,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         desc: 'Keep kicking leg tightly chambered until hips complete rotation, then whip heel across target.',
       },
       {
-        title: 'Gyroscopic Core Control',
+        title: 'Rotational Core Control',
         desc: 'Brace abdominal and spinal stabilizers to maintain tight vertical axis during flight.',
       },
       {
@@ -758,9 +755,9 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition:
-        'The premier 4-point head turning kick in World Taekwondo Olympic sparring, capable of instantaneous knockout.',
+        'The premier 4-point head turning kick in World Taekwondo Olympic sparring, capable of immediate knockout.',
       poomsae: 'Freestyle Poomsae high-difficulty acrobatic element required in championship divisions.',
-      demonstration: 'High-altitude multi-board suspended breaking and tricking demonstrations.',
+      demonstration: 'High multi-board suspended breaking and tricking demonstrations.',
       combinations: [
         'Front Foot Feint -> Jumping Spin Hook Kick',
         'Jumping Roundhouse -> Jumping Spin Hook Kick',
@@ -790,14 +787,13 @@ export const kickingAdvancedItems: LibraryItem[] = [
     keyDetails: [
       'Head turn is the steering wheel: the body follows the speed of the head.',
       'The heel hook is an active hamstring contraction, not a passive swing.',
-      'Strike occurs precisely at the zenith of the jump before downward gravity takes over.',
+      'Strike occurs precisely at the highest point of the jump before downward gravity takes over.',
     ],
     commonMistakes: [
       'Rotating with eyes looking at the ceiling or floor instead of opponent helmet.',
       'Swinging leg in a diagonal downward arc instead of horizontal plane.',
       'Failing to absorb landing impact with flexed knees.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -819,7 +815,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Ball of the foot (Ap-chook) on both feet',
     targetArea: '1st Kick: Solar Plexus/Abdomen; 2nd Kick: Chin/Face',
     summary:
-      'A classic multi-strike aerial technique (Dubal-dangseong) where the martial artist leaps into the air and delivers two distinct front snap kicks in rapid succession before touching down. The first kick serves as a diversionary strike to breach the guard, while the second kick delivers a devastating blow at maximum jump height.',
+      'A classic multi-strike aerial technique (Dubal-dangseong) where the martial artist leaps into the air and delivers two distinct front snap kicks in rapid succession before touching down. The first kick serves as a diversionary strike to breach the guard, while the second kick delivers a powerful blow at maximum jump height.',
     meaning:
       'Sequential aerial cadence, bait-and-strike duality, mid-air pelvic elevation transfer, rapid hip flexor alternation, and grounded recovery.',
     balanceAndPosture:
@@ -839,7 +835,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
       },
       {
         title: 'Rapid Hip Flexor Alternation',
-        desc: 'Bicycle the legs at blinding speed while maintaining upright upper-body alignment.',
+        desc: 'Bicycle the legs at top speed while maintaining upright upper-body alignment.',
       },
       {
         title: 'Bilateral Shock Absorption',
@@ -991,7 +987,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Dropping the hands to waist level while kicking in mid-air.',
       'Falling backward upon landing due to unbraced core.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -1048,7 +1043,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         'Superior ankle and knee landing shock absorption.',
       ],
       technical: [
-        'Flawless execution of Jumping Double Front Kick (Eedan Ap Chagi).',
+        'Clean execution of Jumping Double Front Kick (Eedan Ap Chagi).',
         'Clean Ap-chook foot shaping at high cycling speeds.',
         'Ability to maintain gaze on target during rapid aerial movement.',
       ],
@@ -1143,7 +1138,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     performanceAndApplication: {
       competition:
         'A centerpiece technical display in elite Demonstration Team championships and high-dan grading examinations.',
-      poomsae: 'Used in master-level demonstration choreography to showcase elite physical conditioning.',
+      poomsae: 'Used in master-level demonstration choreography to show elite physical conditioning.',
       demonstration:
         'Iconic 3-tier board break: 3 target holders positioned at 5ft, 6ft, and 7ft elevation, broken in a single flight.',
       combinations: [
@@ -1182,7 +1177,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Excessive backward torso lean causing dangerous fall upon landing.',
       'Landing stiff-legged on heels.',
     ],
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -1204,7 +1198,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Ball of the foot (Ap-chook) across all 4 strikes',
     targetArea: '4 Ascending Vertical Target Planes (Waist, Lower Chest, Upper Chest, Head)',
     summary:
-      'An astonishing showcase of Korean demonstration mastery. The martial artist launches high into the air with enormous hang-time and fires four distinct, alternating front kicks in a rapid-fire machine-gun cadence before touching down. It is the hallmark of elite KTA and Kukkiwon demonstration team specialists.',
+      'An astonishing show of Korean demonstration mastery. The martial artist launches high into the air with enormous hang-time and fires four distinct, alternating front kicks in a rapid-fire machine-gun cadence before touching down. It is the hallmark of elite KTA and Kukkiwon demonstration team specialists.',
     meaning:
       'Quad-strike aerial velocity, extreme hip-flexor plyometric stamina, suspended motor coordination, and poise under gravity.',
     balanceAndPosture:
@@ -1216,7 +1210,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
       },
       {
         title: 'Quad-Strike High-Frequency Cadence',
-        desc: 'Deliver 4 full extensions with instantaneous re-chambering in a sub-second timeframe.',
+        desc: 'Deliver 4 full extensions with immediate re-chambering in a sub-second timeframe.',
       },
       {
         title: 'Bilateral Leg Decoupling',
@@ -1233,7 +1227,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     skillPrerequisites: {
       physical: [
-        'World-class vertical jump elevation (28+ inches).',
+        'Top-level vertical jump elevation (28+ inches).',
         'Extreme hip flexor contractile velocity and stamina.',
         'High core rigidity and pelvic stability.',
         'Exceptional knee and ankle joint durability.',
@@ -1241,7 +1235,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
       technical: [
         'Mastery of Jumping Triple Front Kicks (Sahm Ap Chagi).',
         'Ability to bicycle legs 4 times cleanly without toe flaring.',
-        'High-altitude board breaking accuracy.',
+        'High board breaking accuracy.',
       ],
       mental: [
         'Total psychological commitment to the full 4-count rhythm.',
@@ -1329,8 +1323,8 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition: 'Premier high-difficulty demonstration technique in worldwide Taekwondo expos and festivals.',
-      poomsae: 'Special demonstration element representing the pinnacle of Kukkiwon physical mastery.',
-      demonstration: 'Legendary 4-board ascending vertical break executed in a single airborne suspension.',
+      poomsae: 'Shown in demonstrations rather than in the forms.',
+      demonstration: 'Well-known 4-board ascending vertical break executed in a single airborne suspension.',
       combinations: [
         'Approach -> Ne-bal Ap Chagi -> Roll -> Stand and Guard',
       ],
@@ -1367,7 +1361,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Toes flex forward causing toe jamming on impact.',
       'Torso collapses backward from lack of core strength.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -1384,19 +1377,19 @@ export const kickingAdvancedItems: LibraryItem[] = [
     beltLevel: 'Grandmaster / Elite Demo Team',
     badgeColor: '#A855F7',
     kickTrajectory: 'multi-strike',
-    airbornePhase: 'Monumental Hang-Time -> 5-Strike Aerial Burst (1-2-3-4-5) -> Re-Chamber -> Safe Deceleration',
+    airbornePhase: 'Long Hang-Time -> 5-Strike Aerial Burst (1-2-3-4-5) -> Re-Chamber -> Safe Deceleration',
     targetCount: 5,
     strikingSurface: 'Ball of the foot (Ap-chook) across all 5 strikes',
     targetArea: '5 Ascending Target Planes (Waist to 8+ Feet Elevation)',
     summary:
-      'The crown jewel of Korean aerial demonstration kicking. The grandmaster or elite demonstration athlete springs into monumental vertical flight and unleashes five distinct, fully extended front snap kicks in a lightning-fast mid-air barrage before touching down. It is widely considered one of the most difficult physical feats in martial arts.',
+      'The crown jewel of Korean aerial demonstration kicking. The grandmaster or elite demonstration athlete jumps as high as they can and throws five distinct, fully extended front snap kicks in a very fast mid-air barrage before touching down. It is widely considered one of the most difficult physical feats in martial arts.',
     meaning:
-      'Pinnacle of aerial suspension, legendary fast-twitch mastery, five-fold sequential striking, and transcendence over gravity.',
+      'Time in the air, fast hip flexors, five-fold sequential striking, and transcendence over gravity.',
     balanceAndPosture:
-      'Unbroken vertical core axis; laser-like forward focus; instantaneous leg recoil; cat-like soft landing.',
+      'Unbroken vertical core axis; laser-like forward focus; immediate leg recoil; cat-like soft landing.',
     corePrinciples: [
       {
-        title: 'Monumental Hang-Time Elevation',
+        title: 'Long Hang-Time Elevation',
         desc: 'Generate maximum possible vertical impulse off a precision run-up and plant.',
       },
       {
@@ -1419,13 +1412,13 @@ export const kickingAdvancedItems: LibraryItem[] = [
     skillPrerequisites: {
       physical: [
         'Elite vertical elevation (30+ inches vertical leap).',
-        'Legendary hip flexor contractile velocity.',
+        'Very fast hip flexors.',
         'Supreme anaerobic core endurance.',
         'High-impact landing durability in ankles, knees, and hips.',
       ],
       technical: [
         'Mastery of Jumping Quadruple Front Kicks (Ne-bal Ap Chagi).',
-        'Flawless Ap-chook shaping at extreme speeds.',
+        'Clean Ap-chook shaping at extreme speeds.',
         'Precision targeting on 5 separate target heights.',
       ],
       mental: [
@@ -1490,7 +1483,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         'Heavy sled pushes for quadriceps and calf power.',
       ],
       freestyleTricking: [
-        '5-Board Ascending Vertical Break (Kukkiwon Demonstration Pinnacle).',
+        '5-board ascending vertical break.',
         'High-flying demonstration showpiece.',
       ],
       safety: [
@@ -1515,7 +1508,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     performanceAndApplication: {
       competition: 'World Taekwondo Hanmadang Championship High-Level Demonstration Category.',
       poomsae: 'Supreme demonstration feat reserved for elite demonstration team tours.',
-      demonstration: 'The historic 5-board aerial break; widely recognized as the pinnacle of kicking agility.',
+      demonstration: 'The historic 5-board aerial break; one of the hardest kicks in Taekwondo.',
       combinations: [
         'Sprint Approach -> Quintuple Front Kick -> Immediate Roll Recovery',
       ],
@@ -1553,7 +1546,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Rushing the cadence and failing to fully extend each kick.',
       'Landing stiff-legged.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -1575,7 +1567,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Instep (Baldeung) on both feet',
     targetArea: '1st Kick: Body/Trunk Guard; 2nd Kick: Head/Helmet Temple',
     summary:
-      'An explosive airborne bilateral roundhouse combination (Narae Chagi executed entirely in mid-air). The fighter leaps into the air, delivers a lightning-fast roundhouse kick with the lead leg, inverts the pelvis horizontally in the opposite direction mid-flight, and whips the second leg into the opponent’s head before touching down.',
+      'An explosive airborne bilateral roundhouse combination (Narae Chagi executed entirely in mid-air). The fighter leaps into the air, delivers a very fast roundhouse kick with the lead leg, inverts the pelvis horizontally in the opposite direction mid-flight, and whips the second leg into the opponent’s head before touching down.',
     meaning:
       'Bilateral aerial whiplash, rapid pelvic inversion in suspension, diversion-and-destroy timing, and continuous fluid rotation.',
     balanceAndPosture:
@@ -1698,7 +1690,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition:
-        'A legendary World Taekwondo Kyorugi scoring weapon: the airborne Narae Chagi overwhelms defensive fighters and scores 2+3 points.',
+        'A well-known scoring kick in Kyorugi: the airborne Narae Chagi overwhelms defensive fighters and scores 2+3 points.',
       poomsae: 'Freestyle Poomsae dynamic combinations.',
       demonstration: 'Rapid bilateral board breaks on two separate holders.',
       combinations: [
@@ -1737,7 +1729,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Incomplete hip turn on the second strike, making it an ugly front kick.',
       'Landing stiff-legged and stumbling forward.',
     ],
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -1796,7 +1787,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
       technical: [
         'Mastery of Jumping Side Kick (Twio Yeop Chagi).',
         'Ability to re-chamber side kick in mid-air rapidly.',
-        'Flawless Balnal foot shaping.',
+        'Clean Balnal foot shaping.',
       ],
       mental: [
         'Clear spatial sequencing across multiple targets.',
@@ -1809,7 +1800,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         title: 'Standing Triple Side Kick Pump Drill',
         details: [
           'Hold wall and fire 3 consecutive side kicks without touching floor, re-chambering deeply between each.',
-          'Ensure Balnal knife-foot shape remains razor-sharp.',
+          'Ensure Balnal knife-foot shape remains sharp.',
         ],
       },
       {
@@ -1881,8 +1872,8 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition: 'Elite World Taekwondo Demonstration Championship showpiece.',
-      poomsae: 'Demonstration choreography testing ultimate lateral aerial stamina.',
-      demonstration: 'Legendary 3-board horizontal or ascending side kick break.',
+      poomsae: 'Demonstration choreography that tests how long you can stay in the air.',
+      demonstration: 'Well-known 3-board horizontal or ascending side kick break.',
       combinations: [
         'Approach -> Jumping Triple Side Kick -> Roll -> Guard',
       ],
@@ -1918,7 +1909,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Toes pointing up or flat foot, risking ankle injury.',
       'Landing stiffly and falling forward.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -1935,19 +1925,19 @@ export const kickingAdvancedItems: LibraryItem[] = [
     beltLevel: 'Grandmaster & World Demo Specialist',
     badgeColor: '#A855F7',
     kickTrajectory: 'multi-strike',
-    airbornePhase: 'Monumental Glide Flight -> 5 Piston Side Thrusts (1-2-3-4-5) -> Chamber -> Safe Landing Deceleration',
+    airbornePhase: 'Long Glide Flight -> 5 Piston Side Thrusts (1-2-3-4-5) -> Chamber -> Safe Landing Deceleration',
     targetCount: 5,
     strikingSurface: 'Knife Foot Blade (Balnal) / Heel (Dwikkumchi)',
     targetArea: '5 Targets Staggered along an Aerial Flight Line',
     summary:
-      'One of the most extraordinary technical spectacles in world martial arts. The elite master leaps into prolonged horizontal flight and pumps five distinct, powerful side kicks through five separate targets before touching the mat. It demands peerless hip flexor endurance, unyielding core rigidity, and supreme aerial hang-time.',
+      'One of the most extraordinary technical spectacles in world martial arts. The elite master leaps into prolonged horizontal flight and pumps five distinct, powerful side kicks through five separate targets before touching the mat. It demands excellent hip flexor endurance, unyielding core rigidity, and supreme aerial hang-time.',
     meaning:
       'Transcendent aerial suspension, five-fold linear piston barrage, unbreakable lateral alignment, and absolute mastery over inertia.',
     balanceAndPosture:
-      'Rigid horizontal alignment; non-kicking leg clamped tightly to ribs; razor-sharp Balnal foot positioning.',
+      'Rigid horizontal alignment; non-kicking leg clamped tightly to ribs; sharp Balnal foot positioning.',
     corePrinciples: [
       {
-        title: 'Monumental Glide Mechanics',
+        title: 'Long Glide Mechanics',
         desc: 'Combine high forward sprint velocity with explosive upward impulse for prolonged aerial suspension.',
       },
       {
@@ -1969,14 +1959,14 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     skillPrerequisites: {
       physical: [
-        'World-class horizontal/vertical jump hang-time.',
+        'Top-level horizontal/vertical jump hang-time.',
         'Unmatched gluteus medius and hip flexor rapid-fire endurance.',
         'Supreme core lateral stability.',
         'High-impact landing durability.',
       ],
       technical: [
         'Mastery of Jumping Triple Side Kicks (Sam-dan Yeop Chagi).',
-        'Flawless Balnal foot formation at extreme speeds.',
+        'Clean Balnal foot formation at extreme speeds.',
         'Precision targeting across 5 consecutive targets.',
       ],
       mental: [
@@ -2038,7 +2028,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         'Weighted approach leaps and depth-jump lateral broad jumps.',
       ],
       freestyleTricking: [
-        'Legendary 5-Board Aerial Break (Kukkiwon World Tour Specialty).',
+        'Well-known 5-Board Aerial Break (demonstration).',
       ],
       safety: [
         'Always practice over long safety crash mat runways.',
@@ -2094,7 +2084,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Running out of altitude and kicking the final targets while descending to the floor.',
       'Flat foot or unaligned toes causing blunt joint trauma.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -2116,7 +2105,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Ap-chook, Baldeung, and Dwikkumchi (Multi-Surface)',
     targetArea: 'Multiple Combat Target Planes (Abdomen, Head, Face)',
     summary:
-      'An advanced aerial freestyle combination where the athlete leaps into the air and delivers a sequence of different kicking techniques (e.g. Front Kick -> Roundhouse Kick -> Hook Kick or Side Kick) within a single jump. It showcases supreme body control, multi-planar hip agility, and creative martial arts tricking mastery.',
+      'An advanced aerial freestyle combination where the athlete leaps into the air and delivers a sequence of different kicking techniques (e.g. Front Kick -> Roundhouse Kick -> Hook Kick or Side Kick) within a single jump. It shows supreme body control, multi-planar hip agility, and creative martial arts tricking mastery.',
     meaning:
       'Poly-technical aerial synthesis, multi-planar hip manipulation, fluid transitional momentum, and adaptive combat striking.',
     balanceAndPosture:
@@ -2124,7 +2113,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     corePrinciples: [
       {
         title: 'Multi-Planar Hip Manipulation',
-        desc: 'Seamlessly shift hips from linear (front) to horizontal (roundhouse) to rotational (hook) in mid-air.',
+        desc: 'Smoothly shift hips from linear (front) to horizontal (roundhouse) to rotational (hook) in mid-air.',
       },
       {
         title: 'Transitional Momentum Preservation',
@@ -2132,10 +2121,10 @@ export const kickingAdvancedItems: LibraryItem[] = [
       },
       {
         title: 'Multi-Weapon Foot Articulation',
-        desc: 'Shape Ap-chook (ball), Baldeung (instep), and Dwikkumchi (heel) with surgical precision in flight.',
+        desc: 'Shape Ap-chook (ball), Baldeung (instep), and Dwikkumchi (heel) accurately in the air.',
       },
       {
-        title: 'Gyroscopic Aerial Balance',
+        title: 'Rotational Aerial Balance',
         desc: 'Use head spotting and arm counterweights to stabilize rotational shifts in mid-air.',
       },
       {
@@ -2232,7 +2221,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     performanceAndApplication: {
       competition: 'World Taekwondo Freestyle Poomsae high-difficulty creative combination scoring.',
       poomsae: 'Freestyle Poomsae mandatory multi-kick aerial sequences.',
-      demonstration: 'Spectacular mixed-target multi-angle board breaking.',
+      demonstration: 'Eye-catching mixed-target multi-angle board breaking.',
       combinations: [
         'Jumping Front -> Round -> Hook Kick Combination',
         'Jumping Round -> Side -> Back Kick Combination',
@@ -2266,7 +2255,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Muddled foot shapes where all strikes hit with the same part of the foot.',
       'Failing to re-chamber between kicks.',
     ],
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -2290,7 +2278,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     summary:
       'An explosive airborne linear thrust where the practitioner leaps into the air, turns 180° mid-flight, tucks both knees together, and drives the heel straight backward like a heavy battering ram into the target. It is one of the most powerful counter-attack and board-breaking weapons in Taekwondo.',
     meaning:
-      'Blind aerial linear penetration, concealed rotational setup, devastating piston heel drive, and rock-solid landing stability.',
+      'Blind aerial linear penetration, concealed rotational setup, powerful piston heel drive, and rock-solid landing stability.',
     balanceAndPosture:
       'Lean upper body forward slightly to counterbalance the rearward heel drive; keep knees brushing together; spot target over shoulder.',
     corePrinciples: [
@@ -2411,7 +2399,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition:
-        'A devastating 4-point counter technique in Olympic Kyorugi, capable of stopping aggressive rushers dead in their tracks.',
+        'A powerful 4-point counter technique in Olympic Kyorugi, capable of stopping aggressive rushers dead in their tracks.',
       poomsae: 'Demonstration and advanced martial arts testing.',
       demonstration: 'Heavy pine board and concrete block breaking.',
       combinations: [
@@ -2449,7 +2437,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Kicking without looking over the shoulder.',
       'Landing stiff-legged.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -2471,7 +2458,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Ball of foot (Ap-chook) or outer blade/heel on both feet',
     targetArea: 'Two Opponents / Targets Positioned Simultaneously to Left & Right Flanks',
     summary:
-      'A breathtaking acrobatic martial arts technique where the practitioner leaps straight up into the air, splits both legs simultaneously to the sides (approaching or achieving a full 180° mid-air straddle split), and strikes two separate targets on opposite flanks at the flight apex before snapping both legs closed for a poised landing.',
+      'An acrobatic kick where the practitioner leaps straight up into the air, splits both legs simultaneously to the sides (approaching or achieving a full 180° mid-air straddle split), and strikes two separate targets on opposite flanks at the flight apex before snapping both legs closed for a poised landing.',
     meaning:
       'Bilateral simultaneous devastation, symmetric aerial geometry, extreme adductor flexibility, core centering, and aesthetic martial poise.',
     balanceAndPosture:
@@ -2569,7 +2556,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         'Weighted vertical jump squats followed by unweighted straddle jumps.',
       ],
       freestyleTricking: [
-        'Integration into Freestyle Poomsae aerial showcase routines.',
+        'Integration into Freestyle Poomsae aerial show routines.',
         'Acrobatic demonstration specialty.',
       ],
       safety: [
@@ -2629,7 +2616,6 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Dropping chest forward instead of keeping posture upright.',
       'Landing with legs still spread wide.',
     ],
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ===========================================================================
@@ -2772,9 +2758,9 @@ export const kickingAdvancedItems: LibraryItem[] = [
       },
     ],
     performanceAndApplication: {
-      competition: 'Classic traditional poomsae application and high-dan rank demonstration showcase.',
+      competition: 'Classic traditional poomsae application and high-dan rank demonstration show.',
       poomsae: 'Demonstrated in advanced black belt poomsae applications and Hosinsul self-defense.',
-      demonstration: 'Spectacular dual-level board breaking demonstrating precision and geometry.',
+      demonstration: 'Eye-catching dual-level board breaking demonstrating precision and geometry.',
       combinations: [
         'Step-In Scissor Kick -> Land -> Reverse Punch',
         'Scissor Kick -> Roll Recovery -> Rising Kick',
@@ -2809,6 +2795,5 @@ export const kickingAdvancedItems: LibraryItem[] = [
       'Limp lower leg with poor foot shaping.',
       'Landing heavily without re-chambering.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 ]

@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   const sidebar = (
     <>
       <a href="#summary" className="sidebar-link">
-        Executive Summary
+        In short
       </a>
       <a href="#information" className="sidebar-link">
         1. Information We Collect
@@ -57,39 +57,40 @@ export default function PrivacyPage() {
       {/* Executive Summary Callout Grid */}
       <div id="summary" className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 mb-8 space-y-4">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red">
-          <Shield className="w-4 h-4" /> At A Glance: Student Data Protection Commitment
+          <Shield className="w-4 h-4" /> In short
         </div>
         <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 font-light leading-relaxed">
-          At <strong>Infinity Taekwondo</strong> (태권도 INFINITY), we treat student and youth privacy with the utmost discipline. We do not sell, rent, or monetize personal records. Below is our clear, transparent data protection framework.
+          At <strong>Infinity Taekwondo</strong> (태권도 INFINITY) we protect the personal information of our students and their
+          families. We do not sell or rent it. This page explains what we keep, why, and what you can ask for.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              🛡️ Zero Data Brokering
+              We never sell data
             </span>
             <span className="text-zinc-500">Student and parent records are never sold to external advertisers.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              🏥 Medical Confidentiality
+              Medical details stay private
             </span>
-            <span className="text-zinc-500">Allergy and injury records accessible only by certified head instructors.</span>
+            <span className="text-zinc-500">Allergy and injury records are seen only by head instructors.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              🥋 Kukkiwon Dan Verification
+              Kukkiwon Poom and Dan tests
             </span>
-            <span className="text-zinc-500">Official examination metrics transmitted securely to Seoul, South Korea.</span>
+            <span className="text-zinc-500">For a black belt test, your details are sent to Kukkiwon in Seoul, South Korea.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              📸 Media Opt-Out Rights
+              Photos and videos
             </span>
-            <span className="text-zinc-500">Parents can opt-out of promotional photography via front desk form.</span>
+            <span className="text-zinc-500">Parents can say no to photos of their child at any time.</span>
           </div>
         </div>
       </div>
@@ -139,7 +140,7 @@ export default function PrivacyPage() {
       {/* SECTION 3 */}
       <h2 id="kukkiwon">3. Kukkiwon Dan Registry &amp; Certification</h2>
       <p>
-        Infinity Taekwondo is an officially accredited World Taekwondo Dan testing dojang. When an athlete tests for a 1st through 5th Dan/Poom Black Belt:
+        When a student takes a Kukkiwon Poom or Dan (black belt) test:
       </p>
       <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-300 space-y-2">
         <p>
@@ -157,7 +158,7 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          Infinity Taekwondo certified first-aid staff will administer immediate emergency stabilization.
+          Our coaches will give first aid and call for medical help.
         </li>
         <li>
           Relevant medical history (allergies, pre-existing conditions) will be shared directly with licensed emergency medical personnel (paramedics, hospital emergency doctors) to facilitate prompt, life-saving treatment.
@@ -170,7 +171,7 @@ export default function PrivacyPage() {
       {/* SECTION 5 */}
       <h2 id="media-rights">5. Photography &amp; Video Likeness</h2>
       <p>
-        As part of our mission to celebrate martial arts excellence, Infinity Taekwondo regularly captures high-resolution photography, 240 FPS kinetic video, and editorial footage during regular classes, belt promotion ceremonies, and tournament competitions.
+        We sometimes take photos and videos during classes, belt tests and competitions.
       </p>
       <ul>
         <li>
@@ -187,8 +188,8 @@ export default function PrivacyPage() {
         Infinity Taekwondo does <strong>NOT</strong> sell, trade, or commercialize student data. We only share information under strict operational necessity:
       </p>
       <ul>
-        <li><strong>Authorized Sporters &amp; Federations:</strong> World Taekwondo, Kukkiwon, and official tournament governing boards for accreditation.</li>
-        <li><strong>Secure Cloud Infrastructure:</strong> Encrypted cloud hosting and database systems adhering to industry security benchmarks (SOC 2, ISO 27001).</li>
+        <li><strong>Federations:</strong> World Taekwondo, Kukkiwon, and official tournament governing boards for accreditation.</li>
+        <li><strong>Secure Cloud Infrastructure:</strong> The hosting and database providers that run our website and student app.</li>
         <li><strong>Legal Mandates:</strong> Where required by Cambodian law or lawful court subpoena.</li>
       </ul>
 
@@ -219,11 +220,11 @@ export default function PrivacyPage() {
         If you have any questions, requests, or privacy concerns, please contact our Data Protection &amp; Operations Team:
       </p>
       <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs space-y-2">
-        <p className="font-bold text-zinc-900 dark:text-white">Infinity Taekwondo Operations Directorate</p>
-        <p className="text-zinc-500">📍 Kouk Khleang Branch (HQ) &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
-        <p className="text-zinc-500">📍 Olympic Branch &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
-        <p className="text-zinc-500">📧 Email: <a href="mailto:infinity.tkd.kh@gmail.com" className="text-brand-red hover:underline font-bold">infinity.tkd.kh@gmail.com</a></p>
-        <p className="text-zinc-500">📞 Phone: 012 220 124 (Available during training hours ICT)</p>
+        <p className="font-bold text-zinc-900 dark:text-white">Infinity Taekwondo</p>
+        <p className="text-zinc-500">Kouk Khleang Branch (HQ) &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
+        <p className="text-zinc-500">Olympic Branch &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
+        <p className="text-zinc-500">Email: <a href="mailto:infinity.tkd.kh@gmail.com" className="text-brand-red hover:underline font-bold">infinity.tkd.kh@gmail.com</a></p>
+        <p className="text-zinc-500">Phone: 012 220 124 (Available during training hours ICT)</p>
       </div>
     </LegalLayout>
   )

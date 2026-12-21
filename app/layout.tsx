@@ -49,7 +49,7 @@ export const viewport: Viewport = {
 
 const DEFAULT_TITLE = 'Infinity Taekwondo | Taekwondo Academy in Phnom Penh, Cambodia'
 const DEFAULT_DESCRIPTION =
-  'Infinity Taekwondo: Kukkiwon-certified Taekwondo classes in Phnom Penh, Cambodia for kids, teens and adults. Poomsae, kicks, self-defense and black belt.'
+  'Infinity Taekwondo: Kukkiwon Taekwondo classes in Phnom Penh, Cambodia for kids, teens and adults. Poomsae, kicks, self-defense and black belt.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

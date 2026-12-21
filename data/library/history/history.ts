@@ -108,7 +108,6 @@ export const historyItems: LibraryItem[] = [
       'Thinking Taekwondo is only kicking. Patterns, balance, flexibility, discipline and basic self-defense are part of the art too.',
       'Thinking Taekwondo is only for children. Adults train too, and many begin later in life.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     translations: {
       // Written for review: a native Khmer reader should check the wording before it is relied on.
       km: {
@@ -215,11 +214,11 @@ export const historyItems: LibraryItem[] = [
     summary:
       'The chronological evolution of Korean bare-handed combat across the Three Kingdoms (Goguryeo Sun Bae, Silla Hwarang), the Goryeo Subakhui military examinations, and the Joseon Muyedobotongji martial compendium.',
     meaning: 'Tae (跆 - to strike with foot), Kwon (拳 - to strike with fist), Do (道 - the philosophical art or way).',
-    philosophy: 'Unarmed martial prowess as state defense, ethical character cultivation, and spiritual discipline.',
+    philosophy: 'Unarmed martial skill as state defense, ethical character cultivation, and spiritual discipline.',
     blogContent: [
       'Taekwondo (태권도) is an unarmed Korean martial art and combat sport centered on rapid kicking, punching, and defensive maneuvers. The name is formed by three Hanja elements: Tae (跆, to kick, trample, or strike with the foot), Kwon (拳, to strike with the fist or hand), and Do (道, the art, discipline, or way).',
       'The Three Kingdoms Era (c. 1st Century BC – 7th Century AD): In Goguryeo (37 BC – 668 AD), an elite warrior corps named the Sun Bae ("men of virtue who never recoil from fighting") studied martial techniques alongside literature and history. Warriors were selected at the annual Sin Su Do festivals in archery, swordsmanship, and Subak. Vivid 1st-century frescoes in the Myung-Chong (Muyongchong) royal tomb depict two figures engaging in unarmed upright sparring.',
-      'In the kingdom of Silla (57 BC – 935 AD), the Hwarang (Hwarangdo / Flower Knights), an aristocratic warrior group bound by the strict ethical code of Sesok-Ogye (Loyalty, Filial Obedience, Trust, Courage, and Restraint), established the moral and philosophical bedrock for modern Taekwondo tenets.',
+      'In the kingdom of Silla (57 BC – 935 AD), the Hwarang (Hwarangdo / Flower Knights), an aristocratic warrior group bound by the strict ethical code of Sesok-Ogye (Loyalty, Filial Obedience, Trust, Courage, and Restraint), established the moral foundation for modern Taekwondo tenets.',
       'During the Goryeo Dynasty (918–1392 AD), unarmed combat was formalized as Subak (or Subakhui). The military instituted mandatory Subak training for cadets, held national tournaments to recruit martial talent, and promoted masters directly to general officer ranks.',
       'In the Joseon Dynasty (1392–1910 AD), Confucian civil service prioritized academic pursuits over martial arts. However, unarmed combat survived as folk games (Subakhui, Taekkyeon) and royal bodyguard selections through the Ue Hung Bu. In 1790, King Chongjo commissioned General Lee Deok-mu to compile the Muyedobotongji (Me Ye Do Bo Tong Ji), the landmark illustrated compendium documenting Korea’s surviving armed and unarmed combat disciplines (Gwonbeop).',
     ],
@@ -228,7 +227,7 @@ export const historyItems: LibraryItem[] = [
       'Royal Tomb Murals: Discovery of upright sparring figures in the Myung-Chong tomb verifying 2,000-year-old unarmed fighting forms.',
       'Goryeo Subakhui System: Mandatory military examinations, officer promotions, and state-sponsored national tournaments.',
       'Joseon & Ue Hung Bu: Preservation through public folk combat (Taekkyeon) and imperial bodyguard selection trials.',
-      'Muyedobotongji (1790): Commissioned by King Chongjo as the definitive illustrated military treatise recording Korean Gwonbeop.',
+      'Muyedobotongji (1790): Commissioned by King Chongjo as an illustrated military treatise recording Korean Gwonbeop.',
     ],
     keyDetails: [
       'Goguryeo Sun Bae: Warriors tested at Sin Su Do festival tournaments in Subak and Taekkyeon.',
@@ -239,7 +238,6 @@ export const historyItems: LibraryItem[] = [
       'Assuming Korean martial arts originated solely from foreign karate without recognizing the 2,000-year Subak and Taekkyeon lineage.',
       'Overlooking the transition from Goryeo military Subakhui to Joseon folk Taekkyeon.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ឫសគល់បុរាណ & ការវិវត្តតាមរាជវង្ស (Subak, Taekkyeon & Muyedobotongji)',
@@ -282,18 +280,18 @@ export const historyItems: LibraryItem[] = [
       'Evolution of Dobok Styles across Federations and Disciplines:',
       '• Standard Training Dobok: The pullover V-neck jacket standardized by Kukkiwon and World Taekwondo. Color belt ranks wear a pure white collar; junior black belt holders under age 15 wear a red-and-black "Poom" collar; Dan black belts wear a black collar.',
       '• ITF Traditional Dobok: Features an open crossover jacket with Velcro/ties and black ribbon hem borders representing military precision.',
-      '• Official Competition Poomsae Dobok: Standardized by World Taekwondo with color coding based on age and gender (Cadets wear red/blue pants; Juniors wear dark blue pants; Seniors wear golden-yellow jackets with dark trousers; Grandmasters wear majestic golden silk).',
-      '• High-Performance Kyorugi Sparring Uniform: Modern breathable, ultra-lightweight, aerodynamic stretch fabric engineered to integrate seamlessly with electronic PSS sensor protectors.',
+      '• Official Competition Poomsae Dobok: Standardized by World Taekwondo with color coding based on age and gender (Cadets wear red/blue pants; Juniors wear dark blue pants; Seniors wear golden-yellow jackets with dark trousers; Grandmasters wear golden silk).',
+      '• High-Performance Kyorugi Sparring Uniform: Modern breathable, ultra-lightweight, aerodynamic stretch fabric engineered to integrate smoothly with electronic PSS sensor protectors.',
       'The Philosophy and Evolution of the Belt (Ddi / 띠):',
       'In ancient martial traditions, there were no colored belts. A practitioner received a simple white cotton sash. Over years of grueling outdoor training in mud, dust, sweat, and blood, the white sash naturally darkened to yellow, green, brown, and eventually pitch black. In traditional lore, after decades of continuous practice, the black belt begins to fray and wear thin, exposing the white fibers underneath—symbolizing that true mastery returns to the humble, open mind of a beginner (Shoshin / 초심).',
       'The Spiritual Meaning of Color Belt Progression:',
-      '⚪ White Belt (Baektti / 白): Purity and innocence; a blank sheet of paper with no prior martial knowledge; the seed resting in winter soil.',
-      '🟡 Yellow Belt (Hwangtti / 黃): The fertile earth; the seed germinating and planting initial roots as fundamentals are established.',
-      '🟢 Green Belt (Noktti / 綠): The sprouting plant; rapid technical growth as kicking combinations and forms branch out.',
-      '🔵 Blue Belt (Cheongtti / 靑): The vast sky and heavens; the growing plant reaching upward toward physical and mental maturity.',
-      '🔴 Red Belt (Hongtti / 紅): Danger and fire; cautioning the student to exercise strict mental self-control while warning adversaries of lethal power.',
-      '🔴⚫ Poom Belt (Poomtti / 품띠): Half-red and half-black; awarded to elite junior practitioners under 15 years old who possess black belt technical mastery (symbolizing the balance of Um and Yang).',
-      '⚫ Black Belt (Heuktti / 黑 - 1st to 9th Dan): Imperviousness to darkness and fear; the culmination of basic training and the true beginning of the lifelong martial path (Dan / 段).',
+      'White Belt (Baektti / 白): Purity and innocence; a blank sheet of paper with no prior martial knowledge; the seed resting in winter soil.',
+      'Yellow Belt (Hwangtti / 黃): The fertile earth; the seed germinating and planting initial roots as fundamentals are established.',
+      'Green Belt (Noktti / 綠): The sprouting plant; rapid technical growth as kicking combinations and forms branch out.',
+      'Blue Belt (Cheongtti / 靑): The vast sky and heavens; the growing plant reaching upward toward physical and mental maturity.',
+      'Red Belt (Hongtti / 紅): Danger and fire; cautioning the student to exercise strict mental self-control while warning adversaries of lethal power.',
+      'Poom Belt (Poomtti / 품띠): Half-red and half-black; awarded to elite junior practitioners under 15 years old who possess black belt technical mastery (symbolizing the balance of Um and Yang).',
+      'Black Belt (Heuktti / 黑 - 1st to 9th Dan): Imperviousness to darkness and fear; the culmination of basic training and the true beginning of the lifelong martial path (Dan / 段).',
       'The Belt Knot Etiquette (Ddi Maegi): The belt is wrapped around the waist (symbolizing an undivided single purpose / Ilsim) and tied in a neat square triangle knot directly over the Danjeon (center of energy). Both hanging ends must be of equal length, signifying the perfect balance of physical technique and moral integrity.',
     ],
     steps: [
@@ -313,7 +311,6 @@ export const historyItems: LibraryItem[] = [
       'Tying the belt with uneven ends, violating the principle of physical-spiritual balance.',
       'Wearing the Dobok outside the Dojang for casual street recreation.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ទស្សនវិជ្ជានៃឯកសណ្ឋាន (Dobok) & ប្រព័ន្ធខ្សែក្រវាត់ (Ddi)',
@@ -355,7 +352,7 @@ export const historyItems: LibraryItem[] = [
       'Scholarly and organizational accounts of Taekwondo’s development generally align with two primary historiographical viewpoints:',
       '1. The Traditionalist Perspective: Maintains that Taekwondo is an ancient, purely indigenous Korean martial art tracing back 2,000 to 5,000 years through traditional bare-handed styles such as Subak, Subak-hui, and Taekkyeon. This narrative was actively promoted and supported by the South Korean government and postwar martial institutions in the 1960s–1970s to establish a distinct national cultural identity divorced from Japanese colonial rule.',
       '2. The Revisionist Perspective: Identifies modern Taekwondo as an art created during the 1940s and 1950s by Korean martial artists who studied Japanese Karate (Shotokan, Shito-ryu), Chinese combat systems (Quanfa), and indigenous Korean kicking disciplines (Taekkyeon). Revisionism represents the prevailing consensus among modern academic martial arts historians, acknowledging that post-liberation masters adapted linear striking fundamentals and synthesized them with Korean dynamic kicking physics to create a brand new global combat sport.',
-      'Modern Perspective: Today, scholars recognize that Taekwondo embodies both perspectives: its spiritual philosophy, moral tenets, and kicking fluidity trace back to ancestral Korean traditions, while its technical standardization, sparring rules, and administrative frameworks are products of 20th-century Korean innovation.',
+      'Modern Perspective: Today, scholars recognize that Taekwondo shows both perspectives: its spiritual philosophy, moral tenets, and kicking fluidity trace back to ancestral Korean traditions, while its technical standardization, sparring rules, and administrative frameworks are products of 20th-century Korean innovation.',
     ],
     steps: [
       'Traditionalist School: Asserts 2,000+ year unbroken lineage from Goguryeo/Silla Subak and Taekkyeon.',
@@ -371,7 +368,6 @@ export const historyItems: LibraryItem[] = [
     commonMistakes: [
       'Rejecting one perspective entirely without understanding the political and historical context of post-war Korea.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ទស្សនៈប្រវត្តិសាស្ត្រ: ប្រពៃណីនិយម vs កែប្រែនិយម',
@@ -416,7 +412,7 @@ export const historyItems: LibraryItem[] = [
       '1910–1945: Clandestine martial training during Japanese occupation and foreign martial study abroad.',
       '1945–1950s: Establishment of the original Kwans (Chung Do Kwan, Moo Duk Kwan, Song Moo Kwan, Chang Moo Kwan, Jidokwan, etc.) in Seoul.',
       '1952: Milestone military demonstration for President Syngman Rhee by Gen. Choi Hong-hi and Nam Tae-hi.',
-      'April 11, 1955: Unanimous adoption of the definitive name "Tae Kwon Do" (태권도).',
+      'April 11, 1955: Unanimous adoption of the name "Tae Kwon Do" (태권도).',
       '1959–1965: Foundation of the Korea Tae Soo Do Association, standardized into the Korea Taekwondo Association (KTA).',
     ],
     keyDetails: [
@@ -427,7 +423,6 @@ export const historyItems: LibraryItem[] = [
     commonMistakes: [
       'Thinking Taekwondo was formed in a single day; it was an evolutionary 20-year unification process between 1945 and 1965.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'សម័យអាណានិគម សាលាទាំង ៩ & ការបង្កើតឈ្មោះតេក្វាន់ដូ (១៩១០–១៩៦៥)',
@@ -489,7 +484,6 @@ export const historyItems: LibraryItem[] = [
       'Confusing Kukkiwon with WT; Kukkiwon is the educational and Dan certification headquarters, while WT is the Olympic tournament federation.',
       'Assuming all Taekwondo sparring allows punches to the face; WT forbids face punches, whereas ITF permits them.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ស្ថាប័នធំៗលើពិភពលោក & ទម្រង់ប្រកួត (WT, ITF, Kukkiwon, ATA)',
@@ -536,7 +530,7 @@ export const historyItems: LibraryItem[] = [
       'The Five Tenets of Taekwondo (태권도 5대 훈):',
       '1. Courtesy (Yeui / 禮儀): Demonstrating mutual respect, bowing with sincerity, honoring instructors, and showing polite humility.',
       '2. Integrity (Yeomchi / 廉恥): Knowing right from wrong, having the conscience to feel shame when at fault, and refusing deceitful conduct.',
-      '3. Perseverance (Innae / 忍耐): Enduring hardship, pushing through physical fatigue, and pursuing mastery with relentless patience.',
+      '3. Perseverance (Innae / 忍耐): Enduring hardship, pushing through physical fatigue, and pursuing mastery with steady patience.',
       '4. Self-Control (Geukgi / 克己): Mastering emotional impulses, temper, and maintaining discipline both inside the Dojang and in society.',
       '5. Indomitable Spirit (Baekjeolbulgul / 百折不屈): Possessing unyielding courage in the face of injustice, danger, or overwhelming adversity.',
       'The Biomechanical Theory of Power (힘의 원리): Formulated to explain how a human body generates maximum destructive kinetic energy:',
@@ -562,7 +556,6 @@ export const historyItems: LibraryItem[] = [
       'Assuming power comes from arm or leg muscle size alone; true power is generated by hip drive, speed, and kinetic chain alignment.',
       'Treating the Five Tenets as mere words without practicing them outside the Dojang in daily life.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ទស្សនវិជ្ជា គុណធម៌ទាំង ៥ & ទ្រឹស្តីនៃកម្លាំង (Theory of Power)',
@@ -618,7 +611,6 @@ export const historyItems: LibraryItem[] = [
     commonMistakes: [
       'Thinking Taekwondo was only an Olympic demonstration; it has been a permanent full-medal Olympic sport since Sydney 2000.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការចូលរួមអូឡាំពិក & ឋានៈក្បាច់គុនជាតិកូរ៉េឆ្នាំ ២០១៨',

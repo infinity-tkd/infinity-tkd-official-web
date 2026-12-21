@@ -30,7 +30,6 @@ export const handTechniquesItems: LibraryItem[] = [
       'Spreading fingers loosely, risking finger dislocation upon heavy kick impact.',
       'Placing both hands too close together or extending the lead arm straight.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'arae-makki',
@@ -59,6 +58,5 @@ export const handTechniquesItems: LibraryItem[] = [
     commonMistakes: [
       'Swinging the arm wide away from the body rather than shaving down across the torso.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
 ]

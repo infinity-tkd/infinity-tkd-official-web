@@ -493,9 +493,9 @@ export const presentationScoringDetails = [
   {
     category: 'Harmony & Synchronization (1.0 Point)',
     scoreBand: '0.0 – 1.0',
-    description: 'Synergy among team members and harmony between physical tempo, audio cadence, and visual composure.',
+    description: 'Teamwork between the members and harmony between physical tempo, audio cadence, and visual composure.',
     subElements: [
-      'Flawless synchronization in Pair and Mixed Team divisions',
+      'Clean synchronization in Pair and Mixed Team divisions',
       'Smooth setup for board breaking without breaking performance flow',
     ],
   },
@@ -513,7 +513,7 @@ export const presentationScoringDetails = [
     scoreBand: '0.0 – 1.0',
     description: 'Artistic adherence to music rhythm without prohibited verbal audio or lyrics.',
     subElements: [
-      'Seamless choreography matched to musical accents',
+      'Smooth choreography matched to musical accents',
       'Zero lyrics, words, humming, whistling, or loud mouth exhales',
     ],
   },

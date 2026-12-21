@@ -17,7 +17,9 @@ import { isKhmerAddress } from '@/lib/khmerAddress'
 const STORAGE_KEY = 'infinity_tkd_lang'
 const PRETENDARD_STYLESHEET_ID = 'pretendard-css'
 const PRETENDARD_STYLESHEET_URL =
-  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'
+  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css'
+// The browser refuses the file if a single letter of it changes. Work it out again when the version above changes.
+const PRETENDARD_STYLESHEET_HASH = 'sha384-SN6A48CJQjx946+DRb8wsoifC4a8ur9ZS6R+HCTgnBHOKCa6GLXAR3Qn8d1jztxg'
 
 interface LanguageContextType {
   language: Language
@@ -39,6 +41,8 @@ function ensurePretendardLoaded() {
   link.id = PRETENDARD_STYLESHEET_ID
   link.rel = 'stylesheet'
   link.href = PRETENDARD_STYLESHEET_URL
+  link.integrity = PRETENDARD_STYLESHEET_HASH
+  link.crossOrigin = 'anonymous'
   document.head.appendChild(link)
 }
 

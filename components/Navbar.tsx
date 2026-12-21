@@ -336,9 +336,9 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
                         <div className="mb-3 flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
                           <div>
                             <span className="block text-[11px] font-bold uppercase tracking-widest text-brand-red">
-                              Kukkiwon Standard Encyclopedia
+                              Techniques, step by step
                             </span>
-                            <h4 className="text-sm font-black uppercase text-zinc-900 dark:text-white">Curriculum Knowledge Hub</h4>
+                            <h4 className="text-sm font-black uppercase text-zinc-900 dark:text-white">Technique library</h4>
                           </div>
                           <Link
                             href="/library"

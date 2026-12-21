@@ -64,7 +64,7 @@ import {
   getLocalizedOrganizations,
   getLocalizedOrganizationComparisonTable,
 } from '@/data/library/history/historyOrganizationsTranslations'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { pressable, useDialogFocus } from '@/lib/a11y'
 
 type HistoryPillarKey = 'timeline' | 'philosophy' | 'heritage' | 'organizations'
@@ -321,8 +321,9 @@ export function HistoryHeritageMaster() {
                 >
                   {/* Photo Column */}
                   <div className="md:col-span-4 relative h-44 sm:h-48 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
-                    <SafeImage
+                    <PhotoOrPlate
                       src={item.image}
+                      plateName={item.koreanTitle}
                       alt={item.title}
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
                     />
@@ -748,7 +749,7 @@ export function HistoryHeritageMaster() {
                           : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800'
                       }`}
                     >
-                      <span className="text-base block">{belt.color}</span>
+                      <span className="mx-auto block h-4 w-4 rounded-full border border-zinc-300 dark:border-zinc-600" style={{ backgroundColor: belt.color }} aria-hidden="true" />
                       <strong className={`block mt-1 ${belt.isDark ? '' : 'text-zinc-900 dark:text-white'}`}>
                         {belt.name}
                       </strong>
@@ -1098,7 +1099,7 @@ export function HistoryHeritageMaster() {
                       <div className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
                         <div><strong>{ht.orgFormatLabel}:</strong> {org.sparringRules.format}</div>
                         <div><strong>{ht.orgContactLabel}:</strong> {org.sparringRules.contactLevel}</div>
-                        <div><strong>{ht.orgHeadPunchLabel}:</strong> {org.sparringRules.headPunches ? `✅ ${ht.orgPermitted}` : `❌ ${ht.orgProhibited}`}</div>
+                        <div><strong>{ht.orgHeadPunchLabel}:</strong> {org.sparringRules.headPunches ? ht.orgPermitted : ht.orgProhibited}</div>
                         <div><strong>{ht.orgScoringLabel}:</strong> {org.sparringRules.scoringSystem}</div>
                         <div><strong>{ht.orgGearLabel}:</strong> {org.sparringRules.protectiveGear}</div>
                       </div>
@@ -1192,8 +1193,9 @@ export function HistoryHeritageMaster() {
 
             <div className="p-6 space-y-4">
               <div className="relative h-56 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
-                <SafeImage
+                <PhotoOrPlate
                   src={selectedMilestone.image}
+                  plateName={selectedMilestone.koreanTitle}
                   alt={selectedMilestone.title}
                   className="w-full h-full object-cover"
                 />

@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     if (!body) return jsonError('Invalid JSON payload format.', 400)
 
     if (!validateHoneypot(str(body.hp_security_token))) {
-      return jsonOk('Pitch received.')
+      return jsonOk('Idea received.')
     }
 
     const studentName = str(body.studentName)
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       detectMaliciousPayload(title) ||
       detectMaliciousPayload(summary, { prose: true })
     ) {
-      return jsonError('Your pitch contains characters that are not allowed. Please remove any HTML or code.', 400)
+      return jsonError('Your text contains characters that are not allowed. Please remove any HTML or code.', 400)
     }
 
     const cleanStudentName = sanitizeInput(studentName, 100)
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     const result = await dispatchLead({
       source: 'incubator',
-      title: 'New Student Incubator Pitch',
+      title: 'New student project idea',
       fields: [
         { label: 'Student', value: cleanStudentName },
         { label: 'Belt', value: cleanBelt || 'Not provided' },
@@ -74,9 +74,9 @@ export async function POST(request: NextRequest) {
     })
     if (!result.ok) return dispatchFailureResponse(result)
 
-    return jsonOk('Your pitch has been submitted. Our committee will review it and get in touch.')
+    return jsonOk('We have your idea. We will read it and get in touch.')
   } catch (err) {
     console.error('Incubator pitch submission error:', err)
-    return jsonError('An unexpected error occurred while processing your pitch.', 500)
+    return jsonError('An unexpected error occurred while sending your idea.', 500)
   }
 }

@@ -104,7 +104,7 @@ const NEW_POOMSAE_DIVISIONS = [
     age: '18~30세 (Ages 18–30)',
     forms: 'Forms 3–5',
     names: '새별 (90s) • 나르샤 (90-95s) • 비각 (80s)',
-    desc: 'Peak adult athletic mastery. Star diagram, 720° Tornado kick, 100 miraculous flying kicks (Baekgisintongbigakssul), and foot blocks.',
+    desc: 'For adults. A star-shaped diagram, the 720° tornado kick, a run of flying kicks (Baekgisintongbigakssul) and foot blocks.',
   },
   {
     age: '30~40대 (Ages 30–49)',
@@ -165,7 +165,7 @@ export class PoomsaeErrorBoundary extends React.Component<ErrorBoundaryProps, Er
           </div>
           <div className="space-y-1">
             <h3 className="text-base font-black uppercase text-zinc-900 dark:text-white">
-              Poomsae Master Explorer Encountered an Issue
+              This part of the library did not load
             </h3>
             <p className="text-xs text-zinc-500 max-w-md mx-auto leading-relaxed">
               {this.state.error?.message || 'An unexpected rendering error occurred. You can safely restore the explorer view.'}
@@ -588,7 +588,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                 <div className="max-w-2xl">
                   <h3 className="text-base font-black uppercase tracking-tight text-zinc-900 sm:text-lg dark:text-white">
-                    Kukkiwon WT New Poomsae Master Matrix (새 품새 10대 공인 표준)
+                    The ten new poomsae (새 품새)
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                     Official 10-pattern competition &amp; master patterns categorized by physiological age division, geometry, and
@@ -1480,7 +1480,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                         {pil.executionGuide}
                       </p>
                       <div className="p-2 rounded bg-brand-red/5 border border-brand-red/15 text-[11px] text-brand-red font-bold">
-                        💡 {pt.masterCuePrefix} {pil.masterCue}
+                        {pt.masterCuePrefix} {pil.masterCue}
                       </div>
                     </div>
                   </div>
@@ -2229,7 +2229,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
 
                       {fp.historicalCorrectionNote && (
                         <div className="p-2.5 rounded-lg bg-zinc-500/10 text-[11px] text-zinc-700 dark:text-zinc-400">
-                          💡 {fp.historicalCorrectionNote}
+                          {fp.historicalCorrectionNote}
                         </div>
                       )}
                     </div>
@@ -2313,7 +2313,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
             <div className="sticky top-0 z-20 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md p-4 sm:p-6 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <span className="text-xl sm:text-2xl font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-brand-red/10 text-brand-red border border-brand-red/20 shrink-0">
-                  {selectedPoomsae.diagramSymbol?.split(' ')[0] || selectedPoomsae.trigramSymbol?.split(' ')[0] || '🥋'}
+                  {selectedPoomsae.diagramSymbol?.split(' ')[0] || selectedPoomsae.trigramSymbol?.split(' ')[0] || '品'}
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 sm:gap-2">
@@ -2849,7 +2849,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                   {/* Footnote if available */}
                   {selectedPoomsae.danMastery.nameFootnote && (
                     <div className="p-3 rounded-lg bg-zinc-500/10 border border-zinc-500/20 text-[13px] text-zinc-200/90 leading-relaxed">
-                      💡 <strong>{pt.etymologyNoteLabel}</strong> {selectedPoomsae.danMastery.nameFootnote}
+                      <strong>{pt.etymologyNoteLabel}</strong> {selectedPoomsae.danMastery.nameFootnote}
                     </div>
                   )}
                 </div>
@@ -2977,7 +2977,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                   {/* Etymology / Classical Origin Note if available */}
                   {selectedPoomsae.newPoomsaeSpec.etymologyOrigin && (
                     <div className="p-3 rounded-lg bg-zinc-500/10 border border-zinc-500/20 text-[13px] text-zinc-200/90 leading-relaxed relative z-10">
-                      📜 <strong>{pt.classicalLineageTitle}</strong> {selectedPoomsae.newPoomsaeSpec.etymologyOrigin}
+                      <strong>{pt.classicalLineageTitle}</strong> {selectedPoomsae.newPoomsaeSpec.etymologyOrigin}
                     </div>
                   )}
                 </div>

@@ -138,8 +138,8 @@ export const siteSettings: SiteSettings = {
     koreanName: '태권도 INFINITY',
     khmerName: 'អ៊ីនហ្វីនីធី តេក្វាន់ដូ',
     chineseName: '无限跆拳道',
-    tagline: 'Where Discipline Meets Limitless Potential',
-    slogan: 'Elite Martial Arts & Sport Science Academy',
+    tagline: 'Traditional Taekwondo and freestyle poomsae in Phnom Penh',
+    slogan: 'Endless self-improvement',
     // Founded on 16 August 2025 (lib/structuredData.ts gives the full date).
     foundedYear: 2025,
     headquartersCity: 'Phnom Penh, Cambodia',
@@ -152,10 +152,10 @@ export const siteSettings: SiteSettings = {
   // 2. SEO & META TAGS
   // ----------------------------------------------------------------------------
   seo: {
-    defaultTitle: 'Infinity Taekwondo | Elite Martial Arts & Sport Science',
+    defaultTitle: 'Infinity Taekwondo | Taekwondo in Phnom Penh',
     titleTemplate: '%s | Infinity Taekwondo',
     description:
-      'World-class martial arts training blending biomechanics athletic science with freestyle Taekwondo, Kukkiwon Dan certifications, and action cinema acrobatics in Phnom Penh.',
+      'Traditional Kukkiwon Taekwondo and freestyle poomsae in Phnom Penh, for children, teenagers and adults.',
     keywords: [
       'Taekwondo Cambodia',
       'Infinity Taekwondo',
@@ -254,8 +254,9 @@ export const siteSettings: SiteSettings = {
         defaultSrc: ["'self'"],
         // 'unsafe-eval' is only needed by the dev server (React Refresh); never ship it to production.
         scriptSrc: ["'self'", ...(process.env.NODE_ENV === 'production' ? [] : ["'unsafe-eval'"]), "'unsafe-inline'"],
-        // Fonts: Montserrat/Kantumruy are self-hosted by next/font; only Pretendard (Korean) comes from jsDelivr.
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+        // Fonts: Montserrat/Kantumruy are self-hosted by next/font; only Pretendard (Korean) comes from jsDelivr. Only
+        // that one font's folder is allowed: jsDelivr hands out anybody's files. Keep it the same in next.config.mjs.
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/'],
         // Pictures: any https address. Editors paste links from Google Drive, Dropbox, Imgur and other sites
         // (see lib/imageUrl.ts), and no list of hosts could keep up with that. What this gives up: if a script
         // ever ran on a page, it could send data out in a picture request to any host. Nothing in the content
@@ -263,8 +264,8 @@ export const siteSettings: SiteSettings = {
         // other hosts, and pictures from hosts that are not on config/imageHosts.mjs are loaded by the visitor's
         // own browser with no referrer. Keep this list the same as the img-src in next.config.mjs.
         imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-        fontSrc: ["'self'", 'https://cdn.jsdelivr.net', 'data:'],
-        connectSrc: ["'self'", 'https://cdn.jsdelivr.net'],
+        fontSrc: ["'self'", 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/', 'data:'],
+        connectSrc: ["'self'"],
         frameSrc: ["'self'", 'https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://www.google.com', 'https://maps.google.com'],
         frameAncestors: ["'none'"],
         baseUri: ["'self'"],
@@ -296,7 +297,8 @@ export const siteSettings: SiteSettings = {
       enableHoneypotTrap: true,
       honeypotFieldName: 'hp_security_token',
       formCooldownSeconds: 3,
-      maxSubmissionsPerHour: 10,
+      // Per visitor address. Many phones in Cambodia share one address, so this stays above what one family needs.
+      maxSubmissionsPerHour: 20,
     },
 
     blockedPathPatterns: [

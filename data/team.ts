@@ -2,7 +2,7 @@ export interface TeamMember {
   id: string
   name: string
   role: string
-  division: 'Executive' | 'Taekwondo' | 'Sport Science' | 'Studio'
+  division: 'Executive' | 'Taekwondo' | 'Taekwondo Science'
   bio: string
   image: string
   credentials: string[]

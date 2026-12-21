@@ -23,15 +23,13 @@ interface BrainNode {
   x: number
   y: number
   desc: string
-  metricLabel: string
-  metricValue: string
-  metricUnit: string
-  stats: string
+  /** One thing we do in class that trains it. */
+  practice: string
   icon: React.ElementType
-  translations?: {
-    km?: { name?: string; region?: string; desc?: string; stats?: string }
-    zh?: { name?: string; region?: string; desc?: string; stats?: string }
-    ko?: { name?: string; region?: string; desc?: string; stats?: string }
+  translations: {
+    km: { name: string; region: string; desc: string; practice: string }
+    zh: { name: string; region: string; desc: string; practice: string }
+    ko: { name: string; region: string; desc: string; practice: string }
   }
 }
 
@@ -39,136 +37,124 @@ const brainNodes: BrainNode[] = [
   {
     id: 'prefrontal',
     name: 'Prefrontal Cortex',
-    korean: '전두엽 (前頭葉) • 전술 인지',
-    region: 'Tactical Decision & Form Memory',
+    korean: '전두엽 · 집중',
+    region: 'Focus and memory',
     x: 200,
     y: 120,
-    desc: 'Processes rapid spatial calculations, opponent pattern recognition, and rhythmic sequencing of Kukkiwon poomsae forms under tournament pressure.',
-    metricLabel: 'Decision Latency',
-    metricValue: '< 180',
-    metricUnit: 'ms',
-    stats: '180ms Neural Reflex',
+    desc: 'The front of the brain helps you plan, remember what comes next and ignore distractions. You use it when you learn a new poomsae.',
+    practice: 'Learn a form in small parts, then perform it from start to finish without help.',
     icon: Target,
     translations: {
       km: {
         name: 'Prefrontal Cortex',
-        region: 'ការសម្រេចចិត្តយុទ្ធសាស្ត្រ & ការចងចាំទម្រង់',
-        desc: 'ដំណើរការគណនាលំហយ៉ាងរហ័ស ការសម្គាល់ក្បាច់របស់គូប្រកួត និងចង្វាក់នៃទម្រង់ Kukkiwon poomsae ក្រោមសម្ពាធការប្រកួត។',
-        stats: 'ល្បឿនប្រតិកម្ម ១៨០ មិល្លីវិនាទី',
+        region: 'ការផ្តោតអារម្មណ៍ និងការចងចាំ',
+        desc: 'ផ្នែកខាងមុខនៃខួរក្បាលជួយអ្នករៀបចំផែនការ ចងចាំអ្វីដែលត្រូវធ្វើបន្ទាប់ និងមិនរំខានដោយអ្វីផ្សេង។ អ្នកប្រើវានៅពេលរៀន Poomsae ថ្មី។',
+        practice: 'រៀន Poomsae ម្តងមួយផ្នែកតូចៗ បន្ទាប់មកធ្វើពីដើមដល់ចប់ដោយខ្លួនឯង។',
       },
       zh: {
         name: '前额叶皮层 (Prefrontal Cortex)',
-        region: '战术决策与品势序列记忆',
-        desc: '毫秒级空间运算、对手出腿预判及高压锦标赛环境下的公认品势节奏精准调控。',
-        stats: '180毫秒极限神经反射',
+        region: '专注与记忆',
+        desc: '大脑前部帮助您计划、记住下一个动作并排除干扰。学习新品势时就会用到它。',
+        practice: '把品势分成小段来学，再独立从头到尾完整做一遍。',
       },
       ko: {
         name: '전두엽 (Prefrontal Cortex)',
-        region: '전술 판단 및 공인품새 기억',
-        desc: '초고속 공간 지각 계산, 상대방 공격 패턴 인식 및 고압 대회 상황에서의 공인품새 리듬 제어.',
-        stats: '180ms 극한 신경 반사',
+        region: '집중과 기억',
+        desc: '뇌의 앞부분은 계획하고, 다음 동작을 기억하고, 방해를 무시하도록 돕습니다. 새 품새를 배울 때 쓰입니다.',
+        practice: '품새를 짧게 나누어 익힌 뒤, 처음부터 끝까지 혼자 해 봅니다.',
       },
     },
   },
   {
     id: 'motor',
     name: 'Motor Cortex',
-    korean: '운동 피질 (運動皮質) • 순발력',
-    region: 'Kinetic Firing & Aerial Tricking',
+    korean: '운동 피질 · 움직임',
+    region: 'Movement',
     x: 400,
     y: 72,
-    desc: 'Coordinates instantaneous neuromuscular recruitment for 540° and 720° aerial kicks, springboard momentum transfer, and explosive vertical jump velocity.',
-    metricLabel: 'Angular Velocity',
-    metricValue: '720°',
-    metricUnit: 'twist',
-    stats: 'High-Velocity Motor Units',
+    desc: 'This part sends the signal to your muscles. The more often you repeat a kick correctly, the smoother it becomes.',
+    practice: 'Kick slowly and correctly first. Add speed later, and height last.',
     icon: Zap,
     translations: {
       km: {
         name: 'Motor Cortex',
-        region: 'កម្លាំងចលករ & កាយសម្ព័ន្ធលើអាកាស',
-        desc: 'សម្របសម្រួលសរសៃប្រសាទភ្លាមៗសម្រាប់ការទាត់លើអាកាស 540° និង 720° និងល្បឿនលោតបញ្ឈរដ៏ផ្ទុះ។',
-        stats: 'កម្លាំងសរសៃប្រសាទល្បឿនលឿន',
+        region: 'ចលនា',
+        desc: 'ផ្នែកនេះបញ្ជូនសញ្ញាទៅសាច់ដុំរបស់អ្នក។ កាលណាអ្នកទាត់ត្រឹមត្រូវម្តងហើយម្តងទៀត ការទាត់កាន់តែរលូន។',
+        practice: 'ទាត់យឺតៗ និងត្រឹមត្រូវជាមុនសិន។ បន្ថែមល្បឿននៅពេលក្រោយ ហើយកម្ពស់ចុងក្រោយ។',
       },
       zh: {
         name: '运动皮层 (Motor Cortex)',
-        region: '动能爆发与高空极限特技',
-        desc: '瞬时募集高阈值快肌纤维，精准调控 540°/720° 高空转体踢击与爆发式垂直弹跳。',
-        stats: '高速运动神经单位',
+        region: '动作',
+        desc: '它向肌肉发出信号。同一个踢腿正确重复得越多，动作就越流畅。',
+        practice: '先慢而准确地踢，再加速度，最后加高度。',
       },
       ko: {
         name: '운동 피질 (Motor Cortex)',
-        region: '운동 역학 발화 및 고공 트릭킹',
-        desc: '540도 및 720도 회전 발차기, 도약 탄성 전달 및 폭발적인 수직 점프력을 위한 신경계 동원력 극대화.',
-        stats: '초고속 운동 단위 동원',
+        region: '움직임',
+        desc: '근육에 신호를 보내는 부분입니다. 발차기를 바르게 반복할수록 동작이 부드러워집니다.',
+        practice: '먼저 천천히 정확하게 차고, 그다음 속도, 마지막에 높이를 더합니다.',
       },
     },
   },
   {
     id: 'cerebellum',
-    name: 'Cerebellar Core',
-    korean: '소뇌 (小腦) • 중심축 평형',
-    region: 'Stance Stability & Ground Axis',
+    name: 'Cerebellum',
+    korean: '소뇌 · 균형',
+    region: 'Balance and timing',
     x: 600,
     y: 120,
-    desc: 'Calculates center-of-mass equilibrium down to the millimeter, stabilizing the standing pivot foot during continuous spinning hook, tornado, and axe kicks.',
-    metricLabel: 'Stance Deviation',
-    metricValue: '± 0.05',
-    metricUnit: 'mm',
-    stats: 'Millimeter Axis Stability',
+    desc: 'The back of the brain helps you balance on one leg, time your movements and land a spinning kick on your feet.',
+    practice: 'Lift the knee, hold it for a few breaths, then kick without putting the foot down.',
     icon: Activity,
     translations: {
       km: {
-        name: 'Cerebellar Core',
-        region: 'ស្ថេរភាពជំហរ & អ័ក្សដី',
-        desc: 'គណនាលំនឹងរាងកាយកម្រិតមីលីម៉ែត្រ ធ្វើឱ្យជើងទម្រមានស្ថេរភាពក្នុងអំឡុងពេលទាត់បង្វិលជាបន្តបន្ទាប់។',
-        stats: 'ស្ថេរភាពអ័ក្សកម្រិតមីលីម៉ែត្រ',
+        name: 'Cerebellum',
+        region: 'លំនឹង និងចង្វាក់',
+        desc: 'ផ្នែកខាងក្រោយនៃខួរក្បាលជួយអ្នករក្សាលំនឹងលើជើងម្ខាង កំណត់ចង្វាក់ចលនា និងចុះចតលើជើងក្រោយការទាត់បង្វិល។',
+        practice: 'លើកជង្គង់ ទុកវាមួយរយៈដង្ហើម បន្ទាប់មកទាត់ដោយមិនដាក់ជើងចុះ។',
       },
       zh: {
-        name: '小脑平衡中枢 (Cerebellar Core)',
-        region: '步法稳定性与地心重力轴',
-        desc: '毫米级精密平衡调控，在连续旋风踢、后旋踢及下劈过程中锁定支撑脚轴心。',
-        stats: '毫米级步法轴心稳定',
+        name: '小脑 (Cerebellum)',
+        region: '平衡与时机',
+        desc: '大脑后部帮助您单腿站稳、把握动作时机，并在旋踢后稳稳落地。',
+        practice: '提膝，保持几次呼吸，然后不落脚直接踢出。',
       },
       ko: {
-        name: '소뇌 평형 중추 (Cerebellum)',
-        region: '중심축 안정화 및 지면 반발축',
-        desc: '밀리미터 단위의 무게중심 제어로 연속 회전 훅 차기와 내려차기 시 축 발의 완벽한 지지력 확보.',
-        stats: '밀리미터급 축 안정성',
+        name: '소뇌 (Cerebellum)',
+        region: '균형과 타이밍',
+        desc: '뇌의 뒷부분은 한 발로 균형을 잡고, 동작의 타이밍을 맞추고, 회전 발차기 뒤에 두 발로 착지하도록 돕습니다.',
+        practice: '무릎을 들어 몇 번 호흡하는 동안 버틴 뒤, 발을 내리지 않고 찹니다.',
       },
     },
   },
   {
-    id: 'budoshim',
-    name: 'Limbic Core (Budoshim)',
-    korean: '부동심 (不動心) • 불요불굴',
-    region: 'The Unshakable Warrior Center',
+    id: 'budongsim',
+    name: 'Calm Mind (Budongsim)',
+    korean: '부동심 (不動心)',
+    region: 'Staying calm',
     x: 400,
     y: 320,
-    desc: '“A mountain never shakes in the wind.” Regulates autonomic heart rate variability and breathing to maintain absolute composure and moral resolve under tournament pressure.',
-    metricLabel: 'Stress Inoculation',
-    metricValue: '99.8',
-    metricUnit: '% HR-V',
-    stats: 'Zero Panic • Supreme Calm',
+    desc: 'Budongsim is Korean for a mind that does not shake, like a mountain in the wind. Everyone gets nervous before a belt test. Slow breathing helps you begin calmly.',
+    practice: 'Take three slow breaths before the first movement.',
     icon: Shield,
     translations: {
       km: {
-        name: 'Limbic Core (Budoshim)',
-        region: 'ចិត្តរឹងមាំដូចភ្នំ (不動心)',
-        desc: '«ភ្នំមិនដែលញ័រក្នុងខ្យល់ឡើយ» គ្រប់គ្រងចង្វាក់បេះដូង និងដង្ហើម ដើម្បីរក្សាភាពស្ងប់ស្ងាត់ដាច់ខាត និងភាពក្លាហាន។',
-        stats: 'គ្មានការភ័យស្លន់ស្លោ • ស្ងប់ស្ងាត់បំផុត',
+        name: 'ចិត្តស្ងប់ (Budongsim)',
+        region: 'រក្សាភាពស្ងប់ស្ងាត់',
+        desc: 'Budongsim ជាភាសាកូរ៉េ មានន័យថាចិត្តដែលមិនរង្គោះរង្គើ ដូចភ្នំក្នុងខ្យល់។ មនុស្សគ្រប់គ្នាភ័យមុនពេលប្រឡងខ្សែក្រវាត់។ ការដកដង្ហើមយឺតៗជួយអ្នកចាប់ផ្តើមដោយស្ងប់ស្ងាត់។',
+        practice: 'ដកដង្ហើមយឺតៗបីដង មុនចលនាដំបូង។',
       },
       zh: {
-        name: '边缘系统·不动心 (Budoshim)',
-        region: '如山岳般不可撼动的武道意志',
-        desc: '“山岳虽强，不为风动”。深度调控自主神经心率变异性与丹田呼吸，在任何逆境中维持绝对从容与无畏勇气。',
-        stats: '零恐慌 · 泰山崩前如常',
+        name: '不动心 (Budongsim)',
+        region: '保持冷静',
+        desc: '“不动心”指不动摇的心，如风中的山。升带考试前人人都会紧张，缓慢呼吸能帮助您平静地开始。',
+        practice: '第一个动作之前，慢慢呼吸三次。',
       },
       ko: {
-        name: '변연계·부동심 (不動心)',
-        region: '흔들림 없는 무도인의 심장',
-        desc: '“바람에 흔들리지 않는 태산처럼”. 자율신경계와 복식호흡을 제어하여 극심한 승부의 압박 속에서도 절대적인 평정심을 유지합니다.',
-        stats: '패닉 제로 · 절대적 평정심',
+        name: '부동심 (不動心)',
+        region: '침착함',
+        desc: '부동심은 바람 속의 산처럼 흔들리지 않는 마음입니다. 승급 심사 전에는 누구나 긴장합니다. 천천히 호흡하면 침착하게 시작할 수 있습니다.',
+        practice: '첫 동작 전에 천천히 세 번 호흡합니다.',
       },
     },
   },
@@ -204,16 +190,7 @@ export function InfinityBrainAnimation() {
 
   const activeNode = React.useMemo(() => {
     const raw = brainNodes.find((n) => n.id === activeNodeId) || brainNodes[0]
-    if (language === 'en') return raw
-    const trans = raw.translations?.[language]
-    if (!trans) return raw
-    return {
-      ...raw,
-      name: trans.name || raw.name,
-      region: trans.region || raw.region,
-      desc: trans.desc || raw.desc,
-      stats: trans.stats || raw.stats,
-    }
+    return language === 'en' ? raw : { ...raw, ...raw.translations[language] }
   }, [activeNodeId, language])
 
   // Reaction Tester Logic
@@ -264,10 +241,10 @@ export function InfinityBrainAnimation() {
       <SectionHeader
         size="md"
         eyebrowStyle="text"
-        eyebrow="Cognitive & Neurological Alignment"
-        title="The Infinity"
-        accent="Brain Architecture"
-        description="Explore the 4 cognitive neural faculties cultivated through high-performance Taekwondo biomechanics."
+        eyebrow="Brain and mind"
+        title="What training does"
+        accent="for the mind"
+        description="A kick starts in the head. Choose a part to see what it does and how we train it."
       />
 
       <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
@@ -400,14 +377,10 @@ export function InfinityBrainAnimation() {
 
             <div className="mt-auto pt-6">
               <dl className="border-t border-zinc-200 pt-5 dark:border-zinc-800">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{activeNode.metricLabel}</dt>
-                <dd className="mt-1 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">
-                    {activeNode.metricValue}
-                  </span>
-                  <span className="text-sm font-semibold text-zinc-500">{activeNode.metricUnit}</span>
-                </dd>
-                <dd className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{activeNode.stats}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                  {{ en: 'How we train it', km: 'របៀបដែលយើងហ្វឹកហាត់', zh: '训练方法', ko: '훈련 방법' }[language]}
+                </dt>
+                <dd className="mt-1.5 text-base font-semibold leading-snug text-zinc-900 dark:text-white">{activeNode.practice}</dd>
               </dl>
             </div>
           </div>
@@ -418,15 +391,14 @@ export function InfinityBrainAnimation() {
       <div className="mt-5 flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 md:flex-row md:items-center md:justify-between lg:mt-6 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div className="max-w-xl">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-            <Timer className="h-3.5 w-3.5" aria-hidden="true" /> Interactive Neural Benchmark
+            <Timer className="h-3.5 w-3.5" aria-hidden="true" /> Reaction test
           </p>
           <h3 className="mt-2 text-lg font-black uppercase tracking-tight text-zinc-900 sm:text-xl dark:text-white">
-            Test Your Millisecond <span className="text-brand-red">Neural Latency</span>
+            How fast do you <span className="text-brand-red">react?</span>
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            World Taekwondo athletes react to opponent attacks in under{' '}
-            <strong className="font-semibold text-zinc-900 dark:text-white">180 milliseconds</strong>. Tap below to measure
-            your personal motor response latency.
+            Start the test, wait for the button to turn green, then press it as fast as you can. Most people need about a quarter
+            of a second (250 milliseconds).
           </p>
         </div>
 
@@ -446,7 +418,7 @@ export function InfinityBrainAnimation() {
             >
               {testState === 'idle' && (
                 <>
-                  <Zap className="h-4 w-4" aria-hidden="true" /> Start Reflex Test
+                  <Zap className="h-4 w-4" aria-hidden="true" /> Start the test
                 </>
               )}
               {testState === 'waiting' && (
@@ -455,7 +427,7 @@ export function InfinityBrainAnimation() {
                   Wait for the green signal
                 </>
               )}
-              {testState === 'ready' && 'Strike now'}
+              {testState === 'ready' && 'Now!'}
             </button>
           )}
 
@@ -464,7 +436,7 @@ export function InfinityBrainAnimation() {
               role="alert"
               className="bm-pop flex min-h-[44px] w-full items-center justify-center rounded-xl border border-brand-red/30 bg-brand-red/5 px-6 text-xs font-bold uppercase tracking-wider text-brand-red md:w-auto"
             >
-              False start — wait for green
+              Too early. Wait for green.
             </div>
           )}
 
@@ -477,12 +449,12 @@ export function InfinityBrainAnimation() {
                 </p>
               </div>
               <p className="border-l border-zinc-200 pl-4 text-sm font-semibold text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
-                {reactionTime < 200 ? 'Olympic elite reflex' : reactionTime < 270 ? 'Fast fighter reflex' : 'Trainable reflex'}
+                {reactionTime < 200 ? 'Very fast' : reactionTime < 270 ? 'Fast' : 'Try again: it gets faster'}
               </p>
               <button
                 type="button"
                 onClick={startReactionTest}
-                aria-label="Retry reflex test"
+                aria-label="Try the reaction test again"
                 title="Retry"
                 className="ml-auto flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
               >

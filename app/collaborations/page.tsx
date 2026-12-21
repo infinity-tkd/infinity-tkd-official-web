@@ -1,107 +1,36 @@
-import { pageMetadata } from '@/lib/seo'
-import * as React from 'react'
-import Link from 'next/link'
 import { CollaborationShowcase } from '@/components/collaborations/CollaborationShowcase'
-import { Card3D } from '@/components/ui/Card3D'
-import {
-  Shield,
-  GraduationCap,
-  Award,
-  HeartHandshake,
-  ArrowRight,
-  Sparkles,
-  Globe,
-  Building2,
-} from 'lucide-react'
+import { CtaBanner } from '@/components/ui/CtaBanner'
+import { PageHero } from '@/components/ui/PageHero'
+import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   title: 'Taekwondo Partners & Federations',
   description:
-    'Infinity Taekwondo aligns with World Taekwondo, Kukkiwon, national federations, sport universities and gear partners to raise Taekwondo in Cambodia.',
+    'The Taekwondo organisations Infinity Taekwondo follows, World Taekwondo, Kukkiwon and the Cambodia Taekwondo Federation, and the partners it works with.',
   path: '/collaborations',
-  keywords: ['Kukkiwon partner Cambodia', 'World Taekwondo Cambodia', 'Cambodia Taekwondo Federation'],
+  keywords: ['Kukkiwon Cambodia', 'World Taekwondo Cambodia', 'Cambodia Taekwondo Federation'],
 })
 
 export default function CollaborationsPage() {
   return (
-    <div className="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-white min-h-screen pt-20 sm:pt-24 pb-20 font-sans selection:bg-brand-red selection:text-white transition-colors duration-500 overflow-x-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        {/* ------------------------------------------------------------------ */}
-        {/* HERO SECTION (14px radius) */}
-        {/* ------------------------------------------------------------------ */}
-        <Card3D maxTilt={3} scale={1.008} className="mb-12">
-          <div className="p-5 sm:p-8 md:p-12 lg:p-16 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl relative overflow-hidden">
-
-          <div className="relative z-10 max-w-3xl">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-brand-red/10 text-brand-red border border-brand-red/20">
-                Institutional Ecosystem
-              </span>
-              <span className="text-zinc-400">&bull;</span>
-              <span className="text-[11px] text-zinc-500">Global Alliances &amp; Governance</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-zinc-900 dark:text-white mb-4">
-              Strategic Collaborations &amp; Global Alliances
-            </h1>
-
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 font-light leading-relaxed mb-6">
-              Infinity Taekwondo partners with Olympic governing bodies, certified master academies, universities, and performance equipment innovators to ensure world-class martial education, international certification, and competitive athlete pathways.
-            </p>
-
-            {/* Quick Metrics */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-4 border-t border-zinc-100 dark:border-zinc-800">
-              <div className="min-w-0">
-                <span className="text-zinc-400 block text-[11px] truncate">Governing Body</span>
-                <strong className="text-brand-red text-xs sm:text-sm font-black truncate block" title="World Taekwondo">World Taekwondo</strong>
-              </div>
-              <div className="min-w-0">
-                <span className="text-zinc-400 block text-[11px] truncate">Dan Certification</span>
-                <strong className="text-zinc-900 dark:text-white text-xs sm:text-sm font-black truncate block" title="100% Kukkiwon">100% Kukkiwon</strong>
-              </div>
-              <div className="min-w-0">
-                <span className="text-zinc-400 block text-[11px] truncate">Specialty</span>
-                <strong className="text-zinc-900 dark:text-white text-xs sm:text-sm font-black truncate block" title="Poomsae & Demonstration">Poomsae &amp; Demo</strong>
-              </div>
-              <div className="min-w-0">
-                <span className="text-zinc-400 block text-[11px] truncate">Community Reach</span>
-                <strong className="text-zinc-500 text-xs sm:text-sm font-black truncate block" title="250+ Youths/Yr">250+ Youths/Yr</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-        </Card3D>
-
-        {/* ------------------------------------------------------------------ */}
-        {/* INTERACTIVE COLLABORATIONS SHOWCASE & MODAL */}
-        {/* ------------------------------------------------------------------ */}
+    <div className="clip-x">
+      <PageHero
+        eyebrow="Partners"
+        title="Who we"
+        accent="work with"
+        description="The Taekwondo organisations whose rules and curriculum we follow, and the people in Phnom Penh who work with us."
+      />
+      <div className="container mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
         <CollaborationShowcase />
-
-        {/* ------------------------------------------------------------------ */}
-        {/* PARTNER LEAD GENERATION CTA (14px radius) */}
-        {/* ------------------------------------------------------------------ */}
-        <Card3D maxTilt={4} scale={1.01} className="mt-16">
-          <div className="dark p-6 sm:p-10 md:p-12 rounded-2xl bg-zinc-900 text-white border border-brand-red/40 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
-            <div className="space-y-2 max-w-xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-red block">
-                Institutional Synergy
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
-                Partner With Infinity Taekwondo
-              </h3>
-              <p className="text-[13px] sm:text-sm text-zinc-400 leading-relaxed">
-                We collaborate with international schools, sports academies, universities, corporate wellness programs, and philanthropic foundations. Inquire about creating a custom program.
-              </p>
-            </div>
-
-            <Link
-              href="/contact?subject=New%20Institutional%20Partnership%20Proposal"
-              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center inline-flex items-center justify-center gap-2 touch-press shrink-0 min-h-[44px]"
-            >
-              Submit Partnership Proposal <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </Card3D>
+        <div className="mt-16 sm:mt-24">
+          <CtaBanner
+            eyebrow="Work with us"
+            title="Bring Taekwondo to your school"
+            description="If you run a school, a club or a company and would like Taekwondo there, write to us and tell us what you have in mind."
+            href="/contact?subject=Partnership"
+            label="Write to us"
+          />
+        </div>
       </div>
     </div>
   )

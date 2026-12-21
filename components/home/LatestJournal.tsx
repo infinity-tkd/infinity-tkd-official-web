@@ -17,7 +17,7 @@ export function LatestJournal() {
         <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
           <SectionHeader
             align="left"
-            eyebrow="Martial Journal & Blog"
+            eyebrow="Blog"
             eyebrowIcon={Newspaper}
             title="Latest from the"
             accent="dojang"

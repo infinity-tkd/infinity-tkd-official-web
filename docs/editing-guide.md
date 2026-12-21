@@ -147,7 +147,7 @@ the left (on a phone: the details first, then the text).
 | **Author** | Leave empty to show "Infinity Taekwondo Coaching Team". |
 | **Category** | One of the five: *Taekwondo Education*, *Personal Development*, *Children and Family*, *Training and Performance* or *Brand and Community*. Type it exactly like that. Posts with the same category are listed together. |
 | **Tags** | Short words about the topic (optional). |
-| **Cover picture** | The big picture at the top and on the post's card. |
+| **Cover picture** | The big picture at the top and on the post's card (optional). Use your own photo, never a stock photo. |
 | **Cover picture description** | Says what is in the picture, for people who cannot see it. |
 | **Cover picture caption** | A short line under the cover picture, such as who took the photo (optional). |
 | **Feature this post** | Shows it as the big lead story on the Blog page. |
@@ -308,7 +308,7 @@ is empty. Ask a developer to fill either in, once you have real numbers and writ
 
 ### Age groups and class types
 
-Two lists. **Age groups** are the cards from *Little Tigers* to *Golden Masters*: name, ages, a **picture**, what the group
+Two lists. **Age groups** are the cards from *Little Tigers* to *Golden Masters*: name, ages, a **picture** (optional: use a photo of your own class), what the group
 develops, key lessons, class length and safety. **Class types** are the cards *General Group Classes*, *Kids & Cadets*
 and *Private 1-on-1*: subtitle, icon, colour, a small badge, who it is for and the benefits. The order is the order on
 the website. The **ID** is made from the name: do not change it after it is published.

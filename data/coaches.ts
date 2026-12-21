@@ -12,7 +12,7 @@ export interface CoachProfile {
   koreanName?: string
   role: string
   danRank: string
-  division: 'The Dojang' | 'Sport Science' | 'Creative Studio' | 'Executive'
+  division: 'The Dojang' | 'Taekwondo Science' | 'Executive'
   experience: string
   bio: string
   image: string

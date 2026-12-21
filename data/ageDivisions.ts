@@ -18,7 +18,8 @@ export interface StudentAgeDivision {
   koreanTitle: string
   tagline: string
   badgeColor: string
-  image: string
+  /** A real photo of this age group. The ages are drawn large when there is none. */
+  image?: string
   developmentFocus: string
   keyCurriculum: string[]
   classDuration: string
@@ -40,7 +41,8 @@ export interface ClassFormat {
   description: string
   idealFor: string
   benefits: string[]
-  ratio: string
+  /** Students per coach. Left out until the dojang gives the real number. */
+  ratio?: string
   translations?: {
     km?: Partial<Omit<ClassFormat, 'id' | 'translations'>>
     zh?: Partial<Omit<ClassFormat, 'id' | 'translations'>>
@@ -61,7 +63,7 @@ export const studentAgeDivisions: StudentAgeDivision[] = content
       koreanTitle: group.get('koreanTitle').text(),
       tagline: group.get('tagline').text(),
       badgeColor: group.get('badgeColor').colour(),
-      image: group.get('image').text(),
+      image: group.get('image').optionalText(),
       developmentFocus: group.get('developmentFocus').text(),
       keyCurriculum: group.get('keyCurriculum').textList(),
       classDuration: group.get('classDuration').text(),
@@ -93,7 +95,7 @@ export const classFormats: ClassFormat[] = content
       description: format.get('description').text(),
       idealFor: format.get('idealFor').text(),
       benefits: format.get('benefits').textList(),
-      ratio: format.get('ratio').text(),
+      ratio: format.get('ratio').optionalText(),
       translations: translationsOf(format.get('translations'), {
         title: 'text',
         subtitle: 'text',

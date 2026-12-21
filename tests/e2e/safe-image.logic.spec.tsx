@@ -12,7 +12,7 @@ const html = (props: Partial<React.ComponentProps<typeof SafeImage>>) =>
   renderToStaticMarkup(<SafeImage alt="A picture" className="h-full w-full" {...props} />).replaceAll('&amp;', '&')
 
 const attribute = (markup: string, name: string) => new RegExp(`\\s${name}="([^"]*)"`, 'i').exec(markup)?.[1]
-const FALLBACK = 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1200&auto=format&fit=crop'
+const FALLBACK = '/photo-fallback.svg'
 const DRIVE_ID = '1a2B3c4D5e6F7g8H9i0JkLmNoPqRsTuVw'
 
 test.describe('SafeImage keeps its markup for pictures it has always shown', () => {

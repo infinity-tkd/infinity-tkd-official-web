@@ -53,7 +53,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
       <PageHero
-        eyebrow="Martial Journal & Blog"
+        eyebrow="Blog"
         eyebrowIcon={Newspaper}
         title={category.name}
         description={pillar ? pillar.description : `${posts.length} ${posts.length === 1 ? 'article' : 'articles'} in this category.`}

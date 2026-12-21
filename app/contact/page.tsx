@@ -140,9 +140,9 @@ function ContactContent() {
         ? `Hi, I would like to inquire about private 1-on-1 coaching sessions with ${coach}.`
         : 'Hi, I would like to inquire about 1-on-1 private Master Dan coaching.'
     } else if (subLower.includes('faculty') || subLower.includes('coach') || subLower.includes('career')) {
-      resolvedSubject = 'Faculty / Coaching Application'
+      resolvedSubject = 'Coaching Job'
     } else if (subLower.includes('incubator') || subLower.includes('project')) {
-      resolvedSubject = 'Student Project Incubator Pitch'
+      resolvedSubject = 'Student Project'
     }
 
     // "olympic" is checked first: links made before the headquarters moved say "Olympic Branch (HQ)".
@@ -288,7 +288,7 @@ function ContactContent() {
                 Instant Inquiry &amp; Trial Booking
               </div>
               <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Need fastest confirmation? Chat with our team directly:
+                In a hurry? Chat with us:
               </p>
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <a
@@ -394,7 +394,7 @@ function ContactContent() {
                     className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#229ED9]/10 text-[#1A6FA0] dark:text-[#229ED9] hover:bg-[#1A6FA0] hover:text-white dark:hover:text-white transition-all text-xs font-bold uppercase tracking-wider touch-press"
                   >
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                    Instant Admissions on Telegram
+                    Write to us on Telegram
                   </a>
                 </div>
               </div>
@@ -416,7 +416,7 @@ function ContactContent() {
               {submitted ? (
                 <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
                   <h3 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                    Message Sent Successfully!
+                    Message sent
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
                     Thank you for contacting Infinity Taekwondo. We will get back to you shortly.
@@ -521,8 +521,8 @@ function ContactContent() {
                           <option>Junior Warriors Enrollment (Ages 5-13)</option>
                           <option>Pro Athlete Membership</option>
                           <option>Private Master Dan Coaching</option>
-                          <option>Faculty / Coaching Application</option>
-                          <option>Student Project Incubator Pitch</option>
+                          <option>Coaching Job</option>
+                          <option>Student Project</option>
                         </select>
                         <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
                       </div>

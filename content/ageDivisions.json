@@ -7,57 +7,56 @@
       },
       "ageRange": "Ages 3 – 6",
       "koreanTitle": "어린이 호랑이반",
-      "tagline": "Balance, Motor Skills, Listening Etiquette & Playful Discipline",
+      "tagline": "Balance, listening and good manners through play",
       "badgeColor": "#FFD505",
-      "image": "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop",
-      "developmentFocus": "Gross motor coordination, eye-hand balance, social respect, following multi-step directions, and enthusiastic physical fitness.",
+      "developmentFocus": "Moving well, keeping balance, listening to the teacher and enjoying sport with other children.",
       "keyCurriculum": [
-        "Padded obstacle courses & agility ladders",
-        "Fundamental front kick & basic punching mechanics",
-        "Dojang bowing etiquette, respect for parents & teachers",
-        "Bully-awareness and personal boundary confidence"
+        "Balance and running games",
+        "First front kick and first punch",
+        "Bowing, and respect for parents and teachers",
+        "Saying no, and asking an adult for help"
       ],
       "classDuration": "45 Minutes",
-      "safetyMeasures": "100% padded safety floors, soft foam shields, 1:5 instructor-to-child ratio.",
+      "safetyMeasures": "Short exercises, soft pads and no sparring.",
       "translations": [
         {
           "language": "km",
           "name": "Little Tigers (កុមារតូច)",
-          "tagline": "លំនឹង, ជំនាញចលករ, សីលធម៌នៃការស្តាប់ & វិន័យរីករាយ",
-          "developmentFocus": "ការសម្របសម្រួលសាច់ដុំធំ លំនឹងដៃ-ភ្នែក ការគោរពសង្គម ការធ្វើតាមការណែនាំ និងកាយសម្បទារីករាយ។",
+          "tagline": "លំនឹង ការស្តាប់ និងសុជីវធម៌ តាមរយៈការលេង",
+          "developmentFocus": "ធ្វើចលនាបានល្អ រក្សាលំនឹង ស្តាប់គ្រូ និងរីករាយនឹងកីឡាជាមួយកុមារផ្សេងទៀត។",
           "keyCurriculum": [
-            "ផ្លូវឧបសគ្គមានទ្រនាប់សុវត្ថិភាព & ជណ្តើររហ័សរហួន",
-            "បច្ចេកទេសទាត់មុខមូលដ្ឋាន & ការដាល់ត្រឹមត្រូវ",
-            "សីលធម៌គោរពក្នុងដូជ៉ាង ការគោរពឪពុកម្តាយ និងគ្រូ",
-            "ទំនុកចិត្តការពារខ្លួនពីការសម្លុត"
+            "ល្បែងលំនឹង និងការរត់",
+            "ការទាត់ចំមុខ និងការដាល់ដំបូង",
+            "ការគោរព និងការគោរពឪពុកម្តាយ និងគ្រូ",
+            "និយាយថាទេ និងសុំជំនួយពីមនុស្សធំ"
           ],
-          "safetyMeasures": "កម្រាលសុវត្ថិភាព ១០០%, ខែលពូកទន់, សមាមាត្រគ្រូ ១:៥ នាក់។"
+          "safetyMeasures": "លំហាត់ខ្លីៗ បន្ទះទន់ និងគ្មានការប្រយុទ្ធ។"
         },
         {
           "language": "zh",
-          "name": "幼虎启蒙班 (Little Tigers)",
-          "tagline": "平衡感、粗大动作协调、倾听礼仪与趣味自律",
-          "developmentFocus": "专注培养3-6岁幼儿的本体感觉、空间平衡、双眼手脚协调、团队社交礼貌与专注力。",
+          "name": "幼儿班 (Little Tigers)",
+          "tagline": "在游戏中练习平衡、倾听与礼貌",
+          "developmentFocus": "学习灵活地活动、保持平衡、听老师的话，并与其他孩子一起享受运动。",
           "keyCurriculum": [
-            "充气海绵障碍挑战与敏捷梯训练",
-            "基础正踢腿与标准出拳动作轨迹",
-            "道场行礼规范、孝敬父母与尊师重道",
-            "反霸凌安全边界意识与自信心建立"
+            "平衡与跑动游戏",
+            "第一个前踢与第一拳",
+            "行礼，尊敬父母与老师",
+            "学会说“不”，并向大人求助"
           ],
-          "safetyMeasures": "全覆盖加厚防摔环保地垫，1:5 超高师生师资配比。"
+          "safetyMeasures": "练习时间短，使用软靶，不进行对打。"
         },
         {
           "language": "ko",
           "name": "리틀 타이거즈 (유아부)",
-          "tagline": "균형감각, 대근육 발달, 경청 예절 및 놀이형 자기통제",
-          "developmentFocus": "대근육 협응력, 시각-손발 평형감각, 올바른 인사 예절 및 기초 체력을 다집니다.",
+          "tagline": "놀이로 배우는 균형, 경청, 예절",
+          "developmentFocus": "몸을 잘 움직이고 균형을 잡으며, 선생님 말씀을 듣고 다른 아이들과 운동을 즐깁니다.",
           "keyCurriculum": [
-            "안전 쿠션 장애물 코스 및 민첩성 사다리 훈련",
-            "기초 앞차기 및 정권 지르기 궤적 습득",
-            "도장 입퇴장 예절, 부모님 및 사범님 공경",
-            "자신감 형성 및 학교폭력 예방 인지 훈련"
+            "균형 놀이와 달리기 놀이",
+            "첫 앞차기와 첫 지르기",
+            "인사 예절, 부모님과 선생님에 대한 존중",
+            "싫다고 말하고 어른에게 도움 청하기"
           ],
-          "safetyMeasures": "100% 충격 흡수 안전 매트, 1:5 전담 지도진 배치."
+          "safetyMeasures": "짧은 운동, 부드러운 미트, 겨루기 없음."
         }
       ]
     },
@@ -68,39 +67,56 @@
       },
       "ageRange": "Ages 7 – 11",
       "koreanTitle": "유소년반",
-      "tagline": "Technical Precision, Focus, Anti-Bullying Defense & Agility",
+      "tagline": "Clean technique, focus and confidence",
       "badgeColor": "#09BB00",
-      "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop",
-      "developmentFocus": "World Taekwondo Taegeuk Poomsae forms, fast kicking velocity, sportsmanship, and mental endurance under pressure.",
+      "developmentFocus": "The first Taegeuk forms, clean kicks, sportsmanship and the patience to keep practising.",
       "keyCurriculum": [
-        "Taegeuk 1 through Taegeuk 4 Poomsae forms",
-        "High-speed roundhouse & side kicking precision",
-        "Partner target pad drills and Hosinsul self-defence basics",
-        "School grade improvement & discipline report cards"
+        "Taegeuk 1 to 4",
+        "Roundhouse and side kicks on the pad",
+        "Partner drills and the first hosinsul escapes",
+        "Getting ready for a belt test"
       ],
       "classDuration": "60 Minutes",
-      "safetyMeasures": "Padded mats, kick targets, and instructor-spotted tricking and board breaking.",
+      "safetyMeasures": "Mats, pads, and a coach beside every board break.",
       "translations": [
         {
           "language": "km",
           "name": "Cadets & យុវវ័យ",
-          "tagline": "បច្ចេកទេសជាក់លាក់, ការផ្តោតអារម្មណ៍, ការការពារខ្លួន & ភាពរហ័សរហួន",
-          "developmentFocus": "ទម្រង់ Taegeuk Poomsae របស់ World Taekwondo, ល្បឿនទាត់រហ័ស, ស្មារតីកីឡា និងភាពអត់ធ្មត់ផ្លូវចិត្ត។",
-          "keyCurriculum": []
+          "tagline": "បច្ចេកទេសត្រឹមត្រូវ ការផ្តោតអារម្មណ៍ និងទំនុកចិត្ត",
+          "developmentFocus": "Taegeuk ដំបូងៗ ការទាត់ត្រឹមត្រូវ ស្មារតីកីឡា និងការអត់ធ្មត់ក្នុងការហ្វឹកហាត់។",
+          "keyCurriculum": [
+            "Taegeuk 1 ដល់ 4",
+            "ការទាត់ Roundhouse និងការទាត់ចំហៀងលើបន្ទះ",
+            "លំហាត់ជាគូ និងការដោះខ្លួន Hosinsul ដំបូង",
+            "ត្រៀមសម្រាប់ការប្រឡងខ្សែក្រវាត់"
+          ],
+          "safetyMeasures": "កម្រាល បន្ទះ និងគ្រូនៅក្បែរពេលបំបែកក្តារ។"
         },
         {
           "language": "zh",
-          "name": "青少年少儿梯队 (Cadets & Youth)",
-          "tagline": "技术规范、高度专注、校园防身与运动敏捷",
-          "developmentFocus": "世界跆拳道太极品势标准、高速旋风踢击反应速度、体育精神与坚韧逆商培养。",
-          "keyCurriculum": []
+          "name": "少儿班 (Cadets & Youth)",
+          "tagline": "规范的技术、专注与自信",
+          "developmentFocus": "最初几章太极品势、规范的腿法、体育精神，以及坚持练习的耐心。",
+          "keyCurriculum": [
+            "太极一章至四章",
+            "用脚靶练习横踢与侧踢",
+            "双人练习与初级护身术解脱",
+            "准备升带考试"
+          ],
+          "safetyMeasures": "垫子与脚靶，击破时教练在旁指导。"
         },
         {
           "language": "ko",
           "name": "유소년 카뎃반 (초등부)",
-          "tagline": "기술적 정밀도, 고도의 집중력, 호신술 및 순발력",
-          "developmentFocus": "국기원 공인 태극 품새, 고속 발차기 타격 속도, 스포츠맨십 및 인내심 함양.",
-          "keyCurriculum": []
+          "tagline": "정확한 기술, 집중력, 자신감",
+          "developmentFocus": "첫 태극 품새, 정확한 발차기, 스포츠맨십, 꾸준히 연습하는 인내심을 기릅니다.",
+          "keyCurriculum": [
+            "태극 1장부터 4장",
+            "미트 돌려차기와 옆차기",
+            "짝 연습과 첫 호신술 빼기",
+            "승급 심사 준비"
+          ],
+          "safetyMeasures": "매트와 미트를 쓰고, 격파할 때는 지도자가 옆에 있습니다."
         }
       ]
     },
@@ -111,39 +127,56 @@
       },
       "ageRange": "Ages 12 – 17",
       "koreanTitle": "청소년반",
-      "tagline": "Competition Poomsae, Tricking, Demonstration & Dan Certification",
+      "tagline": "Competition poomsae, tricking and the black belt",
       "badgeColor": "#0042EA",
-      "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
-      "developmentFocus": "Competition poomsae (Recognized, New and Freestyle), acrobatic tricking (540s, flips), demonstration team training, Kukkiwon Dan / Poom exams, and junior coaching mentorship.",
+      "developmentFocus": "Recognized and freestyle poomsae, jumping and spinning kicks, demonstration, and getting ready for the Kukkiwon Poom or Dan test.",
       "keyCurriculum": [
-        "Full Taegeuk 1-8 syllabus and black belt poomsae (Koryo to Jitae)",
-        "Freestyle poomsae choreography and demonstration timing",
-        "Freestyle tricking on Olympic spring floors & foam pits",
-        "National poomsae tournament squad qualification camps"
+        "All eight Taegeuk and the first black belt forms",
+        "Building a freestyle poomsae to music",
+        "540 kicks and tricking, one step at a time",
+        "Preparing for national competitions"
       ],
       "classDuration": "75 – 90 Minutes",
-      "safetyMeasures": "Spring-cushioned shock-absorbing subfloors, foam pits and spotted aerial training.",
+      "safetyMeasures": "Every jump is learned in steps, with a coach spotting.",
       "translations": [
         {
           "language": "km",
           "name": "Juniors & ក្មេងជំទង់",
-          "tagline": "ការប្រកួត Poomsae, កាយសម្ព័ន្ធ Tricking, ការសម្តែង & ខ្សែក្រវាត់ខ្មៅ Dan",
-          "developmentFocus": "ការប្រកួត Poomsae កម្រិតខ្ពស់, កាយសម្ព័ន្ធ Tricking (540s, flips), ការសម្តែង (Demonstration), ការប្រលងខ្សែក្រវាត់ខ្មៅ Kukkiwon និងភាពជាអ្នកដឹកនាំ។",
-          "keyCurriculum": []
+          "tagline": "Poomsae ប្រកួត Tricking និងខ្សែក្រវាត់ខ្មៅ",
+          "developmentFocus": "Poomsae ផ្លូវការ និង Freestyle ការលោត និងបង្វិលខ្លួនទាត់ ការបង្ហាញ និងការត្រៀមប្រឡង Poom ឬ Dan របស់ Kukkiwon។",
+          "keyCurriculum": [
+            "Taegeuk ទាំងប្រាំបី និង Poomsae ខ្សែក្រវាត់ខ្មៅដំបូងៗ",
+            "បង្កើត Freestyle Poomsae ជាមួយតន្ត្រី",
+            "ការទាត់ 540 និង Tricking ម្តងមួយជំហាន",
+            "ត្រៀមសម្រាប់ការប្រកួតថ្នាក់ជាតិ"
+          ],
+          "safetyMeasures": "រាល់ការលោតត្រូវបានរៀនម្តងមួយជំហាន ដោយមានគ្រូជួយទប់។"
         },
         {
           "language": "zh",
-          "name": "少年精英与青年组 (Juniors & Teens)",
-          "tagline": "竞技品势、极限特技空翻、表演示范与国技院黑带晋升",
-          "developmentFocus": "高阶竞技品势（公认品势、新品势与自由品势）、540度转体踢击、表演队训练、国技院黑带考段及助教领导力培养。",
-          "keyCurriculum": []
+          "name": "青少年班 (Juniors & Teens)",
+          "tagline": "竞技品势、特技与黑带",
+          "developmentFocus": "公认品势与自由品势、腾空与旋转腿法、示范表演，以及准备国技院品、段考试。",
+          "keyCurriculum": [
+            "太极一至八章与最初的黑带品势",
+            "配合音乐编排自由品势",
+            "540 度踢与特技，循序渐进",
+            "准备全国比赛"
+          ],
+          "safetyMeasures": "每个腾空动作都分步学习，教练在旁保护。"
         },
         {
           "language": "ko",
           "name": "청소년부 (중고등부)",
-          "tagline": "경기 품새, 익스트림 트릭킹, 시범 및 국기원 승단",
-          "developmentFocus": "경기 품새(공인·새·자유품새) 집중 훈련, 540도 고난도 회전 발차기, 시범단 훈련, 국기원 단·품 취득 및 주니어 지도자 과정 연계.",
-          "keyCurriculum": []
+          "tagline": "경기 품새, 트릭킹, 검은띠",
+          "developmentFocus": "공인품새와 자유품새, 뛰어차기와 회전 발차기, 시범, 국기원 품·단 심사를 준비합니다.",
+          "keyCurriculum": [
+            "태극 1장부터 8장, 첫 유단자 품새",
+            "음악에 맞춘 자유품새 만들기",
+            "540도 발차기와 트릭킹을 단계별로",
+            "국내 대회 준비"
+          ],
+          "safetyMeasures": "모든 점프는 단계별로 배우고 지도자가 보조합니다."
         }
       ]
     },
@@ -154,39 +187,56 @@
       },
       "ageRange": "Ages 18 – 49",
       "koreanTitle": "성인 일반반",
-      "tagline": "Elite Conditioning, Stress Relief, Functional Mobility & Self-Defense",
+      "tagline": "Fitness, flexibility and self-defence for adults",
       "badgeColor": "#EF2F38",
-      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
-      "developmentFocus": "High-intensity martial conditioning, functional hip mobility, adult Kukkiwon Dan certification, and practical street self-defense.",
+      "developmentFocus": "Getting fit, moving more freely, learning practical self-defence and earning a black belt at your own pace.",
       "keyCurriculum": [
-        "Functional hip opening & hamstring flexibility protocols",
-        "Dynamic pad power combinations & heavy bag rounds",
-        "Realistic close-quarters escapes & wrist release locks",
-        "Adult Black Belt advancement pathway at your own pace"
+        "Stretching for the hips and hamstrings",
+        "Kicking and punching combinations on the pad",
+        "Escapes from a grab and from close range",
+        "From white belt to black belt at your own pace"
       ],
       "classDuration": "60 – 75 Minutes",
-      "safetyMeasures": "Individual mobility scaling, heart-rate recovery pacing, zero-ego culture.",
+      "safetyMeasures": "You work at your own level, and beginners are welcome.",
       "translations": [
         {
           "language": "km",
           "name": "មនុស្សពេញវ័យ (Seniors & Adults)",
-          "tagline": "កាយសម្បទាកម្រិតខ្ពស់, កាត់បន្ថយស្ត្រេស, ភាពបត់បែន & ការពារខ្លួន",
-          "developmentFocus": "ការហ្វឹកហាត់កាយសម្បទាខ្លាំងក្លា បង្កើនភាពបត់បែនត្រគាក ការប្រលងខ្សែក្រវាត់ខ្មៅ និងការការពារខ្លួនជាក់ស្តែង។",
-          "keyCurriculum": []
+          "tagline": "កាយសម្បទា ភាពបត់បែន និងការការពារខ្លួនសម្រាប់មនុស្សពេញវ័យ",
+          "developmentFocus": "មានកាយសម្បទាល្អ ធ្វើចលនាបានសេរីជាងមុន រៀនការពារខ្លួន និងទទួលខ្សែក្រវាត់ខ្មៅតាមល្បឿនរបស់អ្នក។",
+          "keyCurriculum": [
+            "បត់បែនត្រគាក និងសាច់ដុំក្រោយភ្លៅ",
+            "ការទាត់ និងដាល់រួមគ្នាលើបន្ទះ",
+            "ដោះខ្លួនពីការចាប់ និងពីចម្ងាយជិត",
+            "ពីខ្សែក្រវាត់សដល់ខ្មៅ តាមល្បឿនរបស់អ្នក"
+          ],
+          "safetyMeasures": "អ្នកហ្វឹកហាត់តាមកម្រិតរបស់អ្នក ហើយអ្នកចាប់ផ្តើមដំបូងត្រូវបានស្វាគមន៍។"
         },
         {
           "language": "zh",
-          "name": "成年人白领与进阶班 (Adults & Seniors)",
-          "tagline": "燃脂塑形、释放高压、关节灵活性与实用女子防身",
-          "developmentFocus": "高强度间歇格斗体能、髋关节活动度解锁、成年人国技院黑带晋升通道与街头实用防身。",
-          "keyCurriculum": []
+          "name": "成人班 (Adults)",
+          "tagline": "成人的体能、柔韧与护身术",
+          "developmentFocus": "增强体能、活动更自如、学习实用护身术，并按自己的节奏考取黑带。",
+          "keyCurriculum": [
+            "髋部与大腿后侧拉伸",
+            "脚靶上的腿法与拳法组合",
+            "被抓握与近距离时的解脱",
+            "按自己的节奏从白带到黑带"
+          ],
+          "safetyMeasures": "按照您自己的水平练习，欢迎初学者。"
         },
         {
           "language": "ko",
           "name": "성인 일반부 (Adults)",
-          "tagline": "체력 증진, 스트레스 해소, 기능적 유연성 및 실전 호신술",
-          "developmentFocus": "고강도 무도 유산소 피트니스, 골반 가동성 개선, 성인 국기원 단증 취득 및 실전 방어 기술.",
-          "keyCurriculum": []
+          "tagline": "성인을 위한 체력, 유연성, 호신술",
+          "developmentFocus": "체력을 기르고 몸을 더 자유롭게 움직이며, 실용적인 호신술을 배우고 자신의 속도로 검은띠에 도전합니다.",
+          "keyCurriculum": [
+            "고관절과 햄스트링 스트레칭",
+            "미트 발차기와 지르기 연결",
+            "잡혔을 때와 가까운 거리에서 빠져나오기",
+            "자신의 속도로 흰띠부터 검은띠까지"
+          ],
+          "safetyMeasures": "자신의 수준에 맞게 수련하며, 초보자도 환영합니다."
         }
       ]
     },
@@ -197,39 +247,56 @@
       },
       "ageRange": "Ages 50+",
       "koreanTitle": "골든 시니어반",
-      "tagline": "Joint Health, Core Stability, Mental Clarity & Longevity Flow",
+      "tagline": "Balance, mobility and calm breathing",
       "badgeColor": "#A855F7",
-      "image": "https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop",
-      "developmentFocus": "Low-impact stance balance, spinal decompression, slow-flow Poomsae breathing, and long-term joint longevity.",
+      "developmentFocus": "Better balance, easier movement and slow poomsae with breathing.",
       "keyCurriculum": [
-        "Low-impact slow cadence Poomsae forms (Taegeuk & Koryo)",
-        "Single-leg balance & fall-prevention proprioception",
-        "Breathing synchronization & autonomic nervous system calm",
-        "Isometric tendon conditioning without heavy joint impact"
+        "Slow poomsae",
+        "Standing on one leg and other balance work",
+        "Breathing with the movement",
+        "Light strength work without jumping"
       ],
       "classDuration": "45 – 60 Minutes",
-      "safetyMeasures": "Zero high-impact jumps, personalized range-of-motion modifications.",
+      "safetyMeasures": "No jumps. Movements are adapted to you.",
       "translations": [
         {
           "language": "km",
           "name": "Golden Masters (វ័យ ៥០+)",
-          "tagline": "សុខភាពសន្លាក់, លំនឹងស្នូល, ភាពស្ងប់ស្ងាត់ & អាយុយឺនយូរ",
-          "developmentFocus": "លំនឹងជំហរស្រាលៗ ការដកដង្ហើមតាមចង្វាក់ Poomsae និងសុខភាពសន្លាក់យូរអង្វែង។",
-          "keyCurriculum": []
+          "tagline": "លំនឹង ភាពបត់បែន និងការដកដង្ហើមស្ងប់",
+          "developmentFocus": "លំនឹងល្អជាងមុន ចលនាងាយស្រួល និង Poomsae យឺតៗជាមួយការដកដង្ហើម។",
+          "keyCurriculum": [
+            "Poomsae យឺតៗ",
+            "ឈរជើងម្ខាង និងលំហាត់លំនឹងផ្សេងៗ",
+            "ដកដង្ហើមតាមចលនា",
+            "លំហាត់កម្លាំងស្រាលៗដោយមិនលោត"
+          ],
+          "safetyMeasures": "គ្មានការលោត។ ចលនាត្រូវបានកែសម្រួលតាមអ្នក។"
         },
         {
           "language": "zh",
-          "name": "常青大师班 (Golden Masters 50+)",
-          "tagline": "关节养护、核心稳定、呼吸冥想与健康长寿",
-          "developmentFocus": "低冲击平衡控制、脊柱减压、慢节奏品势呼吸法以及防跌倒本体感受训练。",
-          "keyCurriculum": []
+          "name": "长青班 (50+)",
+          "tagline": "平衡、灵活与平稳的呼吸",
+          "developmentFocus": "更好的平衡、更轻松的活动，以及配合呼吸的慢节奏品势。",
+          "keyCurriculum": [
+            "慢速品势",
+            "单腿站立等平衡练习",
+            "动作与呼吸配合",
+            "不跳跃的轻力量练习"
+          ],
+          "safetyMeasures": "没有跳跃动作，并按您的情况调整。"
         },
         {
           "language": "ko",
           "name": "골든 마스터즈 (50세 이상)",
-          "tagline": "관절 건강, 코어 안정화, 단전호흡 및 활력 증진",
-          "developmentFocus": "저충격 슬로우 템포 품새, 척추 감압, 호흡 명상 및 낙상 방지 균형감각 강화.",
-          "keyCurriculum": []
+          "tagline": "균형, 유연성, 차분한 호흡",
+          "developmentFocus": "균형을 기르고 몸을 편하게 움직이며, 호흡에 맞춰 천천히 품새를 합니다.",
+          "keyCurriculum": [
+            "느린 품새",
+            "한 발 서기 등 균형 운동",
+            "동작에 맞춘 호흡",
+            "점프 없는 가벼운 근력 운동"
+          ],
+          "safetyMeasures": "점프가 없으며, 동작은 각자에게 맞춥니다."
         }
       ]
     }
@@ -240,121 +307,154 @@
         "name": "General Group Classes",
         "slug": "general"
       },
-      "subtitle": "High-Energy Collective Training",
+      "subtitle": "Train together",
       "iconName": "Users",
       "accentColor": "#EF2F38",
       "badge": "Most Popular",
-      "description": "Dynamic group atmosphere with age and rank-matched peers. Build team camaraderie, demonstration timing, and collective energy.",
-      "idealFor": "Students seeking community motivation, regular weekly training, and rank progression.",
+      "description": "The normal class. You train with people of your age and belt, practise with a partner and help each other improve.",
+      "idealFor": "Everyone who wants to train every week and move up through the belts.",
       "benefits": [
         "Poomsae, partner pad combinations and demonstration practice",
         "Group discipline and camaraderie with rank peers",
-        "Included in standard Unlimited Membership plans"
+        "Included in your monthly membership"
       ],
-      "ratio": "1:12 Coach Ratio",
       "translations": [
         {
           "language": "km",
           "title": "ថ្នាក់រៀនជាក្រុមទូទៅ",
-          "subtitle": "ការហ្វឹកហាត់រួមគ្នាប្រកបដោយថាមពលខ្ពស់",
-          "description": "បរិយាកាសជាក្រុមដ៏រស់រវើកជាមួយមិត្តរួមខ្សែក្រវាត់ និងវ័យដូចគ្នា។ បង្កើតស្មារតីក្រុម និងថាមពលរួម។",
-          "benefits": []
+          "subtitle": "ហ្វឹកហាត់ជាមួយគ្នា",
+          "description": "ថ្នាក់ធម្មតា។ អ្នកហ្វឹកហាត់ជាមួយអ្នកមានវ័យ និងខ្សែក្រវាត់ដូចគ្នា ហ្វឹកជាគូ និងជួយគ្នាឱ្យរីកចម្រើន។",
+          "benefits": [
+            "Poomsae ការទាត់បន្ទះជាគូ និងការបង្ហាញ",
+            "ហ្វឹកហាត់ជាមួយមិត្តរួមកម្រិត",
+            "រួមបញ្ចូលក្នុងសមាជិកភាពប្រចាំខែ"
+          ]
         },
         {
           "language": "zh",
-          "title": "常规综合团体大课",
-          "subtitle": "充满活力的高能量集体训练",
-          "description": "按年龄段与段位精准分班，在热烈向上的团队氛围中磨练表演节奏、品势规范与团队凝聚力。",
-          "benefits": []
+          "title": "常规团体课",
+          "subtitle": "一起训练",
+          "description": "常规课程。与年龄和带级相近的人一起训练，双人练习，互相帮助进步。",
+          "benefits": [
+            "品势、双人脚靶与示范练习",
+            "与同级学员一起训练",
+            "包含在月度会员中"
+          ]
         },
         {
           "language": "ko",
           "title": "정규 그룹 클래스",
-          "subtitle": "에너지 넘치는 단체 수련",
-          "description": "연령 및 띠별 맞춤형 그룹 수련으로 도우들과 함께 호흡하며 단체 시너지와 시범 타이밍을 완성합니다.",
-          "benefits": []
+          "subtitle": "함께 수련",
+          "description": "기본 수업입니다. 나이와 띠가 비슷한 사람들과 함께 수련하고, 짝과 연습하며 서로 돕습니다.",
+          "benefits": [
+            "품새, 짝 미트 연습, 시범 연습",
+            "같은 수준의 수련생과 함께",
+            "월 회비에 포함"
+          ]
         }
       ]
     },
     {
       "title": {
-        "name": "Kids & Cadets Focus Cohort",
+        "name": "Kids Class",
         "slug": "kids-only"
       },
-      "subtitle": "Dedicated Child-Development Environment",
+      "subtitle": "Only for children",
       "iconName": "Smile",
       "accentColor": "#FFD505",
-      "badge": "Child Safe",
-      "description": "Exclusively structured for children ages 3 to 11. Certified instructors trained in pediatric pedagogy and positive reinforcement.",
-      "idealFor": "Parents looking for focus, anti-bullying confidence, and positive behavioral development.",
+      "badge": "Ages 3 – 11",
+      "description": "A class only for children from 3 to 11. Shorter exercises, more games, and time to learn how to listen and how to behave with others.",
+      "idealFor": "Parents who want their child to move, listen and grow in confidence.",
       "benefits": [
-        "Safe padded equipment and fun gamified agility drills",
-        "Focus on parent communication and quarterly report cards",
-        "Child-safe anti-bullying conflict de-escalation"
+        "Soft pads and games that train balance and speed",
+        "Coaches talk with parents about progress",
+        "Children learn what to do about bullying"
       ],
-      "ratio": "1:6 Coach Ratio",
       "translations": [
         {
           "language": "km",
-          "title": "ថ្នាក់កុមារ & Cadets ផ្តាច់មុខ",
-          "subtitle": "បរិស្ថានអភិវឌ្ឍន៍កុមារប្រកបដោយសុវត្ថិភាព",
-          "description": "រៀបចំឡើងយ៉ាងពិសេសសម្រាប់កុមារអាយុពី ៣ ដល់ ១១ ឆ្នាំ ជាមួយគ្រូបង្វឹកដែលមានជំនាញគរុកោសល្យកុមារ។",
-          "benefits": []
+          "title": "ថ្នាក់សម្រាប់កុមារ",
+          "subtitle": "សម្រាប់តែកុមារ",
+          "description": "ថ្នាក់សម្រាប់តែកុមារអាយុ ៣ ដល់ ១១ ឆ្នាំ។ លំហាត់ខ្លីជាង ល្បែងច្រើនជាង និងពេលវេលារៀនស្តាប់ និងប្រព្រឹត្តល្អជាមួយអ្នកដទៃ។",
+          "benefits": [
+            "បន្ទះទន់ និងល្បែងហ្វឹកលំនឹង និងល្បឿន",
+            "គ្រូនិយាយជាមួយឪពុកម្តាយអំពីការរីកចម្រើន",
+            "កុមាររៀនពីអ្វីដែលត្រូវធ្វើពេលមានការសម្លុត"
+          ]
         },
         {
           "language": "zh",
-          "title": "少儿专属成长小班",
-          "subtitle": "专属儿童心理与骨骼发育的呵护环境",
-          "description": "专为 3-11 岁少儿设计，由具备儿童运动教育学背景的资深黑带师范执教，注重正向激励与性格塑造。",
-          "benefits": []
+          "title": "儿童班",
+          "subtitle": "仅限儿童",
+          "description": "专为 3 至 11 岁儿童开设。练习更短、游戏更多，学习倾听以及与人相处。",
+          "benefits": [
+            "用软靶与游戏训练平衡和速度",
+            "教练与家长沟通孩子的进步",
+            "孩子学习如何应对霸凌"
+          ]
         },
         {
           "language": "ko",
           "title": "키즈 & 카뎃 전용 클래스",
-          "subtitle": "어린이 발달 맞춤형 안전 수련 환경",
-          "description": "3세부터 11세까지 어린이를 위해 특별 설계된 반으로, 아동 심리 및 발달 전문 사범진이 지도합니다.",
-          "benefits": []
+          "subtitle": "어린이만을 위한 수업",
+          "description": "3세부터 11세까지 어린이만을 위한 수업입니다. 운동은 더 짧고 놀이는 더 많으며, 듣는 법과 함께 지내는 법을 배웁니다.",
+          "benefits": [
+            "부드러운 미트와 놀이로 균형과 속도 기르기",
+            "지도자가 부모님과 성장 과정을 이야기합니다",
+            "괴롭힘에 대처하는 법을 배웁니다"
+          ]
         }
       ]
     },
     {
       "title": {
-        "name": "Private 1-on-1 Master Coaching",
+        "name": "Private Lesson",
         "slug": "private"
       },
-      "subtitle": "Maximum Biomechanical Customization",
+      "subtitle": "One coach, one student",
       "iconName": "Target",
       "accentColor": "#0042EA",
-      "badge": "High Performance",
-      "description": "Direct 1-on-1 private instruction with Master Keo Moni or Master Chon Sovan. 240 FPS video feedback and accelerated Dan preparation.",
-      "idealFor": "Competitive athletes, executive professionals, or students targeting accelerated Dan exams.",
+      "badge": "One to one",
+      "description": "A private lesson with Keo Moni or Chon Sovan. You choose what to work on, such as one poomsae, one kick or your next Dan test.",
+      "idealFor": "Athletes before a competition, students before a Dan test, and adults with little time.",
       "benefits": [
-        "Personalized biomechanical movement analysis",
-        "Customized schedule matching your calendar availability",
-        "Rapid mastery of advanced aerial tricks & Dan Poomsae"
+        "The whole lesson is about your own technique",
+        "You agree the time with your coach",
+        "Good for a jumping kick or a black belt form"
       ],
-      "ratio": "1:1 Master Ratio",
       "translations": [
         {
           "language": "km",
-          "title": "ការបង្វឹកផ្ទាល់ ១ ទល់ ១ ជាមួយមេគ្រូ",
-          "subtitle": "ការរៀបចំកម្មវិធីតាមតម្រូវការផ្ទាល់ខ្លួនកម្រិតខ្ពស់",
-          "description": "ការបង្រៀនផ្ទាល់ជាមួយ Master Keo Moni ឬ Master Chon Sovan ជាមួយនឹងការវិភាគវីដេអូល្បឿនលឿន ២៤០ FPS។",
-          "benefits": []
+          "title": "ថ្នាក់ឯកជន ១ ទល់ ១",
+          "subtitle": "គ្រូម្នាក់ សិស្សម្នាក់",
+          "description": "មេរៀនឯកជនជាមួយ Keo Moni ឬ Chon Sovan។ អ្នកជ្រើសរើសអ្វីដែលចង់ហ្វឹក ដូចជា Poomsae មួយ ការទាត់មួយ ឬការប្រឡង Dan បន្ទាប់។",
+          "benefits": [
+            "មេរៀនទាំងមូលផ្តោតលើបច្ចេកទេសរបស់អ្នក",
+            "អ្នកកំណត់ម៉ោងជាមួយគ្រូ",
+            "ល្អសម្រាប់ការលោតទាត់ ឬ Poomsae ខ្សែក្រវាត់ខ្មៅ"
+          ]
         },
         {
           "language": "zh",
-          "title": "私教 1对1 大师定制指导",
-          "subtitle": "运动生物力学与竞技细节极限定制",
-          "description": "由创始人 Keo Moni 或总教练 Chon Sovan 大师亲自单独授课，配套 240FPS 高速摄像机动作精修与高段位极速进阶。",
-          "benefits": []
+          "title": "一对一私教课",
+          "subtitle": "一位教练，一位学员",
+          "description": "由 Keo Moni 或 Chon Sovan 单独授课。您可以选择练习内容，例如一套品势、一个腿法或下一次段位考试。",
+          "benefits": [
+            "整节课只针对您的技术",
+            "与教练商定时间",
+            "适合腾空腿法或黑带品势"
+          ]
         },
         {
           "language": "ko",
-          "title": "1:1 마스터 프라이빗 레슨",
-          "subtitle": "개인 맞춤형 초정밀 생체역학 코칭",
-          "description": "케오 모니 대표 또는 촌 소반 수석사범이 1:1로 직접 지도하며, 240 FPS 고속 모션 캡처 분석으로 단기간 최고 성과를 달성합니다.",
-          "benefits": []
+          "title": "1:1 개인 레슨",
+          "subtitle": "지도자 한 명, 수련생 한 명",
+          "description": "Keo Moni 또는 Chon Sovan과 함께하는 개인 레슨입니다. 품새 하나, 발차기 하나, 다음 승단 심사 등 원하는 내용을 정합니다.",
+          "benefits": [
+            "수업 전체가 나의 기술에 맞춰집니다",
+            "시간은 지도자와 정합니다",
+            "뛰어차기나 유단자 품새에 좋습니다"
+          ]
         }
       ]
     }

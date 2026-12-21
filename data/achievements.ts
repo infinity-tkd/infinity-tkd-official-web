@@ -34,8 +34,8 @@ export interface TrophyRecord {
   id: string
   year: string
   tournament: string
-  category: 'National' | 'International' | 'Freestyle Tricking' | 'Kukkiwon Dan' | 'Cinema & Stunts' | 'Academic & Honor'
-  achievementType: 'tournament' | 'kukkiwon' | 'stunt_cinema' | 'academic' | 'community_honor'
+  category: 'National' | 'International' | 'Freestyle Tricking' | 'Kukkiwon Dan' | 'Academic & Honor'
+  achievementType: 'tournament' | 'kukkiwon' | 'academic' | 'community_honor'
   medal: 'Gold' | 'Silver' | 'Bronze' | 'Special Honor' | 'Grand Champion'
   division: string
   athleteOrTeam: string

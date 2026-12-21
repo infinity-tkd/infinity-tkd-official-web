@@ -127,7 +127,7 @@ for (const [asset, places] of missingAssets) {
 // 2. Library: categories, slugs, required fields
 // ---------------------------------------------------------------------------------------------
 const library = modules.get('data/library/index.ts') as
-  | { libraryItems: { id: string; slug: string; category: string; name: string; summary: string; image: string; steps: string[] }[]; libraryCategoriesMeta: { id: string }[] }
+  | { libraryItems: { id: string; slug: string; category: string; name: string; summary: string; steps: string[] }[]; libraryCategoriesMeta: { id: string }[] }
   | undefined
 const poomsaeById = new Map<string, { steps: string[] }>()
 
@@ -141,7 +141,7 @@ if (library) {
     const url = `/library/${item.category}/${item.slug}`
     if (urls.has(url)) error(`${where}: another item already uses ${url}`)
     urls.add(url)
-    for (const field of ['name', 'summary', 'image'] as const) {
+    for (const field of ['name', 'summary'] as const) {
       if (!item[field]?.trim()) error(`${where}: "${field}" is empty`)
     }
     if (!Array.isArray(item.steps)) error(`${where}: "steps" must be a list (use [] if none)`)

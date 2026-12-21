@@ -115,7 +115,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
         'Wall-assisted chamber and extension repetitions (3 sets of 12 reps per leg).',
       ],
       speedAndTiming: [
-        'Use a target pad or focus mitt: aim for instantaneous extension and lightning recoil.',
+        'Use a target pad or focus mitt: aim for immediate extension and very fast recoil.',
         'Perform 10–20 fast repetitions with consistent rhythm against visual cues.',
         'Reaction drills: strike the paddle instantly on auditory clap or coach command.',
       ],
@@ -159,7 +159,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition:
-        'In Sparring (Kyorugi), serves as a lightning-fast stop-kick to intercept incoming rushes, or a surprise face kick underneath the guard. In Poomsae (e.g. Taegeuk 1, 3, 6, 8, Koryo), demonstrates supreme single-leg balance, aesthetic trajectory, and crisp recoil.',
+        'In Sparring (Kyorugi), serves as a very fast stop-kick to intercept incoming rushes, or a surprise face kick underneath the guard. In Poomsae (e.g. Taegeuk 1, 3, 6, 8, Koryo), demonstrates supreme single-leg balance, aesthetic trajectory, and crisp recoil.',
       poomsae:
         'Featured extensively in Taegeuk Il-Jang, Sam-Jang, Yuk-Jang, Pal-Jang, and Black Belt forms Koryo and Keumgang.',
       freestyleTricking:
@@ -204,7 +204,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Leaning the torso backward, sacrificing forward penetration and balance.',
       'Striking with the flat toes rather than the ball of the foot.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់ត្រង់ (Front Kick / Ap Chagi)',
@@ -382,7 +381,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition:
-        'The Roundhouse kick is the most common scoring technique in Kyorugi (sparring). Fast execution allows it to be used as an attack, counter, or feint. In Poomsae, it showcases control, line, and precision.',
+        'The Roundhouse kick is the most common scoring technique in Kyorugi (sparring). Fast execution allows it to be used as an attack, counter, or feint. In Poomsae, it shows control, line, and precision.',
       poomsae: 'Featured in Koryo, Keumgang, Taebaek, and higher Dan poomsae.',
       freestyleTricking:
         'In Freestyle Poomsae / Tricking, it becomes the foundation for advanced kicks like 540 kick, Tornado kick, Jumping Roundhouse (Twio Dollyo), and hook transitions or combo setups.',
@@ -424,7 +423,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Dropping the chamber too early or lacking snappy recoil.',
       'Leaning back excessively instead of keeping the core engaged.',
     ],
-    image: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់បង្វិល (Roundhouse Kick / Dollyo Chagi)',
@@ -640,7 +638,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Pushing with the leg only without engaging the hip.',
       'Dropping the guard or pointing toes forward.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់ធាក់រុញ (Push Kick / Mil Chagi)',
@@ -859,7 +856,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Swinging in a circular arc instead of a pure vertical line.',
       'Losing control on the descent and falling forward.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់ពូថៅ / ទាត់កាប់ចុះក្រោម (Axe Kick / Naeryo Chagi)',
@@ -1062,7 +1058,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Leaning backward or twisting the torso excessively.',
       'Failing to point toes up, striking with improper foot surface.',
     ],
-    image: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់អឌ្ឍចន្ទ (Crescent Kick / Bandal Chagi)',
@@ -1226,7 +1221,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       competition:
         "Commonly used in Kyorugi (sparring) as a counterattack to exploit an opponent's exposed head. In Poomsae, it demonstrates flexibility and leg control when performed slowly and precisely. In Freestyle Poomsae, the Jumping Hook Kick adds visual flair and complexity.",
       freestyleTricking:
-        'Combines seamlessly with Roundhouse -> Hook -> Back Kick sequences. Often paired with spinning techniques for freestyle combos.',
+        'Combines smoothly with Roundhouse -> Hook -> Back Kick sequences. Often paired with spinning techniques for freestyle combos.',
       combinations: [
         'Roundhouse Kick -> Hook Kick (fluid continuous motion)',
         'Step-in Hook Kick -> Back Kick (Dwit Chagi)',
@@ -1263,7 +1258,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Dropping the guard during the hook or leaning back excessively.',
       'Neglecting the recoil and letting the foot drop directly to the mat.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់ទំពក់ (Hook Kick / Huryeo Chagi)',
@@ -1300,7 +1294,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
     strikingSurface: 'Heel (Dwikkumchi) or outer blade / edge of the foot (Balnal)',
     targetArea: 'Solar Plexus, Ribcage, Floating Ribs, Head',
     summary:
-      "The Side Kick (Yop Chagi) is a straight, linear strike where the leg drives out sideways from the body, delivering maximum force with the heel or edge of the foot. It symbolizes control, power, and stability -- one of the most important kicks in both traditional poomsae and sparring. In sport applications, it's an ideal defensive and counterattack kick, while in freestyle or demo performance, it showcases explosive extension and balance.",
+      "The Side Kick (Yop Chagi) is a straight, linear strike where the leg drives out sideways from the body, delivering maximum force with the heel or edge of the foot. It symbolizes control, power, and stability -- one of the most important kicks in both traditional poomsae and sparring. In sport applications, it's an ideal defensive and counterattack kick, while in freestyle or demo performance, it shows explosive extension and balance.",
     meaning: 'The kick travels in a straight line -- direct and efficient.',
     balanceAndPosture: 'Torso leaned slightly toward opposite side for balance; keep guard up and core engaged throughout.',
     corePrinciples: [
@@ -1480,7 +1474,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Leaning too far backward to compensate for tight hips.',
       'Incomplete base-foot pivot, causing strain on the knee joint.',
     ],
-    image: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់ធាក់ចំហៀង (Side Kick / Yop Chagi)',
@@ -1697,7 +1690,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Failing to look over the shoulder before kicking.',
       'Leaning too far forward and compromising posture and balance.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់ក្រោយ (Back Kick / Dwit Chagi)',
@@ -1916,7 +1908,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Kicking too early before the supporting foot completes its pivot.',
       'Over-rotating and losing target line alignment.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់បង្វែរទិស / បត់ជើង (Twist Kick / Bituro Chagi)',
@@ -2139,7 +2130,6 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       'Striking too early before reaching maximum apex elevation.',
       'Dropping the leg too heavily without muscular core guidance.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ក្បាច់ទាត់បង្វិលកាប់ចុះក្រោម (Downward Roundhouse / Naeryo Dollyo Chagi)',

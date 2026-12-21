@@ -149,7 +149,10 @@ export interface LibraryItem {
   answerId?: QuestionId
   /** Replaces the search snippet the page would generate from its name and summary. */
   seo?: LibrarySeo
-  image: string
+  /** A real photo of this technique. Leave it out when there is none: the Korean name is shown instead. */
+  image?: string
+  /** The Korean words for that plate, when the first words of `koreanName` do not say it well. */
+  plate?: string
   // Fundamental & Advanced Kicking Master Template Fields
   kickTrajectory?: 'linear' | 'rotational' | 'thrust' | 'downward' | 'airborne' | 'multi-strike' | 'scissor' | string
   airbornePhase?: string // e.g. "Takeoff -> Apex Chamber -> Strike -> Landing Absorption"

@@ -29,7 +29,6 @@ export const stancesItems: LibraryItem[] = [
       'Putting 50/50 equal weight, turning the back stance into an unstable hybrid.',
       'Letting the rear knee collapse inward, destroying hip alignment.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'beom-seogi',
@@ -58,7 +57,6 @@ export const stancesItems: LibraryItem[] = [
       'Resting full weight on the front foot.',
       'Bending forward at the waist instead of sitting down through the hips.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'ap-koobi',
@@ -87,6 +85,5 @@ export const stancesItems: LibraryItem[] = [
       'Bending the rear knee, which loses forward driving power.',
       'Aligning feet on a single straight line, resulting in loss of lateral stability.',
     ],
-    image: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1000&auto=format&fit=crop',
   },
 ]

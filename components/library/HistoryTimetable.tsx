@@ -15,7 +15,7 @@ import {
   Filter,
 } from 'lucide-react'
 import { historyTimelineData, type TimelineMilestone } from '@/data/library/history/historyTimeline'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 
 export function HistoryTimetable() {
   const [selectedEra, setSelectedEra] = React.useState<string>('all')
@@ -97,8 +97,9 @@ export function HistoryTimetable() {
             >
               {/* Left Column: Contextual Historical Photography */}
               <div className="md:col-span-4 relative h-44 sm:h-52 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-inner">
-                <SafeImage
+                <PhotoOrPlate
                   src={item.image}
+                  plateName={item.koreanTitle}
                   alt={item.title}
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
                 />
@@ -167,7 +168,6 @@ export function HistoryTimetable() {
             <thead>
               <tr className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-400 uppercase text-[11px]">
                 <th className="py-3 px-4">Year / Date</th>
-                <th className="py-3 px-4">Photo Preview</th>
                 <th className="py-3 px-4">Historical Milestone &amp; Korean Name</th>
                 <th className="py-3 px-4">Key Figures &amp; Leaders</th>
                 <th className="py-3 px-4">Historical Impact &amp; Records</th>
@@ -178,11 +178,6 @@ export function HistoryTimetable() {
                 <tr key={item.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/30 transition-colors">
                   <td className="py-4 px-4 font-bold text-brand-red whitespace-nowrap align-top">
                     {item.year}
-                  </td>
-                  <td className="py-4 px-4 align-top">
-                    <div className="w-16 h-12 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-700 shadow-sm shrink-0">
-                      <SafeImage src={item.image} alt={item.title} className="w-full h-full object-cover" />
-                    </div>
                   </td>
                   <td className="py-4 px-4 align-top">
                     <strong className="text-zinc-900 dark:text-white font-bold block mb-0.5">

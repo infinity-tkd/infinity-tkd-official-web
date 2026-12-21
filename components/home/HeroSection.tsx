@@ -4,11 +4,8 @@ import * as React from 'react'
 import Link from 'next/link'
 import { ArrowRight, Building2, ChevronDown, Medal, Pause, Play } from 'lucide-react'
 import { HeroLogoMotion } from '@/components/home/HeroLogoMotion'
-import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
-
-const HERO_IMAGE = 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2070&auto=format&fit=crop'
 
 type Motion = 'auto' | 'playing' | 'paused'
 
@@ -26,23 +23,6 @@ export function HeroSection() {
 
   return (
     <section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden pb-20 pt-16 sm:pt-20 md:min-h-[94vh] md:pt-24 lg:min-h-screen">
-      {/* Background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        {/* A neutral fade over the photo: the page colour, never a tint. */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-white/70 via-white/90 to-white dark:from-black/40 dark:via-black/85 dark:to-black" />
-        {/* Static (no looping animation): a full-bleed animated image forces constant repaints. */}
-        <OptimizedImage
-          src={HERO_IMAGE}
-          alt=""
-          fill
-          priority
-          // A faded decorative backdrop (15% opacity): phones get a smaller file, which looks identical at that strength.
-          sizes="(min-width: 1024px) 100vw, 60vw"
-          quality={60}
-          className="object-cover opacity-15 dark:opacity-30"
-        />
-      </div>
-
       <div className="container relative z-20 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         {/* Brand moment: the belt ties itself into the Infinity loop above the name, then a light keeps
             running through it, forming the logo lockup. */}

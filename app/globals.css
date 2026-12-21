@@ -837,6 +837,45 @@
   transform: scale(0.98);
 }
 
+/*
+ * HangulPlate (components/ui/HangulPlate.tsx): the Korean name of a technique, class or age group on a dark mat, shown
+ * where there is no photo that fits. The letters scale with the box, whatever its shape.
+ */
+.hangul-plate {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #18181b;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center;
+  color: rgb(255 255 255 / 0.16);
+  font-family: var(--font-montserrat), var(--font-fallback-korean), sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  user-select: none;
+}
+.hangul-plate > span {
+  padding-right: 6cqw;
+  font-size: min(calc(72cqh / var(--plate-rows, 1)), calc(84cqw / var(--plate-chars, 3)));
+  white-space: nowrap;
+}
+.hangul-plate > span::before {
+  content: attr(data-glyph);
+}
+.hangul-plate-solid {
+  align-items: center;
+  color: #fff;
+}
+.hangul-plate-solid > span {
+  padding-right: 0;
+}
 /* Hide scrollbar for carousels */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;

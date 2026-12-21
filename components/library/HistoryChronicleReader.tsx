@@ -29,7 +29,7 @@ import {
 import { historyItems } from '@/data/library/history/history'
 import { useLanguage } from '@/context/LanguageContext'
 import { HistoryTimetable } from './HistoryTimetable'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 
 export function HistoryChronicleReader() {
   const { language } = useLanguage()
@@ -196,8 +196,9 @@ export function HistoryChronicleReader() {
           {/* Left Column: Image & Citations */}
           <div className="lg:col-span-5 space-y-4">
             <div className="relative h-60 sm:h-72 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
-              <SafeImage
+              <PhotoOrPlate
                 src={activeLesson.image}
+                plateName={activeLesson.plate ?? activeLesson.koreanName}
                 alt={activeLesson.name}
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />
@@ -380,7 +381,7 @@ export function HistoryChronicleReader() {
                 <span className="text-[11px] text-zinc-500 uppercase block">Olympic Combat</span>
                 <strong className="text-zinc-900 dark:text-white block">Aerodynamic PSS Dobok</strong>
                 <p className="text-zinc-500 leading-relaxed">
-                  Ultra-lightweight moisture-wicking stretch fabric engineered to interface seamlessly with electronic sensor Hogu and headgear.
+                  Ultra-lightweight moisture-wicking stretch fabric made to work with electronic sensor Hogu and headgear.
                 </p>
               </div>
             </div>
@@ -403,7 +404,7 @@ export function HistoryChronicleReader() {
                 { color: 'Yellow Belt', korean: '노란띠 (Hwangtti)', meaning: 'The fertile earth; the seed germinates and plants first roots as basics take hold.', bg: 'bg-zinc-400 text-black border-zinc-500' },
                 { color: 'Green Belt', korean: '초록띠 (Noktti)', meaning: 'The green plant; rapid growth as kicking combinations and forms branch out.', bg: 'bg-zinc-600 text-white border-zinc-700' },
                 { color: 'Blue Belt', korean: '파란띠 (Cheongtti)', meaning: 'The vast sky; the growing plant reaches upward toward physical & mental maturity.', bg: 'bg-zinc-600 text-white border-zinc-700' },
-                { color: 'Red Belt', korean: '빨간띠 (Hongtti)', meaning: 'Danger & fire; practicing mental restraint while warning opponents of lethal striking power.', bg: 'bg-brand-red text-white border-red-700' },
+                { color: 'Red Belt', korean: '빨간띠 (Hongtti)', meaning: 'Danger & fire; a warning to opponents, and to yourself: learn to hold back.', bg: 'bg-brand-red text-white border-red-700' },
                 { color: 'Poom Belt', korean: '품띠 (Poomtti)', meaning: 'Half-red, half-black; junior Black Belt under 15 symbolizing the harmony of Um & Yang.', bg: 'bg-gradient-to-b from-brand-red to-black text-white border-zinc-700' },
                 { color: 'Black Belt', korean: '검은띠 (Heuktti)', meaning: 'Mastery & light; impervious to darkness. The true beginning of the lifelong martial path (Dan).', bg: 'bg-black text-white border-zinc-800' },
               ].map((b, i) => (
@@ -443,7 +444,7 @@ export function HistoryChronicleReader() {
         <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 shadow-xl space-y-6">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red block mb-1">
-              Comparative Analysis
+              Side by side
             </span>
             <h4 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
               Major Taekwondo Organizations &amp; Sparring Frameworks
@@ -542,21 +543,21 @@ export function HistoryChronicleReader() {
                 hanja: '廉恥',
                 korean: '염치 (Yeomchi)',
                 english: 'Integrity',
-                desc: 'Knowing right from wrong, possessing the conscience to feel shame if at fault, and refusing deceit.',
+                desc: 'Knowing right from wrong, admitting a mistake and never lying.',
                 accent: '#A05B00',
               },
               {
                 hanja: '忍耐',
                 korean: '인내 (Innae)',
                 english: 'Perseverance',
-                desc: 'Enduring physical hardship and setbacks; pursuing mastery with unshakeable patience.',
+                desc: 'Keep training when it is hard, and be patient with yourself.',
                 accent: '#09BB00',
               },
               {
                 hanja: '克己',
                 korean: '극기 (Geukgi)',
                 english: 'Self-Control',
-                desc: 'Mastering emotional temper, impulses, and maintaining calm discipline inside and outside the dojang.',
+                desc: 'Staying calm and in control, inside and outside the dojang.',
                 accent: '#0042EA',
               },
               {
@@ -604,7 +605,7 @@ export function HistoryChronicleReader() {
               <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
                 <strong className="text-brand-red block mb-1">1. Poomsae / Tul (품새)</strong>
                 <p className="text-zinc-600 dark:text-zinc-400">
-                  Standardized sequences testing lines of movement, chamber precision, and dynamic balance.
+                  Fixed patterns of movements that train direction, exact positions and balance.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
@@ -616,7 +617,7 @@ export function HistoryChronicleReader() {
               <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
                 <strong className="text-zinc-500 block mb-1">3. Gyeokpa (격파)</strong>
                 <p className="text-zinc-600 dark:text-zinc-400">
-                  Power breaking, speed breaking, and high-altitude jumping demonstration strikes.
+                  Power breaking, speed breaking, and high jumping kicks.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
@@ -638,7 +639,7 @@ export function HistoryChronicleReader() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-zinc-800">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red block mb-1">
-                Kinetic Martial Physics
+                The physics of a technique
               </span>
               <h4 className="text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                 The Biomechanical Theory of Power (힘의 원리)
@@ -663,7 +664,7 @@ export function HistoryChronicleReader() {
             <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
               <span className="text-[11px] text-zinc-400 uppercase block mb-1">02. Concentration (집중)</span>
               <strong className="text-zinc-900 dark:text-white block mb-1">Focal Pressure Area</strong>
-              <p className="text-zinc-500">Focusing total kinetic energy onto the smallest striking tool (ball of foot, knife hand) at exact impact.</p>
+              <p className="text-zinc-500">Hitting with a small part of the body, such as the ball of the foot or the knife hand.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
@@ -680,7 +681,7 @@ export function HistoryChronicleReader() {
 
             <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
               <span className="text-[11px] text-zinc-400 uppercase block mb-1">05. Mass (질량)</span>
-              <strong className="text-zinc-900 dark:text-white block mb-1">Pelvic Kinetic Chain</strong>
+              <strong className="text-zinc-900 dark:text-white block mb-1">Power from the hips</strong>
               <p className="text-zinc-500">Engaging hip rotation and ground reaction force to drive total body mass behind the attack.</p>
             </div>
 

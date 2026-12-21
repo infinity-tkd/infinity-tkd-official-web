@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { preconnect } from 'react-dom'
-import { describeImage, imageAttempts } from '@/lib/imageUrl'
+import { describeImage, imageAttempts, PHOTO_FALLBACK } from '@/lib/imageUrl'
 
 export interface SafeImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
   src?: string
@@ -83,7 +83,7 @@ function attemptsFor(src: string | undefined): Attempt[] {
 export function SafeImage({
   src,
   alt,
-  fallbackSrc = 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1200&auto=format&fit=crop',
+  fallbackSrc = PHOTO_FALLBACK,
   className,
   priority = false,
   sizes,

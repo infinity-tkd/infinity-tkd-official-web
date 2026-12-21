@@ -14,7 +14,7 @@ import { compact, file, translationsOf, type Node } from '@/lib/content/validate
 export interface PricingPlan {
   id: string
   name: string
-  division: 'taekwondo' | 'science' | 'studio' | 'all'
+  division: 'taekwondo' | 'science' | 'all'
   badge: string
   badgeType?: 'popular' | 'beginner' | 'master' | 'family'
   accentColor: string

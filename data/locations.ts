@@ -30,7 +30,8 @@ export interface DojangBranch {
   mapEmbedUrl: string
   scheduleGroups: ScheduleGroup[]
   features: string[]
-  image: string
+  /** A real photo of this branch. */
+  image?: string
   translations?: {
     km?: Partial<Omit<DojangBranch, 'id' | 'isHeadquarters' | 'translations'>>
     zh?: Partial<Omit<DojangBranch, 'id' | 'isHeadquarters' | 'translations'>>
@@ -45,7 +46,7 @@ export const dojangBranches: DojangBranch[] = [
   {
     id: 'kouk-khleang-branch',
     name: 'Kouk Khleang Branch',
-    tagline: 'Comprehensive Weekday & Weekend Taekwondo Academy',
+    tagline: 'Our headquarters, with classes from Tuesday to Sunday',
     isHeadquarters: true,
     address: {
       street: 'Kouk Khleang, Sen Sok',
@@ -93,18 +94,15 @@ export const dojangBranches: DojangBranch[] = [
       },
     ],
     features: [
-      'Comprehensive 7-Day Flexible Class Timing Options (Morning, Afternoon & Evening)',
-      'Dual World Taekwondo Regulation Poomsae & Demonstration Rings',
-      'Electronic Kick Speed & Power Measurement Practice',
-      'Youth Little Tigers, Cadets, Juniors & Adult White-to-Black Belt Syllabus',
-      'Calisthenics Conditioning Rig, Flexibility Stations & Crash Mats',
-      'Modern Pro Shop with Official Doboks, Protective Equipment & Gear',
+      'Morning, afternoon and evening classes, Tuesday to Sunday',
+      'Children, teenagers and adults, from white belt to black belt',
+      'Recognized and freestyle poomsae, kicks, hosinsul and board breaking',
+      'A free trial class before you join',
     ],
-    image: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=2940&auto=format&fit=crop',
     translations: {
       km: {
         name: 'សាខាគោកឃ្លាង (Kouk Khleang Branch)',
-        tagline: 'សាលាហ្វឹកហាត់ពេញលេញ ថ្នាក់រៀនថ្ងៃធ្វើការ និងចុងសប្តាហ៍ច្រើនជម្រើស',
+        tagline: 'ទីស្នាក់ការកណ្តាលរបស់យើង មានថ្នាក់ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
         address: {
           street: 'គោកឃ្លាង សង្កាត់គោកឃ្លាង',
           district: 'ខណ្ឌសែនសុខ',
@@ -142,17 +140,15 @@ export const dojangBranches: DojangBranch[] = [
           },
         ],
         features: [
-          'ជម្រើសម៉ោងហ្វឹកហាត់បត់បែនច្រើនពេល (ព្រឹក រសៀល និងពេលល្ងាច)',
-          'ទីលានប្រកួតខ្នាតអន្តរជាតិទ្វេដងសម្រាប់ Poomsae & ការសម្តែង (Demonstration)',
-          'ឧបករណ៍អេឡិចត្រូនិកសម្រាប់វាស់ល្បឿន និងកម្លាំងទាត់',
-          'កម្មវិធីសិក្សាសម្រាប់កុមារ Little Tigers យុវជន និងមនុស្សពេញវ័យពីខ្សែក្រវាត់សដល់ខ្មៅ',
-          'កន្លែងហ្វឹកហាត់ពង្រឹងសាច់ដុំ បត់បែនរាងកាយ និងពូកសុវត្ថិភាពស្តង់ដារ',
-          'ហាងទំនិញ Infinity Pro Shop លក់ឯកសណ្ឋាន Dobok ខ្សែក្រវាត់ និងសម្ភារៈការពារ',
+          'ថ្នាក់ពេលព្រឹក រសៀល និងល្ងាច ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
+          'កុមារ យុវវ័យ និងមនុស្សពេញវ័យ ពីខ្សែក្រវាត់ស ដល់ខ្សែក្រវាត់ខ្មៅ',
+          'Poomsae ផ្លូវការ និង Freestyle ការទាត់ Hosinsul និងការបំបែកក្តារ',
+          'ថ្នាក់សាកល្បងឥតគិតថ្លៃ មុនពេលចូលរៀន',
         ],
       },
       zh: {
         name: '克良校区 (Kouk Khleang Branch)',
-        tagline: '森速区全方位综合跆拳道馆、工作日与周末丰富班次与专业设施',
+        tagline: '我们的总馆，周二至周日上课',
         address: {
           street: 'Kouk Khleang, 森速区',
           district: '森速区 (Khan Sen Sok)',
@@ -190,17 +186,15 @@ export const dojangBranches: DojangBranch[] = [
           },
         ],
         features: [
-          '早间、午后、晚间多时段超灵活班次设置，满足各年龄段训练需求',
-          '双场地世跆联标准品势与表演示范专用道垫',
-          '配置电子踢击速度与力量测算设备',
-          '涵盖小老虎幼儿启蒙、青少年竞技梯队及成人白带至黑带晋级全体系',
-          '自重体适能核心体能架、柔韧性拉伸区与高密度防护摔垫',
-          '官方正品装备专营店（道服、腰带、专业护具一站式配齐）',
+          '周二至周日，设上午、下午与晚间课程',
+          '儿童、青少年与成人，从白带到黑带',
+          '公认品势与自由品势、腿法、护身术与击破',
+          '入会前可免费体验一节课',
         ],
       },
       ko: {
         name: '콕클레앙 지점 (Kouk Khleang Branch)',
-        tagline: '센속 구 종합 태권도 전문 아카데미, 평일반 및 주말반 맞춤 시간표',
+        tagline: '화요일부터 일요일까지 수업하는 본관',
         address: {
           street: 'Kouk Khleang, Sen Sok',
           district: '센속 구 (Khan Sen Sok)',
@@ -238,12 +232,10 @@ export const dojangBranches: DojangBranch[] = [
           },
         ],
         features: [
-          '오전·오후·야간 등 라이프스타일에 맞춘 다채로운 수련 타임테이블',
-          'WT 세계태권도연맹 규격 듀얼 품새 및 시범 정규 경기장 매트',
-          '전자 발차기 속도 및 파워 측정 훈련 시설',
-          '유아 리틀 타이거즈, 유소년 상비군, 성인부 백띠~검은띠 승단 체계',
-          '맨몸 칼리스데닉스 근력 트레이닝 랙, 유연성 스테이션 및 안전 매트',
-          '공식 도복, 공인 띠, 안전 보호구 구비 도장 내 전용 프로샵 운영',
+          '화요일부터 일요일까지 오전, 오후, 저녁 수업',
+          '어린이, 청소년, 성인. 흰띠부터 검은띠까지',
+          '공인품새와 자유품새, 발차기, 호신술, 격파',
+          '등록 전 무료 체험 수업',
         ],
       },
     },
@@ -255,7 +247,7 @@ export const dojangBranches: DojangBranch[] = [
   {
     id: 'olympic-branch',
     name: 'Olympic Branch',
-    tagline: 'National Olympic Stadium Complex, Weekend Elite Taekwondo Training',
+    tagline: 'Weekend classes at the National Olympic Stadium',
     isHeadquarters: false,
     address: {
       street: 'National Olympic Stadium Complex, Charles de Gaulle Blvd',
@@ -278,18 +270,15 @@ export const dojangBranches: DojangBranch[] = [
       },
     ],
     features: [
-      'National Olympic Stadium Legacy & Prestigious Central Location',
-      'WT Certified Orthodox Competition Mat Flooring',
-      'Weekend Intensive Poomsae, Demonstration & Tricking Focus',
-      'Direct Dan Promotion Testing & National Athlete Pathways',
-      'Air-Conditioned Training Hall & Dedicated Viewing Area for Parents',
-      'Free & Spacious On-Site Parking at Olympic Sports Complex',
+      'Saturday and Sunday morning classes',
+      'At the National Olympic Stadium, in the centre of Phnom Penh',
+      'Recognized and freestyle poomsae',
+      'A free trial class before you join',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2070&auto=format&fit=crop',
     translations: {
       km: {
         name: 'សាខាពហុកីឡដ្ឋានជាតិអូឡាំពិក (Olympic Branch)',
-        tagline: 'តំបន់ពហុកីឡដ្ឋានជាតិអូឡាំពិក ការហ្វឹកហាត់ក្បាច់គុនតេក្វាន់ដូកម្រិតខ្ពស់ចុងសប្តាហ៍',
+        tagline: 'ថ្នាក់ចុងសប្តាហ៍នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក',
         address: {
           street: 'បរិវេណពហុកីឡដ្ឋានជាតិអូឡាំពិក មហាវិថីឆាលដឺហ្គោល',
           district: 'ខណ្ឌ ៧មករា',
@@ -304,17 +293,15 @@ export const dojangBranches: DojangBranch[] = [
           },
         ],
         features: [
-          'ទីតាំងប្រវត្តិសាស្ត្រពហុកីឡដ្ឋានជាតិអូឡាំពិក និងបរិយាកាសកីឡាជាតិ',
-          'កម្រាលពូកហ្វឹកហាត់ខ្នាតអន្តរជាតិ WT Certified Competition Mats',
-          'ការហ្វឹកហាត់ក្បាច់គុនមេគុន Poomsae ការសម្តែង (Demonstration) និង Tricking ចុងសប្តាហ៍',
-          'ឱកាសប្រឡងដំឡើងខ្សែក្រវាត់ Dan Kukkiwon និងឈានទៅក្រុមកីឡាករជម្រើសជាតិ',
-          'សាលាហ្វឹកហាត់មានផាសុកភាព ម៉ាស៊ីនត្រជាក់ និងកន្លែងអង្កេតសម្រាប់អាណាព្យាបាល',
-          'ចំណតរថយន្ត និងម៉ូតូធំទូលាយ ងាយស្រួលធ្វើដំណើរ',
+          'ថ្នាក់ពេលព្រឹកថ្ងៃសៅរ៍ និងថ្ងៃអាទិត្យ',
+          'នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក កណ្តាលរាជធានីភ្នំពេញ',
+          'Poomsae ផ្លូវការ និង Freestyle Poomsae',
+          'ថ្នាក់សាកល្បងឥតគិតថ្លៃ មុនពេលចូលរៀន',
         ],
       },
       zh: {
         name: '奥林匹克校区 (Olympic Branch)',
-        tagline: '国家奥林匹克体育中心核心区、周末跆拳道精英强化训练基地',
+        tagline: '国家奥林匹克体育场的周末课程',
         address: {
           street: '国家奥林匹克体育场综合区、戴高乐大道',
           district: '玛卡拉区 (Khan 7 Makara)',
@@ -329,17 +316,15 @@ export const dojangBranches: DojangBranch[] = [
           },
         ],
         features: [
-          '国家奥林匹克体育中心核心地标、正统武道历史传承',
-          'WT 世跆联国际认证专业竞技比赛级高回弹地垫',
-          '周末公认品势（Poomsae）、表演示范与特技（Tricking）专项集训',
-          '直通韩国国技院（Kukkiwon）正品品/段位官方审核通道',
-          '全冷气舒适训练馆、配备家长专注观摩与休憩专区',
-          '奥林匹克体育场超大专属免费停车区、交通枢纽极其便利',
+          '周六与周日上午上课',
+          '位于金边市中心的国家奥林匹克体育场',
+          '公认品势与自由品势',
+          '入会前可免费体验一节课',
         ],
       },
       ko: {
         name: '올림픽 지점 (Olympic Branch)',
-        tagline: '국가 올림픽 스타디움 단지, 주말 엘리트 태권도 집중 클래스',
+        tagline: '국가 올림픽 스타디움의 주말 수업',
         address: {
           street: '국가 올림픽 스타디움 컴플렉스, 샤를 드골 대형대로',
           district: '칸 7 마카라 (7 Makara)',
@@ -354,12 +339,10 @@ export const dojangBranches: DojangBranch[] = [
           },
         ],
         features: [
-          '국가 올림픽 경기장 중심부의 역사적 무도 인프라',
-          'WT 세계태권도연맹 공인 경기용 탄성 매트 완비',
-          '주말 집중 공인품새 정밀 교정, 시범 및 트릭킹 훈련',
-          '국기원 공인 단증 심사 및 국가대표 상비군 파이프라인 연계',
-          '풀 에어컨 쾌적한 도장 환경 및 학부모 전용 참관 라운지',
-          '올림픽 경기장 내 넓고 편리한 전용 주차 공간 완비',
+          '토요일과 일요일 오전 수업',
+          '프놈펜 중심의 국가 올림픽 스타디움',
+          '공인품새와 자유품새',
+          '등록 전 무료 체험 수업',
         ],
       },
     },

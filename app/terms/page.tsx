@@ -14,7 +14,7 @@ export default function TermsPage() {
   const sidebar = (
     <>
       <a href="#summary" className="sidebar-link">
-        Executive Summary
+        In short
       </a>
       <a href="#acceptance" className="sidebar-link">
         1. Acceptance of Agreement
@@ -60,7 +60,7 @@ export default function TermsPage() {
       {/* Executive Summary Callout Grid */}
       <div id="summary" className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 mb-8 space-y-4">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red">
-          <Scale className="w-4 h-4" /> At A Glance: Key Membership &amp; Dojang Terms
+          <Scale className="w-4 h-4" /> In short
         </div>
         <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 font-light leading-relaxed">
           Welcome to <strong>Infinity Taekwondo</strong> (태권도 INFINITY). By training at our academy, taking part in demonstrations or events, or enrolling a student, you agree to these legal conditions and martial standards.
@@ -69,28 +69,28 @@ export default function TermsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              🥋 Dojang Code of Conduct
+              Dojang Code of Conduct
             </span>
-            <span className="text-zinc-500">Respect masters, peers, and embody the 5 Tenets of Taekwondo at all times.</span>
+            <span className="text-zinc-500">Respect your teachers and training partners, and follow the five tenets.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              ⚠️ Inherent Risk &amp; Safety Gear
+              Risk and safety gear
             </span>
             <span className="text-zinc-500">Protective equipment is mandatory for contact drills, Hosinsul practice and board breaking.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              🏆 Merit-Based Belt Advancement
+              Belts are earned
             </span>
-            <span className="text-zinc-500">Promotions are earned through demonstrated proficiency and moral character.</span>
+            <span className="text-zinc-500">You move up when you pass the test, not because time has passed.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
-              ⏸️ 60-Day Pause &amp; 30-Day Notice
+              60-Day Pause &amp; 30-Day Notice
             </span>
             <span className="text-zinc-500">Members may freeze memberships up to 60 days/year with advance notice.</span>
           </div>
@@ -110,7 +110,7 @@ export default function TermsPage() {
       {/* SECTION 2 */}
       <h2 id="etiquette">2. Dojang Code of Conduct &amp; Martial Etiquette</h2>
       <p>
-        Taekwondo is a traditional martial art demanding reverence, discipline, and mutual respect. All practitioners, parents, and visitors must embody the 5 Tenets: <em>Courtesy (예의)</em>, <em>Integrity (염치)</em>, <em>Perseverance (인내)</em>, <em>Self-Control (극기)</em>, and <em>Indomitable Spirit (백절불굴)</em>.
+        Everyone in the dojang, students, parents and visitors, follows the five tenets: <em>Courtesy (예의)</em>, <em>Integrity (염치)</em>, <em>Perseverance (인내)</em>, <em>Self-Control (극기)</em>, and <em>Indomitable Spirit (백절불굴)</em>.
       </p>
       <ul>
         <li>
@@ -131,7 +131,7 @@ export default function TermsPage() {
           <AlertTriangle className="w-4 h-4" /> Assumption of Inherent Martial Arts Risk
         </div>
         <p className="leading-relaxed">
-          Martial arts training, partner self-defense (Hosinsul) drills, high-altitude acrobatic tricking, board breaking (Kyukpa), and physical conditioning involve inherent risks of injury (including sprains, fractures, concussions, and muscular strain).
+          Martial arts training, partner self-defense (Hosinsul) drills, jumping and acrobatic kicks, board breaking (Kyukpa), and physical conditioning involve inherent risks of injury (including sprains, fractures, concussions, and muscular strain).
         </p>
       </div>
 
@@ -195,14 +195,14 @@ export default function TermsPage() {
       {/* SECTION 7 */}
       <h2 id="media">7. Media Likeness &amp; Photography Rights</h2>
       <p>
-        Infinity Taekwondo regularly documents training sessions, belt ceremonies, and tournament competitions for educational and promotional media. By training with us, you grant Infinity Taekwondo permission to capture and broadcast your likeness. If you wish to opt out, you may submit an official Media Opt-Out Request at our front desk at any time.
+        Infinity Taekwondo regularly documents training sessions, belt ceremonies, and tournament competitions for educational and promotional media. By training with us, you grant Infinity Taekwondo permission to capture and broadcast your likeness. If you wish to opt out, tell us at any time, in person or by email.
       </p>
 
       {/* SECTION 8 */}
       <h2 id="facilities">8. Facility Safety &amp; Personal Belongings</h2>
       <ul>
         <li>
-          Students and visitors are responsible for their personal valuables. Infinity Taekwondo is not liable for lost, stolen, or damaged personal belongings left in locker rooms or waiting lounges.
+          Students and visitors are responsible for their personal valuables. Infinity Taekwondo is not liable for lost, stolen, or damaged personal belongings left at the dojang.
         </li>
         <li>
           All students must follow the safety instructions of the coaching staff at all times.
@@ -212,7 +212,7 @@ export default function TermsPage() {
       {/* SECTION 9 */}
       <h2 id="ip">9. Intellectual Property &amp; Branding</h2>
       <p>
-        The &ldquo;Infinity Taekwondo&rdquo; trademark, eternal knot brandmark, training curriculum, and proprietary syllabus materials are the exclusive intellectual property of Infinity Taekwondo. Commercial reproduction or distribution without written consent is strictly prohibited.
+        The &ldquo;Infinity Taekwondo&rdquo; name, the logo and our training materials belong to Infinity Taekwondo. Please ask us in writing before you use them commercially.
       </p>
 
       {/* SECTION 10 */}
@@ -221,11 +221,11 @@ export default function TermsPage() {
         These Terms of Service are governed by the laws of the Kingdom of Cambodia. For any legal inquiries or membership administration:
       </p>
       <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs space-y-2">
-        <p className="font-bold text-zinc-900 dark:text-white">Infinity Taekwondo Administration Directorate</p>
-        <p className="text-zinc-500">📍 Kouk Khleang Branch (HQ) &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
-        <p className="text-zinc-500">📍 Olympic Branch &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
-        <p className="text-zinc-500">📧 Operations: <a href="mailto:infinity.tkd.kh@gmail.com" className="text-brand-red hover:underline font-bold">infinity.tkd.kh@gmail.com</a></p>
-        <p className="text-zinc-500">📞 Phone: 012 220 124 (Available during training hours ICT)</p>
+        <p className="font-bold text-zinc-900 dark:text-white">Infinity Taekwondo</p>
+        <p className="text-zinc-500">Kouk Khleang Branch (HQ) &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
+        <p className="text-zinc-500">Olympic Branch &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
+        <p className="text-zinc-500">Operations: <a href="mailto:infinity.tkd.kh@gmail.com" className="text-brand-red hover:underline font-bold">infinity.tkd.kh@gmail.com</a></p>
+        <p className="text-zinc-500">Phone: 012 220 124 (Available during training hours ICT)</p>
       </div>
     </LegalLayout>
   )

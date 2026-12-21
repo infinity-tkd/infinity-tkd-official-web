@@ -38,7 +38,7 @@ function MasterExplorerSkeleton({ title }: { title: string }) {
 const CompetitionRulesReader = dynamic(
   () => import('@/components/library/CompetitionRulesReader').then((mod) => mod.CompetitionRulesReader),
   {
-    loading: () => <MasterExplorerSkeleton title="Loading Competition Rules & Regulations..." />,
+    loading: () => <MasterExplorerSkeleton title="Loading the rules..." />,
     ssr: false,
   }
 )
@@ -46,7 +46,7 @@ const CompetitionRulesReader = dynamic(
 const HistoryHeritageMaster = dynamic(
   () => import('@/components/library/HistoryHeritageMaster').then((mod) => mod.HistoryHeritageMaster),
   {
-    loading: () => <MasterExplorerSkeleton title="Loading Taekwondo Heritage & Historical Lineage..." />,
+    loading: () => <MasterExplorerSkeleton title="Loading the history..." />,
     ssr: false,
   }
 )
@@ -54,7 +54,7 @@ const HistoryHeritageMaster = dynamic(
 const PoomsaeMasterExplorer = dynamic(
   () => import('@/components/library/PoomsaeMasterExplorer').then((mod) => mod.PoomsaeMasterExplorer),
   {
-    loading: () => <MasterExplorerSkeleton title="Loading Poomsae Master Curriculum & Geometry..." />,
+    loading: () => <MasterExplorerSkeleton title="Loading the forms..." />,
     ssr: false,
   }
 )
@@ -62,7 +62,7 @@ const PoomsaeMasterExplorer = dynamic(
 const HosinsulMasterExplorer = dynamic(
   () => import('@/components/library/HosinsulMasterExplorer').then((mod) => mod.HosinsulMasterExplorer),
   {
-    loading: () => <MasterExplorerSkeleton title="Loading Hosinsul Self-Defense System..." />,
+    loading: () => <MasterExplorerSkeleton title="Loading self-defence..." />,
     ssr: false,
   }
 )
@@ -70,7 +70,7 @@ const HosinsulMasterExplorer = dynamic(
 const KickingMasterExplorer = dynamic(
   () => import('@/components/library/KickingMasterExplorer').then((mod) => mod.KickingMasterExplorer),
   {
-    loading: () => <MasterExplorerSkeleton title="Loading Kicking Fundamentals..." />,
+    loading: () => <MasterExplorerSkeleton title="Loading the kicks..." />,
     ssr: false,
   }
 )
@@ -78,11 +78,11 @@ const KickingMasterExplorer = dynamic(
 const AdvancedKickingMasterExplorer = dynamic(
   () => import('@/components/library/AdvancedKickingMasterExplorer').then((mod) => mod.AdvancedKickingMasterExplorer),
   {
-    loading: () => <MasterExplorerSkeleton title="Loading Advanced Kicking Techniques..." />,
+    loading: () => <MasterExplorerSkeleton title="Loading the kicks..." />,
     ssr: false,
   }
 )
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { LessonIndex } from '@/components/library/LessonIndex'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
@@ -276,10 +276,10 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
               <div>
                 <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                  {categoryMeta.title} <span className="text-brand-red">Curriculum Dossiers</span>
+                  {categoryMeta.title} <span className="text-brand-red">techniques</span>
                 </h2>
                 <p className="text-xs text-zinc-500 uppercase tracking-wider mt-0.5">
-                  Explore individual technique specifications below
+                  Choose one to see how it is done
                 </p>
               </div>
 
@@ -371,8 +371,9 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
                           {/* Left Media & Metadata Column */}
                           <div className="lg:col-span-5 space-y-4">
                             <div className="relative h-56 sm:h-64 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-inner">
-                              <SafeImage
+                              <PhotoOrPlate
                                 src={item.image}
+                                plateName={item.plate ?? item.koreanName}
                                 alt={item.name}
                                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
                               />

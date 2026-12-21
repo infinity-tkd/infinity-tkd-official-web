@@ -1,256 +1,120 @@
 import { LegalLayout } from '@/components/LegalLayout'
 import { pageMetadata } from '@/lib/seo'
-import {
-  ShieldCheck,
-  Heart,
-  Eye,
-  FileCheck,
-  AlertTriangle,
-  Mail,
-  MapPin,
-  Phone,
-  Users,
-  CheckCircle2,
-  Lock,
-} from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
+
+/*
+ * Every line here is a promise to parents, so write only what the dojang really does. An earlier version spoke of police
+ * checks, security cameras and glass viewing galleries that nobody had confirmed. Add such a line when it is true.
+ */
 
 export const metadata = pageMetadata({
-  title: 'Safeguarding & Safe Sport Policy',
+  title: 'Child Protection & Safe Sport Policy',
   description:
-    'Infinity Taekwondo safeguarding policy: child protection, coach background checks and conduct rules, and confidential reporting at our Phnom Penh dojangs.',
+    'How Infinity Taekwondo keeps children and students safe at its Phnom Penh dojangs: rules for coaches, touch, photos and messages, and how to report a concern.',
   path: '/safeguarding',
   keywords: ['Taekwondo safeguarding', 'child protection in sport', 'safe sport policy'],
 })
 
-export default function SafeguardingPage() {
-  const sidebar = (
-    <>
-      <a href="#summary" className="sidebar-link">
-        Executive Summary
-      </a>
-      <a href="#principles" className="sidebar-link">
-        1. Core Safeguarding Principles
-      </a>
-      <a href="#coach-vetting" className="sidebar-link">
-        2. Coach Recruitment &amp; Background Checks
-      </a>
-      <a href="#code-of-conduct" className="sidebar-link">
-        3. Instructor Code of Conduct
-      </a>
-      <a href="#physical-contact" className="sidebar-link">
-        4. Physical Contact &amp; Hands-On Adjustments
-      </a>
-      <a href="#open-dojang" className="sidebar-link">
-        5. Open Dojang &amp; Parental Visibility
-      </a>
-      <a href="#anti-bullying" className="sidebar-link">
-        6. Anti-Bullying &amp; Hazing Zero-Tolerance
-      </a>
-      <a href="#digital-safety" className="sidebar-link">
-        7. Digital Communication &amp; Social Media
-      </a>
-      <a href="#reporting" className="sidebar-link">
-        8. Reporting Incidents &amp; Confidential Desk
-      </a>
-      <a href="#contacts" className="sidebar-link">
-        9. Designated Safeguarding Contacts
-      </a>
-    </>
-  )
+const SECTIONS = [
+  ['promise', '1. Our promise'],
+  ['coaches', '2. Rules for coaches'],
+  ['touch', '3. Touch in class'],
+  ['parents', '4. Parents can watch'],
+  ['bullying', '5. No bullying'],
+  ['photos-messages', '6. Photos and messages'],
+  ['report', '7. If something is wrong'],
+] as const
 
+export default function SafeguardingPage() {
   return (
     <LegalLayout
-      title="Safeguarding & Safe Sport Policy"
-      subtitle="Child Protection & Athlete Welfare"
-      lastUpdated="August 2026"
-      sidebar={sidebar}
+      title="Child Protection & Safe Sport"
+      subtitle="How we keep students safe"
+      lastUpdated="December 2026"
+      sidebar={
+        <>
+          <a href="#summary" className="sidebar-link">
+            In short
+          </a>
+          {SECTIONS.map(([id, title]) => (
+            <a key={id} href={`#${id}`} className="sidebar-link">
+              {title}
+            </a>
+          ))}
+        </>
+      }
       policyType="safeguarding"
     >
-      {/* Executive Summary */}
-      <div id="summary" className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 mb-8 space-y-4">
+      <div id="summary" className="mb-8 space-y-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-950">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red">
-          <ShieldCheck className="w-4 h-4" /> At A Glance: Our Safe Sport Commitment
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" /> In short
         </div>
-        <p className="text-[13px] sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          Infinity Taekwondo enforces an uncompromised <strong>Zero-Tolerance Policy</strong> against child abuse, physical aggression outside sanctioned rules, emotional bullying, harassment, neglect, or sexual misconduct. Every cadet, child, and adult athlete trains in a secure, transparent, and respectful environment governed by certified Kukkiwon and World Taekwondo Safe Sport standards.
+        <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+          We do not accept abuse, bullying or harassment of any kind. Parents may watch any class. If you are worried about
+          something, tell us straight away: call <a href="tel:012220124">012 220 124</a> or write to{' '}
+          <a href="mailto:infinity.tkd.kh@gmail.com?subject=Safeguarding%20concern">infinity.tkd.kh@gmail.com</a>.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-          <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <span className="text-[11px] text-zinc-400 block mb-1">100% Vetting</span>
-            <strong className="text-xs font-bold text-zinc-900 dark:text-white">Criminal Background Checks</strong>
-          </div>
-          <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <span className="text-[11px] text-zinc-400 block mb-1">Parental Visibility</span>
-            <strong className="text-xs font-bold text-zinc-900 dark:text-white">100% Open Glass Dojangs</strong>
-          </div>
-          <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <span className="text-[11px] text-zinc-400 block mb-1">Confidential Hotline</span>
-            <strong className="text-xs font-bold text-brand-red">Direct Safeguarding Officer</strong>
-          </div>
-        </div>
       </div>
 
-      {/* Section 1 */}
-      <section id="principles" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          1. Core Safeguarding Principles
-        </h2>
-        <p>
-          At Infinity Taekwondo, the physical safety, mental health, and emotional well-being of all practitioners—especially minor children (under 18)—take absolute precedence over athletic performance, medal counts, and belt promotions.
-        </p>
-        <div className="space-y-2">
-          <div className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 text-xs">
-            <CheckCircle2 className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
-            <span><strong>Universal Right to Safety:</strong> Every athlete has an equal, non-negotiable right to participate in martial arts free from all forms of harm and exploitation.</span>
-          </div>
-          <div className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 text-xs">
-            <CheckCircle2 className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
-            <span><strong>Shared Responsibility:</strong> All master instructors, assistant coaches, administrative staff, and volunteer officials share mandatory legal and moral duty to uphold these standards.</span>
-          </div>
-          <div className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 text-xs">
-            <CheckCircle2 className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
-            <span><strong>Proactive Empowerment:</strong> Students are taught self-advocacy, bodily autonomy, and how to communicate boundaries without fear of athletic reprisal.</span>
-          </div>
-        </div>
-      </section>
+      <h2 id="promise">1. Our promise</h2>
+      <p>
+        The safety of our students comes before medals, belts and results. This is true for every student, and most of all for
+        everyone under 18.
+      </p>
+      <p>Everyone who teaches or helps at Infinity Taekwondo has to follow the rules on this page.</p>
 
-      {/* Section 2 */}
-      <section id="coach-vetting" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          2. Coach Recruitment &amp; Background Checks
-        </h2>
-        <p>
-          No individual is permitted to instruct or assist in any Infinity Taekwondo class without successfully completing our rigorous 4-tier vetting protocol:
-        </p>
-        <ul className="list-disc pl-5 space-y-2">
-          <li><strong>Criminal Background Clearance:</strong> Mandatory national police background certificate verifying zero prior convictions involving minors, physical assault, or moral turpitude.</li>
-          <li><strong>Kukkiwon Dan Verification:</strong> Direct credential verification through the Kukkiwon Seoul master instructor database.</li>
-          <li><strong>Safe Sport Certification:</strong> Mandatory completion of recognized child safeguarding, sports psychology, and emergency pediatric first aid courses.</li>
-          <li><strong>Structured Reference Audits:</strong> Verified professional references from previous martial arts institutions or academic bodies.</li>
-        </ul>
-      </section>
+      <h2 id="coaches">2. Rules for coaches</h2>
+      <ul>
+        <li>Treat every student with respect, and praise effort as well as results.</li>
+        <li>Never shout insults, humiliate a student or use pain as a punishment.</li>
+        <li>Never be alone with a child behind a closed door.</li>
+        <li>Stop an exercise when a student is hurt, afraid or asks to stop.</li>
+      </ul>
 
-      {/* Section 3 */}
-      <section id="code-of-conduct" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          3. Instructor Code of Conduct
-        </h2>
-        <p>
-          All instructors at Infinity Taekwondo adhere to a strict ethical mandate:
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 space-y-1">
-            <strong className="text-zinc-500 block">Required Standards</strong>
-            <p className="text-zinc-600 dark:text-zinc-400">Praise effort and character; maintain professional distance; address all students with dignity; model the 5 Tenets at all times.</p>
-          </div>
-          <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 space-y-1">
-            <strong className="text-brand-red block">Strictly Prohibited</strong>
-            <p className="text-zinc-600 dark:text-zinc-400">No verbal degradation, physical punishments as humiliation, private unobserved 1-on-1 sessions, or non-educational physical contact.</p>
-          </div>
-        </div>
-      </section>
+      <h2 id="touch">3. Touch in class</h2>
+      <p>
+        Taekwondo is a physical sport, and a coach sometimes needs to move a foot, a knee or an arm into the right place. When
+        that happens:
+      </p>
+      <ul>
+        <li>The coach explains the correction and shows it first.</li>
+        <li>The coach only touches what the technique needs, such as a foot, a shoulder or an elbow. Private parts of the body are never touched.</li>
+        <li>Any student can say no and be corrected with words only.</li>
+      </ul>
 
-      {/* Section 4 */}
-      <section id="physical-contact" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          4. Physical Contact &amp; Hands-On Adjustments
-        </h2>
-        <p>
-          Taekwondo is a dynamic physical discipline. Hands-on adjustments (e.g. aligning knee angle for Yop Chagi, guiding chamber rotation) are conducted strictly under the following transparent rules:
-        </p>
-        <ul className="list-disc pl-5 space-y-2">
-          <li><strong>Verbal Explanation First:</strong> The instructor must explain the adjustment verbally and demonstrate visually whenever feasible before hands-on guidance.</li>
-          <li><strong>Consent &amp; Professional Boundaries:</strong> Hands-on adjustments are limited solely to instructional contact points (e.g. foot, ankle, shoulder, elbow, upper back) and never in private anatomical zones.</li>
-          <li><strong>Right to Refuse:</strong> Any student may request non-contact verbal instruction without hesitation or penalty.</li>
-        </ul>
-      </section>
+      <h2 id="parents">4. Parents can watch</h2>
+      <p>Parents and guardians are welcome to watch any class at both branches. We do not hold closed classes for children.</p>
 
-      {/* Section 5 */}
-      <section id="open-dojang" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          5. Open Dojang &amp; Parental Visibility
-        </h2>
-        <p>
-          Infinity Taekwondo enforces an open-door policy across all branches (Kouk Khleang headquarters &amp; Olympic Branch):
-        </p>
-        <ul className="list-disc pl-5 space-y-2">
-          <li><strong>Unobstructed Viewing Windows:</strong> Parents and guardians are invited to observe all classes through full-glass viewing galleries or designated ringside seating.</li>
-          <li><strong>No Closed-Door Training:</strong> Training sessions behind locked, frosted, or unmonitored doors are strictly prohibited under academy bylaws.</li>
-          <li><strong>CCTV Monitoring:</strong> Common dojang training mats and hallway zones are continuously monitored with security cameras for safety documentation.</li>
-        </ul>
-      </section>
+      <h2 id="bullying">5. No bullying</h2>
+      <p>
+        Bullying, mocking, hazing or hitting a partner too hard on purpose is not allowed. A student who does this will be
+        stopped, and may be suspended or asked to leave.
+      </p>
 
-      {/* Section 6 */}
-      <section id="anti-bullying" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          6. Anti-Bullying &amp; Hazing Zero-Tolerance
-        </h2>
-        <p>
-          Bullying, peer intimidation, verbal mockery, deliberate excessive striking in partner drills, or traditional "hazing" rituals are strictly forbidden. Any student found engaging in bullying will face progressive disciplinary action, including suspension or permanent expulsion from the academy.
-        </p>
-      </section>
+      <h2 id="photos-messages">6. Photos and messages</h2>
+      <ul>
+        <li>Coaches do not send private messages to students under 18. Messages about classes go to a parent or guardian.</li>
+        <li>We publish a photo or video of a child only when a parent or guardian has agreed. You can change your mind at any time.</li>
+      </ul>
 
-      {/* Section 7 */}
-      <section id="digital-safety" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          7. Digital Communication &amp; Social Media
-        </h2>
+      <h2 id="report">7. If something is wrong</h2>
+      <p>
+        Tell us about anything that worries you, even if you are not sure. You can speak to a coach you trust, or contact us
+        directly. We take every report seriously, and we share your name only with the people who must know it. Nobody will be
+        treated badly for speaking up.
+      </p>
+      <p>
+        If a child is in danger now, call the police first. The national police number in Cambodia is <a href="tel:117">117</a>.
+      </p>
+      <div className="space-y-1 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-sm dark:border-zinc-800 dark:bg-zinc-950">
+        <p className="font-bold text-zinc-900 dark:text-white">Contact</p>
         <p>
-          To protect student privacy and ensure healthy boundaries:
+          Phone: <a href="tel:012220124">012 220 124</a>
         </p>
-        <ul className="list-disc pl-5 space-y-2">
-          <li>Instructors and coaches may NOT maintain private direct-message (DM) communications with minor students on personal social media accounts.</li>
-          <li>All official academy communications regarding class schedules, tournament itineraries, and grading results must be channeled through official verified academy accounts and parent/guardian email or phone contacts.</li>
-          <li>Media photographs of students are shared on academy channels only with written parental consent obtained upon enrollment.</li>
-        </ul>
-      </section>
-
-      {/* Section 8 */}
-      <section id="reporting" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          8. Reporting Incidents &amp; Confidential Desk
-        </h2>
         <p>
-          If a student, parent, coach, or observer witnesses or suspects any safeguarding infraction, they are urged to report it immediately without fear of retaliation:
+          Email: <a href="mailto:infinity.tkd.kh@gmail.com?subject=Safeguarding%20concern">infinity.tkd.kh@gmail.com</a>
         </p>
-        <div className="p-5 rounded-xl bg-brand-red/5 border-l-4 border-brand-red space-y-2 text-xs">
-          <strong className="text-zinc-900 dark:text-white font-bold block text-sm">
-            Confidential Reporting Protocol
-          </strong>
-          <p>
-            Reports are investigated by our independent Designated Safeguarding Lead within 24 hours. The identity of the reporting party remains confidential unless disclosure is legally required by law enforcement authorities.
-          </p>
-        </div>
-      </section>
-
-      {/* Section 9 */}
-      <section id="contacts" className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          9. Designated Safeguarding Contacts
-        </h2>
-        <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs space-y-3">
-          <div className="flex items-center gap-2 font-bold text-zinc-900 dark:text-white text-sm">
-            <Mail className="w-4 h-4 text-brand-red" /> Infinity TKD Safeguarding &amp; Welfare Desk
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-zinc-600 dark:text-zinc-400">
-            <div>
-              <span className="text-[11px] text-zinc-400 block">Direct Welfare Email:</span>
-              <a href="mailto:infinity.tkd.kh@gmail.com?subject=Safeguarding%20concern" className="inline-flex min-h-[32px] items-center text-brand-red font-bold hover:underline">
-                infinity.tkd.kh@gmail.com
-              </a>
-            </div>
-            <div>
-              <span className="text-[11px] text-zinc-400 block">Emergency Welfare Hotline:</span>
-              <a href="tel:012220124" className="inline-flex min-h-[32px] items-center text-zinc-900 dark:text-white font-bold hover:text-brand-red">
-                012 220 124
-              </a>
-            </div>
-          </div>
-          <div className="text-xs text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
-            Address: Kouk Khleang Branch, headquarters (Sen Sok, Phnom Penh, Cambodia) &bull; Olympic Branch (National Olympic Stadium Complex, Charles de Gaulle Blvd).
-          </div>
-        </div>
-      </section>
+      </div>
     </LegalLayout>
   )
 }
