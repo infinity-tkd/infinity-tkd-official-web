@@ -50,7 +50,7 @@ export const academyCourses: AcademyCourse[] = [
       km: {
         title: 'តេក្វាន់ដូប្រពៃណី Kukkiwon & Poomsae',
         subtitle: 'Poomsae ផ្លូវការ & Poomsae ថ្មី ចលនាមូលដ្ឋាន និងសីលធម៌',
-        description: 'កម្មវិធីខ្សែក្រវាត់ស្នូលរបស់ Infinity តាមតេក្វាន់ដូប្រពៃណី Kukkiwon៖ ចលនាមូលដ្ឋាន (Kibon) សីលធម៌ និង Poomsae ផ្លូវការ ចាប់ពី Taegeuk 1-8 រហូតដល់ទម្រង់ខ្សែក្រវាត់ខ្មៅ (Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Cheonkwon, Hansu, Ilyeo) និង Poomsae ថ្មីរបស់ Kukkiwon សម្រាប់ខ្សែក្រវាត់ខ្មៅ។',
+        description: 'កម្មវិធីខ្សែក្រវាត់ស្នូលរបស់ អុីនហ្វីនីធី តាមតេក្វាន់ដូប្រពៃណី Kukkiwon៖ ចលនាមូលដ្ឋាន (Kibon) សីលធម៌ និង Poomsae ផ្លូវការ ចាប់ពី Taegeuk 1-8 រហូតដល់ទម្រង់ខ្សែក្រវាត់ខ្មៅ (Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Cheonkwon, Hansu, Ilyeo) និង Poomsae ថ្មីរបស់ Kukkiwon សម្រាប់ខ្សែក្រវាត់ខ្មៅ។',
       },
       zh: {
         title: '国技院传统跆拳道与品势课程',
@@ -168,7 +168,7 @@ export const academyCourses: AcademyCourse[] = [
     schedule: 'Mon - Fri 6:30 AM - 8:30 AM & 4:30 PM - 7:00 PM',
     translations: {
       km: {
-        title: 'ក្រុមអត្តពលិកប្រកួតប្រជែងថ្នាក់ជាតិ Infinity',
+        title: 'ក្រុមអត្តពលិកប្រកួតប្រជែងថ្នាក់ជាតិ អុីនហ្វីនីធី',
         subtitle: 'ការរៀបចំសម្រាប់ការប្រកួតជើងឯកថ្នាក់ជាតិ និងអន្តរជាតិ',
         description: 'ជំរំបង្គោលហ្វឹកហាត់សមត្ថភាពខ្ពស់សម្រាប់អត្តពលិកប្រកួតប្រជែងក្នុងវិញ្ញាសា Poomsae ផ្លូវការ Freestyle Poomsae និងការសម្តែងផ្ទាល់។',
       },

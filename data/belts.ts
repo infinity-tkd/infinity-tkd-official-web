@@ -980,7 +980,7 @@ export const beltProgression: BeltRank[] = [
           'Keumgang, Taebaek, Pyongwon, Sipjin និង Jitae',
           'ក្បាច់ Freestyle Poomsae និង Poomsae ថ្មីសម្រាប់ក្រុមអាយុរបស់អ្នក',
           'ការសម្តែងក្នុងកម្មវិធីសម្តែងជាក្រុម',
-          'ការណែនាំសិស្សកម្រិតទាប (ផ្នត់គំនិត Infinity)',
+          'ការណែនាំសិស្សកម្រិតទាប (ផ្នត់គំនិត អុីនហ្វីនីធី)',
         ],
       },
       zh: {
