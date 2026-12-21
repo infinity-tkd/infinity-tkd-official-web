@@ -35,7 +35,7 @@ export default function TermsPage() {
         6. Cancellations &amp; Pause Policy
       </a>
       <a href="#media" className="sidebar-link">
-        7. Media &amp; Photography Rights
+        7. Photos and videos
       </a>
       <a href="#facilities" className="sidebar-link">
         8. Facility Safety &amp; Belongings
@@ -196,9 +196,9 @@ export default function TermsPage() {
       </ul>
 
       {/* SECTION 7 */}
-      <h2 id="media">7. Media Likeness &amp; Photography Rights</h2>
+      <h2 id="media">7. Photos and videos</h2>
       <p>
-        Infinity Taekwondo regularly documents training sessions, belt ceremonies, and tournament competitions for educational and promotional media. By training with us, you grant Infinity Taekwondo permission to capture and broadcast your likeness. If you wish to opt out, tell us at any time, in person or by email.
+        We take photos and videos in class, at belt tests and at competitions. We publish a photo or video of a student under 18 only when a parent has said yes. Adults decide for themselves. You can change your mind at any time, in person or by email.
       </p>
 
       {/* SECTION 8 */}

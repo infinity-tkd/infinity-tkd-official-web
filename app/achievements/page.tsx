@@ -315,7 +315,7 @@ export default function AchievementsPage() {
               <p className="text-xs text-zinc-500 uppercase tracking-wider mt-0.5">
                 {selectedView === 'students'
                   ? `Showcasing ${filteredStudentCompetitors.length} student athlete medal finishes`
-                  : `Click any trophy card to view full judging breakdown & student competitor roster`}
+                  : `Choose a result to see the details`}
               </p>
             </div>
 

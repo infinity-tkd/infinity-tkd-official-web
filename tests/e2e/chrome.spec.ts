@@ -222,7 +222,7 @@ test.describe('with a mouse and the keyboard', () => {
       const library = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Library', exact: true })
       const title = (await library.boundingBox())!
       await page.mouse.move(title.x + title.width / 2, title.y + title.height / 2, { steps: 6 })
-      const panel = page.getByText('Curriculum Knowledge Hub')
+      const panel = page.getByText('Techniques, step by step')
       await expect(panel).toBeVisible()
       const target = (await link(page).boundingBox())!
       await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 40 })

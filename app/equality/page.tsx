@@ -7,7 +7,7 @@ import { Heart } from 'lucide-react'
 export const metadata = pageMetadata({
   title: 'Equality & Inclusion Policy',
   description:
-    'Taekwondo at Infinity is for everyone. How we treat students fairly, whatever their gender, nationality, religion, age, ability or income, and how to raise a problem.',
+    'Taekwondo at Infinity is for everyone. How we treat students fairly, whatever their gender, nationality, religion, age, ability or income, and who to talk to.',
   path: '/equality',
   keywords: ['Taekwondo for everyone', 'inclusive martial arts', 'equality policy'],
 })

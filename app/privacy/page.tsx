@@ -1,6 +1,6 @@
 import { LegalLayout } from '@/components/LegalLayout'
 import { pageMetadata } from '@/lib/seo'
-import { Shield, Lock, Eye, FileCheck, AlertCircle, Mail, MapPin, Phone } from 'lucide-react'
+import { Shield } from 'lucide-react'
 
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
@@ -17,31 +17,31 @@ export default function PrivacyPage() {
         In short
       </a>
       <a href="#information" className="sidebar-link">
-        1. Information We Collect
+        1. What we keep
       </a>
       <a href="#usage" className="sidebar-link">
-        2. How We Use Student Data
+        2. What we use it for
       </a>
       <a href="#kukkiwon" className="sidebar-link">
-        3. Kukkiwon Dan Registry
+        3. Kukkiwon tests
       </a>
       <a href="#medical" className="sidebar-link">
-        4. Medical &amp; Emergency Safety
+        4. In an emergency
       </a>
       <a href="#media-rights" className="sidebar-link">
-        5. Photography &amp; Video Likeness
+        5. Photos and videos
       </a>
       <a href="#sharing" className="sidebar-link">
-        6. Third-Party Sharing &amp; Non-Disclosure
+        6. Who else sees it
       </a>
       <a href="#security" className="sidebar-link">
-        7. Data Security &amp; Retention
+        7. How we protect it
       </a>
       <a href="#rights" className="sidebar-link">
-        8. Parent &amp; Student Privacy Rights
+        8. What you can ask for
       </a>
       <a href="#contact" className="sidebar-link">
-        9. Privacy Officer Contact
+        9. Contact us
       </a>
     </>
   )
@@ -49,8 +49,8 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      subtitle="Data Protection & Student Privacy"
-      lastUpdated="August 2026"
+      subtitle="What we keep about you, and why"
+      lastUpdated="December 2026"
       sidebar={sidebar}
       policyType="privacy"
     >
@@ -69,14 +69,14 @@ export default function PrivacyPage() {
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
               We never sell data
             </span>
-            <span className="text-zinc-500">Student and parent records are never sold to external advertisers.</span>
+            <span className="text-zinc-500">Nobody can buy or rent the details of our students or parents.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
               Medical details stay private
             </span>
-            <span className="text-zinc-500">Allergy and injury records are seen only by head instructors.</span>
+            <span className="text-zinc-500">Only the coaches who teach the student see allergies and injuries.</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
@@ -90,141 +90,113 @@ export default function PrivacyPage() {
             <span className="font-bold text-zinc-900 dark:text-white block mb-0.5">
               Photos and videos
             </span>
-            <span className="text-zinc-500">Parents can say no to photos of their child at any time.</span>
+            <span className="text-zinc-500">We publish a photo of a child only when a parent has said yes.</span>
           </div>
         </div>
       </div>
 
       <p>
-        This Privacy Policy applies to all students, athletes, parents, guardians, and visitors across our Phnom Penh dojang branches (Kouk Khleang Branch and Olympic Branch) and digital platforms.
+        This page is about our students, their parents and everyone who visits this website or one of our two dojangs in
+        Phnom Penh (Kouk Khleang and Olympic).
       </p>
 
-      {/* SECTION 1 */}
-      <h2 id="information">1. Information We Collect</h2>
-      <p>
-        To deliver safe, personalized martial arts instruction, track syllabus progression, and administer official rank certifications, we collect the following categories of information:
-      </p>
+      <h2 id="information">1. What we keep</h2>
       <ul>
         <li>
-          <strong>Student &amp; Guardian Identity:</strong> Full legal name, preferred name, date of birth, gender, home address, emergency telephone numbers, and national identification/passport numbers (required specifically for international Kukkiwon Black Belt Dan registration).
+          <strong>Student and parent details:</strong> name, date of birth, gender, address, phone numbers and who to call in
+          an emergency.
         </li>
         <li>
-          <strong>Medical &amp; Physical Safety Disclosures:</strong> Known allergies, respiratory conditions (e.g. asthma), cardiovascular history, prior musculoskeletal or joint injuries, and emergency physician contact info. This information is vital to prevent training injuries and calibrate cardiovascular loads.
+          <strong>Health information you tell us:</strong> for example allergies, asthma, heart problems or old injuries, so
+          that we can train safely.
         </li>
         <li>
-          <strong>Attendance &amp; Syllabus Analytics:</strong> Mat check-ins, Poomsae accuracy scores, quarterly belt examination histories, competition records, and physical skill assessment metrics.
+          <strong>Training:</strong> attendance, belt tests and competition results.
         </li>
         <li>
-          <strong>Financial &amp; Billing Records:</strong> Tuition payment transaction references, payment dates, and enrolled membership plans. Note: We do not store raw credit card numbers on our local servers; payments are processed through PCI-compliant gateways.
+          <strong>Payments:</strong> what was paid, when, and for which membership.
+        </li>
+        <li>
+          <strong>Messages:</strong> what you write in a form on this website. It is sent to our team and used to answer you.
+        </li>
+      </ul>
+      <p>
+        This website has no advertising and no tracking cookies. It only remembers your language and the light or dark
+        setting, on your own device.
+      </p>
+
+      <h2 id="usage">2. What we use it for</h2>
+      <ul>
+        <li>To teach safely: a coach needs to know about an injury before you jump or break a board.</li>
+        <li>To follow your progress and know when you are ready for a belt test.</li>
+        <li>To enter you in a competition when you ask us to.</li>
+        <li>To tell you about classes, belt tests, changes in the timetable and your membership.</li>
+      </ul>
+
+      <h2 id="kukkiwon">3. Kukkiwon tests</h2>
+      <p>
+        For a Poom or Dan (black belt) test we send your name, date of birth, nationality, test result and, when it is asked
+        for, your passport or ID number to <strong>Kukkiwon</strong> in Seoul, South Korea. Kukkiwon keeps them in its own
+        records, so that your rank can be checked later.
+      </p>
+
+      <h2 id="medical">4. In an emergency</h2>
+      <p>
+        If someone is hurt or ill in class, we call for medical help and we call the emergency contact. We tell the medical
+        staff what they need to know, such as an allergy.
+      </p>
+
+      <h2 id="media-rights">5. Photos and videos</h2>
+      <p>We sometimes take photos and videos in class, at belt tests and at competitions.</p>
+      <ul>
+        <li>
+          We publish a photo or video of a student under 18 only when a parent has said yes. Adults decide for themselves.
+        </li>
+        <li>
+          You can change your mind at any time. Tell a coach or write to us, and we take the photo off our website and our
+          social media pages.
         </li>
       </ul>
 
-      {/* SECTION 2 */}
-      <h2 id="usage">2. How We Use Student Data</h2>
-      <p>Your information is used strictly for legitimate dojang operational and instructional purposes:</p>
+      <h2 id="sharing">6. Who else sees it</h2>
+      <p>We do not sell, rent or swap your details. We share only what is needed, with:</p>
       <ul>
         <li>
-          <strong>Class &amp; Safety Management:</strong> Informing instructors of student physical limitations or injury recovery requirements before high-impact tricking, board breaking or partner drills.
+          <strong>Taekwondo organisations:</strong> Kukkiwon for black belt tests, and the organiser of a competition you
+          enter.
         </li>
         <li>
-          <strong>Curriculum &amp; Promotion Tracking:</strong> Verifying that minimum training hours and Poomsae requirements are completed before issuing formal belt promotion invitations.
+          <strong>The companies that run our website and student app:</strong> they store the information for us.
         </li>
         <li>
-          <strong>Competition Sanctioning:</strong> Registering competitive athletes with official tournament bodies such as the Cambodia Taekwondo Federation (CTF) and Asian Taekwondo Union (ATU).
-        </li>
-        <li>
-          <strong>Parent &amp; Student Communications:</strong> Providing quarterly student progress reports, belt ceremony announcements, schedule updates, and membership renewal notifications.
+          <strong>The authorities:</strong> when the law of Cambodia requires it.
         </li>
       </ul>
 
-      {/* SECTION 3 */}
-      <h2 id="kukkiwon">3. Kukkiwon Dan Registry &amp; Certification</h2>
-      <p>
-        When a student takes a Kukkiwon Poom or Dan (black belt) test:
-      </p>
-      <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-300 space-y-2">
-        <p>
-          • The candidate’s official English name, date of birth, nationality, passport number, and examination score sheet are securely submitted to <strong>Kukkiwon World Taekwondo Headquarters</strong> (Seoul, South Korea).
-        </p>
-        <p>
-          • This information enters the permanent, globally recognized Kukkiwon international database, verifying that the student&rsquo;s Dan rank is recognized across 210+ member countries worldwide.
-        </p>
-      </div>
-
-      {/* SECTION 4 */}
-      <h2 id="medical">4. Medical &amp; Emergency Safety</h2>
-      <p>
-        In the rare event of a severe physical injury or acute medical condition occurring during training:
-      </p>
+      <h2 id="security">7. How we protect it</h2>
       <ul>
-        <li>
-          Our coaches will give first aid and call for medical help.
-        </li>
-        <li>
-          Relevant medical history (allergies, pre-existing conditions) will be shared directly with licensed emergency medical personnel (paramedics, hospital emergency doctors) to facilitate prompt, life-saving treatment.
-        </li>
-        <li>
-          Emergency contacts listed on the student&rsquo;s profile will be notified immediately.
-        </li>
+        <li>Our website and student app use a secure connection (https).</li>
+        <li>Only the coaches and staff who need your details can see them.</li>
+        <li>We keep student records while you train with us and for 5 years after that, so we can confirm your belts.</li>
       </ul>
 
-      {/* SECTION 5 */}
-      <h2 id="media-rights">5. Photography &amp; Video Likeness</h2>
-      <p>
-        We sometimes take photos and videos during classes, belt tests and competitions.
-      </p>
+      <h2 id="rights">8. What you can ask for</h2>
+      <p>You, or a parent for a child, can ask us to:</p>
       <ul>
-        <li>
-          <strong>Promotional &amp; Instructional Use:</strong> Footage may be used across our official website, social channels (YouTube, Instagram, Facebook), print banners, and instructional archives.
-        </li>
-        <li>
-          <strong>Opt-Out Protocol:</strong> If a student or parent/guardian prefers not to have their likeness published in public media, they may submit a written Media Opt-Out Request at the front desk of either branch at any time. We will respect your choice and adjust our media documentation accordingly.
-        </li>
+        <li>show you what we keep about you;</li>
+        <li>correct something that is wrong;</li>
+        <li>give you a copy of your training and belt history;</li>
+        <li>delete what we no longer need after you leave. We cannot delete what Kukkiwon keeps.</li>
       </ul>
 
-      {/* SECTION 6 */}
-      <h2 id="sharing">6. Third-Party Sharing &amp; Non-Disclosure</h2>
-      <p>
-        Infinity Taekwondo does <strong>NOT</strong> sell, trade, or commercialize student data. We only share information under strict operational necessity:
-      </p>
-      <ul>
-        <li><strong>Federations:</strong> World Taekwondo, Kukkiwon, and official tournament governing boards for accreditation.</li>
-        <li><strong>Secure Cloud Infrastructure:</strong> The hosting and database providers that run our website and student app.</li>
-        <li><strong>Legal Mandates:</strong> Where required by Cambodian law or lawful court subpoena.</li>
-      </ul>
-
-      {/* SECTION 7 */}
-      <h2 id="security">7. Data Security &amp; Retention</h2>
-      <p>
-        We employ robust technical and organizational security measures to protect student records against unauthorized access, loss, or alteration:
-      </p>
-      <ul>
-        <li>All digital records are encrypted in transit via SSL/TLS (HTTPS) and encrypted at rest.</li>
-        <li>Access to confidential medical disclosures is restricted solely to authorized Master Instructors and operations managers.</li>
-        <li>Student records are retained for the duration of active enrollment plus 5 years to maintain belt verification and graduation histories.</li>
-      </ul>
-
-      {/* SECTION 8 */}
-      <h2 id="rights">8. Parent &amp; Student Privacy Rights</h2>
-      <p>Under our privacy governance, you have the right to:</p>
-      <ul>
-        <li><strong>Access &amp; Review:</strong> Inspect the personal information we maintain regarding you or your child.</li>
-        <li><strong>Rectification:</strong> Request prompt correction of inaccurate contact or medical details.</li>
-        <li><strong>Data Portability:</strong> Request an official transcript of training attendance and belt history.</li>
-        <li><strong>Erasure:</strong> Request deletion of non-essential records upon formal departure from the academy (excluding permanent Kukkiwon Dan archives).</li>
-      </ul>
-
-      {/* SECTION 9 */}
-      <h2 id="contact">9. Privacy Officer Contact</h2>
-      <p>
-        If you have any questions, requests, or privacy concerns, please contact our Data Protection &amp; Operations Team:
-      </p>
+      <h2 id="contact">9. Contact us</h2>
+      <p>Questions about your details? Ask at either dojang, or write or call:</p>
       <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs space-y-2">
         <p className="font-bold text-zinc-900 dark:text-white">Infinity Taekwondo</p>
         <p className="text-zinc-500">Kouk Khleang Branch (HQ) &bull; Kouk Khleang, Sen Sok, Phnom Penh</p>
         <p className="text-zinc-500">Olympic Branch &bull; National Olympic Stadium Complex, Charles de Gaulle Blvd, Phnom Penh</p>
         <p className="text-zinc-500">Email: <a href="mailto:infinity.tkd.kh@gmail.com" className="text-brand-red hover:underline font-bold">infinity.tkd.kh@gmail.com</a></p>
-        <p className="text-zinc-500">Phone: 012 220 124 (Available during training hours ICT)</p>
+        <p className="text-zinc-500">Phone: 012 220 124 (during class hours)</p>
       </div>
     </LegalLayout>
   )

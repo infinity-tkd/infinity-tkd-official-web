@@ -547,7 +547,7 @@ export function TechniqueDetailClient({
                   {item.totalMovements || 20} Movements
                 </strong>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Strictly judged per WT deduction metrics.
+                  Judged by the World Taekwondo rules.
                 </span>
               </div>
 
@@ -566,7 +566,7 @@ export function TechniqueDetailClient({
             <div className="pt-6 relative z-10 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold">
-                  <Zap className="w-4 h-4" /> Technical Arsenal &amp; Movement Syllabus
+                  <Zap className="w-4 h-4" /> The movements
                 </div>
                 {item.newPoomsaeSpec.technicalCharacteristics?.specialtyFocus && (
                   <span className="text-xs text-zinc-600 dark:text-zinc-400 font-sans">
