@@ -75,7 +75,7 @@ export interface SearchQuestion {
   pillar?: PillarId
   /**
    * The direct answer, 40-60 words. `computed` means lib/answers.ts builds it from the site's own data (the cost
-   * question reads the plans in content/pricing.json, so a price change cannot leave a wrong answer behind).
+   * question reads the prices in content/pricing.json, so a price change cannot leave a wrong answer behind).
    * Articles have none here: their first paragraph is the answer.
    */
   answer?: Localized | 'computed'
@@ -124,7 +124,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     answer: 'computed',
     related: ['learn-in-phnom-penh', 'start-age', 'book-free-trial'],
-    updated: CHECKED,
+    updated: '2026-12-21',
   },
   {
     id: 'start-age',

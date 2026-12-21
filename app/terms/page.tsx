@@ -53,7 +53,7 @@ export default function TermsPage() {
     <LegalLayout
       title="Terms of Service"
       subtitle="Martial Rules & Legal Agreement"
-      lastUpdated="August 2026"
+      lastUpdated="December 2026"
       sidebar={sidebar}
       policyType="terms"
     >
@@ -171,10 +171,13 @@ export default function TermsPage() {
       <h2 id="memberships">5. Membership Dues &amp; Billing</h2>
       <ul>
         <li>
-          <strong>Tuition Billing:</strong> Membership dues are billed on a recurring monthly or annual basis at the beginning of each billing cycle.
+          <strong>Tuition Billing:</strong> Membership dues are billed every month, or paid in advance for several months at once, at the beginning of each billing period. The registration paid by a new student is paid once.
         </li>
         <li>
-          <strong>Access Rights:</strong> Tuition guarantees class access according to the enrolled tier regardless of the student&rsquo;s individual attendance rate. Missed classes cannot be carried over as monetary deductions.
+          <strong>New Student Price:</strong> A student who joins during a new student offer keeps that monthly price for as long as their membership continues.
+        </li>
+        <li>
+          <strong>Access Rights:</strong> Tuition guarantees class access according to the student&rsquo;s membership regardless of the student&rsquo;s individual attendance rate. Missed classes cannot be carried over as monetary deductions.
         </li>
       </ul>
 
@@ -188,7 +191,7 @@ export default function TermsPage() {
           <strong>Monthly Membership Cancellation:</strong> Month-to-month memberships may be cancelled at any time with a <strong>30-day written notice</strong> prior to the next scheduled billing date.
         </li>
         <li>
-          <strong>Prepaid Annual Plans:</strong> Discounted prepaid annual memberships are non-refundable once activated.
+          <strong>Prepaid Memberships:</strong> Memberships paid in advance, including the free months that come with them, are non-refundable once activated.
         </li>
       </ul>
 

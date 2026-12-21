@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { achievements } from '@/lib/keystatic/achievements'
 import { permissionToPublish } from '@/lib/keystatic/fields'
 import { news } from '@/lib/keystatic/news'
+import { pricing } from '@/lib/keystatic/pricing'
 import { students } from '@/lib/keystatic/students'
 
 /**
@@ -86,5 +88,28 @@ test.describe('news', () => {
     expect(() => announcement.text.validate('')).toThrow()
     expect(() => announcement.text.validate('x'.repeat(401))).toThrow()
     expect(() => announcement.text.validate('x'.repeat(400))).not.toThrow()
+  })
+})
+
+test.describe('prices', () => {
+  const saved = JSON.parse(readFileSync('content/pricing.json', 'utf8'))
+
+  test('the editor has a field for everything in the file, so saving never drops a price', () => {
+    expect(Object.keys(pricing.schema)).toEqual(Object.keys(saved))
+    expect(Object.keys(pricing.schema.registration.fields)).toEqual(Object.keys(saved.registration))
+    expect(Object.keys(pricing.schema.monthly.fields)).toEqual(Object.keys(saved.monthly))
+    expect(itemFields(pricing.schema, 'prepay')).toEqual(Object.keys(saved.prepay[0]))
+    expect(itemFields(pricing.schema, 'faqs')).toEqual(Object.keys(saved.faqs[0]))
+  })
+
+  test('a price must be filled in and more than nothing, and months must be whole', () => {
+    const { offerPrice } = pricing.schema.registration.fields
+    expect(offerPrice.validate(79)).toBe(79)
+    expect(() => offerPrice.validate(0)).toThrow()
+    expect(() => offerPrice.validate(null)).toThrow()
+    const { paidMonths } = pricing.schema.prepay.element.fields
+    expect(paidMonths.validate(6)).toBe(6)
+    expect(() => paidMonths.validate(1)).toThrow()
+    expect(() => paidMonths.validate(null)).toThrow()
   })
 })

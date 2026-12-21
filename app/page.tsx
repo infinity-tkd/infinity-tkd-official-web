@@ -5,12 +5,15 @@ import { TestimonialsSection } from '@/components/TestimonialsSection'
 import { HeroSection } from '@/components/home/HeroSection'
 import { StatsBanner } from '@/components/home/StatsBanner'
 import { DojangSection } from '@/components/home/DojangSection'
+import { NewStudentOffer } from '@/components/home/NewStudentOffer'
 import { PillarsSection } from '@/components/home/PillarsSection'
 import { BranchesSection } from '@/components/home/BranchesSection'
 import { RecordsSection } from '@/components/home/RecordsSection'
 import { LatestJournal } from '@/components/home/LatestJournal'
 import { LatestNews } from '@/components/home/LatestNews'
+import { membership } from '@/data/pricing'
 import { getAnswerEntry } from '@/lib/answers'
+import { membershipPrices } from '@/lib/membership'
 import { buildFaqJsonLd, jsonLdString } from '@/lib/structuredData'
 
 // Server component: owns the homepage's own canonical URL and renders the blog teaser from
@@ -34,6 +37,9 @@ export default function HomePage() {
       {/* Where the arrow under the hero lands. It always exists, so the arrow still works while the stats strip below is empty. */}
       <div id="overview" className="scroll-mt-2" />
       <StatsBanner />
+
+      {/* What it costs to start, from content/pricing.json; shows nothing while no offer is running. */}
+      <NewStudentOffer prices={membershipPrices(membership)} />
 
       {/* Short announcements; shows nothing until the first one is added in the content editor. */}
       <LatestNews />

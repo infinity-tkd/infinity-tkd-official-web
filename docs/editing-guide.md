@@ -57,8 +57,8 @@ on Vercel and look at **Deployments**: a green dot is live, a red one is a faile
 | **People > Coaches and team** | Coach photos and details | Community page |
 | **People > Students** | Student spotlights and recent promotions (short entries) | Community page |
 | **People > Achievements and medals** | Headline numbers, medals and awards | Achievements page, home page |
-| **Memberships and classes > Pricing and membership plans** | Plans, prices, comparison table, questions | Memberships page (`/pricing`) |
-| **Memberships and classes > Age groups and class types** | The age groups (Little Tigers, Cadets...) and class types | Memberships page and Academy page |
+| **Memberships and classes > Prices and new student offer** | Registration and monthly prices, the new student offer, free months, questions | Memberships page (`/pricing`), home page, search engines |
+| **Memberships and classes > Age groups and class types** | The age groups (Little Tigers, Cadets...) and class types | Academy page |
 | **Memberships and classes > Class schedule** | The weekly timetable | Academy page |
 
 Some pages show a **list** (for example the coaches). To change the list:
@@ -318,13 +318,20 @@ the website. The **ID** is made from the name: do not change it after it is publ
 One item per class: **Day**, **Time** (write it like `4:30 PM - 5:30 PM`), **Class name**, **Programme**, **Level**,
 **Belts**, **Instructor** and **Room**. The order in the editor does not matter: the website sorts by day and time.
 
-### Pricing and membership plans
+### Prices and new student offer
 
-- **Plans**: name, programme, the badge text, four prices (per month, per month when paid for the year, and the family
-  versions), what is included and what is not, and the button text. **Leave all four prices empty** for a plan with no
-  fixed price, and write the words to show (for example `$Custom`) in *Price text instead of numbers*.
-- **Comparison table**: groups of rows. For each plan a row shows a **tick**, a **cross** or a few **words**.
-- **Frequently asked questions**: question and answer.
+Every price on the website comes from this one screen, so you change a price once and it changes everywhere.
+
+- **New student offer is running**: the main switch. While it is ticked, visitors see the new student prices with the
+  regular prices crossed out, and the offer shows on the home page. **When the offer ends, untick it and Save.** The
+  website then shows the regular prices and the home page no longer shows the offer. Read the questions at the bottom of
+  the screen too, and change any answer that was only true during the offer (for example *What does "for life" mean?*).
+- **Registration** and **Monthly price**: the regular price and the new student price. The new student price must be the
+  lower one.
+- **Pay ahead, get free months**: for example pay 6 months, get 1 free. The website works out the totals and the price for
+  each month by itself.
+- **Frequently asked questions**: question and answer. Do not write a price in an answer: it would stay the same when you
+  change the prices.
 
 ---
 

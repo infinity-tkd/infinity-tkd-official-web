@@ -3,7 +3,7 @@
  * STUDENT AGE DIVISIONS & CLASS FORMATS DATA
  * ==============================================================================
  * Student age brackets (from Little Tigers to Golden Masters) and training class formats (General, Kids-Only,
- * Private 1-on-1), shown on the Memberships page (/pricing) and on /academy. They live in content/ageDivisions.json,
+ * Private 1-on-1), shown on /academy. They live in content/ageDivisions.json,
  * which the content editor (/keystatic) saves; this module checks that file and hands the pages the same lists as always.
  * ==============================================================================
  */

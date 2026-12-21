@@ -127,13 +127,13 @@ function ContactContent() {
       resolvedSubject = 'Free Trial Class Booking'
       defaultMsg = 'Hi, I would like to book a free trial class at Infinity Taekwondo. Please let me know available training times.'
     } else if (subLower.includes('junior') || subLower.includes('warrior') || subLower.includes('kid')) {
-      resolvedSubject = 'Junior Warriors Enrollment (Ages 5-13)'
-      defaultMsg = 'Hi, I would like to enroll my child in the Junior Warriors program. Please share schedule and age group details.'
-    } else if (subLower.includes('athlete') || subLower.includes('pro') || subLower.includes('member')) {
-      resolvedSubject = 'Pro Athlete Membership'
+      resolvedSubject = 'New Student Registration'
+      defaultMsg = 'Hi, I would like to register my child for Taekwondo classes. Please share the schedule and age group details.'
+    } else if (subLower.includes('athlete') || subLower.includes('member')) {
+      resolvedSubject = 'Membership Question'
       defaultMsg = plan
-        ? `Hi, I am interested in enrolling in the ${plan} membership plan. Please send enrollment steps.`
-        : 'Hi, I would like to inquire about the Pro Athlete Membership program.'
+        ? `Hi, I have a question about the ${plan} membership.`
+        : 'Hi, I have a question about membership at Infinity Taekwondo.'
     } else if (subLower.includes('private') || subLower.includes('master') || subLower.includes('dan')) {
       resolvedSubject = 'Private Master Dan Coaching'
       defaultMsg = coach
@@ -518,8 +518,8 @@ function ContactContent() {
                         >
                           <option>General Inquiry</option>
                           <option>Free Trial Class Booking</option>
-                          <option>Junior Warriors Enrollment (Ages 5-13)</option>
-                          <option>Pro Athlete Membership</option>
+                          <option>New Student Registration</option>
+                          <option>Membership Question</option>
                           <option>Private Master Dan Coaching</option>
                           <option>Coaching Job</option>
                           <option>Student Project</option>
