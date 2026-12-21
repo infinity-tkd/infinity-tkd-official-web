@@ -41,7 +41,8 @@ test.describe('English passages are marked as English', () => {
     await page.goto('/programs/kids-taekwondo')
 
     const groups = page.locator('#age-groups ~ ul > li')
-    await expect(groups.first()).toBeVisible()
+    // The page is in English for a moment, until the Khmer text has loaded.
+    await expect(groups.first()).toContainText(KHMER_LETTERS)
     const count = await groups.count()
     expect(count).toBeGreaterThan(0)
 
