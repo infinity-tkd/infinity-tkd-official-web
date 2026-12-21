@@ -2908,7 +2908,7 @@ export function CompetitionRulesReader() {
                       <tr className="bg-zinc-100 dark:bg-zinc-800/90 text-zinc-900 dark:text-white uppercase text-[11px]">
                         <th className="p-3">Infraction</th>
                         <th className="p-3 text-brand-red">Penalty</th>
-                        <th className="p-3">Mechanism &amp; Operational Context</th>
+                        <th className="p-3">How it works</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800/60 text-xs">
