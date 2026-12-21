@@ -37,12 +37,12 @@ export function costAnswer(prices: MembershipPrices = membershipPrices(membershi
   if (registration.was && monthly.was) {
     return {
       en: `New students join Infinity Taekwondo in Phnom Penh for ${start} instead of ${dollars(registration.was)}, with a white uniform and the first month of training included. From the second month, membership is ${month} a month for life instead of ${dollars(monthly.was)}. ${en.join(' ')}`,
-      km: `សិស្សថ្មីចូលរៀននៅ Infinity Taekwondo ក្នុងរាជធានីភ្នំពេញត្រឹម ${start} ជំនួសឱ្យ ${dollars(registration.was)} រួមបញ្ចូលឯកសណ្ឋានពណ៌ស និងការហ្វឹកហាត់ខែដំបូង។ ចាប់ពីខែទីពីរ ថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ ពេញមួយជីវិត ជំនួសឱ្យ ${dollars(monthly.was)}។ ${km.join(' ')}`,
+      km: `សិស្សថ្មីចូលរៀននៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញត្រឹម ${start} ជំនួសឱ្យ ${dollars(registration.was)} រួមបញ្ចូលឯកសណ្ឋានពណ៌ស និងការហ្វឹកហាត់ខែដំបូង។ ចាប់ពីខែទីពីរ ថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ ពេញមួយជីវិត ជំនួសឱ្យ ${dollars(monthly.was)}។ ${km.join(' ')}`,
     }
   }
   return {
     en: `Registration at Infinity Taekwondo in Phnom Penh costs ${start}, paid once, and membership is ${month} a month. ${en.join(' ')}`,
-    km: `ថ្លៃចុះឈ្មោះនៅ Infinity Taekwondo ក្នុងរាជធានីភ្នំពេញគឺ ${start} បង់តែម្តង ហើយថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ។ ${km.join(' ')}`,
+    km: `ថ្លៃចុះឈ្មោះនៅ អុីនហ្វីនីធី តេក្វាន់ដូ ក្នុងរាជធានីភ្នំពេញគឺ ${start} បង់តែម្តង ហើយថ្លៃសមាជិកភាពគឺ ${month} ក្នុងមួយខែ។ ${km.join(' ')}`,
   }
 }
 
