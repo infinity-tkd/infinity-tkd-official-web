@@ -85,7 +85,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/pricing',
         label: (t) => t.footer.pricing,
-        description: 'Flexible monthly plans & family packages',
+        description: 'Registration, monthly price & free months',
         icon: CreditCard,
       },
       {

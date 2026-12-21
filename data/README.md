@@ -26,7 +26,7 @@ npm run test:unit    # fast tests: picture links, upload helpers, Markdown table
 | Home | `belts.ts` (Road to Black Belt), `content/achievements.json` (records), `locations.ts` (branches), `stats` in `translations/*.ts` (the numbers strip, left out while empty), `testimonials.ts` (quotes, left out while empty), latest posts from `content/blog/`, latest announcements from `content/news.json` |
 | `/news` | `content/news.json` |
 | `/academy` | `academy.ts` (programs), `content/ageDivisions.json` (age groups and class formats, via `ageDivisions.ts`), `content/schedule.json` (timetable) |
-| `/pricing` (the "Memberships" page) | `content/pricing.json`, `content/ageDivisions.json` |
+| `/pricing` (the "Memberships" page) | `content/pricing.json` (every price on the site: the sums are in `lib/membership.ts`); the words around the prices are `pricing` in `translations/*.ts` |
 | `/locations` | `locations.ts` |
 | `/achievements` | `content/achievements.json` |
 | `/community` | `content/coaches.json`, `content/students.json` (left out of the menu, footer and sitemap until there is a coach or student: `isThinCommunity` in `lib/indexing.ts`) |

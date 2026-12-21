@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { libraryCategoriesMeta, libraryItems } from '@/data/library'
 import { BRANCH_PAGES } from '@/data/branchPages'
-import { pricingPlans, pricingFaqs } from '@/data/pricing'
+import { membership, pricingFaqs } from '@/data/pricing'
 import { readPost, type BlogPost } from '@/lib/blogParse'
 import { answerOf, costAnswer, getAnswerEntry, questionLink, readableIn, relatedLinks } from '@/lib/answers'
 import {
@@ -21,6 +21,7 @@ import {
   homePath,
   pillarByCategory,
 } from '@/data/searchQuestions'
+import { membershipPrices } from '@/lib/membership'
 
 const KHMER = /[ក-៿]/
 
@@ -174,28 +175,31 @@ describe('the answers', () => {
     }
   })
 
-  it('give the price from the plans, so a changed price changes the answer', () => {
-    const answer = costAnswer(pricingPlans)
-    const junior = pricingPlans.find((plan) => plan.id === 'junior-warriors')
-    const allAccess = pricingPlans.find((plan) => plan.id === 'pro-athlete')
-    assert.ok(junior?.monthlyIndividualPrice && allAccess?.monthlyIndividualPrice, 'the plans the answer reads exist')
-    assert.ok(answer.en.includes(`$${junior.monthlyIndividualPrice}`) && answer.en.includes(`$${allAccess.monthlyIndividualPrice}`))
-    assert.ok(!answer.en.includes('%'), 'no percentage: the plans do not give the same percentage off')
+  it('give the price from content/pricing.json, so a changed price changes the answer', () => {
+    const answer = costAnswer()
+    const prices = membershipPrices(membership)
+    for (const language of [answer.en, answer.km ?? '']) {
+      assert.ok(language.includes(`$${prices.registration.now}`) && language.includes(`$${prices.monthly.now}`), language)
+    }
 
-    const repriced = pricingPlans.map((plan) => (plan.id === 'junior-warriors' ? { ...plan, monthlyIndividualPrice: 99 } : plan))
-    assert.ok(costAnswer(repriced).en.includes('$99'))
-    assert.ok(!costAnswer(repriced).en.includes(`$${junior.monthlyIndividualPrice}`))
+    const repriced = costAnswer(membershipPrices({ ...membership, offerOpen: true, monthly: { regular: 61, offer: 58 } }))
+    assert.match(repriced.en, /\$58 a month for life instead of \$61/)
+    assert.ok(repriced.km?.includes('$58') && repriced.km.includes('$61'))
   })
 
-  it('says "lower" only while the family and annual prices really are lower', () => {
-    assert.match(costAnswer(pricingPlans).en, /Family and annual rates are lower/)
-    const noDiscount = pricingPlans.map((plan) => ({ ...plan, annualIndividualPrice: plan.monthlyIndividualPrice, monthlyFamilyPrice: plan.monthlyIndividualPrice }))
-    assert.doesNotMatch(costAnswer(noDiscount).en, /lower/)
+  it('give the regular prices, and promise nothing of the offer, once the offer is over', () => {
+    const over = membershipPrices({ ...membership, offerOpen: false })
+    const answer = costAnswer(over)
+    assert.ok(answer.en.includes(`$${over.registration.now}`) && answer.en.includes(`$${over.monthly.now}`))
+    assert.ok(!answer.en.includes(`$${membership.registration.offer}`) && !answer.en.includes(`$${membership.monthly.offer}`))
+    assert.doesNotMatch(answer.en, /instead of|uniform|for life/)
+    const words = answer.en.split(/\s+/).length
+    assert.ok(words >= 30 && words <= 70, `${words} words`)
   })
 
-  it('say less, and not a made-up price, when a plan is renamed or removed', () => {
-    const answer = costAnswer(pricingPlans.filter((plan) => plan.id !== 'pro-athlete'))
-    assert.doesNotMatch(answer.en, /\$\d/)
+  it('leave the pay-ahead sentence out when there is no such deal', () => {
+    const answer = costAnswer(membershipPrices({ ...membership, prepay: [] }))
+    assert.doesNotMatch(answer.en, /Pay for|months and get/)
     assert.ok(KHMER.test(answer.km ?? ''))
   })
 

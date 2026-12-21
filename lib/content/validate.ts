@@ -5,7 +5,7 @@
  * the second line of defence: if a file is edited by hand, or an old file no longer fits the code, the build stops
  * with a message that names the file, the place inside it and the problem, instead of putting a broken page live.
  *
- *   const plans = file('content/pricing.json', raw).get('plans').items().map((plan) => ({ name: plan.get('name').text() }))
+ *   const faqs = file('content/pricing.json', raw).get('faqs').items().map((faq) => ({ q: faq.get('question').text() }))
  *
  * `npm run check:data` loads every data module, so it runs these checks too.
  */
