@@ -185,7 +185,7 @@ export const collaborationsData: CollaborationItem[] = [
     summary: 'A design studio in Phnom Penh.',
     relation: 'Works with us on the look of Infinity Taekwondo.',
     translations: {
-      km: { name: 'Sela Studio', kind: 'ការរចនា', summary: 'ស្ទូឌីយោរចនានៅភ្នំពេញ។', relation: 'ធ្វើការជាមួយយើងលើរូបរាងរបស់ Infinity Taekwondo។' },
+      km: { name: 'Sela Studio', kind: 'ការរចនា', summary: 'ស្ទូឌីយោរចនានៅភ្នំពេញ។', relation: 'ធ្វើការជាមួយយើងលើរូបរាងរបស់ អុីនហ្វីនីធី តេក្វាន់ដូ។' },
       zh: { name: 'Sela Studio', kind: '设计', summary: '位于金边的设计工作室。', relation: '与我们合作设计 Infinity 跆拳道的形象。' },
       ko: { name: '셀라 스튜디오', kind: '디자인', summary: '프놈펜의 디자인 스튜디오입니다.', relation: '인피니티 태권도의 디자인을 함께합니다.' },
     },

@@ -48,7 +48,7 @@ export function buildSiteJsonLd() {
         '@type': ['SportsClub', 'EducationalOrganization'],
         '@id': ORG_ID,
         name: 'Infinity Taekwondo',
-        alternateName: ['Infinity Taekwondo Academy', 'Infinity TKD', '태권도 INFINITY', 'អ៊ីនហ្វីនីធី តេក្វាន់ដូ', '无限跆拳道'],
+        alternateName: ['Infinity Taekwondo Academy', 'Infinity TKD', '태권도 INFINITY', 'អុីនហ្វីនីធី តេក្វាន់ដូ', '无限跆拳道'],
         url: SITE_URL,
         // A square PNG: Google does not use an SVG favicon as an organization logo.
         logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },

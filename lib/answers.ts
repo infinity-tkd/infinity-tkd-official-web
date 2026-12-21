@@ -51,13 +51,13 @@ export function costAnswer(plans: PricingPlan[] = pricingPlans): Localized {
   if (childrenMonthly && allAccessMonthly) {
     return {
       en: `Monthly membership at Infinity Taekwondo costs ${dollars(childrenMonthly)} for children's classes and ${dollars(allAccessMonthly)} for teens and adults on the all-access Pro Athlete plan, which includes unlimited classes. ${enTail}`,
-      km: `ថ្លៃសមាជិកភាពប្រចាំខែនៅ Infinity Taekwondo គឺ ${dollars(childrenMonthly)} សម្រាប់ថ្នាក់កុមារ និង ${dollars(allAccessMonthly)} សម្រាប់យុវជន និងមនុស្សពេញវ័យលើកញ្ចប់ Pro Athlete ដែលអាចចូលរួមបានគ្រប់ថ្នាក់មិនកំណត់។ ${kmTail}`,
+      km: `ថ្លៃសមាជិកភាពប្រចាំខែនៅ អុីនហ្វីនីធី តេក្វាន់ដូ គឺ ${dollars(childrenMonthly)} សម្រាប់ថ្នាក់កុមារ និង ${dollars(allAccessMonthly)} សម្រាប់យុវជន និងមនុស្សពេញវ័យលើកញ្ចប់ Pro Athlete ដែលអាចចូលរួមបានគ្រប់ថ្នាក់មិនកំណត់។ ${kmTail}`,
     }
   }
   // A plan was renamed or removed in the content editor: say less rather than guess.
   return {
     en: `Infinity Taekwondo offers monthly and annual memberships for children, teens and adults. ${enTail} The plans on this page show what each one includes.`,
-    km: `Infinity Taekwondo មានសមាជិកភាពប្រចាំខែ និងប្រចាំឆ្នាំសម្រាប់កុមារ យុវជន និងមនុស្សពេញវ័យ។ ${kmTail} គម្រោងនៅលើទំព័រនេះបង្ហាញពីអ្វីដែលនីមួយៗរួមបញ្ចូល។`,
+    km: `អុីនហ្វីនីធី តេក្វាន់ដូ មានសមាជិកភាពប្រចាំខែ និងប្រចាំឆ្នាំសម្រាប់កុមារ យុវជន និងមនុស្សពេញវ័យ។ ${kmTail} គម្រោងនៅលើទំព័រនេះបង្ហាញពីអ្វីដែលនីមួយៗរួមបញ្ចូល។`,
   }
 }
 
