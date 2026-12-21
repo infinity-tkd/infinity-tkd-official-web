@@ -23,19 +23,24 @@ function shownLines(folders: string[]): string[] {
           .split('\n')
           .map((line, index) => ({ line, where: `${folder}/${file.replaceAll('\\', '/')}:${index + 1}` }))
           .filter(({ line }) => !/^\s*(\/\/|\/?\*|\{\/\*)/.test(line))
-          .map(({ line, where }) => `${where} ${line.trim().slice(0, 160)}`)
+          .map(({ line, where }) => `${where} ${line.trim()}`)
       )
   )
 }
 
 const SHOWN = shownLines(['app', 'components', 'config', 'content', 'data'])
 
+/** The offending lines, cut short so a failure stays readable. The whole line is searched. */
+function linesWith(pattern: RegExp): string[] {
+  return SHOWN.filter((line) => pattern.test(line)).map((line) => line.slice(0, 200))
+}
+
 describe('photos', () => {
   it('come from us, never from a stock library', () => {
     // The address of a picture. Bare host names only say where an editor may paste a link from.
     const stock =
       /https?:\/\/[^\s'"`]*(unsplash|pexels|pixabay|shutterstock|istockphoto|gettyimages|freepik|picsum|placehold|dicebear|pravatar|randomuser)[^\s'"`/]*\/[^\s'"`]+/i
-    assert.deepEqual(SHOWN.filter((line) => stock.test(line)), [])
+    assert.deepEqual(linesWith(stock), [])
   })
 
   it('exist in the public folder when the site names one', () => {
@@ -71,12 +76,13 @@ describe('the Korean words that stand in for a photo', () => {
 describe('the content', () => {
   it('is about Taekwondo: no film studio, stunt or cinema courses', () => {
     const film = /\b(cinema(tic)?|creative studio|stunts?|film gear|camera crew)\b/i
-    assert.deepEqual(SHOWN.filter((line) => film.test(line)), [])
+    assert.deepEqual(linesWith(film), [])
   })
 
   it('claims no equipment, checks or money that nobody has confirmed', () => {
     const claims =
-      /force[- ]plates?|telemetry|\bfps\b|motion[- ]capture|180 ?ms|\bCCTV\b|background checks?|viewing galler|physiotherapist|endowment|accreditation #/i
-    assert.deepEqual(SHOWN.filter((line) => claims.test(line) && !line.startsWith('data/library/')), [])
+      /force[- ]plates?|telemetry|\bfps\b|motion[- ]capture|180 ?ms|\bCCTV\b|background checks?|viewing galler|physiotherapist|endowment|accreditation #|spring[- ]floors?|air[- ]tracks?|foam pits?|crash (landing )?mats?|held quarterly/i
+    // The library's training tips may name a spring floor: they say how to practise, not what our dojang has.
+    assert.deepEqual(linesWith(claims).filter((line) => !line.startsWith('data/library/')), [])
   })
 })

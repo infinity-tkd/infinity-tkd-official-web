@@ -1260,23 +1260,23 @@ export const TRAINING_DISCIPLINES: TrainingDiscipline[] = [
     label: 'Tricking',
     korean: '트릭킹',
     summary: 'Aerial kicks, flips and twists',
-    description: 'Progressive aerial kicks, flips and twists on spring floors and foam pits, building the skills used in freestyle poomsae and demonstrations.',
+    description: 'Aerial kicks, flips and twists learned one step at a time, building the skills used in freestyle poomsae and demonstrations.',
     href: '/library/tricking-acrobatics',
     translations: {
       km: {
         label: 'Tricking',
         summary: 'ការទាត់លើអាកាស Flips និង Twists',
-        description: 'ការទាត់លើអាកាស Flips និង Twists ជាដំណាក់កាល លើកម្រាលស្ព្រីង និងរណ្តៅស្ពុង ដើម្បីកសាងជំនាញសម្រាប់ Freestyle Poomsae និងការសម្តែង។',
+        description: 'ការទាត់លើអាកាស Flips និង Twists ជាដំណាក់កាល ដើម្បីកសាងជំនាញសម្រាប់ Freestyle Poomsae និងការសម្តែង។',
       },
       zh: {
         label: '特技',
         summary: '腾空踢、空翻与转体',
-        description: '在弹簧地板与海绵池中循序渐进地练习腾空踢、空翻与转体，打造自由品势与表演所需的技能。',
+        description: '循序渐进地练习腾空踢、空翻与转体，打造自由品势与表演所需的技能。',
       },
       ko: {
         label: '트릭킹',
         summary: '공중 발차기, 플립, 트위스트',
-        description: '스프링 매트와 폼 핏에서 공중 발차기, 플립, 트위스트를 단계별로 익혀 자유 품새와 시범에 필요한 기술을 쌓습니다.',
+        description: '공중 발차기, 플립, 트위스트를 단계별로 익혀 자유 품새와 시범에 필요한 기술을 쌓습니다.',
       },
     },
   },

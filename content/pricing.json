@@ -21,22 +21,22 @@
   "faqs": [
     {
       "question": "What does “for life” mean?",
-      "answer": "The monthly price you join at is yours for as long as you stay a member. If the standard price goes up later, yours stays the same.",
+      "answer": "The monthly price you join at is yours for as long as you stay a member. If the standard price goes up later, yours stays the same. If you leave and join again later, you pay the standard price at that time. A pause does not count as leaving.",
       "translations": [
         {
           "language": "km",
           "question": "តើ «ពេញមួយជីវិត» មានន័យដូចម្តេច?",
-          "answer": "តម្លៃប្រចាំខែនៅពេលអ្នកចុះឈ្មោះ នឹងនៅដដែលដរាបណាអ្នកនៅតែជាសមាជិក។ ទោះបីតម្លៃធម្មតាឡើងនៅពេលក្រោយ តម្លៃរបស់អ្នកមិនប្រែប្រួលទេ។"
+          "answer": "តម្លៃប្រចាំខែនៅពេលអ្នកចុះឈ្មោះ នឹងនៅដដែលដរាបណាអ្នកនៅតែជាសមាជិក។ ទោះបីតម្លៃធម្មតាឡើងនៅពេលក្រោយ តម្លៃរបស់អ្នកមិនប្រែប្រួលទេ។ ប្រសិនបើអ្នកឈប់ ហើយចុះឈ្មោះម្តងទៀតនៅពេលក្រោយ អ្នកត្រូវបង់តម្លៃធម្មតានៅពេលនោះ។ ការផ្អាកមិនរាប់ជាការឈប់ទេ។"
         },
         {
           "language": "zh",
           "question": "“终身价”是什么意思？",
-          "answer": "只要您一直是会员，月费就保持入会时的价格。以后标准价上调，您的价格也不变。"
+          "answer": "只要您一直是会员，月费就保持入会时的价格。以后标准价上调，您的价格也不变。如果您退出后再重新加入，则按当时的标准价付费。暂停不算退出。"
         },
         {
           "language": "ko",
           "question": "‘평생 가격’은 무슨 뜻인가요?",
-          "answer": "회원으로 계시는 동안 가입할 때의 월 수련비가 그대로 유지됩니다. 나중에 정상가가 올라도 회원님의 가격은 바뀌지 않습니다."
+          "answer": "회원으로 계시는 동안 가입할 때의 월 수련비가 그대로 유지됩니다. 나중에 정상가가 올라도 회원님의 가격은 바뀌지 않습니다. 그만두었다가 나중에 다시 가입하시면 그때의 정상가를 내게 됩니다. 잠시 쉬는 것은 그만둔 것으로 보지 않습니다."
         }
       ]
     },
@@ -105,43 +105,43 @@
     },
     {
       "question": "Do I need to buy equipment for class?",
-      "answer": "No. Spring floors, air tracks, kick shields, heavy bags and crash landing mats are all provided.",
+      "answer": "Not to start. New students get a white uniform with their registration. Board breaking and contact drills need protective gear, so ask your coach before you buy any.",
       "translations": [
         {
           "language": "km",
           "question": "តើខ្ញុំត្រូវទិញឧបករណ៍សម្រាប់ថ្នាក់រៀនទេ?",
-          "answer": "មិនចាំបាច់ទេ។ កម្រាលស្ព្រីង កម្រាលខ្យល់ (Air Track) ខែលទាត់ បាវធំៗ និងពូកសុវត្ថិភាព មានផ្តល់ជូនទាំងអស់។"
+          "answer": "មិនចាំបាច់ទេនៅពេលចាប់ផ្តើម។ សិស្សថ្មីទទួលបានឯកសណ្ឋានពណ៌សជាមួយការចុះឈ្មោះ។ ការបំបែកក្តារ និងការហាត់ប៉ះគ្នាត្រូវការឧបករណ៍ការពារ ដូច្នេះសូមសួរគ្រូបង្វឹករបស់អ្នកមុនពេលទិញ។"
         },
         {
           "language": "zh",
           "question": "上课需要自己买器材吗？",
-          "answer": "不需要。弹簧地板、气垫、脚靶盾、沙袋和落地保护垫均由道馆提供。"
+          "answer": "刚开始不需要。新学员报名时会得到一套白色道服。击破和接触练习需要护具，购买前请先问教练。"
         },
         {
           "language": "ko",
           "question": "수업용 장비를 따로 사야 하나요?",
-          "answer": "아니요. 스프링 플로어, 에어트랙, 킥 실드, 샌드백, 착지 매트를 모두 도장에서 제공합니다."
+          "answer": "처음에는 필요 없습니다. 신입 회원은 등록할 때 흰색 도복을 받습니다. 격파와 접촉 훈련에는 보호 장비가 필요하니, 사기 전에 코치에게 물어보세요."
         }
       ]
     },
     {
       "question": "How does belt progression work at Infinity Taekwondo?",
-      "answer": "We follow official World Taekwondo and Kukkiwon standards. Students progress through White, Yellow, Green, Blue, Brown, Red, and Black Dan ranks through rigorous technical and mental examinations held quarterly.",
+      "answer": "You start with a white belt, then yellow, green, blue, brown and red, and after that the black belt (Dan). You move up by passing a belt test. We follow the Kukkiwon curriculum.",
       "translations": [
         {
           "language": "km",
           "question": "តើការឡើងខ្សែក្រវាត់នៅ អុីនហ្វីនីធី តេក្វាន់ដូ ដំណើរការដូចម្តេច?",
-          "answer": "យើងអនុវត្តតាមស្តង់ដារផ្លូវការរបស់ World Taekwondo និង Kukkiwon។ សិស្សឡើងពីខ្សែក្រវាត់ស លឿង បៃតង ខៀវ ត្នោត ក្រហម រហូតដល់ខ្សែក្រវាត់ខ្មៅ Dan តាមរយៈការប្រឡងបច្ចេកទេស និងស្មារតីរៀងរាល់ត្រីមាស។"
+          "answer": "អ្នកចាប់ផ្តើមពីខ្សែក្រវាត់ស បន្ទាប់មកលឿង បៃតង ខៀវ ត្នោត និងក្រហម រួចទើបដល់ខ្សែក្រវាត់ខ្មៅ (Dan)។ អ្នកឡើងកម្រិតដោយប្រឡងខ្សែក្រវាត់ជាប់។ យើងធ្វើតាមកម្មវិធីសិក្សា Kukkiwon។"
         },
         {
           "language": "zh",
           "question": "Infinity 跆拳道的升带制度是怎样的？",
-          "answer": "我们遵循世界跆拳道联盟与国技院的官方标准。学员依次通过白、黄、绿、蓝、棕、红带，直至黑带段位；每季度举行一次技术与精神考核。"
+          "answer": "从白带开始，依次是黄、绿、蓝、棕、红带，然后是黑带（段位）。通过升带考试即可升级。我们采用国技院的课程体系。"
         },
         {
           "language": "ko",
           "question": "Infinity 태권도의 승급은 어떻게 진행되나요?",
-          "answer": "세계태권도연맹과 국기원의 공식 기준을 따릅니다. 흰띠, 노란띠, 초록띠, 파란띠, 갈색띠, 빨간띠를 거쳐 검은띠 유단자까지, 분기마다 열리는 기술 및 정신 심사로 승급합니다."
+          "answer": "흰띠로 시작해 노란띠, 초록띠, 파란띠, 갈색띠, 빨간띠를 거쳐 검은띠(단)로 올라갑니다. 승급 심사에 합격하면 다음 띠를 받습니다. 국기원 교육 과정을 따릅니다."
         }
       ]
     },
