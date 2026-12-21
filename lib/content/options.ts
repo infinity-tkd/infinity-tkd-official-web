@@ -15,7 +15,7 @@ export const SCHEDULE_DIVISION_LABELS: Record<(typeof SCHEDULE_DIVISIONS)[number
   science: 'Taekwondo Science',
 }
 
-export const COACH_DIVISIONS = ['The Dojang', 'Sport Science', 'Creative Studio', 'Executive'] as const
+export const COACH_DIVISIONS = ['The Dojang', 'Taekwondo Science', 'Executive'] as const
 
 export const STUDENT_CATEGORIES = ['Athlete of the Month', 'Black Belt Graduate', 'Junior Champion', 'Transformation'] as const
 
