@@ -27,16 +27,18 @@ export interface MembershipPrices {
   offerOpen: boolean
   registration: PriceNow
   monthly: PriceNow
+  classesPerWeek: number
   prepay: PrepayPrice[]
 }
 
-export function membershipPrices({ offerOpen, registration, monthly, prepay }: Membership): MembershipPrices {
+export function membershipPrices({ offerOpen, registration, monthly, classesPerWeek, prepay }: Membership): MembershipPrices {
   const price = ({ regular, offer }: Membership['monthly']): PriceNow => (offerOpen ? { now: offer, was: regular } : { now: regular })
   const month = price(monthly)
   return {
     offerOpen,
     registration: price(registration),
     monthly: month,
+    classesPerWeek,
     prepay: prepay.map(({ paidMonths, freeMonths }) => {
       const totalMonths = paidMonths + freeMonths
       const total = paidMonths * month.now

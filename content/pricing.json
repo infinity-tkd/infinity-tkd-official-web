@@ -8,6 +8,7 @@
     "regularPrice": 50,
     "offerPrice": 45
   },
+  "classesPerWeek": 2,
   "prepay": [
     {
       "paidMonths": 6,

@@ -357,12 +357,13 @@ export const en = {
     passThen: 'From month two',
     perMonth: 'a month',
     passForLife: 'Your price for life',
+    classesAWeek: '{classes} classes a week',
     passAfter: 'After the offer: {registration} to start, {monthly} a month.',
     regularPrice: 'Regular price',
     priceNow: 'now',
     payTitle1: 'Pay ahead,',
     payTitle2: 'get months free',
-    payText: 'From your second month you choose how to pay. Every choice keeps your {monthly} price.',
+    payText: 'From your second month you choose how to pay. Every choice keeps your {monthly} price and includes {classes} classes a week, for every age.',
     monthlyName: 'Month by month',
     perDay: 'About {day} a day',
     monthlyNote: 'Stop with 30 days’ notice.',
@@ -424,7 +425,7 @@ export const en = {
     closeText: 'Register while the new student offer is open, or try a class for free first.',
     closeTextRegular: 'Register online, or try a class for free first.',
     homeText:
-      'Your registration, a white uniform and your whole first month of training are all included. After that it is {monthly} a month, for life.',
+      'Your registration, a white uniform and your whole first month of training are all included. After that it is {monthly} a month for life, with {classes} classes a week.',
     homeCta: 'See the offer',
   },
   // Locations Page

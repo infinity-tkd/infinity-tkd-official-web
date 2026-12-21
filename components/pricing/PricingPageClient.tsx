@@ -33,7 +33,7 @@ interface PricingPageClientProps {
 export function PricingPageClient({ prices, faqs, answer }: PricingPageClientProps) {
   const { t, language } = useLanguage()
   const { offerOpen } = prices
-  const words = { registration: dollars(prices.registration.now), monthly: dollars(prices.monthly.now) }
+  const words = { registration: dollars(prices.registration.now), monthly: dollars(prices.monthly.now), classes: prices.classesPerWeek }
 
   const steps = [
     { title: t.pricing.step1Title, text: t.pricing.step1Text },
@@ -193,15 +193,21 @@ function RegularPrices({ prices }: { prices: MembershipPrices }) {
   return (
     <dl className="w-full max-w-md divide-y divide-zinc-200 rounded-2xl border border-zinc-200 px-6 sm:px-8 dark:divide-zinc-800 dark:border-zinc-800">
       {[
-        { name: t.pricing.passRegistration, amount: prices.registration.now, unit: null },
-        { name: t.pricing.passThen, amount: prices.monthly.now, unit: t.pricing.perMonth },
-      ].map(({ name, amount, unit }) => (
+        { name: t.pricing.passRegistration, amount: prices.registration.now, unit: null, note: null },
+        {
+          name: t.pricing.passThen,
+          amount: prices.monthly.now,
+          unit: t.pricing.perMonth,
+          note: fill(t.pricing.classesAWeek, { classes: prices.classesPerWeek }),
+        },
+      ].map(({ name, amount, unit, note }) => (
         <div key={name} className="py-7">
           <dt className="text-sm text-zinc-600 dark:text-zinc-400">{name}</dt>
           <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
             <span className="text-7xl font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">{dollars(amount)}</span>
             {unit && <span className="text-base text-zinc-600 dark:text-zinc-400">{unit}</span>}
           </dd>
+          {note && <dd className="mt-2 text-base font-semibold text-zinc-900 dark:text-white">{note}</dd>}
         </div>
       ))}
     </dl>

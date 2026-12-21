@@ -318,7 +318,7 @@ export function buildFaqJsonLd(items: FaqItem[], path?: string, lang: 'en' | 'km
  * What membership costs, as schema.org offers from the academy: the registration, the monthly price and each pay-ahead
  * deal. Use it only on the page that shows the same prices (/pricing).
  */
-export function buildMembershipJsonLd({ registration, monthly, prepay, offerOpen }: MembershipPrices, path = '/pricing') {
+export function buildMembershipJsonLd({ registration, monthly, classesPerWeek, prepay, offerOpen }: MembershipPrices, path = '/pricing') {
   const url = absolute(path)
   const offer = (name: string, price: number, extra: object = {}) => ({
     '@type': 'Offer',
@@ -345,6 +345,7 @@ export function buildMembershipJsonLd({ registration, monthly, prepay, offerOpen
         offerOpen ? { description: 'Registration, a white Taekwondo uniform and the first month of training.' } : {}
       ),
       offer('Monthly membership, from the second month', monthly.now, {
+        description: `${classesPerWeek} classes a week, for every age.`,
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
           price: monthly.now,
