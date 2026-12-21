@@ -1,11 +1,11 @@
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'Student Project Incubator',
+  title: 'Student Taekwondo Projects',
   description:
-    'The Infinity Taekwondo incubator funds and mentors student projects in martial arts film, sport science, community outreach and dojang leadership.',
+    'Have an idea for a community Taekwondo class, a Taekwondo science project or a dojang event? Tell Infinity Taekwondo and plan it with a coach.',
   path: '/incubator',
-  keywords: ['Taekwondo student projects', 'martial arts film Cambodia', 'sport science Cambodia'],
+  keywords: ['Taekwondo student projects', 'community Taekwondo Phnom Penh', 'Taekwondo science'],
 })
 
 export default function IncubatorLayout({ children }: { children: React.ReactNode }) {

@@ -20,7 +20,7 @@ export const ageGroups = singleton({
         koreanTitle: requiredText('Korean name'),
         tagline: requiredText('Tagline', { description: 'One line under the name.' }),
         badgeColor: accentColour('Colour', '#FFD505'),
-        image: picture('age-groups', 'Picture', { isRequired: true }),
+        image: picture('age-groups', 'Picture'),
         developmentFocus: requiredText('What it develops', { multiline: true }),
         keyCurriculum: textList('Key lessons', 'Lesson'),
         classDuration: requiredText('Class length', { description: 'For example 60 Minutes' }),
@@ -57,7 +57,7 @@ export const ageGroups = singleton({
         description: requiredText('Description', { multiline: true }),
         idealFor: requiredText('Ideal for', { multiline: true }),
         benefits: textList('Benefits', 'Benefit'),
-        ratio: requiredText('Coach ratio', { description: 'For example 1:12 Coach Ratio' }),
+        ratio: optionalText('Students per coach', { description: 'Optional. For example 1:12. Write it only when it is true for every class.' }),
         translations: translations({
           title: optionalText('Title'),
           subtitle: optionalText('Subtitle'),

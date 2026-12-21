@@ -60,7 +60,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/academy',
         label: (t) => t.footer.syllabus,
-        description: 'Age divisions, belts & weekly class formats',
+        description: 'Courses, belts and the class timetable',
         icon: GraduationCap,
       },
       // The two program pages (data/programs.ts). Short descriptions keep this menu short enough for a laptop screen.
@@ -91,13 +91,13 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/incubator',
         label: (t) => t.footer.incubator,
-        description: 'Cadet research & martial leadership grants',
+        description: 'Share an idea and plan it with a coach',
         icon: Lightbulb,
       },
       {
         href: '/contact?subject=pro-shop',
         label: (t) => t.footer.store,
-        description: 'Official doboks, belts & training equipment',
+        description: 'Doboks, belts and training equipment',
         icon: ShoppingBag,
       },
     ],
@@ -130,7 +130,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/join-team',
         label: (t) => t.footer.coachingCareers,
-        description: 'Instructor careers & assistant internships',
+        description: 'Teach Taekwondo with us',
         icon: Briefcase,
       },
     ],
@@ -144,19 +144,19 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/about',
         label: (t) => t.footer.philosophy,
-        description: 'Founding journey, values & core tenets',
+        description: 'Our story, values and the five tenets',
         icon: Info,
       },
       {
         href: '/collaborations',
         label: (t) => t.footer.collaborations,
-        description: 'World Taekwondo, Kukkiwon & academic alliances',
+        description: 'Who we follow and who we work with',
         icon: HeartHandshake,
       },
       {
         href: '/locations',
         label: (t) => t.footer.branchesLink,
-        description: 'Facility specifications, schedules & interactive maps',
+        description: 'Addresses, class times and maps',
         icon: MapPin,
       },
       {
@@ -168,13 +168,13 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/news',
         label: (t) => t.footer.news,
-        description: 'Gradings, events & announcements from the dojang',
+        description: 'Belt tests, events and announcements',
         icon: Megaphone,
       },
       {
         href: '/blog',
         label: (t) => t.footer.blog,
-        description: 'Articles, training guides & master perspectives',
+        description: 'Articles and training guides',
         icon: Newspaper,
       },
     ],

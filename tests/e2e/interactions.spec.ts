@@ -105,7 +105,7 @@ test.describe('dialogs', () => {
 
   const cards = (page: Page) => page.locator('main [role="button"]').first()
   const DIALOGS: { name: string; path: string; opener: (page: Page) => ReturnType<Page['locator']>; skipWhen?: string }[] = [
-    { name: 'course syllabus', path: '/academy', opener: (page) => page.getByRole('button', { name: /view syllabus/i }).first() },
+    { name: 'course syllabus', path: '/academy', opener: (page) => page.getByRole('button', { name: /see the course/i }).first() },
     { name: 'coach profile', path: '/community', opener: cards, skipWhen: coaches === 0 ? 'no coach profile is published yet' : undefined },
     { name: 'trophy record', path: '/achievements', opener: cards },
     { name: 'history milestone', path: '/library/history', opener: cards },
@@ -156,7 +156,7 @@ test.describe('search and empty states', () => {
     const present = new Set(contentList('achievements', 'records').map((record) => (record.medal === 'Grand Champion' ? 'Gold' : record.medal)))
     const missing = ['Gold', 'Silver', 'Special Honor'].find((medal) => !present.has(medal))
     test.skip(!missing, 'every medal has a result')
-    const label = missing === 'Gold' ? '🥇 Gold' : missing === 'Silver' ? '🥈 Silver' : 'Special Honor'
+    const label = missing ?? ''
 
     await setPrefs(page)
     await page.goto('/achievements')

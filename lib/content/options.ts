@@ -9,27 +9,25 @@
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const
 
 /** Programme types in the weekly timetable. */
-export const SCHEDULE_DIVISIONS = ['taekwondo', 'science', 'studio'] as const
+export const SCHEDULE_DIVISIONS = ['taekwondo', 'science'] as const
 export const SCHEDULE_DIVISION_LABELS: Record<(typeof SCHEDULE_DIVISIONS)[number], string> = {
   taekwondo: 'Taekwondo',
-  science: 'Sport Science',
-  studio: 'Creative Studio',
+  science: 'Taekwondo Science',
 }
 
-export const COACH_DIVISIONS = ['The Dojang', 'Sport Science', 'Creative Studio', 'Executive'] as const
+export const COACH_DIVISIONS = ['The Dojang', 'Taekwondo Science', 'Executive'] as const
 
 export const STUDENT_CATEGORIES = ['Athlete of the Month', 'Black Belt Graduate', 'Junior Champion', 'Transformation'] as const
 
 export const MEDALS = ['Gold', 'Silver', 'Bronze', 'Special Honor', 'Finalist'] as const
 export const TROPHY_MEDALS = ['Gold', 'Silver', 'Bronze', 'Special Honor', 'Grand Champion'] as const
 
-export const TROPHY_CATEGORIES = ['National', 'International', 'Freestyle Tricking', 'Kukkiwon Dan', 'Cinema & Stunts', 'Academic & Honor'] as const
+export const TROPHY_CATEGORIES = ['National', 'International', 'Freestyle Tricking', 'Kukkiwon Dan', 'Academic & Honor'] as const
 
-export const ACHIEVEMENT_TYPES = ['tournament', 'kukkiwon', 'stunt_cinema', 'academic', 'community_honor'] as const
+export const ACHIEVEMENT_TYPES = ['tournament', 'kukkiwon', 'academic', 'community_honor'] as const
 export const ACHIEVEMENT_TYPE_LABELS: Record<(typeof ACHIEVEMENT_TYPES)[number], string> = {
   tournament: 'Tournament',
   kukkiwon: 'Kukkiwon grading',
-  stunt_cinema: 'Cinema and stunts',
   academic: 'Academic',
   community_honor: 'Community honour',
 }

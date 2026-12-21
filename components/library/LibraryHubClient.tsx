@@ -59,7 +59,7 @@ const HistoryChronicleReader = dynamic(
   { ssr: false }
 )
 import { SafeGrid } from '@/components/SafeGrid'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { Card3D } from '@/components/ui/Card3D'
 import { getSafeVideoEmbedUrl } from '@/lib/videoHelper'
 import { pressable, useDialogFocus } from '@/lib/a11y'
@@ -377,7 +377,7 @@ export function LibraryHubClient() {
           >
             {/* Modal Header Media Frame */}
             <div className="relative h-56 sm:h-64 w-full overflow-hidden shrink-0">
-              <SafeImage src={modalItem.image} alt={modalItem.name} className="w-full h-full object-cover" />
+              <PhotoOrPlate src={modalItem.image} plateName={modalItem.plate ?? modalItem.koreanName} alt={modalItem.name} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
 
               {/* Action Buttons (Close) */}

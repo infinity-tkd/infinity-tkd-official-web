@@ -117,7 +117,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
           {/* Point Values Card */}
           <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm">
             <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red block mb-2">
-              WT Point Value Matrix
+              WT points
             </span>
             <div className="space-y-2 text-xs">
               <div className="flex justify-between items-center p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">

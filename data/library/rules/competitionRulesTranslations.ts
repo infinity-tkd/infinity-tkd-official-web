@@ -378,7 +378,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       refereeTitle: 'Center Referee (CR):',
       refereeDesc: 'Controls the match inside the ring, enforces safety, gives verbal commands, issues Gam-jeoms, and declares the winner.',
       judgesTitle: 'Corner Judges (3x):',
-      judgesDesc: 'Record manual punch scores and technical turning kick bonuses via handheld scoring devices instantaneously.',
+      judgesDesc: 'Record manual punch scores and technical turning kick bonuses via handheld scoring devices at once.',
       taTitle: 'Technical Delegate (TD):',
       taDesc: 'Supervises competition operations, schedule compliance, draw seeding, and regulatory dispute resolution.',
       csTitle: 'Competition Supervisory Board (CSB):',

@@ -17,7 +17,7 @@ export const competitionRulesItems: LibraryItem[] = [
     sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
     summary:
       'Official World Taekwondo (WT) competition sparring rules feature the Best-of-3 Rounds system, electronic PSS sensors, and distinct scoring values for linear vs spinning attacks.',
-    meaning: 'Dynamic, spectator-friendly Olympic combat rewarding aggressive precision and high-altitude rotational kicking.',
+    meaning: 'Dynamic, spectator-friendly Olympic combat rewarding aggressive precision and high rotational kicking.',
     steps: [
       '1 Point — Valid Punch (Momtong Jireugi) directly impacting the trunk protector with full knuckle and balance.',
       '2 Points — Valid Direct Kick to the electronic trunk protector (Hogu) exceeding sensor impact threshold.',
@@ -34,7 +34,6 @@ export const competitionRulesItems: LibraryItem[] = [
       'Believing total points accumulate across rounds; each round score resets to 0–0 at the start of the next round.',
       'Striking below the waist or attacking an opponent while they are down on the mat.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ប្រព័ន្ធពិន្ទុ World Kyorugi & ការប្រកួត ៣ ទឹក',
@@ -80,7 +79,6 @@ export const competitionRulesItems: LibraryItem[] = [
     commonMistakes: [
       'Lifting the knee and stalling in the air (known as "monkey kick" or "chicken leg") which is now penalized immediately under WT 2026 rules.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការពិន័យ Gam-Jeom & ការមើលវីដេអូឡើងវិញ (IVR)',
@@ -111,7 +109,7 @@ export const competitionRulesItems: LibraryItem[] = [
     sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
     summary:
       'In World Taekwondo Recognized Poomsae competition, the Accuracy score begins at 4.0 points. Judges deduct -0.1 for minor errors and -0.3 for major errors.',
-    meaning: 'Surgical biomechanical perfection aligned with traditional Kukkiwon geometry.',
+    meaning: 'Exact technique, in line with traditional Kukkiwon geometry.',
     steps: [
       '-0.1 Minor Deduction: Minor tremor of the hand/foot, incorrect fist angle, slight hesitation, or inaccurate chamber height.',
       '-0.3 Major Deduction: Incorrect stance length (e.g. Ap-koobi shorter than 4.5 foot lengths), incorrect hand placement, or missed movement.',
@@ -126,7 +124,6 @@ export const competitionRulesItems: LibraryItem[] = [
     commonMistakes: [
       'Rushing through transitions without holding stances for standard 1-second focus intervals.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការកាត់ពិន្ទុភាពត្រឹមត្រូវនៃ Poomsae (៤.០ ពិន្ទុអតិបរមា)',
@@ -157,11 +154,11 @@ export const competitionRulesItems: LibraryItem[] = [
     sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
     summary:
       'The Presentation component (6.0 points base) evaluates Speed & Power (2.0), Control of Power & Rhythm (2.0), and Expression of Energy & Kihap (2.0).',
-    meaning: 'The artistic, energetic soul of Taekwondo embodying internal breath control, explosiveness, and martial dignity.',
+    meaning: 'The artistic, energetic soul of Taekwondo showing internal breath control, explosiveness, and martial dignity.',
     steps: [
       'Speed & Power (2.0 Points): Explosive kinetic snap at the moment of impact without stiffness in initial acceleration.',
       'Control of Power, Speed & Rhythm (2.0 Points): Smooth deceleration, tension-relaxation contrast, and tempo matching the form’s philosophy.',
-      'Expression of Energy (2.0 Points): Unwavering eye gaze (Siseon), loud sharp Kihap, and martial confidence (Dojang dignity).',
+      'Expression of Energy (2.0 Points): Steady eye gaze (Siseon), loud sharp Kihap, and martial confidence (Dojang dignity).',
     ],
     keyDetails: [
       'Total Score Formula: Accuracy (Max 4.0) + Presentation (Max 6.0) = Total Out of 10.0 Points.',
@@ -170,7 +167,6 @@ export const competitionRulesItems: LibraryItem[] = [
     commonMistakes: [
       'Tensing muscles prematurely throughout the entire form, which reduces maximum strike velocity at impact point.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ពិន្ទុការសម្តែងនៃ Poomsae (៦.០ ពិន្ទុអតិបរមា)',
@@ -201,7 +197,7 @@ export const competitionRulesItems: LibraryItem[] = [
     sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
     summary:
       'Freestyle Poomsae Technical Score (6.0 max) mandates five compulsory skills executed in chronological sequence: Jumping Side Kick, Multi-Kicks in One Jump, Spin Kick Gradient, Consecutive Sparring Kicks, and Acrobatic Kicking.',
-    meaning: 'Dynamic fusion of Olympic Taekwondo power, high-altitude rotational acrobatics, and martial expression.',
+    meaning: 'Dynamic fusion of Olympic Taekwondo power, high rotational acrobatics, and martial expression.',
     steps: [
       'Skill #1 Jumping Side Kick: Base score 0.1–0.7 plus Height Bonus (+0.1 Body, +0.2 Face, +0.3 Over Face). Minimum belt height required.',
       'Skill #2 Multiple Kicks in One Jump: Base score 0.1–0.7 plus Quantity Bonus (+0.1 for 3 kicks, +0.2 for 4 kicks, +0.3 for 5 kicks with ≥80% extension).',
@@ -219,7 +215,6 @@ export const competitionRulesItems: LibraryItem[] = [
       'Executing the 5 mandatory technical skills out of chronological order, which negates technical scoring bonuses.',
       'Delivering duck-feet / flipper kicks without 80% knee extension, resulting in 0.0 points.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ពិន្ទុបច្ចេកទេស Freestyle Poomsae (៦.០ ពិន្ទុ & ជំនាញទាំង ៥)',
@@ -263,7 +258,6 @@ export const competitionRulesItems: LibraryItem[] = [
     commonMistakes: [
       'Executing the slow movement too quickly (<5 seconds), which fails to demonstrate breath control and kinetic deceleration.',
     ],
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ចលនាយឺតក្នុង Poomsae (ស្តង់ដារ ៥-៨ វិនាទី & ៨ វិនាទី)',

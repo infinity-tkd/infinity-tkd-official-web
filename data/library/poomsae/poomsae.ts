@@ -38,7 +38,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Keon is the creative force which inhabits all physical forms. Keon is powerful and aggressive, and it is represented by heaven and light.',
       practitionerRank: 'White Belt (10th – 9th Geup)',
       philosophicalDirective:
-        'The actions in Taegeuk 1 are associated with Keon. Direction of movement follows the trigram that represents Keon, embodying the genesis of creation, upright grandeur, and powerful forward conviction.',
+        'The actions in Taegeuk 1 are associated with Keon. Direction of movement follows the trigram that represents Keon, showing the genesis of creation, upright grandeur, and powerful forward conviction.',
       introducedKeyTechniques: [
         'Ready stance (Gibon Joon-bi Seogi)',
         'Basic walking stance (Ap-seogi, 50/50 balance)',
@@ -82,7 +82,7 @@ export const poomsaeItems: LibraryItem[] = [
       executionPrinciples: [
         'Technique (기술): Downward blocks must snap exactly two fists above the front thigh; punches must target the solar plexus centerline.',
         'Knowledge (지식): The pattern traces the Chinese character 王 (King), where three advancing steps establish the three solid lines of the Keon trigram.',
-        'Attitude (태도): Perform with upright grandeur and clear cadence, embodying the genesis of creation and the morning sun.',
+        'Attitude (태도): Perform with upright grandeur and clear cadence, showing the genesis of creation and the morning sun.',
         'Eye Focus (시선): Pivot head and eyes toward the imaginary opponent at 9:00, 3:00, 12:00, and 6:00 before initiating footwork.',
         'Posture & Balance (중심): Maintain 50/50 balance in walking stances (Ap-seogi) with 1 foot-length spacing, transitioning to rooted 70/30 weight in forward stances (Ap-kubi).',
         'Timing & Rhythm (완급): Complete each technique cleanly with a momentary focal pause before transitioning smoothly without hesitation.',
@@ -156,7 +156,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Over-stepping the forward stance, causing the rear heel to lift off the floor (-0.1).',
       'Rushing the 180° turns without cleanly pivoting on the ball of the foot (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taegeuk-2',
@@ -233,11 +232,11 @@ export const poomsaeItems: LibraryItem[] = [
       kihapSteps: [18],
       executionPrinciples: [
         'Technique (기술): High face punches (Olgul Bandae-jireugi) must accurately target the philtrum; front kicks must chamber tightly before and after striking.',
-        'Knowledge (지식): Trigram Tae (☱) features a broken line on top representing calm water on the lake’s surface, over two solid lines representing unwavering inner depth.',
+        'Knowledge (지식): Trigram Tae (☱) features a broken line on top representing calm water on the lake’s surface, over two solid lines representing steady inner depth.',
         'Attitude (태도): Display gentle external composure combined with decisive internal firmness. Never tense nervously.',
         'Eye Focus (시선): Look calmly across the horizon before executing each strike, mirroring the serene stillness of clear water.',
         'Posture & Balance (중심): Shift smoothly from 1-foot walking stances (Ap-seogi) into elongated 4.5-foot forward stances (Ap-kubi) without dropping your center of gravity abruptly.',
-        'Timing & Rhythm (완급): Deliver the front snap kick and subsequent high punch in a seamless 1-2 cadence; do not fall onto the lead heel.',
+        'Timing & Rhythm (완급): Deliver the front snap kick and subsequent high punch in a smooth 1-2 cadence; do not fall onto the lead heel.',
         'Power (힘): Power is stored like deep water beneath a serene surface, released explosively at the terminal moment of the punch.',
         'Breathing & Kihop (기합): Breath flows naturally and smoothly throughout, concluding with a focused diaphragm shout (Kihap) on step 18.',
       ],
@@ -302,7 +301,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Allowing the high block to rest on the head without structural clearance (-0.1).',
       'Failing to re-chamber the kicking leg before stepping into stance (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taegeuk-3',
@@ -452,7 +450,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Leaning forward in back stance or having feet improperly aligned (-0.1).',
       'Pausing more than 0.5 seconds between strikes during double punches (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taegeuk-4',
@@ -478,7 +475,7 @@ export const poomsaeItems: LibraryItem[] = [
     meaning:
       'Thunder evokes fear and awe, representing the calm composure of the martial artist who remains steadfast and fearless amidst chaos and peril.',
     philosophy:
-      'Face towering challenges with unshakeable bravery, maintaining technical precision when danger strikes.',
+      'Face towering challenges with steady bravery, maintaining technical precision when danger strikes.',
     taegeukPhilosophy: {
       trigramName: 'Jin',
       trigramSymbol: '☳',
@@ -531,7 +528,7 @@ export const poomsaeItems: LibraryItem[] = [
       executionPrinciples: [
         'Technique (기술): Jebipoom Mok-chigi simultaneously coordinates high block and neck strike; straight spearhand (Pyonsonkkeut) requires downward-facing palm supporting the elbow.',
         'Knowledge (지식): Trigram Jin (☳) has a solid Yang line at the base supporting two broken Um lines above, symbolizing thunder vibrating upward from the firm earth.',
-        'Attitude (태도): Display fearless courage and composure in the face of sudden danger, embodying the majestic awe of thunder.',
+        'Attitude (태도): Display fearless courage and composure in the face of sudden danger, showing the awe of thunder.',
         'Eye Focus (시선): Laser focus along the firing line of side kicks and spearhand thrusts before initiating limb motion.',
         'Posture & Balance (중심): Maintain 70/30 back stance rooting; pivot supporting foot a full 180° on consecutive side kicks without leaning torso off axis.',
         'Timing & Rhythm (완급): Dramatic contrast between deliberate chambering and thunderous explosive strikes.',
@@ -601,7 +598,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Supporting pelvis with open hand on side kicks (-0.3 major deduction).',
       'Back heel lifting during forward stance transitions (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taegeuk-5',
@@ -680,9 +676,9 @@ export const poomsaeItems: LibraryItem[] = [
       executionPrinciples: [
         'Technique (기술): Hammerfist strike (Mejumeok Naeryo-chigi) must describe a wide circular trajectory; target elbow strikes (Palkup Pyojeok-chigi) must strike an open stationary palm without grasping.',
         'Knowledge (지식): Trigram Seon (☴) has two solid Yang lines on top supported by a broken Um line beneath, symbolizing the vast wind sweeping across a yielding earth.',
-        'Attitude (태도): Embody tactical flexibility and effortless adaptability; yield gently to superior mass, then strike with irresistible gale force.',
+        'Attitude (태도): Show tactical flexibility and effortless adaptability; yield gently to superior mass, then strike with irresistible gale force.',
         'Eye Focus (시선): Follow the arc of the hammerfist and fix gaze decisively onto target palm during side kick and elbow combinations.',
-        'Posture & Balance (중심): Shift seamlessly into Pyeonhiseogi ease stance and maintain low rooted center of gravity when landing in Dwikkoa-seogi (crossed stance).',
+        'Posture & Balance (중심): Shift smoothly into Pyeonhiseogi ease stance and maintain low rooted center of gravity when landing in Dwikkoa-seogi (crossed stance).',
         'Timing & Rhythm (완급): Fast, fluid linkages between kicks, backfists, and blocks, simulating the gusting variability of the wind.',
         'Power (힘): Rotational hip torque on elbow strikes and explosive downward kinetic energy on the leaping stomp (Jitchikgi).',
         'Breathing & Kihop (기합): Continuous breath like an uninterrupted gust of wind, culminating in an explosive warrior Kihap on step 20 stomp and backfist.',
@@ -750,7 +746,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Gripping around the striking elbow with the target hand instead of maintaining a flat open palm (-0.1).',
       'Losing balance during crossed stance landing (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taegeuk-6',
@@ -774,9 +769,9 @@ export const poomsaeItems: LibraryItem[] = [
     summary:
       'Symbolizes Gam (Water)—continuous, fluid, adaptable, and flowing around all obstacles. Introduces roundhouse kicks (Dollyo-chagi), palm middle blocks (Batangson Momtong-makki), and opening knifehand low blocks (Sonnal Arae-makki).',
     meaning:
-      'Water can carve through mountain rock over time through relentless, unyielding continuity. It takes the shape of any vessel, symbolizing complete technical and mental flexibility.',
+      'Water can carve through mountain rock over time through steady, unyielding continuity. It takes the shape of any vessel, symbolizing complete technical and mental flexibility.',
     philosophy:
-      'Flow like a deep river—relentless, uninterrupted, effortlessly transitioning between defensive softness and crushing offensive momentum.',
+      'Flow like a deep river—steady, uninterrupted, effortlessly transitioning between defensive softness and crushing offensive momentum.',
     taegeukPhilosophy: {
       trigramName: 'Gam',
       trigramSymbol: '☵',
@@ -832,7 +827,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Attitude (태도): Unflinching confidence and quiet serenity; water adapts to any vessel without losing its essential nature.',
         'Eye Focus (시선): Knifehand points directly along kick vector; eyes track incoming target prior to Batangson blocks.',
         'Posture & Balance (중심): Controlled rotational balance during roundhouse kicks and steady stance stability in 5-second parallel stance (Naranhi-seogi).',
-        'Timing & Rhythm (완급): Seamless, continuous fluid tempo; slow 5-second Danjeon exhalation on Arae Hechyo-makki followed by rapid kicks.',
+        'Timing & Rhythm (완급): Smooth, continuous fluid tempo; slow 5-second Danjeon exhalation on Arae Hechyo-makki followed by rapid kicks.',
         'Power (힘): Centrifugal hip acceleration on roundhouse kicks; firm structure behind palm heel blocks.',
         'Breathing & Kihop (기합): Deep 5-second controlled Danjeon exhalation during opening wedge block; explosive Kihap on roundhouse kick (step 13).',
       ],
@@ -899,7 +894,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Insufficient supporting foot pivot on roundhouse kicks (-0.1).',
       'Rushing the 5-second slow breathing movement (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taegeuk-7',
@@ -914,16 +908,16 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#EF2F38',
     totalMovements: 25,
     performanceDuration: 'approx. 40–45 sec',
-    diagramSymbol: '王 (Mountain unshakeable)',
+    diagramSymbol: '王 (Mountain, standing firm)',
     poomsaeLineShape: '王 (King Line)',
     trigramSymbol: '☶ (Gan / 간)',
     trigramHanja: '艮 / 山 (Mountain & Steadfastness)',
     yinyangElement: 'Mountain (Stability & Controlled Power / Joint Coordination)',
     targetAgeDivision: 'Cadet, Junior & Senior Advanced',
     summary:
-      'Symbolizes Gan (Mountain)—ponderous grandeur and unshakeable steadfastness. Introduces Tiger stance (Beom-seogi), Crane stance (Hakdari-seogi), Scissors block (Kawi-makki), Knee strike (Mureup-chigi), and Covered fist (Bo-jumeok).',
+      'Symbolizes Gan (Mountain)—ponderous grandeur and steadfastness. Introduces Tiger stance (Beom-seogi), Crane stance (Hakdari-seogi), Scissors block (Kawi-makki), Knee strike (Mureup-chigi), and Covered fist (Bo-jumeok).',
     meaning:
-      'The mountain stands firm through storms and seasons. The martial artist must possess unshakeable principles, rooted balance, and unwavering stillness.',
+      'The mountain stands firm through storms and seasons. The martial artist needs firm principles, balance and stillness.',
     philosophy:
       'Stop when you should stop, advance when you should advance. Stand firm like a mountain that cannot be moved.',
     taegeukPhilosophy: {
@@ -946,7 +940,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Crescent target kick into open palm (Pyojeok-chagi) into riding stance (Juchum-seogi)',
       ],
       dialecticRole:
-        'Unshakeable mountain stability containing resolved ambition; paired opposite Tae (Lake & Joy).',
+        'Steady mountain stability containing resolved ambition; paired opposite Tae (Lake & Joy).',
       flagPresence: false,
       trigramLines: [true, false, false],
       wangFloorPlanLines: {
@@ -1058,7 +1052,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Asymmetrical arm height on scissors blocks (-0.1).',
       'Failing to snap the knee strike audibly into the pulling hands (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taegeuk-8',
@@ -1084,7 +1077,7 @@ export const poomsaeItems: LibraryItem[] = [
     meaning:
       'Earth is the mother of all life, yielding boundless harvest to all creation. This form integrates all 8 Trigram elements into a unified mastery bridge toward 1st Dan Black Belt.',
     philosophy:
-      'Embody total humility and unshakeable root like Mother Earth, preparing your spirit for the profound rebirth of Black Belt mastery.',
+      'Show total humility and steady root like Mother Earth, preparing your spirit for the deep rebirth of Black Belt mastery.',
     taegeukPhilosophy: {
       trigramName: 'Gon',
       trigramSymbol: '☷',
@@ -1094,7 +1087,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Gon, the eighth, is a concept which is pure yin/receptivity. Opposite Keon, the first, it symbolizes the yielding earth, which provides the substance and the limitations through which Keon passes. Defined as the quality of being receptive, providing the substance into which the heavenly light and energy of Keon enters to produce physical forms.',
       practitionerRank: 'Brown Belt (2nd – 1st Geup)',
       philosophicalDirective:
-        'Taeguk eight jang is intended as a summation and a review of all the previous forms for the student on his way to attaining the rank of black belt. As with the previous Taeguk poomsae, the direction of movement is shown in the trigram that represents Gon. Embody complete receptivity, rooted foundation, and the harmonious synthesis of all eight concepts.',
+        'Taeguk eight jang is intended as a summation and a review of all the previous forms for the student on his way to attaining the rank of black belt. As with the previous Taeguk poomsae, the direction of movement is shown in the trigram that represents Gon. Show complete receptivity, rooted foundation, and the harmonious synthesis of all eight concepts.',
       introducedKeyTechniques: [
         'Jumping double front kick (Dubal-dangsang-chagi: low bait strike, then high apex strike with aerial Kihap)',
         'Single mountain block (Oesanteul-makki: low block on one side, high outer block on other)',
@@ -1137,9 +1130,9 @@ export const poomsaeItems: LibraryItem[] = [
       executionPrinciples: [
         'Technique (기술): Dubal-dangsang-chagi snaps low then high in mid-air with vocalization; Oesanteul-makki aligns low block along 45° with high outer block; Danggyo-teok-jireugi utilizes isometric tension.',
         'Knowledge (지식): Trigram Gon (☷) is composed of three broken Um lines, representing total receptivity, the earth providing form to heavenly spirit, and the gateway to Black Belt Yudanja ranks.',
-        'Attitude (태도): Profound humility, grounded majesty, readiness to be reborn as a 1st Dan Black Belt.',
+        'Attitude (태도): Deep humility, grounded majesty, readiness to be reborn as a 1st Dan Black Belt.',
         'Eye Focus (시선): Look toward the low block arm along 45° in mountain block; lock eyes on target during aerial kicks.',
-        'Posture & Balance (중심): Perfect landing stability after aerial double kicks; seamless weight transfer between Dwit-kubi, Ap-kubi, and Beom-seogi.',
+        'Posture & Balance (중심): Perfect landing stability after aerial double kicks; smooth weight transfer between Dwit-kubi, Ap-kubi, and Beom-seogi.',
         'Timing & Rhythm (완급): Explosive aerial acrobatics balanced with slow 3–5 second isometric tension movements.',
         'Power (힘): Maximum athletic power output on aerial jumping kicks combined with deep grounding on assisted blocks.',
         'Breathing & Kihop (기합): Aerial Kihap at the apex of jumping double kicks; heavy Danjeon breathing on pulling uppercuts; second explosive Kihap on step 18.',
@@ -1214,7 +1207,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Looking in the wrong direction during mountain blocks (-0.3 major deduction).',
       'Asymmetrical arm height on scissors blocks (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ============================================================================
@@ -1277,11 +1269,11 @@ export const poomsaeItems: LibraryItem[] = [
         'Exclusive Black Belt techniques requiring dual-height kicks without touching the floor, precise joint breaks, and deliberate 5-second breath control.',
     },
     summary:
-      'The premier Black Belt form embodying the indomitable spirit and noble courage of the ancient Koryo Dynasty warriors who defended their nation against foreign invasions.',
+      'The premier Black Belt form showing the indomitable spirit and noble courage of the ancient Koryo Dynasty warriors who defended their nation against foreign invasions.',
     meaning:
       'Honors the fearless heroism, unyielding martial integrity, and brilliant artistic culture of the Korean people.',
     philosophy:
-      'Every movement must project razor-sharp dignity, inner composure, and unbreakable martial resoluteness.',
+      'Every movement must project sharp dignity, inner composure, and unbreakable martial resoluteness.',
     steps: [
       'Commence in Moa-seogi with slow 5-second Tongmilgi (Pushing Hands Breath Control).',
       'Step left into Left Ap-kubi with Left Sonnal Bakkat-chigi and Left Sonnal Mok-chigi.',
@@ -1309,7 +1301,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Rushing the 5-second slow movements in Juchum-seogi (-0.1).',
       'Failing to snap the low/high side kicks cleanly (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'keumgang',
@@ -1340,7 +1331,7 @@ export const poomsaeItems: LibraryItem[] = [
       koreanFormName: '금강',
       meaningOfName: 'Diamond Mountain¹',
       nameFootnote:
-        'Diamond Mountain (Geumgangsan): Rooted in the Buddhist Vajra, representing impenetrable hardness, adamantine resolve, and towering majestic beauty.',
+        'Diamond Mountain (Geumgangsan): Rooted in the Buddhist Vajra, representing impenetrable hardness, adamantine resolve, and great beauty.',
       floorPattern: '山',
       floorPatternName: '山 pattern (Mountain)',
       symbol: '山',
@@ -1358,14 +1349,14 @@ export const poomsaeItems: LibraryItem[] = [
         'Palkoop dollyo-chigi in Crane stance (학다리서기 팔굽 돌려치기)',
       ],
       historicalEtymology:
-        'Named after Mount Keumgang and the Buddhist concept of the Diamond (Vajra)—representing impenetrable hardness, spiritual adamantine resolve, and towering majestic beauty. The floor line "山" represents the mountain.',
+        'Named after Mount Keumgang and the Buddhist concept of the Diamond (Vajra)—representing impenetrable hardness, spiritual adamantine resolve, and great beauty. The floor line "山" represents the mountain.',
       movementCharacteristics:
         'Characterized by adamantine stability, single-leg Crane stance equilibrium, flat bilateral mountain blocks, and powerful resonance stomps.',
     },
     summary:
-      'Named after Mount Keumgang and the Buddhist concept of the Diamond (Vajra)—representing impenetrable hardness, spiritual adamantine resolve, and towering majestic beauty.',
+      'Named after Mount Keumgang and the Buddhist concept of the Diamond (Vajra)—representing impenetrable hardness, spiritual adamantine resolve, and great beauty.',
     meaning:
-      'Embodies diamond hardness that can cut through all obstacles while remaining unbroken, symbolized by heavy rooted Crane stances and explosive mountain blocks.',
+      'Shows diamond hardness that can cut through all obstacles while remaining unbroken, symbolized by heavy rooted Crane stances and explosive mountain blocks.',
     philosophy:
       'Cultivate an unbreakable spirit and solid physical grounding that no adversity can ever shatter.',
     steps: [
@@ -1391,7 +1382,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Mountain block arms angled forward instead of flat with ear plane (-0.1).',
       'Soft or muted stomping action (-0.3 major deduction).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'taebaek',
@@ -1429,7 +1419,7 @@ export const poomsaeItems: LibraryItem[] = [
       meaningOfSymbol: 'Bridge between Heaven and Earth (Nation founded by Heaven\'s order)',
       masterCharacteristic: 'Spiritual',
       philosophicalMandate:
-        'Acts as the sacred bridge connecting heavenly celestial wisdom with earthly martial practice, embodying Dangun’s founding humanitarian thought of "Hongik Ingan" (broadly benefiting humanity) with sacred soul clarity.',
+        'Acts as the sacred bridge connecting heavenly celestial wisdom with earthly martial practice, showing Dangun’s founding humanitarian thought of "Hongik Ingan" (broadly benefiting humanity) with sacred soul clarity.',
       junbiSeogi:
         'Baro Tongmilgi (바로 통밀기): Stately ready stance aligning inner breath with the sacred spiritual axis of Mount Taebaek.',
       introducedKeyTechniques: [
@@ -1468,7 +1458,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Lifting rear heel during spearhand lunges (-0.1).',
       'Over-rotating shoulders during Keumgang momtong-makki (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'pyongwon',
@@ -1499,7 +1488,7 @@ export const poomsaeItems: LibraryItem[] = [
       koreanFormName: '평원',
       meaningOfName: 'The Vast Fertile Plain (Source of Life)',
       nameFootnote:
-        'Pyongwon (평원 / 平原): The vast stretched-out land—the source of life for all creatures and the field where human beings live their life, embodying peace and struggle.',
+        'Pyongwon (평원 / 平原): The vast stretched-out land—the source of life for all creatures and the field where human beings live their life, showing peace and struggle.',
       floorPattern: '一',
       floorPatternName: '一 pattern (Single Horizon Line of the Plain)',
       symbol: '一',
@@ -1526,7 +1515,7 @@ export const poomsaeItems: LibraryItem[] = [
     meaning:
       'Represents peace, vast majesty, and the boundless potential of the human spirit when freed from restrictive narrowness.',
     philosophy:
-      'Expand your mind and awareness like the limitless horizon, maintaining profound peace amidst all external conflict.',
+      'Expand your mind and awareness like the limitless horizon, maintaining deep peace amidst all external conflict.',
     steps: [
       'Begin in Moa-seogi with slow 5-second Charyeot-seogi Tongmilgi breath control.',
       'Step into Right Hakdari-seogi executing Left Hansonnal Momtong-makki.',
@@ -1543,7 +1532,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Drifting forward or backward off the single "一" axis (-0.1).',
       'Wobbly landing after jumping side kick (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'sipjin',
@@ -1581,7 +1569,7 @@ export const poomsaeItems: LibraryItem[] = [
       meaningOfSymbol: 'Infinite numbering of the decimal system & ceaseless development',
       masterCharacteristic: 'Long-lived, Healthy',
       philosophicalMandate:
-        'Derived from the 10 symbols of eternal longevity, Sipjin harnesses the decimal system’s infinite expansion and deep diaphragmatic breath retention to cultivate vitality, health, and longevity that endures through decades of practice.',
+        'Derived from the 10 symbols of eternal longevity, Sipjin uses the decimal system’s endless growth and deep diaphragmatic breath retention to cultivate vitality, health, and longevity that endures through decades of practice.',
       junbiSeogi:
         'Kibon Joonbi-seogi transitioning into slow 5-second Hwangso-makki (Bull Block) breath integration.',
       introducedKeyTechniques: [
@@ -1604,7 +1592,7 @@ export const poomsaeItems: LibraryItem[] = [
     summary:
       'Derived from Shipjangsaeng (10 traditional Korean symbols of perpetual longevity: sun, moon, mountain, water, stone, pine tree, herb of eternal youth, turtle, crane, and deer).',
     meaning:
-      'Embodies endless growth, deep health, and infinite development through harmonious alignment with natural cosmic laws.',
+      'Shows endless growth, deep health, and infinite development through harmonious alignment with natural cosmic laws.',
     philosophy:
       'Cultivate longevity and enduring strength through deep breathing, patience, and harmonious practice.',
     steps: [
@@ -1622,7 +1610,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Rushing the slow 8-second movements (-0.1).',
       'Asymmetrical arm height during Hwangso-makki (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'jitae',
@@ -1676,7 +1663,7 @@ export const poomsaeItems: LibraryItem[] = [
       historicalEtymology:
         'The word "Jitae" means a human being standing with two feet on the ground, gazing at the sky. A person on the earth symbolizes all the human activities of struggling for survival, evolving, building civilizations, and leaving an enduring spiritual legacy. The floor line "丄" (or "ㅗ") represents a person standing firmly rooted on the flat horizontal earth while reaching upward toward the infinite celestial sky.',
       movementCharacteristics:
-        'Characterized by heavily rooted, powerful stances (Ap-kubi and Juchum-seogi), dynamic elbow and backfist combination strikes, grounded low-to-high defensive transitions, and unwavering stability symbolizing humanity\'s resilience upon the earth.',
+        'Characterized by heavily rooted, powerful stances (Ap-kubi and Juchum-seogi), dynamic elbow and backfist combination strikes, grounded low-to-high defensive transitions, and steady stability symbolizing humanity\'s resilience upon the earth.',
     },
     summary:
       'Symbolizes man standing upright with two feet firmly on the earth, drawing life energy from the soil and gazing upward toward the heavens.',
@@ -1717,7 +1704,7 @@ export const poomsaeItems: LibraryItem[] = [
     ],
     keyDetails: [
       'All stances must emphasize heavy downward rooting into the mat, reflecting human strength upon the earth.',
-      'Elbow strike and backfist combinations in Front Stance must flow with seamless waist snap.',
+      'Elbow strike and backfist combinations in Front Stance must flow with smooth waist snap.',
       'Hammerfist target strikes in horse-riding stance must impact firmly into flat palm without catching wrist.',
     ],
     commonMistakes: [
@@ -1725,7 +1712,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Incomplete hip pivot on elbow strikes (-0.1).',
       'Failing to snap the front kicks cleanly before landing in Front Stance (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'cheonkwon',
@@ -1763,7 +1749,7 @@ export const poomsaeItems: LibraryItem[] = [
       meaningOfSymbol: 'Man descending from heaven submitting to the will of Heaven',
       masterCharacteristic: 'Pious',
       philosophicalMandate:
-        'Reflects profound piety and spiritual reverence before the cosmic majesty of heaven. Transcends personal ego to manifest heavenly justice, celestial authority, and infinite tranquility.',
+        'Reflects deep piety and spiritual reverence before the cosmic majesty of heaven. Transcends personal ego to manifest heavenly justice, celestial authority, and infinite tranquility.',
       junbiSeogi:
         'Nalgae-pyeogi (날개펴기 / Spreading Wings Ready Stance): Slow circular opening of the arms over 5 to 8 seconds mimicking soaring wings, gathering celestial cosmic energy into the practitioner.',
       introducedKeyTechniques: [
@@ -1781,9 +1767,9 @@ export const poomsaeItems: LibraryItem[] = [
         'Characterized by large actions and expansive arm movements forming gentle curves, symbolizing the boundless grandeur and omnipotence of Chonkwon thought, combined with crouched walking and explosive flying side kicks.',
     },
     summary:
-      'Symbolizes the limitless grandeur, omnipotence, and profound mystery of the heavens looking down upon mankind.',
+      'Symbolizes the limitless grandeur, omnipotence, and deep mystery of the heavens looking down upon mankind.',
     meaning:
-      'Embodies the heavenly authority, cosmic justice, and boundless wisdom acquired through a lifetime of martial mastery.',
+      'Shows the heavenly authority, cosmic justice, and boundless wisdom acquired through a lifetime of martial mastery.',
     philosophy:
       'Transcend petty human conflicts and view the world from the serene, all-encompassing perspective of the high heavens.',
     steps: [
@@ -1825,7 +1811,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Loss of balance upon landing after flying side kick (-0.3 major deduction).',
       'Asymmetrical arm heights on scissors blocks (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'hansu',
@@ -1925,7 +1910,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Stiff or robotic transitions that break the fluid water theme (-0.1).',
       'Lifting heels during low knifehand wedging blocks (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'ilyeo',
@@ -1976,12 +1960,12 @@ export const poomsaeItems: LibraryItem[] = [
         'Pyon-son-kkeut sewo-chigi (편손끝 세워찌르기 / Straight vertical spearhand thrust)',
       ],
       historicalEtymology:
-        'The pinnacle of the Kukkiwon Poomsae curriculum, named after the profound philosophical doctrine of the Great Buddhist Priest Wonhyo (원효대사, 617–686 AD) of the Silla Dynasty. Wonhyo taught the principle of "Ilsim" (One Mind) and "Ilyeo" (Oneness)—that all opposing phenomena and dualities originate from a single unified source. In Taekwondo, 9th Dan Ilyeo represents the culmination of a lifetime of training where technique and mind become completely indivisible. The floor line represents the Buddhist "卍" (Svastika), symbolizing infinite spiritual cycles, universal peace, and cosmic oneness.',
+        'The last form in the Kukkiwon curriculum, named after the deep philosophical doctrine of the Great Buddhist Priest Wonhyo (원효대사, 617–686 AD) of the Silla Dynasty. Wonhyo taught the principle of "Ilsim" (One Mind) and "Ilyeo" (Oneness)—that all opposing phenomena and dualities originate from a single unified source. In Taekwondo, 9th Dan Ilyeo represents the culmination of a lifetime of training where technique and mind become completely indivisible. The floor line represents the Buddhist "卍" (Svastika), symbolizing infinite spiritual cycles, universal peace, and cosmic oneness.',
       movementCharacteristics:
         'Requires supreme single-leg equilibrium in Hakdari-seogi, tranquil composure alternating with explosive target strikes, deep meditative cadence, and motionless tranquility within dynamic physical action.',
     },
     summary:
-      'The pinnacle of the Kukkiwon Poomsae curriculum, named after the philosophy of the great Buddhist monk Wonhyo—embodying the complete oneness of body, mind, and universal spirit.',
+      'The last form in the Kukkiwon curriculum, named after the philosophy of the great Buddhist monk Wonhyo—showing the complete oneness of body, mind, and universal spirit.',
     meaning:
       'Represents the ultimate state of spiritual enlightenment where martial technique and daily life become one indivisible harmony.',
     philosophy:
@@ -2015,14 +1999,13 @@ export const poomsaeItems: LibraryItem[] = [
     keyDetails: [
       'Hakdari-seogi single mountain blocks require total equilibrium—lifted foot must rest snugly behind knee joint.',
       'Pyojeok target kicks in Crane stance require explosive hip lift without tilting torso backward.',
-      'Final Bo-jumeok return must evoke profound inner tranquility and spiritual resolution.',
+      'Final Bo-jumeok return must evoke deep inner tranquility and spiritual resolution.',
     ],
     commonMistakes: [
       'Loss of balance in single-leg Crane postures (-0.3 major deduction).',
       'Kicking foot slipping off target palm during Pyojeok-chagi (-0.1).',
       'Excessive body sway when shifting from Dwi-kubi into Ap-kubi (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
 
   // ============================================================================
@@ -2041,9 +2024,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#0085FF',
     totalMovements: 78,
     performanceDuration: '약 105초 (approx. 105 sec)',
-    diagramSymbol: '🌱 (Central Sprout & Soaring Wings)',
-    poomsaeLineShape: '🌱 Central Sprout & Soaring Wings Line (중심 발아선 & 양날개)',
-    trigramSymbol: '🌱 (Sprout / Rising Vitality)',
+    diagramSymbol: '力 (Central Sprout & Soaring Wings)',
+    poomsaeLineShape: 'Central Sprout & Soaring Wings Line (중심 발아선 & 양날개)',
+    trigramSymbol: '力 (Sprout / Rising Vitality)',
     trigramHanja: '力進 (Powerful Challenge & Breakthrough)',
     yinyangElement: 'Vigorous Yang (Youthful Vitality & Dynamic Growth)',
     targetAgeDivision: '18세 미만 (Under 18 Years Old / Cadet & Junior)',
@@ -2090,14 +2073,13 @@ export const poomsaeItems: LibraryItem[] = [
     keyDetails: [
       'Official Kukkiwon Under-18 competition standard: 78 movements across approx. 105 seconds.',
       'Incorporates connected Kyorugi kicking combinations and 540° demonstration aerials.',
-      'Trains teenagers to build unwavering self-confidence through athletic challenge.',
+      'Trains teenagers to build steady self-confidence through athletic challenge.',
     ],
     commonMistakes: [
       'Loss of stamina and kicking height in the final 30 seconds (-0.3).',
       'Insufficient aerial rotation on the 540° kick (-0.3).',
       'Rushing complex kicking combinations without full chamber and rechamber (-0.1 per kick).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'yamang',
@@ -2112,9 +2094,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#EF2F38',
     totalMovements: 65,
     performanceDuration: '약 85초 (approx. 85 sec)',
-    diagramSymbol: '🧭 (Square Spiral Path Toward the World)',
-    poomsaeLineShape: '🧭 Angular Square Spiral Path (세계를 향한 사각 나선선)',
-    trigramSymbol: '🧭 (Grand Ambition / Global Vision)',
+    diagramSymbol: '望 (Square Spiral Path Toward the World)',
+    poomsaeLineShape: 'Angular Square Spiral Path (세계를 향한 사각 나선선)',
+    trigramSymbol: '望 (Grand Ambition / Global Vision)',
     trigramHanja: '野望 (Great Ambition for the World)',
     yinyangElement: 'Fiery Aspiration (Striving for Lofty Heights)',
     targetAgeDivision: '18세 미만 (Under 18 Years Old / Cadet & Junior)',
@@ -2126,7 +2108,7 @@ export const poomsaeItems: LibraryItem[] = [
       officialDuration: '약 85초 (approx. 85 sec)',
       lineSymbolMeaning: '세계를 향해 끊임없이 뻗어나가며 원대한 포부를 펼치는 사각 나선형 궤적 (Angular path expanding outward toward the world).',
       officialMeaning: '젊은 태권도인들이 지녀야 할 세계를 향한 원대한 야망을 품새 이름으로 새긴다.',
-      developmentRationale: 'Inspires young athletes to cultivate noble character, international vision, and the relentless aspiration to become global Taekwondo leaders.',
+      developmentRationale: 'Inspires young athletes to cultivate noble character, international vision, and the steady aspiration to become global Taekwondo leaders.',
       technicalCharacteristics: {
         signatureKicks: [
           'Jumping Side Kick (뛰어 옆차기)',
@@ -2141,15 +2123,15 @@ export const poomsaeItems: LibraryItem[] = [
       },
     },
     summary:
-      'A competition-oriented New Poomsae designed by Kukkiwon for Under-18 athletes, embodying grand global ambition (Yamang) and the relentless striving to achieve great goals.',
+      'A competition-oriented New Poomsae designed by Kukkiwon for Under-18 athletes, showing grand global ambition (Yamang) and the steady striving to achieve great goals.',
     meaning:
       'Represents having the noble ambition and burning aspiration to rise above mediocrity and achieve martial and personal excellence on the world stage.',
     philosophy:
-      'Set your sights upon the world horizon and pursue your aspirations with unshakeable discipline, global vision, and fiery dedication.',
+      'Set your sights upon the world horizon and pursue your aspirations with steady discipline, global vision, and fiery dedication.',
     steps: [
       'Commence with ambitious opening stance projecting fierce confidence and ring presence.',
       'High-velocity kicking sequences combining side kicks, hook kicks, and spinning whip kicks.',
-      'Fast hand-strike transitions requiring seamless synchronization with swift stance shifts.',
+      'Fast hand-strike transitions requiring smooth synchronization with swift stance shifts.',
       'Angular directional shifts along the square spiral trajectory.',
       'Explosive aerial techniques demonstrating exceptional athletic differentiation for tournament judges.',
     ],
@@ -2162,7 +2144,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Dropping kicking height on secondary combo kicks (-0.1).',
       'Uncontrolled recoil following jumping techniques (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'saebyeol',
@@ -2177,9 +2158,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#FFD505',
     totalMovements: 55,
     performanceDuration: '약 90초 (approx. 90 sec)',
-    diagramSymbol: '⭐ (Five-Pointed Star)',
-    poomsaeLineShape: '⭐ 5-Pointed Star Diagram (오각별 품새선)',
-    trigramSymbol: '⭐ (Shining Star / New Horizon)',
+    diagramSymbol: '星 (Five-Pointed Star)',
+    poomsaeLineShape: '5-Pointed Star Diagram (오각별 품새선)',
+    trigramSymbol: '星 (Shining Star / New Horizon)',
     trigramHanja: '新星 (New Star of Dawn)',
     yinyangElement: 'Radiant Dawn (New Beginnings & Endless Potential)',
     targetAgeDivision: '18~30세 (Ages 18–30 / Senior Division)',
@@ -2205,9 +2186,9 @@ export const poomsaeItems: LibraryItem[] = [
       },
     },
     summary:
-      'Created for adult elite competitors (ages 18–30), Saebyeol literally means "New Star." The poomsae line forms a five-pointed star, emphasizing relentless effort to shine brightly as an accomplished Taekwondoist.',
+      'Created for adult elite competitors (ages 18–30), Saebyeol literally means "New Star." The poomsae line forms a five-pointed star, emphasizing steady effort to shine brightly as an accomplished Taekwondoist.',
     meaning:
-      'Represents the birth of a brilliant new star in the martial arts firmament, embodying fresh potential and adult athletic mastery.',
+      'Represents the birth of a brilliant new star in the martial arts firmament, showing fresh potential and adult athletic mastery.',
     philosophy:
       'Illuminate the dark with your internal brilliance; let your technique shine with the clarity and steadfast light of a new star, serving as salt and light of the world morally as well as technically.',
     steps: [
@@ -2227,7 +2208,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Deviating from the five-pointed star spatial geometry (-0.1).',
       'Hesitation or pausing >3 seconds during star vertex direction changes (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'nareusya',
@@ -2242,9 +2222,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#0085FF',
     totalMovements: 42,
     performanceDuration: '약 90~95초 (approx. 90–95 sec)',
-    diagramSymbol: '🪽 (Hourglass Spring / Soaring Wings)',
-    poomsaeLineShape: '🪽 Spring Run-Up Line (도약의 용수철 품새선)',
-    trigramSymbol: '🪽 (Wings of Flight / Spring)',
+    diagramSymbol: '揚 (Hourglass Spring / Soaring Wings)',
+    poomsaeLineShape: 'Spring Run-Up Line (도약의 용수철 품새선)',
+    trigramSymbol: '揚 (Wings of Flight / Spring)',
     trigramHanja: '飛揚 (Soaring Upward)',
     yinyangElement: 'Soaring Wind & Sky (Freedom of Flight)',
     targetAgeDivision: '18~30세 (Ages 18–30 / Senior Division)',
@@ -2256,7 +2236,7 @@ export const poomsaeItems: LibraryItem[] = [
       officialDuration: '약 90~95초 (approx. 90–95 sec)',
       lineSymbolMeaning: '도약할 때 발돋움하는 용수철(Spring)의 형상으로, 태권도 수련을 도구 삼아 날아올라 야망을 성취함을 상징 (Image of a spring used as a run-up when soaring; achieving ambition through Taekwondo as a tool).',
       officialMeaning: '나르샤는 "날아 오르다."란 뜻의 옛말로서 태권도의 역동성을 잘 표현한다.',
-      etymologyOrigin: 'Yongbieocheonga (용비어천가 / 龍飛御天歌, 1447) — First Korean masterpiece in Hangul, famous for "해동 육룡이 나르샤" (Six dragons of Haedong soar to heaven).',
+      etymologyOrigin: 'Yongbieocheonga (용비어천가 / 龍飛御天歌, 1447) — the first major work in Hangul, famous for "해동 육룡이 나르샤" (Six dragons of Haedong soar to heaven).',
       developmentRationale: 'Adolescence/youth is the time to pioneer the way as a real Taekwondoist with a clear, calm mind by clearing dirt and confusion. Nareusya projects erupting energy into high-level techniques while securing inner serenity.',
       technicalCharacteristics: {
         signatureKicks: [
@@ -2278,21 +2258,20 @@ export const poomsaeItems: LibraryItem[] = [
     steps: [
       'Fast dynamic entry establishing fluid momentum and rapid stance transitions.',
       'Rapid repeating roundhouse kicks transitioning into explosive double kicks.',
-      'High-altitude tornado kicks and jumping roundhouse techniques.',
-      'Peak acrobatic climax: the 720° tornado kick demonstrating unparalleled aerial superiority.',
-      'Demanding leg control and balance recoveries upon high-altitude landings.',
-      'Concludes with soaring aerial sweep and razor-sharp lockout.',
+      'High tornado kicks and jumping roundhouse techniques.',
+      'The hardest jump of the form: the 720° tornado kick.',
+      'Demanding leg control and balance recoveries upon high landings.',
+      'Concludes with soaring aerial sweep and sharp lockout.',
     ],
     keyDetails: [
       'Official Kukkiwon 18–30 Senior competition standard: 42 movements across approx. 90–95 seconds.',
       'Floor pattern represents a spring (용수철) providing run-up elasticity for soaring.',
-      'Features the 720° Tornado Kick as its pinnacle demonstration technique.',
+      'Features the 720° Tornado Kick as its hardest technique.',
     ],
     commonMistakes: [
       'Landing heavily or stumbling on aerial kick recoveries (-0.3).',
       'Under-rotating the 720° tornado kick (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'bigak',
@@ -2307,11 +2286,11 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#EF2F38',
     totalMovements: 52,
     performanceDuration: '약 80초 (approx. 80 sec)',
-    diagramSymbol: '🦅 (Inverted Triangle over Horizontal Bar)',
-    poomsaeLineShape: '🦅 Inverted Human Triangle Line (역삼각형 비상선)',
-    trigramSymbol: '🦅 (Flying Kick / Aerial Prowess)',
+    diagramSymbol: '脚 (Inverted Triangle over Horizontal Bar)',
+    poomsaeLineShape: 'Inverted Human Triangle Line (역삼각형 비상선)',
+    trigramSymbol: '脚 (Flying Kick / Aerial Skill)',
     trigramHanja: '飛脚 (Miraculous Flying Kicks)',
-    yinyangElement: 'Explosive Lightning (Acrobatic Piercing Force)',
+    yinyangElement: 'Lightning (Acrobatic Piercing Force)',
     targetAgeDivision: '18~30세 (Ages 18–30 / Senior Division)',
     newPoomsaeSpec: {
       formNumber: 5,
@@ -2343,9 +2322,9 @@ export const poomsaeItems: LibraryItem[] = [
       },
     },
     summary:
-      'Named after the legendary Korean martial tradition "Baekgisintongbigakssul" (100 Miraculous Flying Kicks). Features rapid jumping sequences, multi-target aerial strikes, and five distinct blocking systems.',
+      'Named after the well-known Korean martial tradition "Baekgisintongbigakssul" (100 Miraculous Flying Kicks). Features rapid jumping sequences, multi-target aerial strikes, and five distinct blocking systems.',
     meaning:
-      'Celebrates "The Flying Leg" (飛脚), embodying the historic trademark of Korean martial arts where jumping power transforms the human body into airborne artillery.',
+      'Celebrates "The Flying Leg" (飛脚), showing the historic trademark of Korean martial arts where jumping power transforms the human body into airborne artillery.',
     philosophy:
       'Turn limitation upside down and take flight; live as a dignified martial artist who treats others fairly without fear or shame through rigorous self-control.',
     steps: [
@@ -2364,7 +2343,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Failing to reach target height on flying kicks (-0.1 per kick).',
       'Touching hands to floor during landing recoveries (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'eoullim',
@@ -2379,9 +2357,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#09BB00',
     totalMovements: 48,
     performanceDuration: '약 80초 (approx. 80 sec)',
-    diagramSymbol: '🤝 (Interlocking Circular Harmony)',
-    poomsaeLineShape: '🤝 Circular Harmony Line (상호 조화의 \'ㅇ\'선)',
-    trigramSymbol: '🤝 (Cosmic Harmony / Fellowship)',
+    diagramSymbol: '和 (Interlocking Circular Harmony)',
+    poomsaeLineShape: 'Circular Harmony Line (상호 조화의 \'ㅇ\'선)',
+    trigramSymbol: '和 (Cosmic Harmony / Fellowship)',
     trigramHanja: '調和 (Harmonious Coexistence)',
     yinyangElement: 'Yin-Yang Fusion (Mutual Harmony & Balance)',
     targetAgeDivision: '30~40대 (Ages 30–49 / Under 40 & Under 50 Masters)',
@@ -2394,7 +2372,7 @@ export const poomsaeItems: LibraryItem[] = [
       lineSymbolMeaning: '어울림의 첫 자음 \'ㅇ\'과 상호 맞물림의 원형 궤적으로, 나와 타인의 온전한 조화를 상징 (The circle "ㅇ" and interlocking circular trajectory, symbolizing the complete harmony of self and others).',
       officialMeaning: '나 아닌 남과의 어울림을 통한 조화로움을 뜻함.',
       etymologyOrigin: 'Pure Korean "어울림" (Harmonization / Fellowship) — rooted in the traditional Korean philosophy of Sangsaeng (상생 / Mutual Coexistence).',
-      developmentRationale: 'Mature practitioners (30s–40s) transition from combat aggression into harmonious biomechanical synergy, balance, and cooperative martial depth.',
+      developmentRationale: 'Mature practitioners (30s–40s) transition from combat aggression into harmonious biomechanical combination, balance, and cooperative martial depth.',
       technicalCharacteristics: {
         signatureKicks: [
           'Hook Kick (걸어차기)',
@@ -2412,7 +2390,7 @@ export const poomsaeItems: LibraryItem[] = [
     summary:
       'Part of the 10-form Kukkiwon New Poomsae suite, Eoullim represents harmony, balance, and mutual cooperation between hard and soft energies for mature competitors (30s–40s).',
     meaning:
-      'Embodies the mature harmony where power and gentleness, speed and stillness, defense and offense blend into a seamless martial dance through fellowship with others.',
+      'Shows the mature harmony where power and gentleness, speed and stillness, defense and offense blend into a smooth martial dance through fellowship with others.',
     philosophy:
       'True strength lies not in friction, but in bringing opposing forces into supreme harmonious accord through mutual fellowship (Sangsaeng).',
     steps: [
@@ -2431,7 +2409,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Jerky tempo transitions that disrupt the harmonious flow (-0.1).',
       'Over-accelerating circular hand movements without Danjeon anchoring (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'saeara',
@@ -2446,9 +2423,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#0085FF',
     totalMovements: 46,
     performanceDuration: '약 90초 (approx. 90 sec)',
-    diagramSymbol: '🌊 (Ocean Horizon & Rising Sun)',
-    poomsaeLineShape: '🌊 Ocean Horizon & Rising Sun Line (바다의 수평선과 솟는 해)',
-    trigramSymbol: '🌊 (Deep Sea of Wisdom / Rising Sun)',
+    diagramSymbol: '海 (Ocean Horizon & Rising Sun)',
+    poomsaeLineShape: 'Ocean Horizon & Rising Sun Line (바다의 수평선과 솟는 해)',
+    trigramSymbol: '海 (Deep Sea of Wisdom / Rising Sun)',
     trigramHanja: '新海 (New Ocean of Magnanimity)',
     yinyangElement: 'Ocean Depth (Expansive Wisdom & Fluid Tidal Force)',
     targetAgeDivision: '30~40대 (Ages 30–49 / Under 40 & Under 50 Masters)',
@@ -2461,7 +2438,7 @@ export const poomsaeItems: LibraryItem[] = [
       lineSymbolMeaning: '바다의 끝없는 수평선과 그 위로 장엄하게 솟아오르는 아침 해의 교차 형상 (The horizon of the sea intersected with the rising sun of dawn).',
       officialMeaning: '\'새로운 바다\'라는 뜻의 순우리말로, 바다와 같이 넓은 마음으로 세상을 품어 안음을 뜻함.',
       etymologyOrigin: 'Pure Korean compound: "새" (New / Dawn) + "아라" (Archaic Korean for Ocean / Sea — 바다).',
-      developmentRationale: 'Provides mature master athletes with techniques that harness internal depth, tidal power, and ocean-like magnanimity to embrace the entire world.',
+      developmentRationale: 'Provides mature master athletes with techniques that have depth, power and ocean-like magnanimity to embrace the entire world.',
       technicalCharacteristics: {
         signatureKicks: [
           'Surging Wave Front Kick (파도 앞차기)',
@@ -2487,7 +2464,7 @@ export const poomsaeItems: LibraryItem[] = [
       'Broad, heavy rooted stances with powerful grounded defensive arcs.',
       'Controlled diaphragmatic breathing with deep resonant Danjeon power.',
       'Smooth tidal transitions between soft deflection and decisive striking impacts.',
-      'Concluding return to Joon-bi embodying the serene vastness of the morning ocean.',
+      'Concluding return to Joon-bi showing the serene vastness of the morning ocean.',
     ],
     keyDetails: [
       'Official Kukkiwon 30–40s Master competition standard: 46 movements across approx. 90 seconds.',
@@ -2498,13 +2475,12 @@ export const poomsaeItems: LibraryItem[] = [
       'Shallow breathing or visible chest heaving during wave movements (-0.1).',
       'Rushing the approx. 90-second cadence and finishing under 80 seconds (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'hansol',
     slug: 'hansol-new-poomsae',
     name: 'Hansol Poomsae',
-    koreanName: '한솔 (Majestic Geumgang Pine & Integrity)',
+    koreanName: '한솔 (Great Geumgang Pine & Integrity)',
     romanized: 'Hansol',
     category: 'poomsae',
     poomsaeSeries: 'new-poomsae',
@@ -2513,16 +2489,16 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#09BB00',
     totalMovements: 44,
     performanceDuration: '약 70초 (approx. 70 sec)',
-    diagramSymbol: '🌲 (Evergreen Pine Tree)',
-    poomsaeLineShape: '🌲 Upright Pine Tree Line (곧게 뻗은 소나무 木선)',
-    trigramSymbol: '🌲 (Enduring Greenery / Pine Integrity)',
+    diagramSymbol: '松 (Evergreen Pine Tree)',
+    poomsaeLineShape: 'Upright Pine Tree Line (곧게 뻗은 소나무 木선)',
+    trigramSymbol: '松 (Enduring Greenery / Pine Integrity)',
     trigramHanja: '大松 (Noble Integrity of the Great Pine)',
-    yinyangElement: 'Enduring Root (Unwavering Fidelity Through Frost)',
+    yinyangElement: 'Enduring Root (Steady Fidelity Through Frost)',
     targetAgeDivision: '50~60대 (Ages 50–69 / Senior Masters Under 60 & Under 65)',
     newPoomsaeSpec: {
       formNumber: 8,
       koreanName: '한솔',
-      englishConcept: 'Majestic Evergreen Pine',
+      englishConcept: 'Great Evergreen Pine',
       targetAge: '50~60대 (50s–60s / Senior Masters Under 60 & Under 65)',
       officialDuration: '약 70초 (approx. 70 sec)',
       lineSymbolMeaning: '뿌리를 깊게 내리고 하늘로 곧게 뻗은 소나무(木) 형상 (The upright pine tree shape [木] rooted deep in the earth and stretching toward the sky).',
@@ -2544,14 +2520,14 @@ export const poomsaeItems: LibraryItem[] = [
       },
     },
     summary:
-      'Symbolizes the majestic evergreen pine tree (Hansol) on the Baekdudaegan ridge. Designed for Senior Masters (50s–60s) with 44 movements executed across approx. 70 seconds.',
+      'Symbolizes the great evergreen pine tree (Hansol) on the Baekdudaegan ridge. Designed for Senior Masters (50s–60s) with 44 movements executed across approx. 70 seconds.',
     meaning:
       'Honors the senior martial artist who maintains youthful spirit, upright posture, and steadfast virtue through decades of dedication, like the Geumgang Pine standing green through winter snows.',
     philosophy:
       'Remain true to your noble principles through the winters of life; let your roots sink deep into the earth while your spine reaches upright to the heavens.',
     steps: [
       'Dignified opening stance establishing internal energy (Naegong) and spinal verticality.',
-      'Solid, deliberate steps with profound stance integrity and centered balance.',
+      'Solid, deliberate steps with deep stance integrity and centered balance.',
       'Crisp hand techniques executed with internal tension, pine-needle strikes, and refined efficiency.',
       'Root-grounded cross blocks and isometric double punches displaying mature authority.',
       'Calm, stately return to ready posture in complete breath harmony.',
@@ -2565,7 +2541,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Loss of upright posture or rounding the shoulders (-0.1).',
       'Rushing hand strikes without fully engaging isometric core tension (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'narae',
@@ -2580,9 +2555,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#0085FF',
     totalMovements: 40,
     performanceDuration: '약 100초 (approx. 100 sec)',
-    diagramSymbol: '🕊️ (Three-Pronged Soaring Wings)',
-    poomsaeLineShape: '🕊️ Three-Pronged Wing Line (삼방 비상 나래선)',
-    trigramSymbol: '🕊️ (Serene Flight / Soft Deflection)',
+    diagramSymbol: '翼 (Three-Pronged Soaring Wings)',
+    poomsaeLineShape: 'Three-Pronged Wing Line (삼방 비상 나래선)',
+    trigramSymbol: '翼 (Serene Flight / Soft Deflection)',
     trigramHanja: '翼翼 (Graceful Soaring Wings)',
     yinyangElement: 'Serene Breeze (Soft Deflection & Natural Grace)',
     targetAgeDivision: '50~60대 (Ages 50–69 / Senior Masters Under 60 & Under 65)',
@@ -2632,7 +2607,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Applying excessive muscular stiffness rather than relaxed whip-like energy (-0.1).',
       'Rushing the deliberate 100-second tempo (-0.3).',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'onnuri',
@@ -2647,9 +2621,9 @@ export const poomsaeItems: LibraryItem[] = [
     badgeColor: '#FFD505',
     totalMovements: 50,
     performanceDuration: '약 100초 (approx. 100 sec)',
-    diagramSymbol: '🌐 (Universal Four-Direction Cross)',
-    poomsaeLineShape: '🌐 Universal Four-Direction Cross Line (온누리 사방선 \'X\')',
-    trigramSymbol: '🌐 (Global Harmony / Universal Peace)',
+    diagramSymbol: '世 (Universal Four-Direction Cross)',
+    poomsaeLineShape: 'Universal Four-Direction Cross Line (온누리 사방선 \'X\')',
+    trigramSymbol: '世 (Global Harmony / Universal Peace)',
     trigramHanja: '全世 (The Entire World in Peace)',
     yinyangElement: 'Universal Synthesis (Supreme Cosmic Wholeness & Benevolence)',
     targetAgeDivision: '50~60대 (Ages 50–69 / Supreme Grandmasters & Senior Masters)',
@@ -2699,7 +2673,6 @@ export const poomsaeItems: LibraryItem[] = [
       'Losing centered composure or rushing the grand opening sequence (-0.1).',
       'Collapsing core posture during directional turns along the \'X\' trajectory (-0.1).',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop',
   },
 ]
 

@@ -492,7 +492,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                   Universal Safety & "Tap-Out" Rules
                 </h3>
                 <p className="text-[13px] sm:text-sm text-zinc-500 dark:text-zinc-400">
-                  Strict protocol mandates enforced across all partner self-defense drills.
+                  Rules we follow in every partner drill.
                 </p>
               </div>
             </div>
@@ -545,7 +545,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                   4-Tier Contact & Resistance Progression Matrix
                 </h3>
                 <p className="text-[13px] sm:text-sm text-zinc-500 dark:text-zinc-400">
-                  Systematic pressure scaling eliminating uncontrolled joint hyperextension and trauma.
+                  Pressure goes up slowly, so no joint is forced.
                 </p>
               </div>
             </div>
@@ -1227,7 +1227,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
           {/* Side-by-Side Comparison Matrix Table */}
           <div className="p-8 rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white uppercase tracking-tight mb-4">
-              Tactical & Technical Comparison Matrix
+              The techniques side by side
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">

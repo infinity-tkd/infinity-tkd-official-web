@@ -13,7 +13,7 @@ export interface LocalizedTimelineItem {
   keyFigures: string
   summary: string
   details: string[]
-  image: string
+  image?: string
   tagColor: string
 }
 
@@ -121,20 +121,20 @@ export const historyI18n: Record<string, {
   colFeature: string
 }> = {
   en: {
-    pillarBadge: 'Curriculum Pillar',
+    pillarBadge: 'History',
     searchPlaceholder: 'Search milestones, historical figures, treaties...',
     filterAllEras: 'All 8 Eras',
-    viewTimeline: 'Chronological Cards',
-    viewTable: 'Tabular Matrix',
+    viewTimeline: 'Timeline',
+    viewTable: 'Table',
     resultsCount: 'milestones found',
-    milestoneDetailTitle: 'Historical Milestone Dossier',
-    btnReadFull: 'Inspect Full Dossier',
-    btnClose: 'Close Dossier',
+    milestoneDetailTitle: 'More about this event',
+    btnReadFull: 'Read more',
+    btnClose: 'Close',
     colEpoch: 'Epoch',
     colYear: 'Year / Period',
     colEvent: 'Historical Milestone',
     colFigures: 'Key Figures',
-    colSummary: 'Canonical Significance',
+    colSummary: 'Why it matters',
     kwanAnnexBadge: 'Post-1978 Kukkiwon Annex #',
     kwanFoundingYear: 'Founding Year',
     kwanFounder: 'Founding Master',
@@ -170,7 +170,7 @@ export const historyI18n: Record<string, {
     resultsCount: 'ព្រឹត្តិការណ៍ត្រូវបានរកឃើញ',
     milestoneDetailTitle: 'ឯកសារលម្អិតព្រឹត្តិការណ៍ប្រវត្តិសាស្ត្រ',
     btnReadFull: 'ពិនិត្យឯកសារលម្អិត',
-    btnClose: 'បិទឯកសារ',
+    btnClose: 'បិទ',
     colEpoch: 'យុគសម័យ',
     colYear: 'ឆ្នាំ / សម័យកាល',
     colEvent: 'ព្រឹត្តិការណ៍ប្រវត្តិសាស្ត្រ',

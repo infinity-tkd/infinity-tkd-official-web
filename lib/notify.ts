@@ -46,10 +46,15 @@ function formatTelegramHtml(lead: Lead): string {
     lines.push(`<b>${escapeHtml(field.label)}:</b> ${escapeHtml(field.value)}`)
   }
   if (lead.body) {
-    lines.push('', escapeHtml(lead.body))
+    lines.push('', '')
+    // Telegram takes 4096 characters. Shorten the message BEFORE escaping it: half an "&amp;" makes Telegram refuse
+    // the whole message, and the enquiry would be lost.
+    const room = 4000 - lines.join('\n').length
+    let body = lead.body
+    while (escapeHtml(body).length > room) body = body.slice(0, Math.floor(body.length * 0.9))
+    lines[lines.length - 1] = escapeHtml(body)
   }
-  // Telegram hard limit is 4096 characters.
-  return lines.join('\n').slice(0, 4000)
+  return lines.join('\n')
 }
 
 async function sendTelegram(lead: Lead, token: string, chatId: string): Promise<boolean> {

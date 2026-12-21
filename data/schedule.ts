@@ -11,7 +11,7 @@ export interface ScheduleSlot {
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday'
   time: string
   program: string
-  division: 'taekwondo' | 'science' | 'studio'
+  division: 'taekwondo' | 'science'
   level: string
   belt: string
   instructor: string

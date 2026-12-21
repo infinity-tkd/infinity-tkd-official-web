@@ -7,7 +7,7 @@ import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
 import { useLanguage } from '@/context/LanguageContext'
 import { SafeGrid } from '@/components/SafeGrid'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { PageHero } from '@/components/ui/PageHero'
 import { buttonStyles } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
@@ -106,7 +106,7 @@ export default function LocationsPage() {
           <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40">
             {/* Cover */}
             <div className="dark relative aspect-[16/9] overflow-hidden bg-zinc-900 md:aspect-[21/9]">
-              <SafeImage src={activeBranch.image} alt={activeBranch.name} className="h-full w-full object-cover" />
+              <PhotoOrPlate src={activeBranch.image} plateLines={[activeBranch.isHeadquarters ? '본관' : '올림픽']} alt={activeBranch.name} className="h-full w-full object-cover" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
               <div className="absolute bottom-6 left-6 right-6 z-10 flex flex-col justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8 md:flex-row md:items-end">

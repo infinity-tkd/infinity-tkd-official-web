@@ -192,7 +192,7 @@ export function getLocalizedRingDynamics(lang: string): LocalizedRingDynamics {
         squarePoints: [
           'Tactical Advantage: 4 sharp 90° corners allow aggressive pressure fighters to corner opponents.',
           'Combat Style: Linear blitz attacks, heavy forward clinches, and cut-off pressure angles.',
-          'Space Constraint: Smaller functional area requires razor-sharp ring boundary awareness.',
+          'Space Constraint: Smaller functional area requires sharp ring boundary awareness.',
         ],
       }
   }

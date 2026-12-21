@@ -151,7 +151,7 @@ test.describe('links to the contact form', () => {
     ['membership', 'Membership Question'],
     // These two used to be read as a "Pro" membership, because of the letters "pro".
     ['pro-shop', 'General Inquiry'],
-    ['Student%20Project%20Incubator', 'Student Project Incubator Pitch'],
+    ['Student%20Project%20Incubator', 'Student Project'],
   ]) {
     test(`?subject=${subject} chooses "${expected}"`, async ({ page }) => {
       await setPrefs(page)

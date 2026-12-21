@@ -173,7 +173,7 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
               desc: 'ការបញ្ចេញកម្លាំងចង្កេះ និងការផ្ទេរទម្ងន់រាងកាយទាំងមូលក្នុងពេលតែមួយ។',
             },
             {
-              title: 'ការសម្រេចចិត្តរហ័ស (Instantaneous Decisiveness)',
+              title: 'ការសម្រេចចិត្តរហ័ស (Immediate Decisiveness)',
               desc: 'ប្រតិកម្មឆ្លើយតបដោយគ្មានការស្ទាក់ស្ទើរ ដើម្បីការពារកុំឱ្យជនដៃដល់មានឱកាសវាយបក។',
             },
           ],
@@ -443,7 +443,7 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
         koreanTitle: '호신술의 본질과 기본 원리 (Philosophy & Core Essence)',
         etymology: {
           title: 'The Etymology of "HOSINSUL" (호신술 / 護身術)',
-          summary: 'Hosinsul is formed from three profound Hanja (Sino-Korean) root characters that define its moral and physical mandate:',
+          summary: 'Hosinsul is formed from three deep Hanja (Sino-Korean) root characters that define its moral and physical mandate:',
           characters: [
             {
               hanja: '護',
@@ -474,19 +474,19 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
           hanja: '一擊必殺',
           concept: 'In real-world self-defense encounters, a Taekwondo practitioner must operate on the principle that ONE strike or ONE effort must be sufficient to neutralize, disarm, or incapacitate the assailant.',
           description:
-            'Unlike sport sparring governed by safety pads, referee stops, and scoring rounds, real violence permits no second chances. Achieving this level of destructive focus, decisive control, and surgical accuracy requires relentless, multi-year dedication.',
+            'Unlike sport sparring governed by safety pads, referee stops, and scoring rounds, real violence permits no second chances. Achieving this level of destructive focus, control and accuracy takes years of steady practice.',
           pillars: [
             {
-              title: 'Surgical Accuracy (Absolute Precision)',
-              desc: 'Targeting vulnerable anatomical weak points and nerve clusters (Kupso) instantaneously under extreme adrenaline surge.',
+              title: 'Accuracy',
+              desc: 'Targeting vulnerable anatomical weak points and nerve clusters (Kupso) at once under extreme adrenaline surge.',
             },
             {
               title: 'Explosive Kinetic Delivery (Maximum Power)',
               desc: 'Unifying core rotational momentum, diaphragmatic breath expulsion, and total body mass into a single strike.',
             },
             {
-              title: 'Instantaneous Resolution (No Hesitation)',
-              desc: 'Reacting with unwavering certainty to eliminate the threat before secondary attacks can be mobilized.',
+              title: 'Immediate Resolution (No Hesitation)',
+              desc: 'Reacting with steady certainty to eliminate the threat before secondary attacks can be mobilized.',
             },
           ],
         },
@@ -515,7 +515,7 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
             {
               name: 'Weapons Defense & Vital Pressure Points',
               koreanName: '무기 방어 & 급소 치기',
-              desc: 'Neutralizing knives, clubs, and blunt weapons, combined with surgical trauma to anatomical pressure points.',
+              desc: 'Neutralizing knives, clubs, and blunt weapons, and using pressure points.',
               techniques: ['Mugi-hosinsul', 'Kupso-chigi'],
             },
           ],
@@ -531,8 +531,8 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
               desc: 'Both arts draw from traditional Korean wrestling (Ssireum), Taekkyeon joint traps, Subak, and Aiki-jujutsu leverage principles.',
             },
             {
-              title: 'Synergy of Hard & Soft Forces',
-              desc: 'While Taekwondo emphasizes devastating long-range ballistic strikes (Linear/Hard), Hosinsul incorporates the circular redirections and wrist-locks characteristic of Hapkido (Circular/Soft).',
+              title: 'Combination of Hard & Soft Forces',
+              desc: 'While Taekwondo emphasizes powerful long-range strikes (Linear/Hard), Hosinsul incorporates the circular redirections and wrist-locks characteristic of Hapkido (Circular/Soft).',
             },
             {
               title: 'Hundreds of Counter-Attack Combinations',
@@ -782,7 +782,7 @@ export function getHardVsSoftData(lang: string): HardVsSoftData {
         linearHard: {
           title: 'Linear (or Hard) Techniques',
           koreanTerm: '직선적 강술 (Gang-sul)',
-          concept: 'Delivering direct, explosive, and devastating kinetic strikes designed to incapacitate the threat with a single blow.',
+          concept: 'Direct, powerful strikes meant to incapacitate the threat with a single blow.',
           description:
             'Includes punching, kicking, headbutts, knees, and elbow strikes. Technique choice is strictly determined by the exact spatial distance between you and the assailant.',
           distancePyramid: [
@@ -1142,7 +1142,7 @@ export function getVitalPointsGuide(lang: string): VitalPointsGuideData {
             location: 'Side of skull between eye corner and top of ear',
             targetArea: 'high',
             anatomicalStructure: 'Pterion junction, middle meningeal artery, thin temporal bone',
-            impactEffect: 'Acute concussive disorientation, ocular blur, immediate knock-out',
+            impactEffect: 'Concussion, ocular blur, immediate knock-out',
             recommendedStrike: 'Backfist (Deungjumeok), Horizontal Elbow, Ridge Hand',
             dangerLevel: 'Lethal / Critical',
           },
@@ -1226,27 +1226,27 @@ export function getVitalPointsGuide(lang: string): VitalPointsGuideData {
 export const hosinsulI18n = {
   en: {
     tabs: {
-      curriculum: 'Belt Curriculum Matrix',
-      safety: 'Safety & Progression Matrix',
-      catalog: 'Technique Catalog & Syllabus',
-      principles: 'Foundations & Core Principles',
-      hardVsSoft: 'Linear (Hard) vs Circular (Soft)',
-      vitalPoints: 'Kupso Vital Points & Legal Guide',
+      curriculum: 'By belt',
+      safety: 'Safety',
+      catalog: 'Techniques',
+      principles: 'Principles',
+      hardVsSoft: 'Hard and soft',
+      vitalPoints: 'Vital points and the law',
     },
     filterAll: 'All Techniques',
     filterReleases: 'Grip Releases (Ppaegi)',
     filterLocks: 'Joint Locks (Kkeokgi)',
     filterThrows: 'Takedowns & Sweeps (Neomgigi)',
-    filterScenarios: 'Tactical Scenarios',
+    filterScenarios: 'Situations',
     filterWeapons: 'Weapon Defense (Mugi)',
     searchPlaceholder: 'Search Hosinsul techniques by name, target, or Korean term...',
     techniqueDetails: 'Technique Details',
-    closeModal: 'Close Inspection',
-    viewTechnicalDossier: 'View Technical Dossier',
+    closeModal: 'Close',
+    viewTechnicalDossier: 'See the details',
     strikingSurface: 'Striking Surface',
-    targetArea: 'Target Anatomical Area',
-    stepSequence: 'Biomechanical Step Sequence',
-    keyDetails: 'Key Biomechanical Principles',
+    targetArea: 'Target',
+    stepSequence: 'Step by step',
+    keyDetails: 'Key points',
     commonMistakes: 'Common Mistakes to Avoid',
     coachingTips: 'Grandmaster Coaching Tips',
     koreanTerminology: 'Korean Terminology',
@@ -1273,7 +1273,7 @@ export const hosinsulI18n = {
     searchPlaceholder: 'ស្វែងរកក្បាច់ការពារខ្លួនតាមឈ្មោះ ឬពាក្យកូរ៉េ...',
     techniqueDetails: 'ព័ត៌មានលម្អិតនៃបច្ចេកទេស',
     closeModal: 'បិទផ្ទាំងពិនិត្យ',
-    viewTechnicalDossier: 'មើលព័ត៌មានបច្ចេកទេសពេញលេញ',
+    viewTechnicalDossier: 'មើលលម្អិត',
     strikingSurface: 'ផ្ទៃប៉ះទង្គិច / អាវុធរាងកាយ',
     targetArea: 'តំបន់គោលដៅរាងកាយ',
     stepSequence: 'លំដាប់លម្អិតនៃចលនាជីវមេកានិច',
@@ -1304,7 +1304,7 @@ export const hosinsulI18n = {
     searchPlaceholder: '按招式名称、击打部位或韩语术语搜索防身术...',
     techniqueDetails: '技术档案详情',
     closeModal: '关闭档案',
-    viewTechnicalDossier: '查看实战技术剖析',
+    viewTechnicalDossier: '查看详情',
     strikingSurface: '发力接触面',
     targetArea: '人体目标靶区',
     stepSequence: '人体力学生物动作分解',
@@ -1335,7 +1335,7 @@ export const hosinsulI18n = {
     searchPlaceholder: '기술명, 목표 부위 또는 한국어 용어로 호신술 검색...',
     techniqueDetails: '기술 상세 프로필',
     closeModal: '창 닫기',
-    viewTechnicalDossier: '실전 기술 상세 보기',
+    viewTechnicalDossier: '자세히 보기',
     strikingSurface: '타격 및 접촉 부위',
     targetArea: '인체 목표 부위',
     stepSequence: '단계별 생체역학 동작 순서',

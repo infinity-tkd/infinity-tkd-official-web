@@ -308,14 +308,14 @@ export default function AchievementsPage() {
                   </>
                 ) : (
                   <>
-                    Championship <span className="text-brand-red">Trophies &amp; Honors</span>
+                    Medals <span className="text-brand-red">and results</span>
                   </>
                 )}
               </h2>
               <p className="text-xs text-zinc-500 uppercase tracking-wider mt-0.5">
                 {selectedView === 'students'
                   ? `Showcasing ${filteredStudentCompetitors.length} student athlete medal finishes`
-                  : `Click any trophy card to view full judging breakdown & student competitor roster`}
+                  : `Choose a result to see the details`}
               </p>
             </div>
 
@@ -386,7 +386,7 @@ export default function AchievementsPage() {
                       : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
-                  {m === 'Gold' ? '🥇 Gold' : m === 'Silver' ? '🥈 Silver' : m === 'Bronze' ? '🥉 Bronze' : m}
+                  {m}
                 </button>
               ))}
             </div>
@@ -936,7 +936,7 @@ export default function AchievementsPage() {
 
           <div className="relative z-10 max-w-xl">
             <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-2">
-              Audition for Team Infinity
+              Compete for Infinity
             </span>
             <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight mb-2 break-words">
               {t.achievements.auditionTitle1} <span className="text-brand-red">{t.achievements.auditionTitle2}</span>

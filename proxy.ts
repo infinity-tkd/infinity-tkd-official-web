@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { siteSettings, buildCspHeader } from '@/config/siteSettings'
 import { UPLOADS_CONTENT_SECURITY_POLICY } from '@/config/uploadsPolicy.mjs'
+import { isCrossSite } from '@/lib/crossSite'
 import { isEditorPath } from '@/lib/editorPath'
 
 // Compile regex patterns from siteSettings
@@ -56,69 +57,15 @@ export function proxy(request: NextRequest) {
     )
   }
 
-  // 3. Strict CSRF Origin/Referer Verification on state-changing requests (CWE-346 immune)
-  if (request.method === 'POST') {
-    const origin = request.headers.get('origin')
-    const referer = request.headers.get('referer')
-    const host = request.headers.get('host')
-
-    let sourceHost: string | null = null
-    if (origin && origin !== 'null') {
-      try {
-        sourceHost = new URL(origin).host
-      } catch {
-        return new NextResponse(
-          JSON.stringify({ error: 'Invalid Origin Header', status: 400 }),
-          {
-            status: 400,
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Content-Type-Options': 'nosniff',
-            },
-          }
-        )
-      }
-    } else if (referer) {
-      try {
-        sourceHost = new URL(referer).host
-      } catch {
-        return new NextResponse(
-          JSON.stringify({ error: 'Invalid Referer Header', status: 400 }),
-          {
-            status: 400,
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Content-Type-Options': 'nosniff',
-            },
-          }
-        )
-      }
-    }
-
-    if (sourceHost && host) {
-      const isSelfHost = sourceHost === host
-      // Compare the hostname exactly (port stripped) so look-alikes such as
-      // `localhost.evil.com` or `evilinfinitytaekwondo.com` are not accepted.
-      const sourceHostname = sourceHost.replace(/:\d+$/, '')
-      const isAllowedDomain =
-        sourceHostname === 'infinitytaekwondo.com' ||
-        sourceHostname.endsWith('.infinitytaekwondo.com') ||
-        sourceHostname === 'localhost' ||
-        sourceHostname === '127.0.0.1'
-
-      if (!isSelfHost && !isAllowedDomain) {
-        return new NextResponse(
-          JSON.stringify({ error: 'Cross-origin submission rejected', status: 403 }),
-          {
-            status: 403,
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Content-Type-Options': 'nosniff',
-            },
-          }
-        )
-      }
-    }
+  // 3. Refuse a form sent from another website's page (cross-site request forgery)
+  if (request.method === 'POST' && isCrossSite(request.headers)) {
+    return new NextResponse(JSON.stringify({ error: 'Cross-origin submission rejected', status: 403 }), {
+      status: 403,
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    })
   }
 
   // 4. Block automated malicious vulnerability scanners by User-Agent (403 Forbidden)

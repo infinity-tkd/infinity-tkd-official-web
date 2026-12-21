@@ -39,7 +39,7 @@ import {
   ClockCompassDial,
 } from '@/components/library/WangFloorPlanVisualizer'
 import dynamic from 'next/dynamic'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SafeGrid } from '@/components/SafeGrid'
 import { getWalkthrough } from '@/data/library/poomsae/poomsaeWalkthroughs'
 
@@ -298,7 +298,7 @@ export function TechniqueDetailClient({
                   </strong>
                 </div>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  KTA / WT official directional trajectory.
+                  Direction in the WT standard.
                 </span>
               </div>
 
@@ -428,7 +428,7 @@ export function TechniqueDetailClient({
               {item.taegeukPhilosophy.introducedKeyTechniques && (
                 <div className="pt-2">
                   <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold block mb-2">
-                    Key Syllabus Techniques Introduced in this Form:
+                    New techniques in this form:
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {item.taegeukPhilosophy.introducedKeyTechniques.map((tech, idx) => (
@@ -485,7 +485,7 @@ export function TechniqueDetailClient({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
-                      Kukkiwon New Poomsae Suite (Elite Competition)
+                      New poomsae (for competition)
                     </span>
                     <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/20 text-zinc-700 dark:text-zinc-300 border border-zinc-500/30">
                       Form #{item.newPoomsaeSpec.formNumber}
@@ -503,7 +503,7 @@ export function TechniqueDetailClient({
               </div>
 
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-zinc-400/10 border border-zinc-400/30 text-zinc-700 dark:text-zinc-300 text-xs font-bold">
-                <span>Official Duration:</span>
+                <span>Length:</span>
                 <span className="text-zinc-900 dark:text-white font-black tracking-wide uppercase">
                   {item.newPoomsaeSpec.officialDuration}
                 </span>
@@ -547,14 +547,14 @@ export function TechniqueDetailClient({
                   {item.totalMovements || 20} Movements
                 </strong>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Strictly judged per WT deduction metrics.
+                  Judged by the World Taekwondo rules.
                 </span>
               </div>
 
               {/* Research Institute Context */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Official Meaning
+                  Meaning
                 </span>
                 <p className="text-[13px] text-zinc-700 dark:text-zinc-300 leading-snug">
                   {item.newPoomsaeSpec.officialMeaning}
@@ -566,7 +566,7 @@ export function TechniqueDetailClient({
             <div className="pt-6 relative z-10 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold">
-                  <Zap className="w-4 h-4" /> Technical Arsenal &amp; Movement Syllabus
+                  <Zap className="w-4 h-4" /> The movements
                 </div>
                 {item.newPoomsaeSpec.technicalCharacteristics?.specialtyFocus && (
                   <span className="text-xs text-zinc-600 dark:text-zinc-400 font-sans">
@@ -751,7 +751,7 @@ export function TechniqueDetailClient({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10 items-start">
           <div className={!isHistory && !isCompetitionRule ? 'md:col-span-6' : 'md:col-span-12'}>
             <div className="relative h-72 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
-              <SafeImage src={item.image} alt={item.name} className="w-full h-full object-cover" />
+              <PhotoOrPlate src={item.image} plateName={item.plate ?? item.koreanName} alt={item.name} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
                 <span className="text-xs text-zinc-300 font-bold block">
@@ -994,9 +994,11 @@ export function TechniqueDetailClient({
                     href={`/library/${rel.category}/${rel.slug}`}
                     className="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-brand-red/60 transition-all flex items-center gap-3 group"
                   >
-                    <SafeImage
+                    <PhotoOrPlate
                       src={rel.image}
-                      alt={rel.name}
+                      plateName={rel.plate ?? rel.koreanName}
+                      plateTone="solid"
+                      alt=""
                       sizes="48px"
                       className="w-12 h-12 rounded-lg object-cover grayscale group-hover:grayscale-0 transition-all shrink-0"
                     />

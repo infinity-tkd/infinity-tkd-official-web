@@ -8,7 +8,7 @@ import { buttonStyles } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 
 type AgeGroupId = 'kids' | 'teens' | 'adults'
-type GoalId = 'poomsae' | 'tricking' | 'strength' | 'cinema'
+type GoalId = 'poomsae' | 'tricking' | 'strength' | 'compete'
 type ExperienceId = 'beginner' | 'intermediate' | 'advanced'
 
 interface OptionItem<T extends string> {
@@ -26,7 +26,6 @@ interface Recommendation {
   level: string
   description: string
   pathway: string
-  badgeColor: string
 }
 
 const ageGroupOptions: OptionItem<AgeGroupId>[] = [
@@ -36,7 +35,7 @@ const ageGroupOptions: OptionItem<AgeGroupId>[] = [
     labelKm: 'កុមារ (អាយុ ៥-១១ ឆ្នាំ)',
     labelZh: '少儿组 (5-11岁)',
     labelKo: '유소년부 (5~11세)',
-    sublabelEn: 'Coordination, respect & fun',
+    sublabelEn: 'Balance, respect and fun',
   },
   {
     id: 'teens',
@@ -44,50 +43,50 @@ const ageGroupOptions: OptionItem<AgeGroupId>[] = [
     labelKm: 'យុវវ័យ (អាយុ ១២-១៧ ឆ្នាំ)',
     labelZh: '青少年组 (12-17岁)',
     labelKo: '청소년부 (12~17세)',
-    sublabelEn: 'Athleticism, agility & Dan rank',
+    sublabelEn: 'Speed, skill and the next belt',
   },
   {
     id: 'adults',
     labelEn: 'Adults (Ages 18+)',
     labelKm: 'មនុស្សពេញវ័យ (អាយុ ១៨+)',
-    labelZh: '成人精进组 (18岁以上)',
+    labelZh: '成人组 (18岁以上)',
     labelKo: '성인부 (18세 이상)',
-    sublabelEn: 'Mobility, mastery & fitness',
+    sublabelEn: 'Fitness, technique and self-defence',
   },
 ]
 
 const goalOptions: OptionItem<GoalId>[] = [
   {
     id: 'poomsae',
-    labelEn: 'Olympic Forms & Kukkiwon Belts',
-    labelKm: 'ក្បាច់មេ Poomsae & ខ្សែក្រវាត់ Kukkiwon',
-    labelZh: '奥运品势与国技院段位体系',
-    labelKo: '올림픽 공인품새 & 국기원 단증 취득',
-    sublabelEn: 'World Taekwondo recognized poomsae',
+    labelEn: 'Poomsae and belts',
+    labelKm: 'Poomsae & ខ្សែក្រវាត់',
+    labelZh: '品势与升带',
+    labelKo: '품새와 승급',
+    sublabelEn: 'Traditional Kukkiwon Taekwondo',
   },
   {
     id: 'tricking',
-    labelEn: 'Freestyle Tricking & Acrobatics',
-    labelKm: 'កាយសម្ព័ន្ធ Tricking & ហក់ទាត់លើអាកាស',
-    labelZh: '极限特技翻转与空翻踢腿 (Tricking)',
-    labelKo: '마샬아츠 트릭킹 & 아크로바틱 발차기',
-    sublabelEn: '540/720 kicks, twists & spring pit',
+    labelEn: 'Freestyle and spinning kicks',
+    labelKm: 'Freestyle & ការទាត់បង្វិល',
+    labelZh: '自由品势与旋踢',
+    labelKo: '자유품새와 회전 발차기',
+    sublabelEn: '540 and 720 kicks, set to music',
   },
   {
     id: 'strength',
-    labelEn: 'Calisthenics & Biomechanics Lab',
-    labelKm: 'កម្លាំងកាយ & វិទ្យាសាស្ត្រកីឡា',
-    labelZh: '运动科学与相对力量体能实验室',
-    labelKo: '상대근력 캘리스데닉스 & 생체역학 랩',
-    sublabelEn: 'Tendon pre-hab, Planche & power',
+    labelEn: 'Strength and flexibility',
+    labelKm: 'កម្លាំង & ភាពបត់បែន',
+    labelZh: '力量与柔韧',
+    labelKo: '근력과 유연성',
+    sublabelEn: 'Kick higher and get fitter',
   },
   {
-    id: 'cinema',
-    labelEn: 'Action Cinema & Fight Choreography',
-    labelKm: 'ភាពយន្តក្បាច់គុន & ការសម្តែងសកម្មភាព',
-    labelZh: '动作影视武术指导与预演短片 (Pre-Viz)',
-    labelKo: '액션 시네마 & 무술 파이트 안무',
-    sublabelEn: 'Camera combat & showreel creation',
+    id: 'compete',
+    labelEn: 'Competitions',
+    labelKm: 'ការប្រកួត',
+    labelZh: '参加比赛',
+    labelKo: '대회 출전',
+    sublabelEn: 'National and international',
   },
 ]
 
@@ -96,7 +95,7 @@ const experienceOptions: OptionItem<ExperienceId>[] = [
     id: 'beginner',
     labelEn: 'Complete Beginner (White Belt)',
     labelKm: 'អ្នកចាប់ផ្តើមដំបូង (ខ្សែក្រវាត់ស)',
-    labelZh: '零基础初学者 (白带入道)',
+    labelZh: '零基础初学者 (白带)',
     labelKo: '완전 초보자 (흰띠 입문)',
     sublabelEn: 'No martial arts experience needed',
   },
@@ -104,7 +103,7 @@ const experienceOptions: OptionItem<ExperienceId>[] = [
     id: 'intermediate',
     labelEn: 'Intermediate (Color Belt)',
     labelKm: 'កម្រិតមធ្យម (ខ្សែក្រវាត់ពណ៌)',
-    labelZh: '进阶学员 (色带阶级)',
+    labelZh: '进阶学员 (色带)',
     labelKo: '중급 수련생 (유급자 색띠)',
     sublabelEn: 'Previous martial arts or sports background',
   },
@@ -112,7 +111,7 @@ const experienceOptions: OptionItem<ExperienceId>[] = [
     id: 'advanced',
     labelEn: 'Advanced / Black Belt (Dan Holder)',
     labelKm: 'កម្រិតខ្ពស់ / ខ្សែក្រវាត់ខ្មៅ (Dan)',
-    labelZh: '高阶精进 / 黑带段位持有者',
+    labelZh: '高级 / 黑带',
     labelKo: '고급 수련생 / 유단자 (블랙벨트)',
     sublabelEn: 'Competition poomsae, demonstration or Dan certification',
   },
@@ -132,59 +131,50 @@ export function ProgramPathfinder() {
     return item.labelEn
   }
 
+  // The names match the courses on the academy page (data/academy.ts); class times are only in the timetable.
   const getRecommendation = (): Recommendation => {
     if (ageGroup === 'kids') {
       return {
-        title: 'Junior World Taekwondo Foundations',
-        division: 'The Dojang',
-        level: 'White to Yellow Belt (Ages 5-11)',
-        description:
-          'Specialized curriculum focusing on gross motor coordination, spatial agility, respect, and foundational Olympic stances.',
-        pathway: '3x Weekly • Taegeuk Poomsae & Junior Agility Obstacle Drills',
-        badgeColor: '#EF2F38',
+        title: 'Kids Taekwondo',
+        division: 'Taekwondo',
+        level: 'White belt and above (ages 5-11)',
+        description: 'Basic stances, blocks and kicks taught through games, with the first Taegeuk poomsae and good manners in class.',
+        pathway: 'Start with a free trial class',
       }
     }
     if (goal === 'tricking') {
       return {
-        title: 'Freestyle Poomsae & Tricking Lab',
-        division: 'The Dojang & Studio',
-        level: 'Green Belt and Above (All Ages)',
-        description:
-          'Deconstruct 540s, 720s, air tracks, and musical fight choreography with safety harness and spring floor training.',
-        pathway: '2x Weekly • Acrobatic Spring Pit & High-Impact Landing Mats',
-        badgeColor: '#EF2F38',
+        title: 'Freestyle Poomsae & Tricking',
+        division: 'Taekwondo',
+        level: 'Green belt and above',
+        description: 'Jumping, spinning and acrobatic kicks, learned one step at a time and put together to music.',
+        pathway: experience === 'beginner' ? 'Begin with the basics, then join from green belt' : 'Show us your kicks at a free trial class',
       }
     }
     if (goal === 'strength') {
       return {
-        title: 'Calisthenics & Relative Strength Lab',
-        division: 'Sport Science Lab',
-        level: 'All Levels (Beginner to Elite)',
-        description:
-          'Tendon conditioning, straight-arm mechanics, Planche, Front Lever progressions, and kicking kinetics optimization.',
-        pathway: '3x Weekly • Biomechanics Force Sensor Assessment Included',
-        badgeColor: '#09BB00',
+        title: 'Strength & Flexibility for Taekwondo',
+        division: 'Taekwondo Science',
+        level: 'All levels',
+        description: 'Body-weight training for stronger legs, hips and core, and the flexibility to kick higher without straining.',
+        pathway: 'Start with a free trial class',
       }
     }
-    if (goal === 'cinema') {
+    if (goal === 'compete') {
       return {
-        title: 'Martial Arts Cinema & Fight Choreography',
-        division: 'Creative Studio',
-        level: 'Intermediate - Advanced',
-        description:
-          'Screen combat techniques, camera angles, selling hits, multi-person fight choreography, and cinematic showreel production.',
-        pathway: 'Weekend Intensive • Sony Cinema FX Rig Access & Editing Lab',
-        badgeColor: '#FF5733',
+        title: 'Competition Training',
+        division: 'Elite performance',
+        level: 'By selection',
+        description: 'Recognized poomsae, freestyle poomsae and demonstration for students who want to compete in Cambodia and abroad.',
+        pathway: experience === 'beginner' ? 'Begin with the basics and talk to your coach about competing' : 'Meet the coaches at a free trial class',
       }
     }
     return {
-      title: 'World Taekwondo Recognized Poomsae',
-      division: 'The Dojang',
-      level: 'All Levels (Beginner to Dan Candidate)',
-      description:
-        'The premier curriculum for World Taekwondo standard forms, balance, breathing kinetics, and official Kukkiwon Dan certification.',
-      pathway: '3x Weekly • Full Academy Membership with Quarterly Exams',
-      badgeColor: '#EF2F38',
+      title: 'Traditional Taekwondo & Poomsae',
+      division: 'Taekwondo',
+      level: 'All levels',
+      description: 'Our core belt programme: basic movements, etiquette and the recognized poomsae, from Taegeuk 1 to the black belt forms.',
+      pathway: 'Start with a free trial class',
     }
   }
 

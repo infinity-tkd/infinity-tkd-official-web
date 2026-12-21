@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, Check, Clock, ShieldCheck, Smile, Target, Users } from 'lucide-react'
 import { studentAgeDivisions, classFormats } from '@/data/ageDivisions'
 import { useLanguage } from '@/context/LanguageContext'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 
@@ -16,6 +16,12 @@ const iconMap = {
 }
 
 /** Age groups (one shown at a time) and the three class formats. Used on Pricing and the Academy. */
+/** "Ages 3 – 6" as the short "3–6" for the plate. */
+const agePlate = (ageRange: string) => {
+  const ages = ageRange.match(/\d+(?:\s*[–-]\s*\d+|\+)?/)?.[0].replaceAll(' ', '')
+  return ages ? [ages] : undefined
+}
+
 export function AgeDivisionsAndFormats() {
   const { localizeList } = useLanguage()
   const [selectedAgeId, setSelectedAgeId] = React.useState<string>(studentAgeDivisions[0].id)
@@ -31,10 +37,10 @@ export function AgeDivisionsAndFormats() {
         <SectionHeader
           size="md"
           eyebrowStyle="text"
-          eyebrow="All Ages Welcome · Tigers to Golden Age"
-          title="Training Tailored For"
-          accent="Every Stage of Life"
-          description="From toddlers developing balance and listening skills to active seniors preserving joint mobility, our certified Kukkiwon masters scale martial science safely for every age."
+          eyebrow="All ages"
+          title="A Class for"
+          accent="Every Age"
+          description="Small children learn through play, teenagers train for the black belt and competitions, and adults train for fitness, self-defence and their own goals."
         />
 
         <div className="mt-10 flex justify-center">
@@ -66,7 +72,13 @@ export function AgeDivisionsAndFormats() {
         >
           <div className="lg:col-span-5">
             <div className="aspect-[4/3] overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
-              <SafeImage src={activeAge.image} alt={activeAge.name} className="h-full w-full object-cover" />
+              <PhotoOrPlate
+                src={activeAge.image}
+                plateLines={agePlate(activeAge.ageRange)}
+                plateTone="solid"
+                alt={activeAge.name}
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
 
@@ -80,7 +92,7 @@ export function AgeDivisionsAndFormats() {
             <p className="mt-2 text-base font-semibold leading-snug text-zinc-800 dark:text-zinc-200">{activeAge.tagline}</p>
             <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{activeAge.developmentFocus}</p>
 
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Core age-calibrated syllabus</p>
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">What they learn</p>
             <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {activeAge.keyCurriculum.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
@@ -93,12 +105,12 @@ export function AgeDivisionsAndFormats() {
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-zinc-200 pt-5 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
               <span className="inline-flex items-center gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
-                Class duration:{' '}
+                Class length:{' '}
                 <strong className="font-semibold text-zinc-900 dark:text-white">{activeAge.classDuration}</strong>
               </span>
               <span className="inline-flex min-w-0 items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
-                <span className="truncate">{activeAge.safetyMeasures.split(',')[0]}</span>
+                <span>{activeAge.safetyMeasures}</span>
               </span>
             </div>
           </div>
@@ -110,10 +122,10 @@ export function AgeDivisionsAndFormats() {
         <SectionHeader
           size="md"
           eyebrowStyle="text"
-          eyebrow="Flexible Training Formats"
+          eyebrow="Class types"
           title="Choose Your"
-          accent="Class Format"
-          description="Whether you want the high-energy camaraderie of group sessions, dedicated child-focused classes, or personalized 1-on-1 master assessment."
+          accent="Class"
+          description="Train in a group, join a class only for children, or book a private lesson with one coach."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
@@ -149,10 +161,10 @@ export function AgeDivisionsAndFormats() {
 
                 <div className="mt-auto pt-6">
                   <div className="flex items-center justify-between gap-3 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                    <span className="text-sm text-zinc-500">Ratio {format.ratio}</span>
+                    {format.ratio && <span className="text-sm text-zinc-500">{format.ratio}</span>}
                     <Link
                       href={`/contact?subject=Inquiry%20regarding%20${encodeURIComponent(format.title)}`}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-red after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                      className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-red after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                     >
                       Inquire
                       <span className="sr-only"> about {format.title}</span>

@@ -3,26 +3,17 @@
 import * as React from 'react'
 import Link from 'next/link'
 import {
-  Sparkles,
-  Rocket,
-  Film,
-  Heart,
   Activity,
-  Lightbulb,
-  CheckCircle2,
-  Send,
-  ArrowRight,
-  ShieldCheck,
-  Camera,
-  Coins,
-  Award,
-  Users,
-  Video,
-  Layers,
-  ChevronRight,
-  Flame,
-  Loader2,
   AlertCircle,
+  CalendarDays,
+  CheckCircle2,
+  Heart,
+  Loader2,
+  MapPin,
+  MessagesSquare,
+  Rocket,
+  Send,
+  Users,
 } from 'lucide-react'
 import {
   sanitizeInput,
@@ -41,203 +32,85 @@ interface IncubatorTrack {
   title: string
   koreanTitle: string
   icon: React.ElementType
-  tag: string
-  badgeColor: string
   description: string
-  deliverables: string[]
-  translations?: {
-    km?: { title?: string; tag?: string; description?: string; deliverables?: string[] }
-    zh?: { title?: string; tag?: string; description?: string; deliverables?: string[] }
-    ko?: { title?: string; tag?: string; description?: string; deliverables?: string[] }
-  }
+  /** Examples to start from, not things we promise. */
+  ideas: string[]
+  translations: Record<'km' | 'zh' | 'ko', { title: string; description: string; ideas: string[] }>
 }
 
 const tracks: IncubatorTrack[] = [
   {
-    id: 'film',
-    title: 'Martial Arts Cinema & Stunts',
-    koreanTitle: '액션 시네마 & 스턴트',
-    icon: Film,
-    tag: 'Creative Media Unit',
-    badgeColor: '#EF2F38',
-    description:
-      'Write, choreograph, and film original action sequences, short films, or high-altitude tricking showcase reels.',
-    deliverables: [
-      'Full access to Sony Cinema FX camera packages & ARRI lighting',
-      'Studio mat reservation for stunt rehearsal, wiring & pre-viz',
-      'Post-production color grading mentorship from our media directors',
-    ],
-    translations: {
-      km: {
-        title: 'ភាពយន្តក្បាច់គុន & ក្បាច់សកម្មភាព (Stunts)',
-        tag: 'ផ្នែកប្រព័ន្ធផ្សព្វផ្សាយច្នៃប្រឌិត',
-        description: 'សរសេរ ក្បាច់រាំ និងថតឈុតសកម្មភាពភាពយន្តខ្នាតខ្លី ឬវីដេអូសម្តែងកាយសម្ព័ន្ធ Tricking កម្រិតខ្ពស់។',
-        deliverables: [
-          'សិទ្ធិពេញលេញប្រើប្រាស់កាមេរ៉ា Sony Cinema FX & ភ្លើង ARRI',
-          'កក់កម្រាលស្ទូឌីយោសម្រាប់ហាត់សមក្បាច់ និងត្រៀមថត',
-          'ការណែនាំកាត់ត និងកែពណ៌ពីអ្នកដឹកនាំប្រព័ន្ធផ្សព្វផ្សាយរបស់យើង',
-        ],
-      },
-      zh: {
-        title: '动作影视与特技动作指导',
-        tag: '先锋影视创意单元',
-        description: '构思、编排并拍摄原创武道动作微电影、预演短片 (Pre-Viz) 或高空特技展示大片。',
-        deliverables: [
-          '全套索尼 Cinema FX 电影摄影机与专业灯光系统支持',
-          '专属影棚软垫安全场地预约与动作走位排练',
-          '好莱坞级调色导师与剪辑后期工业化流程指导',
-        ],
-      },
-      ko: {
-        title: '마샬아츠 액션 시네마 & 스턴트',
-        tag: '크리에이티브 미디어 유닛',
-        description: '독창적인 무도 액션 시퀀스, 단편 영화 및 고공 아크로바틱 쇼케이스 영상을 직접 기획하고 제작합니다.',
-        deliverables: [
-          '소니 시네마 라인 카메라 및 전문 조명 장비 풀패키지 지원',
-          '스턴트 리허설 및 사전 시각화(Pre-Viz) 전용 매트 대관',
-          '전문 영상 디렉터의 후반 색보정(Color Grading) 1:1 멘토링',
-        ],
-      },
-    },
-  },
-  {
     id: 'community',
-    title: 'Community Outreach & Youth Clinics',
-    koreanTitle: '지역사회 공헌 & 유소년 클리닉',
+    title: 'Community Taekwondo',
+    koreanTitle: '지역사회 태권도',
     icon: Heart,
-    tag: 'Social Impact',
-    badgeColor: '#09BB00',
-    description:
-      'Launch free grassroots Taekwondo and self-defense clinics for underprivileged youth and schools across Phnom Penh.',
-    deliverables: [
-      'Micro-grant funding for student transportation and dobok uniforms',
-      'Assistant coach volunteers deployed from our senior Dan roster',
-      'Official Infinity Taekwondo partnership and accreditation support',
-    ],
+    description: 'Bring Taekwondo to people who have not tried it yet: a school, a neighbourhood or a group of friends.',
+    ideas: ['A first Taekwondo class at your school', 'A self-defence morning for teenagers', 'A Taekwondo day in your neighbourhood'],
     translations: {
       km: {
-        title: 'ការផ្សព្វផ្សាយសហគមន៍ & គ្លីនិកយុវជន',
-        tag: 'ឥទ្ធិពលសង្គម',
-        description: 'ចាប់ផ្តើមគ្លីនិកតេក្វាន់ដូឥតគិតថ្លៃ និងការការពារខ្លួនសម្រាប់យុវជន និងសាលារៀនជួបការលំបាកនៅភ្នំពេញ។',
-        deliverables: [
-          'ជំនួយថវិកាខ្នាតតូចសម្រាប់ការដឹកជញ្ជូន និងឯកសណ្ឋាន Dobok',
-          'គ្រូជំនួយស្ម័គ្រចិត្តពីក្រុមខ្សែក្រវាត់ខ្មៅ Dan ជាន់ខ្ពស់',
-          'ការទទួលស្គាល់ភាពជាដៃគូផ្លូវការពី អុីនហ្វីនីធី តេក្វាន់ដូ',
-        ],
+        title: 'តេក្វាន់ដូសម្រាប់សហគមន៍',
+        description: 'នាំតេក្វាន់ដូទៅកាន់អ្នកដែលមិនទាន់បានសាកល្បង៖ សាលារៀន សង្កាត់ ឬក្រុមមិត្តភក្តិ។',
+        ideas: ['ថ្នាក់តេក្វាន់ដូដំបូងនៅសាលារបស់អ្នក', 'ព្រឹកការពារខ្លួនសម្រាប់យុវវ័យ', 'ទិវាតេក្វាន់ដូនៅសង្កាត់របស់អ្នក'],
       },
       zh: {
-        title: '社区公益与基层青训普及',
-        tag: '社会影响力项目',
-        description: '面向金边社区弱势青少年及公立学校发起免费跆拳道公开课与反霸凌自卫防身工作坊。',
-        deliverables: [
-          '微型公益扶持基金，覆盖道服采购与交通后勤',
-          '高段位黑带教练志愿者梯队下沉执教支持',
-          '授予 Infinity 官方公益合作项目荣誉认证',
-        ],
+        title: '社区跆拳道',
+        description: '把跆拳道带给还没有接触过的人：学校、社区或一群朋友。',
+        ideas: ['在您的学校办第一堂跆拳道课', '为青少年办一个护身术上午', '在您的社区办一天跆拳道活动'],
       },
       ko: {
-        title: '지역사회 공헌 & 취약계층 유소년 클리닉',
-        tag: '소셜 임팩트 프로젝트',
-        description: '프놈펜 전역의 취약계층 청소년과 학교를 대상으로 무료 태권도 및 자기방어 호신술 클리닉을 개설합니다.',
-        deliverables: [
-          '수련생 도복 및 이동 교통비 지원을 위한 마이크로 펀딩',
-          '인피니티 고단자 수련생 자원봉사 코치진 파견',
-          '인피니티 태권도 공식 공익 파트너십 인증',
-        ],
+        title: '지역사회 태권도',
+        description: '학교, 동네, 친구들처럼 아직 태권도를 해 보지 못한 사람들에게 태권도를 전합니다.',
+        ideas: ['학교에서 여는 첫 태권도 수업', '청소년을 위한 호신술 오전 수업', '동네에서 여는 태권도의 날'],
       },
     },
   },
   {
     id: 'science',
-    title: 'Sport Science & Biomechanics Research',
-    koreanTitle: '스포츠 사이언스 & 생체역학 연구',
+    title: 'Taekwondo Science',
+    koreanTitle: '태권도 과학',
     icon: Activity,
-    tag: 'Human Performance',
-    badgeColor: '#0042EA',
-    description:
-      'Conduct biomechanics investigations into kicking velocity, hip mobility protocols, or injury prevention drills.',
-    deliverables: [
-      'Access to jump sensors, force plates, and 240 FPS kinematic cameras',
-      'Mentorship from senior sport science and rehabilitation faculty',
-      'Publication of findings on our athlete research portal',
-    ],
+    description: 'Ask a question about how we kick, stretch or recover, test it in training and share what you find.',
+    ideas: ['Film a kick on your phone and compare hip, knee and ankle', 'Test one stretch for a month and measure your kick height', 'Make a warm-up guide for younger students'],
     translations: {
       km: {
-        title: 'វិទ្យាសាស្ត្រកីឡា & ការស្រាវជ្រាវជីវមេកានិច',
-        tag: 'សមត្ថភាពកីឡាកម្រិតខ្ពស់',
-        description: 'ធ្វើការស្រាវជ្រាវជីវមេកានិចលើល្បឿនទាត់ ការបង្កើនភាពបត់បែនត្រគាក និងការការពាររបួស។',
-        deliverables: [
-          'ការប្រើប្រាស់ឧបករណ៍វាស់កម្លាំង និងកាមេរ៉ាល្បឿនលឿន ២៤០ FPS',
-          'ការណែនាំពីសាស្ត្រាចារ្យវិទ្យាសាស្ត្រកីឡា និងស្តារនីតិសម្បទា',
-          'ការបោះពុម្ពផ្សាយលទ្ធផលស្រាវជ្រាវលើគេហទំព័រអត្តពលិក',
-        ],
+        title: 'វិទ្យាសាស្ត្រតេក្វាន់ដូ',
+        description: 'សួរសំណួរអំពីរបៀបដែលយើងទាត់ បត់បែនខ្លួន ឬស្តារកម្លាំង សាកល្បងវាក្នុងការហ្វឹកហាត់ ហើយចែករំលែកអ្វីដែលអ្នករកឃើញ។',
+        ideas: ['ថតការទាត់ដោយទូរស័ព្ទ ហើយប្រៀបធៀបត្រគាក ជង្គង់ និងកជើង', 'សាកល្បងការបត់បែនមួយរយៈពេលមួយខែ ហើយវាស់កម្ពស់ទាត់', 'ធ្វើការណែនាំកម្តៅសាច់ដុំសម្រាប់សិស្សតូចៗ'],
       },
       zh: {
-        title: '运动科学与生物力学专项科研',
-        tag: '人体运动机能实验室',
-        description: '针对踢击发力速度、髋关节开度协议及运动损伤预防机制开展前沿生物力学实证研究。',
-        deliverables: [
-          '开放测力板、纵跳传感器与 240FPS 动作捕捉系统',
-          '运动医学与康复专家团队 1对1 实验指导',
-          '在官方学术研究专栏发表科研成果报告',
-        ],
+        title: '跆拳道科学',
+        description: '针对踢腿、拉伸或恢复提出一个问题，在训练中验证，并分享您的发现。',
+        ideas: ['用手机拍下踢腿，比较髋、膝、踝的动作', '坚持一个拉伸动作一个月，测量踢腿高度', '为低龄学员制作一份热身指南'],
       },
       ko: {
-        title: '스포츠 사이언스 & 생체역학 연구',
-        tag: '휴먼 퍼포먼스 랩',
-        description: '발차기 각속도, 골반 가동성 프로토콜 및 부상 방지 훈련에 대한 스포츠 생체역학 실증 연구를 수행합니다.',
-        deliverables: [
-          '지면반력기, 점프 센서 및 240 FPS 고속 카메라 측정 지원',
-          '전문 물리치료 및 스포츠 사이언스 교수진 멘토링',
-          '인피니티 리서치 포털 공식 연구 결과 보고서 게재',
-        ],
+        title: '태권도 과학',
+        description: '발차기, 스트레칭, 회복에 대한 질문을 정하고 훈련에서 확인한 뒤 알게 된 것을 나눕니다.',
+        ideas: ['휴대폰으로 발차기를 찍어 골반, 무릎, 발목 비교하기', '한 가지 스트레칭을 한 달 동안 하고 발차기 높이 재 보기', '어린 수련생을 위한 준비운동 안내서 만들기'],
       },
     },
   },
   {
-    id: 'leadership',
-    title: 'Dojang Leadership & Tournament Ops',
-    koreanTitle: '도장 리더십 & 대회 기획 운영',
-    icon: Lightbulb,
-    tag: 'Youth Leadership',
-    badgeColor: '#A855F7',
-    description:
-      'Design, organize, and host intra-dojang poomsae festivals, demonstration showcases, or tricking jam battles.',
-    deliverables: [
-      'Operational seed budget and venue logistics support',
-      'Custom championship medals, trophies, and official certificates',
-      'Executive mentorship in sports event management and broadcasting',
-    ],
+    id: 'events',
+    title: 'Dojang Events',
+    koreanTitle: '도장 행사',
+    icon: CalendarDays,
+    description: 'Plan and run an event at the dojang, from the first idea to the last bow.',
+    ideas: ['A poomsae day for your branch', 'A demonstration for parents', 'A freestyle kick session with music'],
     translations: {
       km: {
-        title: 'ភាពជាអ្នកដឹកនាំដូជ៉ាង & ការរៀបចំការប្រកួត',
-        tag: 'ភាពជាអ្នកដឹកនាំយុវជន',
-        description: 'រៀបចំ និងធ្វើជាម្ចាស់ផ្ទះមហោស្រព Poomsae ការសម្តែង (Demonstration) ឬការប្រកួត Tricking ក្នុងដូជ៉ាង។',
-        deliverables: [
-          'ថវិកាប្រតិបត្តិការ និងការគាំទ្រទីតាំងរៀបចំ',
-          'មេដាយ ពានរង្វាន់ និងវិញ្ញាបនប័ត្រផ្លូវការ',
-          'ការណែនាំពីថ្នាក់ដឹកនាំក្នុងការគ្រប់គ្រងព្រឹត្តិការណ៍កីឡា',
-        ],
+        title: 'ព្រឹត្តិការណ៍នៅដូជ៉ាង',
+        description: 'រៀបចំ និងដឹកនាំព្រឹត្តិការណ៍មួយនៅដូជ៉ាង ចាប់ពីគំនិតដំបូងរហូតដល់ការគោរពចុងក្រោយ។',
+        ideas: ['ទិវា Poomsae សម្រាប់សាខារបស់អ្នក', 'ការសម្តែងសម្រាប់ឪពុកម្តាយ', 'វគ្គទាត់ Freestyle ជាមួយភ្លេង'],
       },
       zh: {
-        title: '道场领袖孵化与品牌赛事统筹',
-        tag: '青年商业领导力',
-        description: '全流程策划并主办道馆内部品势艺术节、表演展示会或街头极限特技对决 (Tricking Jam)。',
-        deliverables: [
-          '提供赛事专项启动预算与场地后勤物资支持',
-          '定制化奖牌、总冠军奖杯与官方证书物料',
-          '体育赛事统筹与现场多机位直播运营指导',
-        ],
+        title: '道馆活动',
+        description: '在道馆策划并举办一次活动，从第一个想法到最后一次敬礼。',
+        ideas: ['为您的校区办一天品势活动', '为家长办一场表演', '配合音乐的自由踢腿练习'],
       },
       ko: {
-        title: '도장 경영 리더십 & 대회 기획 총괄',
-        tag: '청년 리더십 아카데미',
-        description: '관내 공인품새 페스티벌, 시범 공연 또는 마샬아츠 트릭킹 배틀을 직접 기획하고 총괄 운영합니다.',
-        deliverables: [
-          '행사 운영 초기 예산 및 도장 대관 물류 전폭 지원',
-          '자체 챔피언십 메달, 트로피 및 공인 상장 제작 지원',
-          '스포츠 이벤트 매니지먼트 및 중계 운영 실무 지도',
-        ],
+        title: '도장 행사',
+        description: '첫 아이디어부터 마지막 인사까지, 도장 행사를 직접 기획하고 진행합니다.',
+        ideas: ['지점 품새의 날', '학부모를 위한 시범', '음악에 맞춘 자유 발차기 시간'],
       },
     },
   },
@@ -245,43 +118,27 @@ const tracks: IncubatorTrack[] = [
 
 const incubatorResources = [
   {
-    icon: Coins,
-    title: 'Direct Seed Grant Funding',
-    desc: 'Financial capital allocated for camera rentals, safety gear, travel, or athletic research sensors.',
+    icon: MessagesSquare,
+    title: 'Planning with a coach',
+    desc: 'Talk your idea through with a coach, so it is safe and small enough to finish.',
   },
   {
-    icon: Rocket,
-    title: 'Master Mentorship & Review',
-    desc: 'One-on-one strategy sessions with Master Keo Moni, Master Chon Sovan, and guest film directors.',
+    icon: MapPin,
+    title: 'A place to try it',
+    desc: 'Ask us for time on the mats to practise, test or rehearse.',
   },
   {
-    icon: Sparkles,
-    title: 'Dojang Showcase Stage',
-    desc: 'Present your completed film, research, or event directly to the Infinity Taekwondo community.',
+    icon: Users,
+    title: 'People to show it to',
+    desc: 'When it is ready, show the result to the other students at the dojang.',
   },
 ]
 
 const incubationSteps = [
-  {
-    step: '01',
-    title: 'Pitch Submission',
-    desc: 'Submit your concept, budget request, and execution timeline via the online application portal.',
-  },
-  {
-    step: '02',
-    title: 'Committee Review',
-    desc: 'Present your vision in a 15-minute pitch to our Masters and Creative Directors.',
-  },
-  {
-    step: '03',
-    title: 'Seed Funding & Mentorship',
-    desc: 'Approved projects receive seed capital, facility mat access, and 1-on-1 weekly guidance.',
-  },
-  {
-    step: '04',
-    title: 'Public Showcase & Premiere',
-    desc: 'Launch your completed film, tournament, or clinic with full marketing support.',
-  },
+  { step: '01', title: 'Send your idea', desc: 'A few sentences are enough. Use the form at the end of this page.' },
+  { step: '02', title: 'We reply', desc: 'We read every idea and get in touch by phone or email.' },
+  { step: '03', title: 'Agree a plan', desc: 'You and a coach decide what to do, when, and what help you need.' },
+  { step: '04', title: 'Do it and show it', desc: 'Run your project, then share it with the dojang.' },
 ]
 
 export default function IncubatorPage() {
@@ -294,7 +151,7 @@ export default function IncubatorPage() {
     beltRank: 'Blue Belt',
     phone: '',
     email: '',
-    track: 'Martial Arts Cinema & Stunts',
+    track: tracks[0].title,
     title: '',
     summary: '',
     hp_security_token: '',
@@ -318,7 +175,7 @@ export default function IncubatorPage() {
 
     const rateCheck = checkRateLimit('incubator_pitch_submit', 3)
     if (!rateCheck.allowed) {
-      setErrorMsg('Please wait a moment before submitting another pitch.')
+      setErrorMsg('Please wait a moment before sending another idea.')
       return
     }
 
@@ -328,7 +185,7 @@ export default function IncubatorPage() {
       detectMaliciousPayload(formData.title, { prose: true }) ||
       detectMaliciousPayload(formData.summary, { prose: true })
     ) {
-      setErrorMsg('Please remove any HTML or code from your pitch and try again.')
+      setErrorMsg('Please remove any HTML or code from your text and try again.')
       return
     }
 
@@ -369,7 +226,7 @@ export default function IncubatorPage() {
 
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to submit your pitch.')
+        throw new Error(data.error || 'We could not send your idea.')
       }
 
       setSubmitted(true)
@@ -380,7 +237,7 @@ export default function IncubatorPage() {
           beltRank: 'Blue Belt',
           phone: '',
           email: '',
-          track: 'Martial Arts Cinema & Stunts',
+          track: tracks[0].title,
           title: '',
           summary: '',
           hp_security_token: '',
@@ -413,15 +270,12 @@ export default function IncubatorPage() {
         </div>
       </section>
 
-      {/* Incubation Process 4-Stage Roadmap (14px radius) */}
+      {/* How it works */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20 max-w-7xl">
         <div className="p-6 sm:p-10 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-1">
-              From Concept to Reality
-            </span>
             <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-              The 4-Step Incubation Engine
+              How it works
             </h2>
           </div>
 
@@ -448,12 +302,9 @@ export default function IncubatorPage() {
         </div>
       </section>
 
-      {/* Resources Provided (14px radius) */}
+      {/* How we help */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20 max-w-7xl">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-1">
-            Empowerment Framework
-          </span>
           <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
             {t.incubator.whatWeProvide}
           </h2>
@@ -485,32 +336,18 @@ export default function IncubatorPage() {
         </div>
       </section>
 
-      {/* Incubator Tracks Grid (14px radius) */}
+      {/* Kinds of project */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 max-w-7xl">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-1">
-            4 Project Directions
-          </span>
           <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
             {t.incubator.focusAreas}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {tracks.map((track) => {
             const Icon = track.icon
-            const localizedTitle =
-              language === 'en'
-                ? track.title
-                : track.translations?.[language]?.title || track.title
-            const localizedDesc =
-              language === 'en'
-                ? track.description
-                : track.translations?.[language]?.description || track.description
-            const localizedDeliverables =
-              language === 'en'
-                ? track.deliverables
-                : track.translations?.[language]?.deliverables || track.deliverables
+            const text = language === 'en' ? track : track.translations[language]
 
             return (
               <Card3D key={track.id} max={5} depth={4} className="h-full">
@@ -518,48 +355,41 @@ export default function IncubatorPage() {
                   className="p-6 sm:p-8 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 hover:border-brand-red/40 transition-all duration-300 shadow-sm flex flex-col justify-between h-full"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest bg-brand-red/10 text-brand-red border border-brand-red/20">
-                        {track.tag}
-                      </span>
-                      <div className="p-2.5 rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                        <Icon className="w-4 h-4" aria-hidden="true" />
-                      </div>
+                    <div className="mb-4 w-fit rounded-xl bg-zinc-100 p-2.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
 
                     <h3 className="text-xl sm:text-2xl font-black uppercase text-zinc-900 dark:text-white tracking-tight mb-1">
-                      {localizedTitle}
+                      {text.title}
                     </h3>
-                    <span className="text-xs font-bold text-brand-red uppercase tracking-wider block mb-3">
+                    <span lang="ko" className="text-xs font-bold text-brand-red uppercase tracking-wider block mb-3">
                       {track.koreanTitle}
                     </span>
 
                     <p className="text-[13px] sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                      {localizedDesc}
+                      {text.description}
                     </p>
 
                     <div className="space-y-2 mb-6">
                       <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block">
-                        Track Support Included:
+                        Ideas to start from
                       </span>
-                      {localizedDeliverables.map((del, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                          <span className="truncate">{del}</span>
+                      {text.ideas.map((idea) => (
+                        <div key={idea} className="flex items-start gap-2 text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-red" aria-hidden="true" />
+                          <span>{idea}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between">
-                    <span className="text-[11px] text-brand-red font-bold uppercase tracking-wider">
-                      Eligible for Seed Grant
-                    </span>
+                  <div className="border-t border-zinc-200/60 pt-2 dark:border-zinc-800/60">
                     <button
+                      type="button"
                       onClick={() => handleTrackSelect(track.title)}
-                      className="text-xs font-bold text-zinc-900 dark:text-white hover:text-brand-red inline-flex min-h-[32px] items-center gap-1 cursor-pointer transition-colors touch-press"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs font-bold text-zinc-900 transition-colors hover:text-brand-red touch-press dark:text-white"
                     >
-                      Apply for this track &rarr;
+                      Choose this &rarr;
                     </button>
                   </div>
                 </div>
@@ -569,13 +399,10 @@ export default function IncubatorPage() {
         </div>
       </section>
 
-      {/* Pitch Submission Form (14px radius) */}
+      {/* The form */}
       <section id="pitch-form-section" className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
         <div className="p-6 sm:p-10 md:p-12 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
           <div className="mb-8 text-center sm:text-left">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-brand-red block mb-1">
-              Apply For Grant &amp; Support
-            </span>
             <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
               {t.incubator.pitchTitle1} <span className="text-brand-red">{t.incubator.pitchTitle2}</span>
             </h2>
@@ -587,10 +414,10 @@ export default function IncubatorPage() {
           {submitted ? (
             <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
               <h4 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                Project Pitch Submitted!
+                We have your idea
               </h4>
               <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
-                Our Incubator Committee meets every two weeks. We will contact you to schedule your presentation pitch.
+                Thank you. We will read it and get in touch by phone or email.
               </p>
             </div>
           ) : (
@@ -704,10 +531,11 @@ export default function IncubatorPage() {
                   onChange={(e) => setFormData({ ...formData, track: e.target.value })}
                   className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-700 dark:text-zinc-300"
                 >
-                  <option>Martial Arts Cinema & Stunts</option>
-                  <option>Community Outreach & Youth Clinics</option>
-                  <option>Sport Science & Biomechanics Research</option>
-                  <option>Dojang Leadership & Tournament Ops</option>
+                  {tracks.map((track) => (
+                    <option key={track.id} value={track.title}>
+                      {language === 'en' ? track.title : track.translations[language].title}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -721,7 +549,7 @@ export default function IncubatorPage() {
                   required
                   aria-required="true"
                   aria-invalid={!!errorMsg}
-                  placeholder="Describe your project, target audience, timeline, and what equipment or grant support you need..."
+                  placeholder="What do you want to do, who is it for, and what help do you need?"
                   value={formData.summary}
                   onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                   className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red resize-none text-zinc-900 dark:text-white"
@@ -735,7 +563,7 @@ export default function IncubatorPage() {
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" /> Submitting Pitch...
+                    <Loader2 className="w-4 h-4 animate-spin" /> Sending...
                   </>
                 ) : (
                   <>

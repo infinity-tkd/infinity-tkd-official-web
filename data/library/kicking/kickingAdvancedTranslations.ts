@@ -80,23 +80,23 @@ export function getAdvancedKickingOverview(
       }
     default:
       return {
-        title: 'Advanced & Dynamic Aerial Kicking System',
+        title: 'Jumping and spinning kicks',
         koreanTitle: '특수 및 공중 발차기 체계 (Advanced Aerial Kicking)',
-        subtitle: 'Takeoff Impulse, Multi-Chamber Airborne Suspension & Deceleration Landing Architecture',
+        subtitle: 'Take off, kick at the highest point, land softly',
         philosophy:
-          'Advanced and dynamic airborne kicks embody the supreme synthesis of plyometric reactive power, mid-air spatial equilibrium, and extreme flexibility. Ranging from single-flight projectiles (Jumping Front, Side, Roundhouse, Spin Hook) to high-cadence aerial barrages (Double, Triple, Quadruple, and Quintuple Front & Side Kicks) and acrobatic scissor splits, these 15 elite techniques constitute the pinnacle of World Taekwondo demonstration and freestyle competition.',
+          'These 15 kicks need strong legs, balance in the air and good flexibility. They range from a single jumping front, side or roundhouse kick to several kicks in one jump and the scissor kick. We use them in demonstrations and in freestyle poomsae, after the basic kicks are solid.',
         coreTenets: [
           {
             title: 'Vertical Takeoff Impulse',
-            desc: 'Channel approach speed into explosive ground reaction forces to create maximum mid-air hang-time.',
+            desc: 'Turn your run-up into height: push hard off the floor to stay in the air longer.',
           },
           {
-            title: 'Apex Whiplash Execution',
-            desc: 'Release kicking snaps precisely at zero vertical velocity (the apex) for flawless penetration.',
+            title: 'Kick at the top',
+            desc: 'Kick at the highest point of the jump, when you are no longer going up.',
           },
           {
-            title: 'Shock-Absorbing Soft Landing',
-            desc: 'Instantly re-chamber in flight and land on the balls of feet with deep knee flexion to protect joints.',
+            title: 'Land softly',
+            desc: 'Pull the leg back in the air, land on the balls of your feet and bend your knees to protect your joints.',
           },
         ],
       }
@@ -198,7 +198,7 @@ export const kickingAdvancedI18n: Record<'en' | 'km' | 'zh' | 'ko', AdvancedKick
     powerDrills: 'Plyometric & Jump Power Drills',
     freestyleTricking: 'Freestyle / Demonstration Adaptations',
     spottingSafety: 'Spotting & Safety Protocols',
-    commonMistakes: 'Common Mistakes & Surgical Corrections',
+    commonMistakes: 'Common mistakes and how to fix them',
     mistakeLabel: 'Common Mistake',
     correctionLabel: 'Master Correction',
     performanceTitle: 'Competition, Poomsae & Demo Breaks',

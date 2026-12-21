@@ -4,7 +4,7 @@ import * as React from 'react'
 import Link from 'next/link'
 import { ArrowRight, Building2, Calendar, Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import { SafeGrid } from '@/components/SafeGrid'
-import { OptimizedImage } from '@/components/ui/OptimizedImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
 import { AnswerBox } from '@/components/seo/AnswerBox'
@@ -44,13 +44,12 @@ export function BranchesSection({ answer }: BranchesSectionProps) {
             >
                 {/* Cover */}
                 <div className="dark relative aspect-[16/9] overflow-hidden bg-zinc-900 sm:aspect-[21/9]">
-                  <OptimizedImage
+                  <PhotoOrPlate
                     src={branch.image}
+                    plateLines={[branch.isHeadquarters ? '본관' : '올림픽']}
                     alt={branch.name}
-                    fill
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    quality={65}
-                    className="object-cover"
+                    className="h-full w-full object-cover"
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 

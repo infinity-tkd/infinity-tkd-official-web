@@ -23,7 +23,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'ការប្រកួតក្បាច់គុនក្នុងពិធីបុណ្យកសិកម្មប្រពៃណី ដូចជា Yeonggo និង Dongmaeng ត្រូវបានរៀបចំជាទៀងទាត់។',
             'បានចាក់គ្រឹះវប្បធម៌ដែលផ្សារភ្ជាប់សមត្ថភាពក្បាច់គុនរាងកាយ ជាមួយនឹងការអប់រំចិត្តគំនិត និងគុណធម៌។',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -40,7 +39,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'យុទ្ធជនត្រូវបានបណ្តុះបណ្តាលលើអក្សរសាស្ត្របុរាណ ប្រវត្តិសាស្ត្រ សីលធម៌ និងការប្រយុទ្ធក្បាច់គុនព្រមពេលតែមួយ។',
             'Subak បានដើរតួជាគ្រឹះហ្វឹកហាត់កាយសម្បទាសំខាន់បំផុត សម្រាប់ការការពារព្រំដែនភាគខាងជើង។',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -57,7 +55,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'ក្រមសីលធម៌ទាំង ៥ នេះ បានក្លាយជាមូលដ្ឋានគ្រឹះខាងស្មារតីដោយផ្ទាល់ សម្រាប់គោលការណ៍ទាំង ៥ នៃតេក្វាន់ដូសម័យទំនើប។',
             'វិន័យយោធា Hwarang បានក្លាយជាកាតាលីករប្រវត្តិសាស្ត្រក្នុងការបង្រួបបង្រួមនគរទាំងបីនៃប្រទេសកូរ៉េ។',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -75,7 +72,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'អ្នកក្បាច់គុនដែលមានស្នាដៃឆ្នើមត្រូវបានតែងតាំងផ្ទាល់ជានាយឧត្តមសេនីយ៍ និងមន្ត្រីជាន់ខ្ពស់។',
             'ត្រូវបានហ្វឹកហាត់យ៉ាងទូលំទូលាយដោយកងទ័ព និងលេងជាកីឡាកម្សាន្តដ៏ពេញនិយមក្នុងចំណោមប្រជាជន។',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -92,7 +88,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'បានបង្រួបបង្រួមក្បាច់គុនកូរ៉េបុរាណ ជាមួយយុទ្ធសាស្ត្រយោធាចិន និងជប៉ុន ដើម្បីពង្រឹងការការពារជាតិ។',
             'បម្រើជាឯកសារយោងប្រវត្តិសាស្ត្រដ៏សំខាន់ដែលបង្ហាញពីការវិវត្តនៃក្បាច់គុនតេក្វាន់ដូសម័យទំនើប។',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -109,7 +104,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'យុវជនកូរ៉េជាច្រើនដែលបានទៅសិក្សានៅក្រៅប្រទេស បានរៀនក្បាច់គុនការ៉ាតេ (Karate) និងកុងហ្វូ (Kung Fu) រួចយកមកច្របាច់បញ្ចូលគ្នា។',
             'បានបង្កើតជាមូលដ្ឋានគ្រឹះបច្ចេកទេសកូនកាត់ សម្រាប់ការបើកសាលាគុនដំបូងៗក្រោយការរំដោះប្រទេស។',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -126,7 +120,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'សាលាគុនទាំងឡាយបានចាប់ផ្តើមធ្វើការពិសោធន៍លើការប្រកួតប្រយុទ្ធដោយពាក់អាវក្រោះការពារទ្រូង។',
             'ក្បាច់ទាត់ខ្ពស់ និងការទាត់បង្វិលខ្លួនដ៏រហ័សរហួនបានក្លាយជាអត្តសញ្ញាណខុសប្លែកពីការ៉ាតេជប៉ុន។',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -143,7 +136,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'ប្រធានាធិបតី Syngman Rhee បានគាំទ្រការបង្រួបបង្រួមក្បាច់គុនជាតិឱ្យស្ថិតក្រោមឈ្មោះតែមួយ។',
             'បានចាប់ផ្តើមការលុបបំបាត់ឈ្មោះចាស់ៗដូចជា Tang Soo Do, Kong Soo Do, និង Kwon Bop។',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -160,7 +152,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'បានបង្កើតគណៈកម្មាធិការបច្ចេកទេសដើម្បីបង្កើតមេគុនរួម និងច្បាប់ប្រកួតប្រយុទ្ធស្តង់ដារ។',
             'បានបញ្ជូនក្រុមមហាចារ្យសម្តែងក្បាច់គុនតេក្វាន់ដូទៅកាន់ទ្វីបអាស៊ី អឺរ៉ុប និងអាមេរិក។',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -177,7 +168,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'ការបែងចែកប្រភេទទម្ងន់ និងប្រព័ន្ធផ្តល់ពិន្ទុត្រូវបានអនុវត្តជាលើកដំបូង។',
             'បានជំរុញឱ្យសាកលវិទ្យាល័យនានាក្នុងប្រទេសកូរ៉េ បង្កើតដេប៉ាតឺម៉ង់ និងមុខវិជ្ជាឯកទេសតេក្វាន់ដូ។',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -194,7 +184,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'កីឡាតេក្វាន់ដូត្រូវបានបញ្ចូលទៅក្នុងកម្មវិធីអប់រំកាយនៃសាលារៀនរដ្ឋ និងការហ្វឹកហ្វឺនយោធា។',
             'បានពង្រឹងជំហរស្របច្បាប់នៃតេក្វាន់ដូ សម្រាប់ការរីកសាយភាយទូទាំងពិភពលោក។',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -211,7 +200,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'បានបង្កើតបណ្ឌិតសភាតេក្វាន់ដូពិភពលោក (WTA) ដើម្បីបណ្តុះបណ្តាលមេគ្រូអន្តរជាតិ។',
             'រៀបចំព្រឹត្តិការណ៍ World Taekwondo Hanmadang ប្រចាំឆ្នាំដើម្បីលើកកម្ពស់វប្បធម៌ក្បាច់គុន។',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -228,7 +216,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'នៅឆ្នាំ ១៩៧៥ WT បានចូលជាសមាជិកនៃសមាគមសហព័ន្ធកីឡាអន្តរជាតិ (GAISF)។',
             'នៅឆ្នាំ ១៩៨០ គណៈកម្មាធិការអូឡាំពិកអន្តរជាតិ (IOC) បានទទួលស្គាល់ WT ជាផ្លូវការ។',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -245,7 +232,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'បន្ទាប់ពីបង្ហាញខ្លួនជាកីឡាសម្តែងនៅអូឡាំពិកទីក្រុងសេអ៊ូល ១៩៨៨ និងបាសេឡូណា ១៩៩២។',
             'បានក្លាយជាក្បាច់គុនអាស៊ីទីពីរប៉ុណ្ណោះក្នុងប្រវត្តិសាស្ត្រ ដែលទទួលបានឋានៈជាកីឡាអូឡាំពិកផ្លូវការ។',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -262,7 +248,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'បានបង្ហាញពីសមភាពយេនឌ័រពេញលេញរវាងផ្នែកបុរស និងផ្នែកនារី។',
             'បានពង្រឹងជំហរតេក្វាន់ដូជាកីឡាសកលលោកដ៏មានឥទ្ធិពលបំផុតមួយ។',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -279,7 +264,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'អូឡាំពិកប៉ារីស ២០២៤ និងឡូសអាន់ជ័រឡេស ២០២៨ បានបន្តបញ្ជាក់តេក្វាន់ដូជាកីឡាស្នូលអូឡាំពិក។',
             'ការប្រើប្រាស់ប្រព័ន្ធអេឡិចត្រូនិក PSS និងវីដេអូជំនួយ IVR ធានាបាននូវតម្លាភាពអតិបរមា។',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
       ]
@@ -299,7 +283,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '迎鼓、东盟等古代农耕庆典期间定期举办仪式性角抵格斗大赛。',
             '奠定了肉体武道体魄与精神品德修养紧密结合的文化传统。',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -316,7 +299,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '武士们文武双修，兼通古典经史、伦理道德与徒手实战搏击技法。',
             '手搏技术构成了高句丽抵御北方游牧侵略的最坚实体魄防线。',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -333,7 +315,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '这五大伦理戒律直接奠定了现代跆拳道五大精神信条的道德基石。',
             '花郎军团坚韧卓绝的武道纪律，促成了朝鲜半岛历史上著名的三国大统一。',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -351,7 +332,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '手搏出类拔萃者被破格直接擢升为大将军和朝廷重臣。',
             '除宫廷军队修习外，手搏戏亦在民间演变为全民喜闻乐见的竞技体育活动。',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -368,7 +348,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '融汇半岛古传手搏与明代戚继光《纪效新书》拳经，强化国家边防实战体系。',
             '成为现代跆拳道从古武术向体系化科学图谱转变的珍贵历史见证。',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -385,7 +364,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '大批赴日留学或旅居海外的学者习得空手道（唐手道）及北派少林拳法。',
             '孕育了光复后将传统踢法与现代打击力学有机融合的技术火种。',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -402,7 +380,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '各馆开始独立探索穿戴简易护具进行全接触实战对抗的竞赛理念。',
             '注重高难度腾空踢击与连续攻击组合，技术特征逐步脱离传统空手道窠臼。',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -419,7 +396,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '李承晚总统亲笔认可这一涵盖全民族武学结晶的新名称。',
             '彻底终结了唐手道、空手道、拳法等杂乱称谓并存的历史混乱局面。',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -436,7 +412,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '设立技术审议委员会，启动统一品势（Poomsae）与通用竞赛规则研发。',
             '向欧洲、美洲及亚洲派遣全球亲善示范团，开启现代跆拳道全球化传播。',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -453,7 +428,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '首创按体重划分量级对抗机制及裁判员计分标准。',
             '直接推动韩国各大学设立跆拳道专业学科，开启学术化教育时代。',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -470,7 +444,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '跆拳道被全面纳入全国公立中小学体育必修课及军队全员必训科目。',
             '奠定了日后国技院与世界跆拳道联盟全球扩张的最高国家背书。',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -487,7 +460,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '创办世界跆拳道学院(WTA)，为五大洲培育标准化执教高级师范。',
             '创办世界跆拳道Hanmadang盛典，保护竞技比赛之外的传统武道精神。',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -504,7 +476,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '1975年正式加入国际单项体育联合会总会(GAISF)。',
             '1980年在莫斯科第83届IOC全会上获得国际奥委会(IOC)全票正式承认。',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -521,7 +492,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '这是继1988首尔和1992巴塞罗那两届奥运会成功表演赛后的最高加冕。',
             '跆拳道成为继柔道之后历史上第二个进入奥运正式比赛的亚洲传统格斗术。',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -538,7 +508,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '严格执行男女项目设牌完全对等原则，引领奥运性别平等先锋。',
             '向全世界展示了高强度的踢击美学和无与伦比的实战格斗观赏性。',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -555,7 +524,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '巴黎2024、洛杉矶2028与布里斯班2032均已全票确认保留为奥运核心大项。',
             '全面升级电子护具(PSS)与全景即时录像回放(IVR)系统，树立世界现代搏击最公正典范。',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
       ]
@@ -575,7 +543,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '영고, 동맹 등 제천의식에서 정기적인 무예 각저 제전을 거행하였습니다.',
             '강인한 육체적 무예 역량과 정신적 인격 도야를 결합한 문화적 기반을 정립하였습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -592,7 +559,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '선배 무사들은 유교 경전과 역사, 도덕성과 함께 맨손 무예를 일체로 수련하였습니다.',
             '수박은 고구려 북방 영토 수호의 가장 강력한 육체적 훈련 기반이었습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -609,7 +575,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '이 다섯 가지 계율은 훗날 현대 태권도 5대 훈(정신)의 직접적인 도덕적 모태가 되었습니다.',
             '화랑도의 엄정한 무도 정신과 결속력은 신라 삼국 통일의 결정적 원동력이 되었습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -627,7 +592,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '수박희 실력이 특출난 무인은 대장군과 고위 관직에 파격적으로 발탁되었습니다.',
             '군대 무예를 넘어 민간에서도 널리 향유되는 대중적 민속 스포츠로 정착하였습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -644,7 +608,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '조선 고유의 무맥과 명나라 척계광의 《기효신서》를 집대성하여 자주국방을 꾀하였습니다.',
             '고대 무예가 근대적이고 과학적인 투기 체계로 진화하는 중요한 역사적 가교가 되었습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -661,7 +624,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '해외 유학파 청년들은 당수도(공수도)와 북파 권법을 연마하여 시야를 넓혔습니다.',
             '광복 후 고유의 발기술과 외래 격투술을 융합하여 새로운 무예를 창달하는 밑거름이 되었습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -678,7 +640,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '각 관들은 대나무 호구를 착용하고 풀컨택 자유 겨루기를 시도하는 등 실험을 거듭하였습니다.',
             '가라테와 차별화되는 고난도 도약 발차기와 빠른 연속 콤비네이션 공격을 정립하였습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -695,7 +656,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '이승만 대통령의 휘호 인가를 받아 범국가적인 공인 명칭으로 자리매김하였습니다.',
             '당수도, 공수도, 권법 등 외래식 명칭을 일소하는 결정적 계기가 되었습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -712,7 +672,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '기술심의회를 발족하여 통합 품새와 통일된 경기 규칙을 제정하기 시작하였습니다.',
             '동남아, 유럽, 미주에 국가대표 순회 시범단을 파견하여 세계화의 첫발을 내디뎠습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -729,7 +688,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '체급별 경기 제도와 명확한 심판 판정 규정을 최초로 도입하였습니다.',
             '전국 주요 대학에 태권도학과 개설을 촉진하는 결정적 계기가 되었습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -746,7 +704,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '초·중·고 정규 교육과정 체육 과목 및 군대 필수 무예로 보급되었습니다.',
             '국제기구 창설과 올림픽 진출을 뒷받침하는 강력한 국가적 정통성을 확보하였습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -763,7 +720,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '세계태권도지도자연수원(WTA)을 설치하여 글로벌 표준 지도자를 배출하였습니다.',
             '세계태권도한마당 대회를 창설하여 무도 태권도의 기술적 원형을 계승하였습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -780,7 +736,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '1975년 국제경기연맹총연합회(GAISF) 정회원으로 승인되었습니다.',
             '1980년 모스크바 제83차 IOC 총회에서 국제올림픽위원회(IOC) 정식 승인 기구로 지정되었습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -797,7 +752,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '1988 서울, 1992 바르셀로나 올림픽 시범종목의 성공적 개최에 힘입은 쾌거였습니다.',
             '유도에 이어 아시아 고유 무예로는 사상 두 번째로 올림픽 정식 종목에 등극하였습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -814,7 +768,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '남녀 동수 체급 편성으로 올림픽 양성평등의 모범 종목으로 인정받았습니다.',
             '역동적인 발차기 공방으로 전 세계 스포츠 팬들에게 강렬한 인상을 남겼습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -831,7 +784,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             '파리 2024, 로스앤젤레스 2028, 브리즈번 2032 올림픽 핵심 종목으로 연이어 확정되었습니다.',
             '전자호구(PSS)와 4D 비디오 판독(IVR) 도입으로 세계 투기 스포츠 중 가장 투명한 판정 기준을 수립하였습니다.',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
       ]
@@ -849,9 +801,8 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
           details: [
             'Martial arts served as a primary means of personal social advancement and national tribal survival.',
             'Ritual martial tournaments were held during agricultural festivals such as Yeonggo and Dongmaeng.',
-            'Laid the cultural bedrock linking physical martial prowess with spiritual character cultivation.',
+            'Linked physical martial skill with spiritual character cultivation.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -868,7 +819,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Warriors studied classical literature, history, ethics, and martial combat simultaneously.',
             'Subak served as the primary physical training foundation for northern frontier defense.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -885,7 +835,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'These five secular commandments became the direct moral foundation for the modern 5 Tenets of Taekwondo.',
             'Hwarang military discipline catalyzed the historic unification of the Three Kingdoms of Korea.',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -903,7 +852,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Distinguished martial artists were promoted directly to general and minister officer ranks.',
             'Widely practiced not only by palace soldiers, but also celebrated as athletic folk games among the public.',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -920,7 +868,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Synthesized native Korean martial methods with Chinese General Qi Jiguang’s military combat texts.',
             'Proves direct documentary lineage from traditional Korean unarmed combat into modern Taekwondo.',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -937,7 +884,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Korean students studying abroad in Japan and Manchuria learned Shotokan Karate and Northern Kung Fu.',
             'This fusion created the explosive technical foundation for the opening of the Kwans after 1945 liberation.',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#0042EA',
         },
         {
@@ -954,7 +900,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'The Kwans began experimenting with bamboo chest protectors for full-contact dynamic sparring.',
             'Emphasized high jumping kicks and fluid combinations distinct from rigid Japanese karate.',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -971,7 +916,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'President Syngman Rhee bestowed executive calligraphy endorsing unified military and civil training.',
             'Began the systemic phase-out of foreign terms like Tang Soo Do, Kong Soo Do, and Kwon Bop.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A855F7',
         },
         {
@@ -988,7 +932,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Formed a technical committee to draft unified Poomsae patterns and standardize sparring rules.',
             'Dispatched pioneer demonstration teams across Southeast Asia, Europe, and the Americas.',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -1005,7 +948,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Introduced formalized weight divisions and electronic round management systems.',
             'Spurred Korean universities to establish academic Taekwondo science degree departments.',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -1018,11 +960,10 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
           keyFigures: 'President Park Chung-hee, Dr. Kim Un-yong',
           summary: 'On March 20, 1971, President Park Chung-hee personally penned and dedicated the official calligraphy "Kukki Taekwondo" (국기 태권도 - National Martial Art Taekwondo), establishing statutory sovereign patronage.',
           details: [
-            'Unleashed executive government support to construct a permanent global headquarters in Seoul.',
+            'Won government support to construct a permanent global headquarters in Seoul.',
             'Mandated Taekwondo across public elementary, middle, and high school physical education.',
             'Provided sovereign diplomatic backing for international embassy master postings.',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -1039,7 +980,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Established the World Taekwondo Academy (WTA) to license international master instructors.',
             'Hosts the annual World Taekwondo Hanmadang, preserving the cultural core beyond Olympic sparring.',
           ],
-          image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -1056,7 +996,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Affiliated with GAISF (SportAccord) in 1975 to achieve international sporting legitimacy.',
             'Unanimously recognized by the International Olympic Committee (IOC) at the 83rd session in 1980.',
           ],
-          image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
           tagColor: '#EF2F38',
         },
         {
@@ -1073,7 +1012,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Capped triumphant demonstration debuts at the 1988 Seoul and 1992 Barcelona Olympic Games.',
             'Became only the second Asian martial art in history to achieve full Olympic medal sport status.',
           ],
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
           tagColor: '#A05B00',
         },
         {
@@ -1090,7 +1028,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Featured full gender equality with equal medal divisions for male and female athletes.',
             'Introduced millions of global viewers to high-speed dynamic turning kicks.',
           ],
-          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
         {
@@ -1107,7 +1044,6 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Confirmed core Olympic status through Paris 2024, LA 2028, and Brisbane 2032.',
             'Advanced transparent electronic PSS sensor scoring and 4D IVR instant video review.',
           ],
-          image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
           tagColor: '#09BB00',
         },
       ]

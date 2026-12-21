@@ -73,15 +73,6 @@ export function isValidEmail(email: string): boolean {
 }
 
 /**
- * International telephone format validator (7 to 16 digits).
- */
-export function isValidPhone(phone: string): boolean {
-  if (!phone || typeof phone !== 'string') return false
-  const digitsOnly = phone.replace(/[\s()-]/g, '')
-  return digitsOnly.length >= 7 && digitsOnly.length <= 16 && /^\+?\d+$/.test(digitsOnly)
-}
-
-/**
  * HTML entities escaper for safe rendering of raw strings.
  */
 export function escapeHtml(unsafeText: string): string {
@@ -131,66 +122,6 @@ export function checkRateLimit(
     allowed: true,
     remainingCooldownMs: 0,
   }
-}
-
-/**
- * Validate that an external URL begins with secure HTTP/HTTPS protocol.
- */
-export function isSafeUrl(url: string): boolean {
-  if (!url || typeof url !== 'string') return false
-  const trimmed = url.trim().toLowerCase()
-  return (
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('/') ||
-    trimmed.startsWith('mailto:') ||
-    trimmed.startsWith('tel:')
-  )
-}
-
-/**
- * Safe JSON parser that defends against prototype pollution.
- */
-export function safeJsonParse<T>(jsonStr: string, fallback: T): T {
-  if (!jsonStr || typeof jsonStr !== 'string') return fallback
-  try {
-    const parsed = JSON.parse(jsonStr)
-    if (parsed && typeof parsed === 'object') {
-      delete (parsed as any).__proto__
-      delete (parsed as any).constructor
-      delete (parsed as any).prototype
-    }
-    return parsed as T
-  } catch {
-    return fallback
-  }
-}
-
-/**
- * Cryptographically random anti-CSRF token generator (Web Crypto API).
- */
-export function generateCsrfToken(): string {
-  if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
-    const array = new Uint8Array(24)
-    window.crypto.getRandomValues(array)
-    return Array.from(array, (byte) => byte.toString(16).padStart(2, '0')).join('')
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}`
-}
-
-/**
- * Validates CSRF token with constant-time equality check to prevent timing attacks.
- */
-export function validateCsrfToken(tokenA: string, tokenB: string): boolean {
-  if (!tokenA || !tokenB || typeof tokenA !== 'string' || typeof tokenB !== 'string') {
-    return false
-  }
-  if (tokenA.length !== tokenB.length) return false
-  let result = 0
-  for (let i = 0; i < tokenA.length; i++) {
-    result |= tokenA.charCodeAt(i) ^ tokenB.charCodeAt(i)
-  }
-  return result === 0
 }
 
 /**

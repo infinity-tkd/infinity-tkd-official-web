@@ -9,12 +9,12 @@ const cspDirectives = [
   "default-src 'self'",
   // 'unsafe-eval' is only needed by the dev server (React Refresh).
   process.env.NODE_ENV === 'production' ? "script-src 'self' 'unsafe-inline'" : "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/",
   // Any https picture: editors paste links from Google Drive, Dropbox, Imgur and other sites. Same list as
   // config/siteSettings.ts (which proxy.ts sends); the trade-off is explained there.
   "img-src 'self' data: blob: https:",
-  "font-src 'self' https://cdn.jsdelivr.net data:",
-  "connect-src 'self' https://cdn.jsdelivr.net",
+  "font-src 'self' https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/ data:",
+  "connect-src 'self'",
   "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com",
   isFigma ? "frame-ancestors 'self' https://*.figma.com https://figma.com" : "frame-ancestors 'none'",
   "base-uri 'self'",

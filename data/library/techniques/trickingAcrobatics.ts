@@ -11,10 +11,10 @@ export const trickingAcrobaticsItems: LibraryItem[] = [
     difficulty: 'Elite',
     beltLevel: 'Black Belt & Demo Team',
     badgeColor: '#A855F7',
-    targetArea: 'Acrobatic Demonstration & Cinema Stunt Choreography',
+    targetArea: 'Demonstrations and freestyle poomsae',
     prerequisites: 'Clean Butterfly Kick (B-Kick), Core Rotation Control',
     summary:
-      'A horizontal 360-degree aerial roll over an inverted axis without hands touching the floor, creating a breathtaking visual flight.',
+      'A horizontal 360-degree aerial roll over an inverted axis without hands touching the floor.',
     steps: [
       'Execute a deep U-dip approach step to lower center of mass.',
       'Swing your torso upward and kick the back leg hard toward the ceiling (Butterfly Kick takeoff).',
@@ -31,7 +31,6 @@ export const trickingAcrobaticsItems: LibraryItem[] = [
       'Spinning too early before achieving horizontal elevation, causing the chest to crash down.',
       'Flaring the arms out during the spin, which slows down rotation speed.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop',
   },
   {
     id: 'corkscrew-aerial',
@@ -41,7 +40,7 @@ export const trickingAcrobaticsItems: LibraryItem[] = [
     romanized: 'Corkscrew',
     category: 'tricking-acrobatics',
     difficulty: 'Elite',
-    beltLevel: 'Black Belt & Action Cinema Unit',
+    beltLevel: 'Black belt',
     badgeColor: '#A855F7',
     targetArea: 'Extreme Martial Arts (XMA) & Stage Demonstrations',
     prerequisites: 'Gainer, J-Step, Flash Kick',
@@ -61,6 +60,5 @@ export const trickingAcrobaticsItems: LibraryItem[] = [
       'Twisting off the ground instead of jumping first and twisting at apex.',
       'Looking at the ground during takeoff instead of driving eyes toward the sky.',
     ],
-    image: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=1000&auto=format&fit=crop',
   },
 ]

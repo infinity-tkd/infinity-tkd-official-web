@@ -4,7 +4,7 @@ import * as React from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { LibraryItem } from '@/data/library'
-import { SafeImage } from '@/components/SafeImage'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { cn } from '@/lib/utils'
 
 interface DisciplineCardProps {
@@ -70,8 +70,9 @@ function DisciplineCard({ item, onSelect, accent, children, meta }: ShellProps) 
       )}
     >
       <div className="relative h-36 overflow-hidden bg-zinc-200 dark:bg-zinc-800">
-        <SafeImage
+        <PhotoOrPlate
           src={item.image}
+          plateName={item.plate ?? item.koreanName}
           alt=""
           className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
         />

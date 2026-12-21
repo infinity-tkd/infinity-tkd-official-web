@@ -6,8 +6,6 @@ updated: 2026-12-10
 author: Infinity Taekwondo Coaching Team
 category: Children and Family
 tags: [beginners, kids, etiquette, first class]
-cover: https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1600&auto=format&fit=crop
-coverAlt: Students bowing together on the training mat before class
 featured: true
 ---
 

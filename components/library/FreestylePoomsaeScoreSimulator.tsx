@@ -336,7 +336,7 @@ export function FreestylePoomsaeScoreSimulator() {
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-zinc-500" />
-              Official WT Freestyle Poomsae Scoring Rules (Article 9 Summary)
+              WT freestyle poomsae scoring (Article 9, in short)
             </h3>
             <button
               onClick={() => setShowRulesModal(false)}
@@ -378,7 +378,7 @@ export function FreestylePoomsaeScoreSimulator() {
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-500" aria-hidden="true" />
               <span className="text-[11px] uppercase tracking-widest text-zinc-400 font-bold">
-                Live Referee Scoring System
+                Try the scoring
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-100">

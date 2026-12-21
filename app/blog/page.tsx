@@ -31,7 +31,7 @@ export default function BlogIndexPage() {
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
       <PageHero
-        eyebrow="Martial Journal & Blog"
+        eyebrow="Blog"
         eyebrowIcon={Newspaper}
         title="The Infinity"
         accent="Journal"

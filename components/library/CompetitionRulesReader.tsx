@@ -140,7 +140,7 @@ export function CompetitionRulesReader() {
                 {ruleT.badgeAssembly}
               </span>
               <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700">
-                📅 {ruleT.badgeInForce}
+                {ruleT.badgeInForce}
               </span>
               <span className="text-zinc-400">&bull;</span>
               <span className="text-[11px] text-zinc-500">{currentPdf.edition}</span>
@@ -883,7 +883,7 @@ export function CompetitionRulesReader() {
                             <td className="p-3 font-bold text-zinc-900 dark:text-white">{ch.heightClass}</td>
                             <td className="p-3 text-zinc-600 dark:text-zinc-400 font-bold">{ch.minWeight}</td>
                             <td className="p-3 text-brand-red font-bold">{ch.maxWeight}</td>
-                            <td className="p-3 text-xs text-zinc-500">WT Certified Safe Weight Range</td>
+                            <td className="p-3 text-xs text-zinc-500">Safe weight range</td>
                           </tr>
                         ))}
                     </tbody>
@@ -1137,7 +1137,7 @@ export function CompetitionRulesReader() {
                     </h3>
                   </div>
                   <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-red text-white uppercase">
-                    Mandatory SCAT5 Protocol
+                    Concussion check (SCAT5)
                   </span>
                 </div>
 
@@ -1322,7 +1322,7 @@ export function CompetitionRulesReader() {
                     </h4>
                   </div>
                   <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-500 uppercase self-start sm:self-auto">
-                    Article 21 Specifications
+                    Article 21
                   </span>
                 </div>
 
@@ -1384,7 +1384,7 @@ export function CompetitionRulesReader() {
                         </td>
                       </tr>
                       <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
-                        <td className="p-3 font-bold text-zinc-900 dark:text-white">System Errors</td>
+                        <td className="p-3 font-bold text-zinc-900 dark:text-white">Scoring system errors</td>
                         <td className="p-3 text-zinc-600 dark:text-zinc-300">
                           &bull; Invalidation of points scored after a foul occurred<br />
                           &bull; Clock/time-management glitches or mechanical PSS malfunction
@@ -1459,7 +1459,7 @@ export function CompetitionRulesReader() {
                     <h5 className="text-xs font-black uppercase text-zinc-900 dark:text-white">
                       Technical Review Card (Hardware &amp; System Glitch Appeals)
                     </h5>
-                    <span className="text-[11px] text-zinc-500 font-bold">System Appeals</span>
+                    <span className="text-[11px] text-zinc-500 font-bold">Appeals about the scoring system</span>
                   </div>
                   <ul className="space-y-1 text-zinc-600 dark:text-zinc-400 text-[13px] list-disc pl-4 leading-relaxed">
                     <li>Coaches may raise a Technical Card for mechanical timing malfunctions, PSS sensor issues, or operator input errors.</li>
@@ -2151,7 +2151,7 @@ export function CompetitionRulesReader() {
                 {/* Recognized vs Freestyle Main Difference Matrix Table */}
                 <div className="space-y-2">
                   <span className="text-xs font-bold uppercase text-zinc-900 dark:text-white block">
-                    Recognized Poomsae vs Freestyle Poomsae Main Difference Matrix
+                    Recognized and freestyle poomsae compared
                   </span>
                   <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
                     <table className="w-full text-left border-collapse text-xs">
@@ -2175,7 +2175,7 @@ export function CompetitionRulesReader() {
                         </tr>
                         <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                           <td className="p-3 font-bold text-zinc-900 dark:text-white">Movement Sequence</td>
-                          <td className="p-3 text-zinc-700 dark:text-zinc-300">Must follow canonical official form sequence</td>
+                          <td className="p-3 text-zinc-700 dark:text-zinc-300">Must follow the official sequence</td>
                           <td className="p-3 text-zinc-700 dark:text-zinc-300 font-medium">Choreographed to music (#1–#5 in strict order)</td>
                         </tr>
                         <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
@@ -2417,7 +2417,7 @@ export function CompetitionRulesReader() {
               {/* Accuracy Deductions Detailed Matrix (-0.1 Minor / -0.3 Major / Procedural) */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-6">
                 <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
-                  Accuracy Deductions Master Matrix (-0.1 Minor / -0.3 Major / -0.6 Restart)
+                  Accuracy deductions (-0.1 minor / -0.3 major / -0.6 restart)
                 </h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2521,7 +2521,7 @@ export function CompetitionRulesReader() {
               {/* High vs Low Presentation Comparison Table */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
                 <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
-                  High Presentation (+2.0) vs Low Presentation (0.5) Comparison Matrix
+                  High (+2.0) and low (0.5) presentation compared
                 </h4>
 
                 <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
@@ -2567,7 +2567,7 @@ export function CompetitionRulesReader() {
               {/* Coordinator Commands - Single Elimination Table */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
                 <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
-                  Coordinator Commands Protocol (Single Elimination Matches)
+                  Coordinator commands (single elimination matches)
                 </h4>
                 <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
                   <table className="w-full text-left border-collapse text-xs">
@@ -2596,7 +2596,7 @@ export function CompetitionRulesReader() {
               {/* Slow Movements Timing Tables with * and ** markers */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-6">
                 <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
-                  Slow Movement Timing Specifications (5–8s Window vs 8s Fixed)
+                  Slow movements: how long they take
                 </h4>
 
                 {/* 5-8s Window */}
@@ -2794,7 +2794,7 @@ export function CompetitionRulesReader() {
                     <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-zinc-500 text-white">
                       Section 10 &bull; Canonical Terminology
                     </span>
-                    <span className="text-xs text-zinc-400">Kukkiwon &bull; WT Official Nomenclature</span>
+                    <span className="text-xs text-zinc-400">Kukkiwon &bull; WT terms</span>
                   </div>
                   <h4 className="text-base sm:text-lg font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                     Master Glossary &amp; The 14 Fundamental Basic Movements
@@ -2908,7 +2908,7 @@ export function CompetitionRulesReader() {
                       <tr className="bg-zinc-100 dark:bg-zinc-800/90 text-zinc-900 dark:text-white uppercase text-[11px]">
                         <th className="p-3">Infraction</th>
                         <th className="p-3 text-brand-red">Penalty</th>
-                        <th className="p-3">Mechanism &amp; Operational Context</th>
+                        <th className="p-3">How it works</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800/60 text-xs">
@@ -3025,7 +3025,7 @@ export function CompetitionRulesReader() {
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-brand-red text-white">
-                        Official WT Evaluation Sheet
+                        WT scoring sheet
                       </span>
                       <span className="text-xs text-zinc-400">No Run-up Step Limit</span>
                     </div>
@@ -3084,7 +3084,7 @@ export function CompetitionRulesReader() {
                       <tr className="bg-white dark:bg-zinc-950 text-left text-[13px] text-zinc-600 dark:text-zinc-400">
                         <td colSpan={7} className="p-4 border-r-2 border-zinc-300 dark:border-zinc-700 leading-relaxed align-top">
                           <strong className="text-zinc-900 dark:text-white block font-bold mb-1">
-                            Master of the Performance:
+                            What the judges want to see:
                           </strong>
                           Basic score for the performance of {activeSkill.name.toLowerCase()} ranges between <strong>0.0 and 0.7 point</strong> according to balance, power, landing, and technical accuracy of execution.
                         </td>
@@ -3162,7 +3162,7 @@ export function CompetitionRulesReader() {
                           <th className="p-2.5">Technical Skill</th>
                           <th className="p-2.5">Min Boards</th>
                           <th className="p-2.5">Max Boards</th>
-                          <th className="p-2.5">Rule Protocol</th>
+                          <th className="p-2.5">Rule</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">

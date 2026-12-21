@@ -317,12 +317,12 @@ describe('ordinary addresses', () => {
     }
   })
 
-  it('recognise the stock photos the site already uses', () => {
+  it('recognise a stock photo and leave it to its own host (the site shows its own photos)', () => {
     const link = 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1200&auto=format&fit=crop'
     const result = describeImage(link)
     assert.equal(result.kind, 'unsplash')
     assert.equal(result.url, link)
-    assert.equal(result.optimizable, true)
+    assert.equal(result.optimizable, false)
   })
 
   it('accept an embedded data: picture', () => {
@@ -443,8 +443,8 @@ describe('the image optimizer allow-list', () => {
   })
 
   it('never offers the optimizer anything over plain http, or an SVG', () => {
-    assert.equal(isOptimizableUrl('http://images.unsplash.com/a.jpg'), false)
-    assert.equal(isOptimizableUrl('https://images.unsplash.com/logo.svg'), false)
+    assert.equal(isOptimizableUrl('http://i.imgur.com/a.jpg'), false)
+    assert.equal(isOptimizableUrl('https://i.imgur.com/logo.svg'), false)
     assert.equal(isOptimizableUrl('/uploads/a.jpg'), false)
     assert.equal(isOptimizableUrl('not a url'), false)
   })

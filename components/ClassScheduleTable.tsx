@@ -11,7 +11,7 @@ import { useLanguage } from '@/context/LanguageContext'
 export function ClassScheduleTable() {
   const { t } = useLanguage()
   const [selectedDay, setSelectedDay] = React.useState<string>('All')
-  const [selectedDivision, setSelectedDivision] = React.useState<'all' | 'taekwondo' | 'science' | 'studio'>('all')
+  const [selectedDivision, setSelectedDivision] = React.useState<'all' | 'taekwondo' | 'science'>('all')
 
   // Only the days that have classes: Monday is the dojang's rest day, and an empty "Monday" button would suggest
   // otherwise. Adding a class on another day in content/schedule.json brings its button back.
@@ -78,7 +78,6 @@ export function ClassScheduleTable() {
             { id: 'all', label: t.schedule.allDivisions },
             { id: 'taekwondo', label: t.schedule.divDojang },
             { id: 'science', label: t.schedule.divScience },
-            { id: 'studio', label: t.schedule.divStudio },
           ]
             // Hide a division with no classes, as with the days above.
             .filter((div) => div.id === 'all' || weeklySchedule.some((slot) => slot.division === div.id))
@@ -107,14 +106,10 @@ export function ClassScheduleTable() {
           </div>
         ) : (
           filteredSlots.map((slot) => {
-            const isTaekwondo = slot.division === 'taekwondo'
-            const isScience = slot.division === 'science'
-
-            const badgeBg = isTaekwondo
-              ? 'bg-brand-red/10 text-brand-red border-brand-red/30'
-              : isScience
-              ? 'bg-brand-green/10 text-brand-green border-brand-green/30'
-              : 'bg-brand-orange/10 text-brand-orange border-brand-orange/30'
+            const badgeBg =
+              slot.division === 'taekwondo'
+                ? 'bg-brand-red/10 text-brand-red border-brand-red/30'
+                : 'bg-brand-green/10 text-brand-green border-brand-green/30'
 
             return (
               <Card3D key={slot.id} maxTilt={4} scale={1.015} className="h-full">

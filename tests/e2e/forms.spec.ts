@@ -45,7 +45,7 @@ const FORMS: FormUnderTest[] = [
       await page.locator('#incubator-belt').fill('Green Belt')
       await page.locator('#incubator-phone').fill('+855 12 345 678')
       await page.locator('#incubator-email').fill('student@example.com')
-      await page.locator('#incubator-summary').fill('A short film about training for the first black belt test.')
+      await page.locator('#incubator-summary').fill('A free beginner class for the children in my school.')
     },
   },
 ]

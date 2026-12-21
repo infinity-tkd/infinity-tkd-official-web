@@ -348,7 +348,7 @@ export default function CommunityPage() {
                 No Coaches Found
               </h3>
               <p className="text-[13px] text-zinc-500 mb-4">
-                No faculty members match your filter criteria.
+                No coach matches your search.
               </p>
               <button
                 onClick={() => {
@@ -459,7 +459,7 @@ export default function CommunityPage() {
                 No Athletes Found
               </h3>
               <p className="text-[13px] text-zinc-500 mb-4">
-                No student profiles match your search criteria.
+                No student matches your search.
               </p>
               <button
                 onClick={() => {
@@ -638,7 +638,7 @@ export default function CommunityPage() {
 
               {/* Modal Footer */}
               <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500">
-                <span>Faculty Profile #{selectedCoach.id}</span>
+                <span>Coach</span>
                 <Link
                   href="/contact"
                   className="px-4 py-2.5 rounded-xl bg-brand-red text-white font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors"

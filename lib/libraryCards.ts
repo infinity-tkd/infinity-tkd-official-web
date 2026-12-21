@@ -30,6 +30,7 @@ export function toLibraryCardStub(item: LibraryItem): LibraryItem {
     badgeColor: item.badgeColor,
     summary: item.summary,
     image: item.image,
+    plate: item.plate,
     steps: [],
     keyDetails: [],
     commonMistakes: [],

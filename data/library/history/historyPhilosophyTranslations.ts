@@ -189,7 +189,7 @@ export function getLocalizedDualSpirit(lang: string): LocalizedDualSpirit {
             hanja: '克己',
             direction: 'Internal Practice Principle (내적 수련의 지침)',
             coreValue: 'Overcome Oneself to Attain Strength',
-            explanation: 'Geukgi is the guiding principle practitioners must rely on during grueling practice to attain true strength. A practitioner must repeatedly push past physical exhaustion, fear, and self-doubt to develop unshakeable physical and mental power.',
+            explanation: 'Geukgi is the guiding principle practitioners must rely on during grueling practice to attain true strength. A practitioner must repeatedly push past physical exhaustion, fear, and self-doubt to develop steady physical and mental power.',
             quote: 'True power begins when you conquer your own limitations, ego, and fatigue.',
             badgeColor: '#EF2F38',
           },
@@ -200,7 +200,7 @@ export function getLocalizedDualSpirit(lang: string): LocalizedDualSpirit {
             hanja: '弘益 (弘益人間)',
             direction: 'External Application Principle (외적 실천의 지침)',
             coreValue: 'Benefit the World with Acquired Strength',
-            explanation: 'Hongik (from Hongik Ingan) governs how the strength acquired through Taekwondo must be used. Martial prowess must never be used for selfish aggression or intimidation, but strictly dedicated to protecting the weak, upholding justice, and serving humanity.',
+            explanation: 'Hongik (from Hongik Ingan) governs how the strength acquired through Taekwondo must be used. Martial skill must never be used for selfish aggression or intimidation, but strictly dedicated to protecting the weak, upholding justice, and serving humanity.',
             quote: 'Strength without humanitarian service is violence; strength with Hongik is true martial virtue.',
             badgeColor: '#0042EA',
           },
@@ -424,7 +424,7 @@ export function getLocalizedFiveVirtues(lang: string): LocalizedVirtue[] {
           hanja: '勇氣',
           romanized: 'Yonggi',
           englishMeaning: 'Bravery Against Adversity',
-          definition: 'The fortitude to face formidable opponents, complex tasks, or life obstacles without succumbing to fear or hesitation.',
+          definition: 'The fortitude to face strong opponents, complex tasks, or life obstacles without succumbing to fear or hesitation.',
           guidelineForAction: 'Step into the competition ring with head held high, acknowledge technical mistakes, and stand up for righteousness.',
           youthCharacterFocus: 'Cultivates confidence to speak truth, defend peers against bullying, and embrace unfamiliar challenges.',
           badgeColor: '#A05B00',
@@ -448,9 +448,9 @@ export function getLocalizedFiveVirtues(lang: string): LocalizedVirtue[] {
           hanja: '正義',
           romanized: 'Jeongui',
           englishMeaning: 'Righteousness & Moral Duty',
-          definition: 'Caring for "us" instead of "me", and caring for "everyone" instead of "us"—grounded in unwavering discernment between right and wrong.',
+          definition: 'Caring for "us" instead of "me", and caring for "everyone" instead of "us"—grounded in steady discernment between right and wrong.',
           guidelineForAction: 'Compete cleanly without cheating, reject unsportsmanlike conduct, and actively shield weaker peers.',
-          youthCharacterFocus: 'Fosters moral courage, civic duty, anti-bullying principles, and unwavering honesty.',
+          youthCharacterFocus: 'Builds moral courage, civic duty, anti-bullying principles, and steady honesty.',
           badgeColor: '#09BB00',
         },
         {
@@ -688,7 +688,7 @@ export function getLocalizedFiveTenets(lang: string): LocalizedTenet[] {
           romanized: 'Ye-Ui (Yeui)',
           englishMeaning: 'Politeness, Respect & Etiquette',
           shortDefinition: 'Showing sincere respect to elders, masters, peers, and opponents.',
-          deepExplanation: 'Courtesy is the unshakeable cornerstone of all martial practice. It establishes humble human relationships, subdues destructive ego, and ensures that martial power is governed by moral restraint.',
+          deepExplanation: 'Courtesy is the steady cornerstone of all martial practice. It establishes humble human relationships, subdues destructive ego, and ensures that martial power is governed by moral restraint.',
           dojangApplication: 'Bowing with sincerity upon entering the Dojang, addressing instructors with formal titles, and shaking hands with two hands.',
           lifeApplication: 'Treating all people with kindness, listening attentively, showing gratitude, and maintaining polite decorum in society.',
           badgeColor: '#EF2F38',
@@ -714,9 +714,9 @@ export function getLocalizedFiveTenets(lang: string): LocalizedTenet[] {
           romanized: 'In-Nae (Innae)',
           englishMeaning: 'Patience & Stoic Endurance',
           shortDefinition: 'Overcoming exhaustion, pain, failure, and adversity without yielding.',
-          deepExplanation: 'True mastery is not born from innate genius, but from relentless, daily repetition through years of physical fatigue, injury, and setbacks. Patience and endurance transform ordinary effort into invincible spirit.',
+          deepExplanation: 'True mastery is not born from innate genius, but from steady, daily repetition through years of physical fatigue, injury, and setbacks. Patience and endurance transform ordinary effort into invincible spirit.',
           dojangApplication: 'Pushing through the final reps of conditioning, practicing a difficult jump kick hundreds of times until perfected.',
-          lifeApplication: 'Enduring academic, professional, or financial hardships with calm determination and unwavering long-term focus.',
+          lifeApplication: 'Enduring academic, professional, or financial hardships with calm determination and steady long-term focus.',
           badgeColor: '#09BB00',
         },
         {
@@ -976,7 +976,7 @@ export function getLocalizedTaekwondoNature(lang: string): LocalizedTaekwondoNat
         ],
         suryeonMeaning: {
           title: 'The True Meaning of Practice (Suryeon / 수련 / 修鍊)',
-          explanation: 'Through relentless, repeated practice, a martial artist strips away all unnecessary tension and wasted movement to execute techniques with maximum efficiency. Ultimately, Suryeon has the condensed purpose of maturing into a wiser, stronger, and more benevolent human being.',
+          explanation: 'Through steady, repeated practice, a martial artist strips away all unnecessary tension and wasted movement to execute techniques with maximum efficiency. Ultimately, Suryeon has the condensed purpose of maturing into a wiser, stronger, and more benevolent human being.',
         },
         mudoSportCharacteristics: [
           'Openness (개방성): Universally accessible to all ages, genders, and nationalities without discrimination.',
@@ -1287,7 +1287,7 @@ export function getLocalizedTheoryOfPower(lang: string): LocalizedPowerFactor[] 
           factor: 'Speed / Velocity',
           korean: '속도 (Sokdo)',
           principle: 'Kinetic Energy E = 1/2 * m * v²',
-          explanation: 'Because kinetic energy scales quadratically with velocity, doubling your striking speed quadruples the destructive impact force. Speed is the ultimate multiplier.',
+          explanation: 'Because kinetic energy scales quadratically with velocity, doubling your striking speed quadruples the destructive impact force. Speed matters most.',
         },
       ]
   }
@@ -1347,12 +1347,12 @@ export function getLocalizedDobokPhilosophy(lang: string): LocalizedDobokPhiloso
         ],
         cycleTitle: 'វដ្តខាងវិញ្ញាណនៃការវិវត្តខ្សែក្រវាត់ (Ddi)',
         belts: [
-          { color: '⚪', name: 'ស (White)', meaning: 'គ្រាប់ពូជក្នុងរដូវរងា', sub: 'ភាពបរិសុទ្ធ & ចិត្តសិស្សដំបូង' },
-          { color: '🟡', name: 'លឿង (Yellow)', meaning: 'ដីមានជីជាតិ', sub: 'ឫសចាប់ផ្តើមលូតលាស់' },
-          { color: '🟢', name: 'បៃតង (Green)', meaning: 'ពន្លកដើមឈើ', sub: 'មែកធាងលូតលាស់លឿន' },
-          { color: '🔵', name: 'ខៀវ (Blue)', meaning: 'មេឃធំទូលាយ', sub: 'លូតលាស់ឈានដល់ភាពចាស់ទុំ' },
-          { color: '🔴', name: 'ក្រហម (Red)', meaning: 'ភ្លើង & គ្រោះថ្នាក់', sub: 'ការគ្រប់គ្រងខ្លួនឯងតឹងរ៉ឹង' },
-          { color: '⚫', name: 'ខ្មៅ (Black)', meaning: 'ភាពស្ទាត់ជំនាញពិត', sub: 'ពន្លឺព្រះអាទិត្យថ្មី Dan ទី ១', isDark: true },
+          { color: '#FFFFFF', name: 'ស (White)', meaning: 'គ្រាប់ពូជក្នុងរដូវរងា', sub: 'ភាពបរិសុទ្ធ & ចិត្តសិស្សដំបូង' },
+          { color: '#FFD505', name: 'លឿង (Yellow)', meaning: 'ដីមានជីជាតិ', sub: 'ឫសចាប់ផ្តើមលូតលាស់' },
+          { color: '#09BB00', name: 'បៃតង (Green)', meaning: 'ពន្លកដើមឈើ', sub: 'មែកធាងលូតលាស់លឿន' },
+          { color: '#0042EA', name: 'ខៀវ (Blue)', meaning: 'មេឃធំទូលាយ', sub: 'លូតលាស់ឈានដល់ភាពចាស់ទុំ' },
+          { color: '#EF2F38', name: 'ក្រហម (Red)', meaning: 'ភ្លើង & គ្រោះថ្នាក់', sub: 'ការគ្រប់គ្រងខ្លួនឯងតឹងរ៉ឹង' },
+          { color: '#18181B', name: 'ខ្មៅ (Black)', meaning: 'ភាពស្ទាត់ជំនាញពិត', sub: 'ពន្លឺព្រះអាទិត្យថ្មី Dan ទី ១', isDark: true },
         ],
       }
     case 'zh':
@@ -1385,12 +1385,12 @@ export function getLocalizedDobokPhilosophy(lang: string): LocalizedDobokPhiloso
         ],
         cycleTitle: '跆拳道段级位腰带精神递进周天 (Ddi)',
         belts: [
-          { color: '⚪', name: '白带 (White)', meaning: '雪原覆种', sub: '纯白如纸与初心之始' },
-          { color: '🟡', name: '黄带 (Yellow)', meaning: '沃土初润', sub: '根基深扎大地生根' },
-          { color: '🟢', name: '绿带 (Green)', meaning: '破土萌芽', sub: '枝叶抽苔蓬勃成长' },
-          { color: '🔵', name: '蓝带 (Blue)', meaning: '直指苍穹', sub: '迎向高空追求卓越' },
-          { color: '🔴', name: '红带 (Red)', meaning: '烈火警示', sub: '威猛破坏与严加自律' },
-          { color: '⚫', name: '黑带 (Black)', meaning: '万色归玄', sub: '一段新生与登堂入室', isDark: true },
+          { color: '#FFFFFF', name: '白带 (White)', meaning: '雪原覆种', sub: '纯白如纸与初心之始' },
+          { color: '#FFD505', name: '黄带 (Yellow)', meaning: '沃土初润', sub: '根基深扎大地生根' },
+          { color: '#09BB00', name: '绿带 (Green)', meaning: '破土萌芽', sub: '枝叶抽苔蓬勃成长' },
+          { color: '#0042EA', name: '蓝带 (Blue)', meaning: '直指苍穹', sub: '迎向高空追求卓越' },
+          { color: '#EF2F38', name: '红带 (Red)', meaning: '烈火警示', sub: '威猛破坏与严加自律' },
+          { color: '#18181B', name: '黑带 (Black)', meaning: '万色归玄', sub: '一段新生与登堂入室', isDark: true },
         ],
       }
     case 'ko':
@@ -1423,12 +1423,12 @@ export function getLocalizedDobokPhilosophy(lang: string): LocalizedDobokPhiloso
         ],
         cycleTitle: '도복 띠(Ddi)의 영적 순환과 승급 단계',
         belts: [
-          { color: '⚪', name: '흰 띠 (White)', meaning: '겨울의 씨앗', sub: '순수함과 초심의 시작' },
-          { color: '🟡', name: '노란 띠 (Yellow)', meaning: '기름진 대지', sub: '뿌리를 내리는 성장' },
-          { color: '🟢', name: '초록 띠 (Green)', meaning: '돋아나는 새싹', sub: '기본기의 급속한 확장' },
-          { color: '🔵', name: '파란 띠 (Blue)', meaning: '드넓은 창공', sub: '원숙함을 향한 비상' },
-          { color: '🔴', name: '빨간 띠 (Red)', meaning: '불과 위험', sub: '힘에 대한 엄격한 절제' },
-          { color: '⚫', name: '검은 띠 (Black)', meaning: '완성과 새로운 시작', sub: '1단 수련의 참된 출발', isDark: true },
+          { color: '#FFFFFF', name: '흰 띠 (White)', meaning: '겨울의 씨앗', sub: '순수함과 초심의 시작' },
+          { color: '#FFD505', name: '노란 띠 (Yellow)', meaning: '기름진 대지', sub: '뿌리를 내리는 성장' },
+          { color: '#09BB00', name: '초록 띠 (Green)', meaning: '돋아나는 새싹', sub: '기본기의 급속한 확장' },
+          { color: '#0042EA', name: '파란 띠 (Blue)', meaning: '드넓은 창공', sub: '원숙함을 향한 비상' },
+          { color: '#EF2F38', name: '빨간 띠 (Red)', meaning: '불과 위험', sub: '힘에 대한 엄격한 절제' },
+          { color: '#18181B', name: '검은 띠 (Black)', meaning: '완성과 새로운 시작', sub: '1단 수련의 참된 출발', isDark: true },
         ],
       }
     default:
@@ -1461,12 +1461,12 @@ export function getLocalizedDobokPhilosophy(lang: string): LocalizedDobokPhiloso
         ],
         cycleTitle: 'The Spiritual Cycle of Belt Progression (Ddi)',
         belts: [
-          { color: '⚪', name: 'White', meaning: 'Seed in Winter', sub: 'Purity & beginner mind' },
-          { color: '🟡', name: 'Yellow', meaning: 'Fertile Soil', sub: 'Roots establishing' },
-          { color: '🟢', name: 'Green', meaning: 'Sprouting Plant', sub: 'Rapid branch growth' },
-          { color: '🔵', name: 'Blue', meaning: 'Vast Sky', sub: 'Reaching for maturity' },
-          { color: '🔴', name: 'Red', meaning: 'Fire & Danger', sub: 'Strict self-restraint' },
-          { color: '⚫', name: 'Black', meaning: 'Impervious Mastery', sub: '1st Dan beginner dawn', isDark: true },
+          { color: '#FFFFFF', name: 'White', meaning: 'Seed in Winter', sub: 'Purity & beginner mind' },
+          { color: '#FFD505', name: 'Yellow', meaning: 'Fertile Soil', sub: 'Roots establishing' },
+          { color: '#09BB00', name: 'Green', meaning: 'Sprouting Plant', sub: 'Rapid branch growth' },
+          { color: '#0042EA', name: 'Blue', meaning: 'Vast Sky', sub: 'Reaching for maturity' },
+          { color: '#EF2F38', name: 'Red', meaning: 'Fire & Danger', sub: 'Strict self-restraint' },
+          { color: '#18181B', name: 'Black', meaning: 'Impervious Mastery', sub: '1st Dan beginner dawn', isDark: true },
         ],
       }
   }

@@ -2,9 +2,23 @@
 
 import Link from 'next/link'
 import { ArrowRight, Flame } from 'lucide-react'
-import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useLanguage } from '@/context/LanguageContext'
+
+const FLOOR_ROWS = [230, 150, 70]
+const FLOOR_STEPS = [60, 115, 170, 225, 280]
+
+/** The 王-shaped floor plan every Taegeuk form is walked on: three lines joined by the centre line. */
+function TaegeukFloorArt() {
+  return (
+    <svg viewBox="0 0 340 300" className="min-h-0 w-full flex-1 p-6 sm:p-8" aria-hidden="true">
+      <path d="M170 262V70M60 230h220M60 150h220M60 70h220" fill="none" strokeWidth="2" className="stroke-zinc-600" />
+      {FLOOR_ROWS.map((y) => FLOOR_STEPS.map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="5" className="fill-zinc-500" />))}
+      {/* Where the form starts and ends. */}
+      <circle cx="170" cy="262" r="10" className="fill-brand-red" />
+    </svg>
+  )
+}
 
 export function DojangSection() {
   const { t } = useLanguage()
@@ -46,16 +60,22 @@ export function DojangSection() {
             </Link>
           </div>
 
-          <div className="relative order-1 h-[320px] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 sm:h-[400px] md:order-2 md:h-[460px] lg:h-[520px] dark:border-zinc-800 dark:bg-zinc-900">
-            <OptimizedImage
-              src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=2070&auto=format&fit=crop"
-              alt="Infinity Taekwondo students training in the dojang"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              quality={70}
-              className="object-cover object-center"
-            />
-          </div>
+          {/* The floor pattern of the first form a white belt learns, linked to its step-by-step walkthrough. */}
+          <Link
+            href="/library/poomsae/taegeuk-1-il-jang"
+            className="group dark relative order-1 flex h-[320px] flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 text-white transition-colors hover:border-zinc-600 sm:h-[400px] md:order-2 md:h-[460px] lg:h-[520px]"
+          >
+            <TaegeukFloorArt />
+            <span className="flex items-end justify-between gap-4 border-t border-zinc-800 p-5 sm:p-6">
+              <span className="min-w-0">
+                <span lang="ko" className="block text-2xl font-black tracking-tight sm:text-3xl">태극 1장</span>
+                <span className="mt-1 block text-sm text-zinc-400">
+                  Taegeuk 1 · {t.beltJourney.hasWalkthrough}
+                </span>
+              </span>
+              <ArrowRight className="mb-1 h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </Link>
         </div>
       </div>
     </section>

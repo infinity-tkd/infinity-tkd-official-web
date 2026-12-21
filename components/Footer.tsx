@@ -117,9 +117,9 @@ export function Footer({ communityLinked }: { communityLinked: boolean }) {
             © {new Date().getFullYear()} Infinity Taekwondo. {t.footer.copyright}
           </p>
           <p className="flex flex-wrap items-center justify-center gap-x-2 text-[11px] text-zinc-500">
-            <span>Kukkiwon Dan Certified</span>
+            <span>Kukkiwon curriculum</span>
             <span aria-hidden="true">&bull;</span>
-            <span>World Taekwondo Standard</span>
+            <span>World Taekwondo rules</span>
           </p>
         </div>
       </div>

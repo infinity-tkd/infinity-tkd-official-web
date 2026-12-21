@@ -1,4 +1,5 @@
 import { SITE_URL, pageMetadata } from '@/lib/seo'
+import { jsonLdString } from '@/lib/structuredData'
 import { academyCourses } from '@/data/academy'
 
 export const metadata = pageMetadata({
@@ -33,7 +34,7 @@ export default function AcademyLayout({ children }: { children: React.ReactNode 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(courseSchema) }}
       />
       {children}
     </>

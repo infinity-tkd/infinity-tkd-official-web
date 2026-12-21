@@ -27,6 +27,7 @@ import {
 } from 'lucide-react'
 import { teamMembers, type TeamMember } from '@/data/team'
 import { collaborationsData } from '@/data/collaborations'
+import { PartnerLogo } from '@/components/collaborations/PartnerLogo'
 import { InfinityLogo, INFINITY_SYMBOL } from '@/components/InfinityLogo'
 import { InfinityBrainAnimation } from '@/components/InfinityBrainAnimation'
 import { SafeImage } from '@/components/SafeImage'
@@ -97,89 +98,38 @@ export default function AboutPage() {
     timeline: belt.timeline,
   }))
 
-  const quadPillars = [
+  const directions = [
     {
       id: 'vision',
-      badge: 'Direction & Horizon',
       title: 'Our Vision',
       korean: '비전 (Vision)',
-      tagline: 'Cambodia’s Premier Hub for Elite Martial Arts',
-      desc: 'To become Cambodia’s premier hub for elite martial artists, where traditional discipline meets the cutting edge of sport science, biomechanics, and creative cinematic mastery.',
-      source: 'Brand Guide Page 3',
+      tagline: 'The home of Taekwondo in Cambodia',
+      desc: 'To be the place in Cambodia where people come to learn Taekwondo well, with traditional training and sport science working together.',
       icon: Eye,
-      color: '#EF2F38',
-      target: 'Leading Martial Arts Brand in Southeast Asia',
     },
     {
       id: 'mission',
-      badge: 'Daily Execution',
       title: 'Our Mission',
       korean: '사명 (Mission)',
-      tagline: 'World-Class Training & Endless Self-Improvement',
-      desc: 'To provide world-class training that blends athletic science with the artistry of freestyle Taekwondo, empowering students to achieve limitless potential from day one.',
-      source: 'Brand Guide Page 3',
+      tagline: 'Good training from the first class',
+      desc: 'To teach traditional Kukkiwon Taekwondo and freestyle poomsae with care, so every student keeps improving from day one.',
       icon: Target,
-      color: '#0042EA',
-      target: 'Daily Scientific Excellence & High-Performance Coaching',
     },
     {
       id: 'goal',
-      badge: 'Measurable Milestones',
-      title: 'Our Strategic Goal',
+      title: 'Our Goal',
       korean: '목표 (Goal)',
-      tagline: '1,000+ Certified Dan Belts & Regional Podium Gold',
-      desc: 'To cultivate 1,000+ Kukkiwon Dan Black Belts across Cambodia, standardizing high-performance poomsae instruction and establishing international competitive excellence.',
-      source: 'Dojang Master Plan',
+      tagline: '1,000 Kukkiwon black belts by 2030',
+      desc: 'To help 1,000 students in Cambodia reach a Kukkiwon Dan black belt, and to prepare students for international competitions.',
       icon: Award,
-      color: '#09BB00',
-      target: '1,000+ Certified Kukkiwon Black Belts by 2030',
     },
     {
       id: 'dream',
-      badge: 'Ultimate North Star',
       title: 'Our Dream',
       korean: '꿈 (Dream)',
-      tagline: 'Cambodia on the Olympic & Global World Championship Stage',
-      desc: 'To raise Cambodian homegrown athletes to stand at the top of World Taekwondo and Olympic podiums, showing the world the indomitable courage and brilliance of Khmer athletes.',
-      source: 'Infinity Manifesto',
+      tagline: 'Cambodian athletes on the world stage',
+      desc: 'To see students from Cambodia compete and win at World Taekwondo events, and one day at the Olympic Games.',
       icon: Rocket,
-      color: '#FF5733',
-      target: 'Olympic Gold & World Poomsae Championships',
-    },
-  ]
-
-  const brainPrinciples = [
-    {
-      number: '01',
-      title: 'Neurological Spatial Processing',
-      korean: '공간 지각과 회전 감각',
-      desc: 'Mastering multi-axis airborne orientation for 540°–720° kick trajectories requires precise vestibular conditioning, spot rotation reflexes, and subconscious proprioception drills.',
-      metric: '360°–720° Multi-Axis Spatial Awareness',
-      icon: Brain,
-    },
-    {
-      number: '02',
-      title: 'Microsecond Decision Latency',
-      korean: '반응 속도와 전술 인지',
-      desc: 'Freestyle poomsae, demonstration and hosinsul demand split-second timing: landing a 540° kick on the beat or reacting to a partner’s grab trains the brain to respond in under 180 milliseconds.',
-      metric: '<180ms Neural Reaction Latency',
-      icon: Target,
-    },
-    {
-      number: '03',
-      title: 'The Unshakable Center (Budoshim)',
-      korean: '부동심 (不動心) • 불요불굴',
-      desc: '“A mountain never shakes in the wind.” Under intense tournament pressure or life adversity, Infinity practitioners maintain calm breathing, sharp spatial awareness, and decisive resolve.',
-      metric: 'Unbreakable Emotional Equilibrium',
-      icon: Shield,
-    },
-    {
-      number: '04',
-      title: 'Continuous Scientific Evolution',
-      korean: '지속적 혁신과 발전',
-      desc: 'We reject static dogma. By integrating high-speed video telemetry, force sensors, and recovery physiology, our fighters continuously upgrade their physical and tactical intelligence.',
-      metric: 'Data-Driven Biomechanical Feedback',
-      icon: Zap,
     },
   ]
 
@@ -189,33 +139,24 @@ export default function AboutPage() {
       title: 'Perseverance',
       korean: '인내 (In Nae)',
       tagline: 'We never give up.',
-      description:
-        'Every missed kick, fallen board, and grueling drill is fuel for character refinement. Resilience on the mats creates unbreakable strength in life.',
+      description: 'You will miss kicks, and some boards will not break. You try again, and that habit helps outside the dojang too.',
       icon: Flame,
-      color: '#EF2F38',
-      quote: 'Fall seven times, stand up eight with greater precision.',
     },
     {
       number: '02',
       title: 'Integrity',
       korean: '염치 (Yeom Chi)',
-      tagline: 'We act with honor in and out of the Dojang.',
-      description:
-        'True strength is governed by moral responsibility. We practice honesty, respect our masters, peers, and family, and hold ourselves to the highest ethical standards.',
+      tagline: 'We act with honour in and out of the dojang.',
+      description: 'We tell the truth, respect our teachers, training partners and family, and do the right thing when nobody is watching.',
       icon: Shield,
-      color: '#09BB00',
-      quote: 'Honor is not what others see; it is what we do when no one is watching.',
     },
     {
       number: '03',
       title: 'Innovation',
       korean: '혁신 (Hyeok Sin)',
-      tagline: 'We combine traditional forms with modern athletic science.',
-      description:
-        'Honoring World Taekwondo roots while pushing the boundaries of freestyle poomsae, 720 tricking acrobatics, high-speed camera telemetry, and sports biomechanics.',
+      tagline: 'We keep the tradition and keep learning.',
+      description: 'We teach the traditional forms first. Then we use sport science and freestyle poomsae to help students train better.',
       icon: Zap,
-      color: '#FF5733',
-      quote: 'Tradition is keeping the fire alive, not worshipping the ashes.',
     },
   ]
 
@@ -225,40 +166,40 @@ export default function AboutPage() {
       name: 'Courtesy',
       korean: '예의 (Ye Ui)',
       pronunciation: 'Yeh-Wee',
-      principle: 'To show genuine respect, humility, and consideration to masters, seniors, juniors, opponents, and community.',
-      application: 'Bow upon entering the Dojang, listen attentively without interruption, and support fellow athletes.',
+      principle: 'Show respect to your teachers, your training partners and everyone around you.',
+      application: 'Bow when you enter the dojang, listen when someone is speaking, and help the person next to you.',
     },
     {
       number: 'II',
       name: 'Integrity',
       korean: '염치 (Yeom Chi)',
       pronunciation: 'Yum-Chee',
-      principle: 'To know right from wrong, maintain transparent character, and act with unyielding honesty in competition and life.',
-      application: 'Acknowledge valid scoring points fairly, tell the truth unconditionally, and refuse shortcuts.',
+      principle: 'Know right from wrong, and be honest in class, in competition and at home.',
+      application: 'Admit a mistake, tell the truth and do not take shortcuts.',
     },
     {
       number: 'III',
       name: 'Perseverance',
       korean: '인내 (In Nae)',
       pronunciation: 'Een-Neh',
-      principle: 'To endure physical hardship, fatigue, and setbacks with patience until the technique and spirit are perfected.',
-      application: 'Repeat complex kicking combinations tirelessly until muscle memory executes them flawlessly.',
+      principle: 'Keep going when it is hard, until you can do it.',
+      application: 'Practise the kick you find difficult a little in every class.',
     },
     {
       number: 'IV',
       name: 'Self-Control',
       korean: '극기 (Geuk Gi)',
       pronunciation: 'Geuk-Gee',
-      principle: 'To govern one’s temper, ego, and impulses through disciplined breath, sharp focus, and mental poise.',
-      application: 'Never use martial arts outside the Dojang for aggression; harness power solely for defense and protection.',
+      principle: 'Control your temper and your power.',
+      application: 'Never use Taekwondo to hurt or frighten anyone. Use it only to protect yourself or someone else.',
     },
     {
       number: 'V',
       name: 'Indomitable Spirit',
       korean: '백절불굴 (Baekjeolbulgul)',
       pronunciation: 'Bek-Jol-Bool-Gool',
-      principle: 'To face any adversary, injustice, or insurmountable obstacle with courage and a spirit that will never surrender.',
-      application: 'Step onto the championship mat with total confidence and rise after every fall with renewed determination.',
+      principle: 'Stay brave, even when things are against you.',
+      application: 'Step onto the mat even when you are nervous, and get up after every fall.',
     },
   ]
 
@@ -270,7 +211,7 @@ export default function AboutPage() {
   const milestones = [
     {
       year: '2023',
-      era: 'SEA Games Podium',
+      era: 'SEA Games',
       koreanEra: '동남아시안게임 동메달 (2023)',
       title: 'Bronze for Cambodia at the SEA Games',
       subtitle: 'Freestyle Poomsae · 2023 SEA Games, Phnom Penh',
@@ -319,7 +260,7 @@ export default function AboutPage() {
     },
     {
       year: '2025',
-      era: 'The Founding',
+      era: 'Founded',
       koreanEra: '도장 창립 (2025)',
       title: 'Infinity Taekwondo Is Founded',
       subtitle: 'Phnom Penh · 16 August 2025',
@@ -360,7 +301,7 @@ export default function AboutPage() {
     },
     {
       year: '2026',
-      era: 'Two Dojangs',
+      era: 'Two dojangs',
       koreanEra: '두 개의 도장 (2026)',
       title: 'Two Branches in Phnom Penh',
       subtitle: 'Kouk Khleang (HQ) · Olympic Stadium',
@@ -401,54 +342,42 @@ export default function AboutPage() {
     },
     {
       year: '2028+',
-      era: 'The Global Horizon',
-      koreanEra: '올림픽을 향한 미래 비전 (2028+)',
-      title: 'The Olympic & World Stage Horizon',
-      subtitle: 'Cultivating Cambodia’s Future Olympic Podium',
-      badge: 'North Star',
+      era: 'Our goals',
+      koreanEra: '우리의 목표 (2028+)',
+      title: 'What we are working towards',
+      subtitle: '1,000 black belts, and athletes on the world stage',
+      badge: 'Goals',
       badgeColor: '#EF2F38',
-      desc: 'Our ultimate vision: Cultivating 1,000+ Kukkiwon Dan Black Belts and propelling Cambodian homegrown athletes to stand at the top of World Taekwondo and Olympic podiums.',
-      metrics: { label: 'Target Dan Belts', value: '1,000+ Black Belts' },
+      desc: 'We want to help 1,000 students in Cambodia reach a Kukkiwon Dan black belt, and to see Cambodian athletes compete and win at World Taekwondo events.',
+      metrics: { label: 'Our goal', value: '1,000 Black Belts' },
       highlights: [
-        '1,000+ Certified Dan Black Belts across Cambodia',
-        'Homegrown athletes representing Cambodia at Olympic Games',
-        'Global action cinema & martial arts exhibition tours',
+        '1,000 Kukkiwon Dan black belts in Cambodia',
+        'Cambodian students at international competitions',
+        'One day, a Cambodian athlete at the Olympic Games',
       ],
-      quote: {
-        text: 'The journey of martial discipline has no finish line. We will put Cambodia on the Olympic podium.',
-        author: 'Infinity TKD Manifesto',
-      },
       icon: Rocket,
       translations: {
         km: {
-          title: 'ចក្ខុវិស័យឆ្ពោះទៅកាន់អូឡាំពិក & ពិភពលោក',
-          subtitle: 'បណ្តុះបណ្តាលអត្តពលិកអូឡាំពិកនាពេលអនាគតរបស់កម្ពុជា',
-          desc: 'ចក្ខុវិស័យចុងក្រោយ: បណ្តុះបណ្តាលខ្សែក្រវាត់ខ្មៅ Kukkiwon Dan ជាង ១,០០០ នាក់ និងជំរុញអត្តពលិកកម្ពុជាឱ្យឈរលើវេទិកាអូឡាំពិកពិភពលោក។',
+          title: 'គោលដៅរបស់យើង',
+          subtitle: 'ខ្សែក្រវាត់ខ្មៅ ១,០០០ នាក់ និងអត្តពលិកលើឆាកពិភពលោក',
+          desc: 'យើងចង់ជួយសិស្ស ១,០០០ នាក់នៅកម្ពុជាឱ្យទទួលបានខ្សែក្រវាត់ខ្មៅ Kukkiwon Dan និងចង់ឃើញអត្តពលិកកម្ពុជាប្រកួត និងឈ្នះក្នុងព្រឹត្តិការណ៍ World Taekwondo។',
           highlights: [
-            'ខ្សែក្រវាត់ខ្មៅ Dan ជាង ១,០០០ នាក់ទូទាំងប្រទេសកម្ពុជា',
-            'អត្តពលិកកម្ពុជាតំណាងប្រទេសក្នុងការប្រកួតកីឡាអូឡាំពិក',
-            'ការសម្តែងភាពយន្តសកម្មភាព និងការតាំងពិព័រណ៍ក្បាច់គុនពិភពលោក',
+            'ខ្សែក្រវាត់ខ្មៅ Kukkiwon Dan ១,០០០ នាក់នៅកម្ពុជា',
+            'សិស្សកម្ពុជាក្នុងការប្រកួតអន្តរជាតិ',
+            'ថ្ងៃណាមួយ អត្តពលិកកម្ពុជាម្នាក់ក្នុងកីឡាអូឡាំពិក',
           ],
         },
         zh: {
-          title: '挺进奥运与世界锦标赛最高领奖台',
-          subtitle: '培育柬埔寨本土奥运冠军与千名黑带大师',
-          desc: '我们的终极宏图：在柬埔寨培养超过 1,000 名国技院认证黑带段位高手，让柬埔寨本土运动员傲然屹立于世界跆拳道与奥运会最高领奖台。',
-          highlights: [
-            '在全柬埔寨培养 1,000+ 名国技院公认黑带段位人才',
-            '输送本土精英选手代表柬埔寨征战奥运会',
-            '展开全球影视动作特技与武道文化巡回展演',
-          ],
+          title: '我们的目标',
+          subtitle: '1,000名黑带，以及走上世界赛场的运动员',
+          desc: '我们希望帮助柬埔寨的1,000名学员取得国技院黑带段位，也希望看到柬埔寨运动员在世界跆拳道联盟的赛事中参赛并获胜。',
+          highlights: ['在柬埔寨培养1,000名国技院黑带', '柬埔寨学员参加国际比赛', '有一天，柬埔寨运动员站上奥运会赛场'],
         },
         ko: {
-          title: '올림픽 및 세계선수권 금메달을 향하여',
-          subtitle: '캄보디아 국적 올림픽 메달리스트 및 1,000명 유단자 육성',
-          desc: '우리의 궁극적인 북극성: 캄보디아 전역에 1,000명 이상의 국기원 공인 유단자를 양성하고, 캄보디아 자체 육성 선수를 세계 올림픽 시상대 정상에 올려놓는 것입니다.',
-          highlights: [
-            '캄보디아 전역 1,000+ 국기원 공인 유단자 양성',
-            '캄보디아 국가대표 선수 올림픽 본선 출전 및 메달 획득',
-            '글로벌 액션 시네마 및 익스트림 시범단 월드 투어',
-          ],
+          title: '우리의 목표',
+          subtitle: '유단자 1,000명, 그리고 세계 무대에 서는 선수',
+          desc: '캄보디아의 수련생 1,000명이 국기원 단증을 받도록 돕고, 캄보디아 선수들이 세계태권도연맹 대회에서 경기하고 승리하는 모습을 보고자 합니다.',
+          highlights: ['캄보디아의 국기원 유단자 1,000명', '국제 대회에 출전하는 캄보디아 수련생', '언젠가 올림픽에 서는 캄보디아 선수'],
         },
       },
     },
@@ -457,37 +386,37 @@ export default function AboutPage() {
   const allTabs = [
               {
                 id: 'story',
-                label: language === 'km' ? 'និមិត្តសញ្ញា & អត្តសញ្ញាណ' : language === 'zh' ? '品牌标志与理念' : language === 'ko' ? '브랜드 로고 및 상징' : 'Logo & Identity',
+                label: language === 'km' ? 'និមិត្តសញ្ញា' : language === 'zh' ? '标志' : language === 'ko' ? '로고' : 'Our logo',
                 icon: Compass,
               },
               {
                 id: 'mind',
-                label: language === 'km' ? 'ខួរក្បាល & ផ្នត់គំនិត' : language === 'zh' ? '无限大脑与心智' : language === 'ko' ? '인피니티 브레인 & 마인드' : 'Brain & Mind',
+                label: language === 'km' ? 'ខួរក្បាល & ចិត្ត' : language === 'zh' ? '大脑与心' : language === 'ko' ? '뇌와 마음' : 'Brain & mind',
                 icon: Brain,
               },
               {
                 id: 'quad',
-                label: language === 'km' ? 'ចក្ខុវិស័យ & បេសកកម្ម' : language === 'zh' ? '愿景与使命' : language === 'ko' ? '비전 및 사명' : 'Vision & Mission',
+                label: language === 'km' ? 'ចក្ខុវិស័យ & បេសកកម្ម' : language === 'zh' ? '愿景与使命' : language === 'ko' ? '비전 및 사명' : 'Vision & mission',
                 icon: Target,
               },
               {
                 id: 'values',
-                label: language === 'km' ? 'គុណតម្លៃស្នូល ៣' : language === 'zh' ? '三大核心价值' : language === 'ko' ? '3대 핵심 가치' : '3 Core Values',
+                label: language === 'km' ? 'គុណតម្លៃ ៣' : language === 'zh' ? '三个价值观' : language === 'ko' ? '세 가지 가치' : '3 values',
                 icon: Flame,
               },
               {
                 id: 'tenets',
-                label: language === 'km' ? 'វិន័យ ៥' : language === 'zh' ? '道馆五大精神' : language === 'ko' ? '태권도 5대 훈' : '5 Dojang Tenets',
+                label: language === 'km' ? 'វិន័យ ៥' : language === 'zh' ? '跆拳道五大精神' : language === 'ko' ? '태권도 5대 정신' : '5 tenets',
                 icon: Shield,
               },
               {
                 id: 'journey',
-                label: language === 'km' ? 'ដំណើរវិវត្តន៍' : language === 'zh' ? '历史与足迹' : language === 'ko' ? '도장 역사와 발자취' : 'Our Journey',
+                label: language === 'km' ? 'ដំណើររបស់យើង' : language === 'zh' ? '我们的历程' : language === 'ko' ? '걸어온 길' : 'Our journey',
                 icon: Milestone,
               },
               {
                 id: 'faculty',
-                label: language === 'km' ? 'គណៈគ្រូបង្វឹក' : language === 'zh' ? '教练导师团队' : language === 'ko' ? '수석 지도진' : 'Leadership Faculty',
+                label: language === 'km' ? 'គណៈគ្រូបង្វឹក' : language === 'zh' ? '教练团队' : language === 'ko' ? '지도진' : 'Our team',
                 icon: Users,
               },
   ] as { id: AboutTab; label: string; icon: React.ElementType }[]
@@ -554,9 +483,9 @@ export default function AboutPage() {
               <div className="md:col-span-5">
                 <div className="flex flex-col items-center rounded-2xl border border-zinc-200 bg-zinc-50 px-6 py-10 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
                   <InfinityLogo variant="seal" className="h-44 w-44 sm:h-52 sm:w-52" />
-                  <p className="mt-6 text-xs font-bold uppercase tracking-widest text-brand-red">The Official Infinity Seal</p>
+                  <p className="mt-6 text-xs font-bold uppercase tracking-widest text-brand-red">The Infinity seal</p>
                   <p className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    Geometric precision incorporating the Taekwondo belt knot into an eternal loop.
+                    A Taekwondo belt tied into the infinity sign.
                   </p>
                 </div>
               </div>
@@ -566,21 +495,17 @@ export default function AboutPage() {
                   align="left"
                   size="md"
                   eyebrowStyle="text"
-                  eyebrow="Brand Identity"
-                  title="The Philosophy of"
-                  accent="The Eternal Loop"
+                  eyebrow="Our logo"
+                  title="A belt tied into"
+                  accent="an endless loop"
                 />
                 <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
                   <p>
-                    We utilized geometric precision to incorporate the signature{' '}
-                    <strong className="font-semibold text-zinc-900 dark:text-white">Taekwondo belt</strong> into an{' '}
-                    <strong className="font-semibold text-zinc-900 dark:text-white">eternal loop (∞)</strong>, representing an
-                    individual’s journey through discipline—a cycle of growth that has no end.
+                    Our mark is a <strong className="font-semibold text-zinc-900 dark:text-white">Taekwondo belt</strong> tied into
+                    the <strong className="font-semibold text-zinc-900 dark:text-white">infinity sign (∞)</strong>. You tie your belt
+                    at the start of every class, and the loop has no end: whatever your rank, there is always something to learn.
                   </p>
-                  <p>
-                    This loop symbolizes the strength, agility, and unwavering focus required to master one’s craft. The icon
-                    bridges traditional martial arts philosophy with minimalist modern design.
-                  </p>
+                  <p>The knot in the middle is the knot of the belt. The two loops around it are its two sides.</p>
                 </div>
                 <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
@@ -589,13 +514,13 @@ export default function AboutPage() {
                       Infinity Red #EF2F38
                     </dt>
                     <dd className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      Symbolizes vitality, energy, passion, and the intense indomitable warrior spirit of the practitioner.
+                      The red of our logo, and the same red as our red belt.
                     </dd>
                   </div>
                   <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
-                    <dt className="text-sm font-bold text-zinc-900 dark:text-white">Korean Origin (태권도)</dt>
+                    <dt className="text-sm font-bold text-zinc-900 dark:text-white">Korean (태권도)</dt>
                     <dd className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      Honors the art’s traditional origins while positioning the brand for international recognition.
+                      We use the Korean names of the techniques, because the art comes from Korea.
                     </dd>
                   </div>
                 </dl>
@@ -604,17 +529,17 @@ export default function AboutPage() {
 
             {/* The mark, built from its own parts. */}
             <section>
-              <SectionHeader size="md" eyebrowStyle="text" eyebrow="Design Anatomy" title="The Visual" accent="Equation" />
+              <SectionHeader size="md" eyebrowStyle="text" eyebrow="How it is made" title="The parts of" accent="the mark" />
               <div className="mt-10 grid grid-cols-1 items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-5 dark:border-zinc-800 dark:bg-zinc-900/40">
-                <EquationTerm label="Taekwondo Belt Knot" note="Traditional Root">
+                <EquationTerm label="Belt knot" note="The start of every class">
                   <LogoParts parts={['knot']} viewBox="248 322 78 46" />
                 </EquationTerm>
                 <Operator symbol="+" label="plus" />
-                <EquationTerm label="Eternal Loop" note="Limitless Growth">
+                <EquationTerm label="Infinity sign" note="Learning without an end">
                   <LogoParts parts={['left', 'right']} />
                 </EquationTerm>
                 <Operator symbol="=" label="equals" />
-                <EquationTerm label="Infinity TKD Mark" note="Global Martial Identity" highlight>
+                <EquationTerm label="Infinity mark" note="Our logo" highlight>
                   <LogoParts parts={['left', 'knot', 'right']} />
                 </EquationTerm>
               </div>
@@ -625,10 +550,10 @@ export default function AboutPage() {
               <SectionHeader
                 size="md"
                 eyebrowStyle="text"
-                eyebrow="Rank-Based Identity"
-                title="Belt Mark"
-                accent="Variations"
-                description="On official diplomas and certificates, our signature belt loop adapts to the athlete's earned rank color."
+                eyebrow="Belt colours"
+                title="The mark in"
+                accent="every belt colour"
+                description="Choose a belt to see the mark in its colour and what the belt stands for."
               />
               <div className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-8">
                 {beltPalette.map((belt) => {
@@ -703,31 +628,8 @@ export default function AboutPage() {
         {/* BRAIN & MIND */}
         {/* ================================================================== */}
         {activeTab === 'mind' && (
-          <div className="animate-fade-in space-y-24 sm:space-y-32">
+          <div className="animate-fade-in">
             <InfinityBrainAnimation />
-
-            <section>
-              <SectionHeader
-                size="md"
-                title="The 4 Pillars of the"
-                accent="Martial Mind"
-                description="True mastery starts in the mind. At Infinity Taekwondo, physical strikes are merely the outer expression of inner psychological focus, emotional control, and scientific strategy."
-              />
-              <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-                {brainPrinciples.map((item) => (
-                  <InfoCard
-                    key={item.number}
-                    icon={item.icon}
-                    number={item.number}
-                    title={item.title}
-                    korean={item.korean}
-                    footer={item.metric}
-                  >
-                    {item.desc}
-                  </InfoCard>
-                ))}
-              </div>
-            </section>
           </div>
         )}
 
@@ -739,23 +641,15 @@ export default function AboutPage() {
             <SectionHeader
               size="md"
               eyebrowStyle="text"
-              eyebrow="Our Direction"
-              title="Vision, Mission,"
-              accent="Goal & Dream"
-              description="Our comprehensive directional framework driving every class, coach, curriculum, and athlete at Infinity Taekwondo."
+              eyebrow="Our direction"
+              title="Vision, mission,"
+              accent="goal & dream"
+              description="Where we want to go, and what we do about it in class."
             />
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-              {quadPillars.map((pillar) => (
-                <InfoCard
-                  key={pillar.id}
-                  icon={pillar.icon}
-                  kicker={pillar.badge}
-                  title={pillar.title}
-                  korean={pillar.korean}
-                  tagline={pillar.tagline}
-                  footer={pillar.target}
-                >
-                  {pillar.desc}
+              {directions.map((item) => (
+                <InfoCard key={item.id} icon={item.icon} title={item.title} korean={item.korean} tagline={item.tagline}>
+                  {item.desc}
                 </InfoCard>
               ))}
             </div>
@@ -770,7 +664,7 @@ export default function AboutPage() {
             <SectionHeader
               size="md"
               eyebrowStyle="text"
-              eyebrow="Foundational DNA"
+              eyebrow="What matters to us"
               title={t.about.valuesTitle1}
               accent={t.about.valuesTitle2}
               description={t.about.valuesSubtitle}
@@ -784,7 +678,6 @@ export default function AboutPage() {
                   title={val.title}
                   korean={val.korean}
                   tagline={val.tagline}
-                  quote={val.quote}
                 >
                   {val.description}
                 </InfoCard>
@@ -823,7 +716,7 @@ export default function AboutPage() {
                     </div>
                     <p className="mt-2 text-sm font-medium leading-relaxed text-zinc-700 dark:text-zinc-300">{tenet.principle}</p>
                     <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      <span className="font-semibold text-zinc-900 dark:text-white">Daily action:</span> {tenet.application}
+                      <span className="font-semibold text-zinc-900 dark:text-white">In practice:</span> {tenet.application}
                     </p>
                   </div>
                 </li>
@@ -857,8 +750,8 @@ export default function AboutPage() {
                 <SectionHeader
                   size="md"
                   eyebrowStyle="text"
-                  eyebrow="Evolution of Excellence"
-                  title="The Journey of"
+                  eyebrow="Our story"
+                  title="The journey of"
                   accent="Infinity TKD"
                   description="From the SEA Games podium in 2023 to two dojangs in Phnom Penh, and the goals ahead."
                 />
@@ -868,8 +761,8 @@ export default function AboutPage() {
                     value={journeyViewMode}
                     onChange={setJourneyViewMode}
                     options={[
-                      { value: 'interactive', label: 'Era Showcase' },
-                      { value: 'timeline', label: 'Full Chronology' },
+                      { value: 'interactive', label: 'Year by year' },
+                      { value: 'timeline', label: 'Full list' },
                     ]}
                   />
                 </div>
@@ -925,14 +818,6 @@ export default function AboutPage() {
                         </h3>
                         <p className="mt-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">{currentM.subtitle}</p>
                         <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">{currentM.desc}</p>
-                        {currentM.quote && (
-                          <figure className="mt-6 border-l-2 border-brand-red/40 pl-4">
-                            <blockquote className="text-sm italic leading-relaxed text-zinc-700 dark:text-zinc-300">
-                              “{currentM.quote.text}”
-                            </blockquote>
-                            <figcaption className="mt-2 text-xs font-semibold text-zinc-500">— {currentM.quote.author}</figcaption>
-                          </figure>
-                        )}
                       </div>
 
                       <div className="space-y-4 md:col-span-5">
@@ -943,7 +828,7 @@ export default function AboutPage() {
                           </p>
                         </div>
                         <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Milestone Breakthroughs</p>
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Key facts</p>
                           <ul className="mt-3 space-y-2.5">
                             {currentM.highlights.map((h, i) => (
                               <li key={i} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
@@ -960,7 +845,7 @@ export default function AboutPage() {
                             disabled={currentIndex === 0}
                             className={buttonStyles({ variant: 'outline', size: 'sm', className: 'flex-1' })}
                           >
-                            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous Era
+                            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous
                           </button>
                           <button
                             type="button"
@@ -968,7 +853,7 @@ export default function AboutPage() {
                             disabled={currentIndex === milestones.length - 1}
                             className={buttonStyles({ variant: 'outline', size: 'sm', className: 'flex-1' })}
                           >
-                            Next Era <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            Next <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
@@ -1029,7 +914,7 @@ export default function AboutPage() {
             <SectionHeader
               size="md"
               eyebrowStyle="text"
-              eyebrow="Executive Leadership"
+              eyebrow="Our team"
               title={t.about.facultyTitle1}
               accent={t.about.facultyTitle2}
               description={t.about.facultySubtitle}
@@ -1071,17 +956,17 @@ export default function AboutPage() {
               align="left"
               size="md"
               eyebrowStyle="text"
-              eyebrow="Institutional Ecosystem"
-              title="Global Collaborations"
-              accent="& Alliances"
-              description="Infinity Taekwondo aligns with international governing bodies, Seoul Kukkiwon headquarters, sport universities, and performance gear innovators."
+              eyebrow="Partners"
+              title="Who we"
+              accent="work with"
+              description="The Taekwondo organisations we follow, and the people who work with us."
               className="max-w-2xl"
             />
             <Link
               href="/collaborations"
               className={buttonStyles({ variant: 'outline', className: 'shrink-0 self-start md:self-auto' })}
             >
-              Explore All Partners <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              See all partners <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -1092,28 +977,16 @@ export default function AboutPage() {
                 href="/collaborations"
                 className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-zinc-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800">
-                    {/* next/image: the source PNGs are up to ~1 MB; this serves a 40px WebP. */}
-                    <Image
-                      src={partner.logo}
-                      alt=""
-                      width={40}
-                      height={40}
-                      className="h-full w-full rounded object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0"
-                    />
-                  </span>
-                  <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                    {partner.tier}
-                  </span>
-                </div>
+                <PartnerLogo partner={partner} size={48} />
                 <h3 className="mt-4 line-clamp-1 text-sm font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                  {partner.name}
+                  {language === 'en' ? partner.name : partner.translations[language].name}
                 </h3>
-                <p className="mt-0.5 truncate text-xs text-zinc-500">{partner.partnerType}</p>
-                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{partner.summary}</p>
+                <p className="mt-0.5 truncate text-xs text-zinc-500">{language === 'en' ? partner.kind : partner.translations[language].kind}</p>
+                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {language === 'en' ? partner.summary : partner.translations[language].summary}
+                </p>
                 <div className="mt-auto flex items-center justify-between pt-4 text-xs text-zinc-500">
-                  <span>{partner.country}</span>
+                  <span>{partner.place}</span>
                   <span className="inline-flex items-center gap-1 font-bold uppercase tracking-wider text-brand-red">
                     View
                     <ArrowRight
@@ -1133,9 +1006,9 @@ export default function AboutPage() {
       {/* ==================================================================== */}
       <section className="container mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
         <CtaBanner
-          eyebrow="Experience The Standard"
-          title="Train Where Discipline Meets Limitless Potential"
-          description="Step onto the mats at our Kouk Khleang headquarters or Olympic Stadium branch, led by SEA Games medallists Keo Moni and Chon Sovan."
+          eyebrow="Free trial"
+          title="Come and try a class"
+          description="Train at our Kouk Khleang headquarters or our Olympic Stadium branch with SEA Games medallists Keo Moni and Chon Sovan."
           href="/contact"
           label="Book Free Trial"
           secondary={{ href: '/locations', label: 'View Dojang Branches' }}
@@ -1313,26 +1186,20 @@ function Operator({ symbol, label }: { symbol: string; label: string }) {
   )
 }
 
-/** One card style for the pillars, values and directions: icon, title, Korean term, copy. */
+/** One card style for the values and directions: icon, title, Korean term, copy. */
 function InfoCard({
   icon: Icon,
-  kicker,
   number,
   title,
   korean,
   tagline,
-  quote,
-  footer,
   children,
 }: {
   icon: React.ElementType
-  kicker?: string
   number?: string
   title: string
   korean?: string
   tagline?: string
-  quote?: string
-  footer?: string
   children: React.ReactNode
 }) {
   return (
@@ -1341,7 +1208,6 @@ function InfoCard({
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
-        {kicker && <span className="text-right text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{kicker}</span>}
         {number && (
           <span aria-hidden="true" className="text-sm font-bold tabular-nums text-zinc-500">
             {number}
@@ -1352,16 +1218,6 @@ function InfoCard({
       {korean && <p className="mt-1 text-xs font-bold tracking-wide text-brand-red">{korean}</p>}
       {tagline && <p className="mt-4 text-sm font-semibold leading-snug text-zinc-800 dark:text-zinc-200">{tagline}</p>}
       <p className={cn('text-sm leading-relaxed text-zinc-600 dark:text-zinc-400', tagline ? 'mt-2' : 'mt-4')}>{children}</p>
-      {quote && (
-        <blockquote className="mt-5 border-l-2 border-brand-red/40 pl-4 text-sm italic leading-relaxed text-zinc-600 dark:text-zinc-400">
-          “{quote}”
-        </blockquote>
-      )}
-      {footer && (
-        <div className="mt-auto pt-6">
-          <p className="border-t border-zinc-200 pt-4 text-xs font-semibold text-zinc-500 dark:border-zinc-800">{footer}</p>
-        </div>
-      )}
     </article>
   )
 }

@@ -44,7 +44,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Pressing the forearm instead of the exact elbow hinge joint, which allows them to bend their arm and counter with a punch.',
       'Failing to control their wrist, allowing them to twist their arm out of alignment.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការសង្កត់បត់សន្លាក់ (Nulleo-kkeokgi)',
@@ -92,19 +91,18 @@ export const hosinsulItems: LibraryItem[] = [
     ],
     steps: [
       'Two-Handed Trap: When grabbed at the wrist or collar, immediately clap both hands over the assailant’s gripping hand, locking their knuckles against your chest.',
-      'Thumb-to-Back Rotation: Step back $45^\circ$ with your rear foot to create an angular vacuum, twisting the opponent’s wrist so their palm faces outward and up.',
+      'Thumb-to-Back Rotation: Step back 45° with your rear foot to create an angular vacuum, twisting the opponent’s wrist so their palm faces outward and up.',
       'Elevate and Spiral: Drive the opponent’s elbow upward while twisting their hand downward in a continuous spiral motion.',
       'Takedown Lock: The combined wrist flexion and shoulder rotation forces the opponent’s torso to rotate violently toward the floor into a face-down pin.',
     ],
     keyDetails: [
-      'Bone Spiral Dynamics: The radius and ulna bones cross each other during pronation/supination; twisting past $90^\circ$ of extension locks the entire arm from wrist to spine.',
+      'Bone Spiral Dynamics: The radius and ulna bones cross each other during pronation/supination; twisting past 90° of extension locks the entire arm from wrist to spine.',
       'Prevents the opponent from throwing a counter-punch with their opposite hand because their postural alignment is broken.',
     ],
     commonMistakes: [
       'Holding the attacker’s hand far away from your body, giving them room to bend their elbow and punch you.',
       'Twisting without stepping, which allows a stronger opponent to muscle out of the lock.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការបង្វិលបត់សន្លាក់ (Biteureo-kkeokgi)',
@@ -164,7 +162,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Bending at the waist without bending the knees, placing dangerous shear stress on your lumbar spine.',
       'Leaving space between your hips and their body, allowing them to sprawl or slip behind you.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការលើកបោកទម្លាក់ (Deureo-neomgigi)',
@@ -223,7 +220,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Pulling straight backward against 4 fingers using only bicep power.',
       'Keeping a relaxed, limp hand, which makes it easier for the opponent to hold on.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការសង្កត់ដោះកដៃ (Nulleo-ppaegi)',
@@ -282,7 +278,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Sweeping the leg without pushing the upper body, resulting in a stalemate where you get pulled down with them.',
       'Kicking with the toe instead of hooking with the calf or sweeping with the foot blade.',
     ],
-    image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការកាច់ជើងបោកទម្លាក់ (Georeo-neomgigi)',
@@ -342,7 +337,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Loose fingertip grip that allows the opponent to slip out with sweat or rapid jerking.',
       'Grabbing and standing still, allowing the opponent to strike with their free hand.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការចាប់ និងគ្រប់គ្រង (Japgi)',
@@ -401,7 +395,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Swinging with a stiff, locked elbow, which reduces speed and tires the shoulder.',
       'Stopping the swing halfway before the momentum tears through the thumb gap.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការគ្រវីដៃដោះខ្លួន (Hwidulleo-ppaegi)',
@@ -432,12 +425,12 @@ export const hosinsulItems: LibraryItem[] = [
     beltLevel: 'Yellow Belt+',
     badgeColor: '#FFD505',
     summary:
-      'An instantaneous turning and pulling escape. When the assailant grabs the wrist, the defender flares their hand open, sharply rotates their inner wrist directly toward the seam where the opponent’s thumb and four fingers meet, and pulls free in a flash.',
+      'An immediate turning and pulling escape. When the assailant grabs the wrist, the defender flares their hand open, sharply rotates their inner wrist directly toward the seam where the opponent’s thumb and four fingers meet, and pulls free in a flash.',
     meaning: 'Exploiting the single anatomically weak opening of any human grip.',
     strikingSurface: 'Inner Radial Bone & Tendon Flexor Edge',
     targetArea: 'Attacker’s Thumb-Finger Junction (Opponens Pollicis Weakness)',
     terminology: [
-      { korean: '틀어빼기', romanized: 'Teureo-ppaegi', english: 'Instantaneous Rotational Tear Escape', category: 'Release' },
+      { korean: '틀어빼기', romanized: 'Teureo-ppaegi', english: 'Immediate Rotational Tear Escape', category: 'Release' },
       { korean: '엄지틈', romanized: 'Eomji-teum', english: 'Thumb Gap (Anatomical exit vector)', category: 'Anatomy' },
       { korean: '순간탈출', romanized: 'Sungan-talchul', english: 'Split-Second Reflex Release', category: 'Speed' },
     ],
@@ -448,7 +441,7 @@ export const hosinsulItems: LibraryItem[] = [
     ],
     steps: [
       'Flare Fingers: Wide finger expansion immediately tightens tendons across the wrist joint.',
-      'Sharp Inward Twist: Rotate your wrist $90^\circ$ toward your own centerline, directing the narrow edge of your wrist toward their thumb tip.',
+      'Sharp Inward Twist: Rotate your wrist 90° toward your own centerline, directing the narrow edge of your wrist toward their thumb tip.',
       'Backward Core Rip: Drive your elbow straight back to your ribs while stepping backward with your same-side foot.',
       'Guard Recovery: Step back into protective fighting stance, creating a 2-meter safety perimeter.',
     ],
@@ -460,7 +453,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Trying to pull before twisting: the wrist remains locked against the 4 fingers and cannot escape.',
       'Pulling upward toward your own face instead of down and back to your hip.',
     ],
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការបង្វិលកន្ត្រាក់ដោះកដៃ (Teureo-ppaegi)',
@@ -502,12 +494,12 @@ export const hosinsulItems: LibraryItem[] = [
     ],
     coachingTips: [
       'Pin their hand like glue: if their hand slips off your chest, you lose the fulcrum and they will punch you.',
-      'Step $45^\circ$ behind their lead leg to prevent them from kicking your groin.',
+      'Step 45° behind their lead leg to prevent them from kicking your groin.',
       'Drop your entire upper body weight over their trapped elbow.',
     ],
     steps: [
       'Trap the Hand: Clamp both palms down on the attacker’s gripping hand, cementing their fingers against your sternum.',
-      'Angle Step: Step your rear foot $45^\circ$ behind the attacker’s lead leg while raising your opposite elbow over their straight arm.',
+      'Angle Step: Step your rear foot 45° behind the attacker’s lead leg while raising your opposite elbow over their straight arm.',
       'Forearm Lever: Drive your forearm down across the attacker’s elbow joint like an industrial lever while twisting your hips.',
       'Takedown & Escape: Downward torque forces them face-down to the mat; maintain wrist control and disengage safely.',
     ],
@@ -518,7 +510,6 @@ export const hosinsulItems: LibraryItem[] = [
     commonMistakes: [
       'Pushing their hands directly away, which allows them to deliver a close-range punch with their other fist.',
     ],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការការពារពេលត្រូវគេចាប់កអាវ (Otkit-Jabgi)',
@@ -550,7 +541,7 @@ export const hosinsulItems: LibraryItem[] = [
     badgeColor: '#0042EA',
     summary:
       'High-urgency survival defenses against rear forearm strangleholds and over/under bear hugs. Employs immediate airway preservation, low center-of-mass drop, disruptive groin/foot strikes, and shoulder hip throws.',
-    meaning: 'Immediate airway recovery followed by devastating close-range biomechanical disruption.',
+    meaning: 'Immediate airway recovery followed by strong close-range technique.',
     strikingSurface: 'Posterior Elbow, Heel Stomp, Backward Headbutt',
     targetArea: 'Groin, Inguinal Triangle, Trachea, Solar Plexus',
     terminology: [
@@ -576,7 +567,6 @@ export const hosinsulItems: LibraryItem[] = [
     commonMistakes: [
       'Standing upright and panicking, which allows the rear naked choke to sink fully.',
     ],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការដោះខ្លួនពីការច្របាច់ក ឬឱបពីក្រោយ (Mok-Joligi)',
@@ -608,7 +598,7 @@ export const hosinsulItems: LibraryItem[] = [
     badgeColor: '#EF2F38',
     summary:
       'Advanced tactical protocols for redirecting knife slashes/thrusts and blunt club strikes. Employs 45-degree off-line evasion, two-on-one wrist clamping, extreme wrist flexion disarms, and tactical disengagement.',
-    meaning: 'The ultimate discipline of controlling lethal threats with minimal risk and maximum distance awareness.',
+    meaning: 'Controlling a serious threat with minimal risk and maximum distance awareness.',
     strikingSurface: 'Two-on-One Clamping Vice & Push Kick',
     targetArea: 'Radial/Ulnar Wrist Joint, Eyes, Triceps Tendon',
     terminology: [
@@ -623,9 +613,9 @@ export const hosinsulItems: LibraryItem[] = [
       'Once you clamp their weapon wrist, do not let go under any circumstances until the weapon hits the floor.',
     ],
     steps: [
-      'Angle Evasion: Step $45^\circ$ outside the weapon’s linear thrust vector to remove your vital organs from the blade path.',
+      'Angle Evasion: Step 45° outside the weapon’s linear thrust vector to remove your vital organs from the blade path.',
       'Two-on-One Clamp: Intercept and clamp both hands onto their weapon-bearing wrist, pinning their arm with your full body weight.',
-      'Hyper-Flexion Strip: Drive their wrist forward into extreme flexion ($90^\circ$ bent inward), forcing their gripping tendons to release the weapon.',
+      'Hyper-Flexion Strip: Drive their wrist forward into extreme flexion (90° bent inward), forcing their gripping tendons to release the weapon.',
       'Disengage & Push Kick: Kick their lead knee or hip to create a 3-meter safety barrier and evacuate immediately.',
     ],
     keyDetails: [
@@ -636,7 +626,6 @@ export const hosinsulItems: LibraryItem[] = [
       'Reaching for the knife blade instead of controlling the wrist joint.',
       'Staying stationary on the center line where a thrust will penetrate your torso.',
     ],
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការទប់ទល់ និងដកហូតអាវុធ (Mugi-Hosinsul)',
@@ -667,7 +656,7 @@ export const hosinsulItems: LibraryItem[] = [
     beltLevel: 'Black Belt Candidate',
     badgeColor: '#A855F7',
     summary:
-      'The ultimate application of the "Ilgyeok Pilsal" doctrine. Focuses on delivering surgical, explosive kinetic strikes to high-vulnerability anatomical pressure points (Philtrum, Carotid Sinus, Solar Plexus, Groin) to terminate life-threatening violence instantaneously.',
+      'An application of the "Ilgyeok Pilsal" doctrine. Focuses on striking high-vulnerability anatomical pressure points (Philtrum, Carotid Sinus, Solar Plexus, Groin) to terminate life-threatening violence at once.',
     meaning: 'Ending violent hostility with single-blow precision when life is in imminent mortal danger.',
     strikingSurface: 'Heel of Palm (Batangson), Knifehand (Sonnal), Forefist, Ball of Foot (Ap-chook)',
     targetArea: 'Philtrum (Injung), Carotid Sinus, Solar Plexus (Myongchi), Groin (Nangsim)',
@@ -689,13 +678,12 @@ export const hosinsulItems: LibraryItem[] = [
       'Disengagement: The instant the assailant buckles, immediately create a 3-meter exit corridor and evacuate to safety.',
     ],
     keyDetails: [
-      'Palm Heel Advantages: Provides massive concussive force without the risk of finger fractures or blood-borne pathogen transmission from facial cuts.',
+      'Palm Heel Advantages: Provides a lot of force without the risk of finger fractures or blood-borne pathogen transmission from facial cuts.',
       'Striking the carotid artery drops blood pressure and produces unconsciousness in 3–5 seconds.',
     ],
     commonMistakes: [
       'Throwing wild looping punches that graze rather than penetrating into the vital anatomical nerve cluster.',
     ],
-    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop',
     translations: {
       km: {
         name: 'ការវាយចំណុចខ្សោយ & មួយក្បាច់ផ្តាច់សត្រូវ (Kupso-chigi)',
