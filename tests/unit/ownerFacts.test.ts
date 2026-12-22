@@ -83,6 +83,21 @@ describe('one name and one slogan', () => {
   })
 })
 
+describe('Chon Sovan is a 3rd Dan black belt', () => {
+  it('on the facts page, in all four languages', () => {
+    const facts = readFileSync('components/about/FactsClient.tsx', 'utf8')
+    const lines = [...facts.matchAll(/^\s*chon: '(.+)',$/gm)].map((match) => match[1])
+    assert.equal(lines.length, 4)
+    for (const [index, rank] of ['3rd Dan', '៣ ដាន់', '黑带三段', '검은띠 3단'].entries()) assert.ok(lines[index].includes(rank), lines[index])
+  })
+
+  it('and nowhere with another rank', () => {
+    const wrong = /Sovan[^.\n]{0,40}\b(?:1st|2nd|4th|5th|6th) Dan/
+    const found = files('app', 'components', 'config', 'content', 'data', 'lib').filter((file) => wrong.test(readFileSync(file, 'utf8')))
+    assert.deepEqual(found, [])
+  })
+})
+
 describe('nothing on the site is signed by someone who does not exist', () => {
   it('every history lesson names the team that keeps it', () => {
     for (const lesson of historyItems) assert.equal(lesson.author ?? 'Infinity Taekwondo Coaching Team', 'Infinity Taekwondo Coaching Team', lesson.id)
