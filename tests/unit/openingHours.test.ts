@@ -60,7 +60,7 @@ describe('opening hours of each branch', () => {
     const olympic = dojangBranches.find((branch) => branch.id === 'olympic-branch')
     assert.ok(olympic)
     assert.deepEqual(openingHoursFor(olympic), [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '09:00', closes: '10:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '09:00', closes: '11:00' },
     ])
   })
 })
