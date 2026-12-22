@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { useDialogFocus } from '@/lib/a11y'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import {
   ArrowLeft,
   ArrowRight,
@@ -40,11 +40,16 @@ import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
 import { beltProgression } from '@/data/belts'
 import { cn } from '@/lib/utils'
+import { ABOUT_KM } from '@/data/khmer/about'
+import { PLACES_KM } from '@/data/khmer/collaborations'
+import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 
 type AboutTab = 'story' | 'mind' | 'quad' | 'values' | 'tenets' | 'journey' | 'faculty'
 
 export default function AboutPage() {
   const { t, localizeList, language } = useLanguage()
+  const say = useKhmer(ABOUT_KM)
+  const place = useKhmerWords(PLACES_KM)
   const [selectedMember, setSelectedMember] = React.useState<TeamMember | null>(null)
   const memberDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(selectedMember), memberDialogRef)
@@ -101,34 +106,34 @@ export default function AboutPage() {
   const directions = [
     {
       id: 'vision',
-      title: 'Our Vision',
+      title: say('Our Vision'),
       korean: '비전 (Vision)',
-      tagline: 'The home of Taekwondo in Cambodia',
-      desc: 'To be the place in Cambodia where people come to learn Taekwondo well, with traditional training and sport science working together.',
+      tagline: say('The home of Taekwondo in Cambodia'),
+      desc: say('To be the place in Cambodia where people come to learn Taekwondo well, with traditional training and sport science working together.'),
       icon: Eye,
     },
     {
       id: 'mission',
-      title: 'Our Mission',
+      title: say('Our Mission'),
       korean: '사명 (Mission)',
-      tagline: 'Good training from the first class',
-      desc: 'To teach traditional Kukkiwon Taekwondo and freestyle poomsae with care, so every student keeps improving from day one.',
+      tagline: say('Good training from the first class'),
+      desc: say('To teach traditional Kukkiwon Taekwondo and freestyle poomsae with care, so every student keeps improving from day one.'),
       icon: Target,
     },
     {
       id: 'goal',
-      title: 'Our Goal',
+      title: say('Our Goal'),
       korean: '목표 (Goal)',
-      tagline: '1,000 Kukkiwon black belts by 2030',
-      desc: 'To help 1,000 students in Cambodia reach a Kukkiwon Dan black belt, and to prepare students for international competitions.',
+      tagline: say('1,000 Kukkiwon black belts by 2030'),
+      desc: say('To help 1,000 students in Cambodia reach a Kukkiwon Dan black belt, and to prepare students for international competitions.'),
       icon: Award,
     },
     {
       id: 'dream',
-      title: 'Our Dream',
+      title: say('Our Dream'),
       korean: '꿈 (Dream)',
-      tagline: 'Cambodian athletes on the world stage',
-      desc: 'To see students from Cambodia compete and win at World Taekwondo events, and one day at the Olympic Games.',
+      tagline: say('Cambodian athletes on the world stage'),
+      desc: say('To see students from Cambodia compete and win at World Taekwondo events, and one day at the Olympic Games.'),
       icon: Rocket,
     },
   ]
@@ -136,26 +141,26 @@ export default function AboutPage() {
   const coreValues = [
     {
       number: '01',
-      title: 'Perseverance',
+      title: say('Perseverance'),
       korean: '인내 (In Nae)',
-      tagline: 'We never give up.',
-      description: 'You will miss kicks, and some boards will not break. You try again, and that habit helps outside the dojang too.',
+      tagline: say('We never give up.'),
+      description: say('You will miss kicks, and some boards will not break. You try again, and that habit helps outside the dojang too.'),
       icon: Flame,
     },
     {
       number: '02',
-      title: 'Integrity',
+      title: say('Integrity'),
       korean: '염치 (Yeom Chi)',
-      tagline: 'We act with honour in and out of the dojang.',
-      description: 'We tell the truth, respect our teachers, training partners and family, and do the right thing when nobody is watching.',
+      tagline: say('We act with honour in and out of the dojang.'),
+      description: say('We tell the truth, respect our teachers, training partners and family, and do the right thing when nobody is watching.'),
       icon: Shield,
     },
     {
       number: '03',
-      title: 'Innovation',
+      title: say('Innovation'),
       korean: '혁신 (Hyeok Sin)',
-      tagline: 'We keep the tradition and keep learning.',
-      description: 'We teach the traditional forms first. Then we use sport science and freestyle poomsae to help students train better.',
+      tagline: say('We keep the tradition and keep learning.'),
+      description: say('We teach the traditional forms first. Then we use sport science and freestyle poomsae to help students train better.'),
       icon: Zap,
     },
   ]
@@ -163,43 +168,43 @@ export default function AboutPage() {
   const dojangTenets = [
     {
       number: 'I',
-      name: 'Courtesy',
+      name: say('Courtesy'),
       korean: '예의 (Ye Ui)',
       pronunciation: 'Yeh-Wee',
-      principle: 'Show respect to your teachers, your training partners and everyone around you.',
-      application: 'Bow when you enter the dojang, listen when someone is speaking, and help the person next to you.',
+      principle: say('Show respect to your teachers, your training partners and everyone around you.'),
+      application: say('Bow when you enter the dojang, listen when someone is speaking, and help the person next to you.'),
     },
     {
       number: 'II',
-      name: 'Integrity',
+      name: say('Integrity'),
       korean: '염치 (Yeom Chi)',
       pronunciation: 'Yum-Chee',
-      principle: 'Know right from wrong, and be honest in class, in competition and at home.',
-      application: 'Admit a mistake, tell the truth and do not take shortcuts.',
+      principle: say('Know right from wrong, and be honest in class, in competition and at home.'),
+      application: say('Admit a mistake, tell the truth and do not take shortcuts.'),
     },
     {
       number: 'III',
-      name: 'Perseverance',
+      name: say('Perseverance'),
       korean: '인내 (In Nae)',
       pronunciation: 'Een-Neh',
-      principle: 'Keep going when it is hard, until you can do it.',
-      application: 'Practise the kick you find difficult a little in every class.',
+      principle: say('Keep going when it is hard, until you can do it.'),
+      application: say('Practise the kick you find difficult a little in every class.'),
     },
     {
       number: 'IV',
-      name: 'Self-Control',
+      name: say('Self-Control'),
       korean: '극기 (Geuk Gi)',
       pronunciation: 'Geuk-Gee',
-      principle: 'Control your temper and your power.',
-      application: 'Never use Taekwondo to hurt or frighten anyone. Use it only to protect yourself or someone else.',
+      principle: say('Control your temper and your power.'),
+      application: say('Never use Taekwondo to hurt or frighten anyone. Use it only to protect yourself or someone else.'),
     },
     {
       number: 'V',
-      name: 'Indomitable Spirit',
+      name: say('Indomitable Spirit'),
       korean: '백절불굴 (Baekjeolbulgul)',
       pronunciation: 'Bek-Jol-Bool-Gool',
-      principle: 'Stay brave, even when things are against you.',
-      application: 'Step onto the mat even when you are nervous, and get up after every fall.',
+      principle: say('Stay brave, even when things are against you.'),
+      application: say('Step onto the mat even when you are nervous, and get up after every fall.'),
     },
   ]
 
@@ -211,14 +216,14 @@ export default function AboutPage() {
   const milestones = [
     {
       year: '2023',
-      era: 'SEA Games',
+      era: say('SEA Games'),
       koreanEra: '동남아시안게임 동메달 (2023)',
       title: 'Bronze for Cambodia at the SEA Games',
       subtitle: 'Freestyle Poomsae · 2023 SEA Games, Phnom Penh',
-      badge: 'Founders',
+      badge: say('Founders'),
       badgeColor: '#A05B00',
       desc: 'Before Infinity Taekwondo opened, its founders competed for Cambodia at the 2023 SEA Games in Phnom Penh. Keo Moni won bronze in men’s individual freestyle poomsae, and Keo Moni and Chon Sovan won bronze with Cambodia’s mixed freestyle poomsae team.',
-      metrics: { label: 'SEA Games 2023', value: '2 Bronze Medals' },
+      metrics: { label: say('SEA Games 2023'), value: say('2 Bronze Medals') },
       highlights: [
         'Keo Moni: bronze, men’s individual freestyle poomsae',
         'Keo Moni & Chon Sovan: bronze, mixed team freestyle poomsae',
@@ -260,14 +265,14 @@ export default function AboutPage() {
     },
     {
       year: '2025',
-      era: 'Founded',
+      era: say('Founded'),
       koreanEra: '도장 창립 (2025)',
       title: 'Infinity Taekwondo Is Founded',
       subtitle: 'Phnom Penh · 16 August 2025',
-      badge: 'Foundation',
+      badge: say('Foundation'),
       badgeColor: '#EF2F38',
       desc: 'Keo Moni and Chon Sovan opened Infinity Taekwondo in Phnom Penh on 16 August 2025, building its training around recognized and freestyle poomsae.',
-      metrics: { label: 'Founded', value: '16 August 2025' },
+      metrics: { label: say('Founded'), value: say('16 August 2025') },
       highlights: [
         'Founded in Phnom Penh, Cambodia',
         'Led by two SEA Games medallists',
@@ -301,14 +306,14 @@ export default function AboutPage() {
     },
     {
       year: '2026',
-      era: 'Two dojangs',
+      era: say('Two dojangs'),
       koreanEra: '두 개의 도장 (2026)',
       title: 'Two Branches in Phnom Penh',
       subtitle: 'Kouk Khleang (HQ) · Olympic Stadium',
-      badge: 'Today',
+      badge: say('Today'),
       badgeColor: '#0042EA',
       desc: 'Infinity Taekwondo now teaches at two branches: weekday and weekend classes at our headquarters in Kouk Khleang, Sen Sok, and weekend classes at the National Olympic Stadium complex.',
-      metrics: { label: 'Branches', value: '2 Dojangs' },
+      metrics: { label: say('Branches'), value: say('2 Dojangs') },
       highlights: [
         'Kouk Khleang headquarters: Tuesday to Sunday classes',
         'Olympic Branch: Saturday & Sunday classes',
@@ -342,14 +347,14 @@ export default function AboutPage() {
     },
     {
       year: '2028+',
-      era: 'Our goals',
+      era: say('Our goals'),
       koreanEra: '우리의 목표 (2028+)',
       title: 'What we are working towards',
       subtitle: '1,000 black belts, and athletes on the world stage',
-      badge: 'Goals',
+      badge: say('Goals'),
       badgeColor: '#EF2F38',
       desc: 'We want to help 1,000 students in Cambodia reach a Kukkiwon Dan black belt, and to see Cambodian athletes compete and win at World Taekwondo events.',
-      metrics: { label: 'Our goal', value: '1,000 Black Belts' },
+      metrics: { label: say('Our goal'), value: say('1,000 Black Belts') },
       highlights: [
         '1,000 Kukkiwon Dan black belts in Cambodia',
         'Cambodian students at international competitions',
@@ -386,7 +391,7 @@ export default function AboutPage() {
   const allTabs = [
               {
                 id: 'story',
-                label: language === 'km' ? 'និមិត្តសញ្ញា' : language === 'zh' ? '标志' : language === 'ko' ? '로고' : 'Our logo',
+                label: language === 'km' ? 'និមិត្តសញ្ញា' : language === 'zh' ? '标志' : language === 'ko' ? '로고' : say('Our logo'),
                 icon: Compass,
               },
               {
@@ -416,7 +421,7 @@ export default function AboutPage() {
               },
               {
                 id: 'faculty',
-                label: language === 'km' ? 'គណៈគ្រូបង្វឹក' : language === 'zh' ? '教练团队' : language === 'ko' ? '지도진' : 'Our team',
+                label: language === 'km' ? 'គណៈគ្រូបង្វឹក' : language === 'zh' ? '教练团队' : language === 'ko' ? '지도진' : say('Our team'),
                 icon: Users,
               },
   ] as { id: AboutTab; label: string; icon: React.ElementType }[]
@@ -450,7 +455,7 @@ export default function AboutPage() {
           <SegmentedControl
             semantics="tabs"
             idBase="about"
-            label="About Infinity Taekwondo"
+            label={say('About Infinity Taekwondo')}
             value={activeTab}
             onChange={selectTab}
             scrollable
@@ -483,9 +488,9 @@ export default function AboutPage() {
               <div className="md:col-span-5">
                 <div className="flex flex-col items-center rounded-2xl border border-zinc-200 bg-zinc-50 px-6 py-10 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
                   <InfinityLogo variant="seal" className="h-44 w-44 sm:h-52 sm:w-52" />
-                  <p className="mt-6 text-xs font-bold uppercase tracking-widest text-brand-red">The Infinity seal</p>
+                  <p className="mt-6 text-xs font-bold uppercase tracking-widest text-brand-red">{say('The Infinity seal')}</p>
                   <p className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    A Taekwondo belt tied into the infinity sign.
+                    {say('A Taekwondo belt tied into the infinity sign.')}
                   </p>
                 </div>
               </div>
@@ -495,32 +500,30 @@ export default function AboutPage() {
                   align="left"
                   size="md"
                   eyebrowStyle="text"
-                  eyebrow="Our logo"
-                  title="A belt tied into"
-                  accent="an endless loop"
+                  eyebrow={say('Our logo')}
+                  title={say('A belt tied into')}
+                  accent={say('an endless loop')}
                 />
                 <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
                   <p>
-                    Our mark is a <strong className="font-semibold text-zinc-900 dark:text-white">Taekwondo belt</strong> tied into
-                    the <strong className="font-semibold text-zinc-900 dark:text-white">infinity sign (∞)</strong>. You tie your belt
-                    at the start of every class, and the loop has no end: whatever your rank, there is always something to learn.
+                    {say('Our mark is a')} <strong className="font-semibold text-zinc-900 dark:text-white">{say('Taekwondo belt')}</strong> {say('tied into the')} <strong className="font-semibold text-zinc-900 dark:text-white">{say('infinity sign (∞)')}</strong>{say('. You tie your belt at the start of every class, and the loop has no end: whatever your rank, there is always something to learn.')}
                   </p>
-                  <p>The knot in the middle is the knot of the belt. The two loops around it are its two sides.</p>
+                  <p>{say('The knot in the middle is the knot of the belt. The two loops around it are its two sides.')}</p>
                 </div>
                 <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
                     <dt className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
                       <span className="h-3 w-3 rounded-full bg-brand-red" aria-hidden="true" />
-                      Infinity Red #EF2F38
+                      {say('Infinity Red #EF2F38')}
                     </dt>
                     <dd className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      The red of our logo, and the same red as our red belt.
+                      {say('The red of our logo, and the same red as our red belt.')}
                     </dd>
                   </div>
                   <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
-                    <dt className="text-sm font-bold text-zinc-900 dark:text-white">Korean (태권도)</dt>
+                    <dt className="text-sm font-bold text-zinc-900 dark:text-white">{say('Korean (태권도)')}</dt>
                     <dd className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      We use the Korean names of the techniques, because the art comes from Korea.
+                      {say('We use the Korean names of the techniques, because the art comes from Korea.')}
                     </dd>
                   </div>
                 </dl>
@@ -529,17 +532,17 @@ export default function AboutPage() {
 
             {/* The mark, built from its own parts. */}
             <section>
-              <SectionHeader size="md" eyebrowStyle="text" eyebrow="How it is made" title="The parts of" accent="the mark" />
+              <SectionHeader size="md" eyebrowStyle="text" eyebrow={say('How it is made')} title={say('The parts of')} accent={say('the mark')} />
               <div className="mt-10 grid grid-cols-1 items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-5 dark:border-zinc-800 dark:bg-zinc-900/40">
-                <EquationTerm label="Belt knot" note="The start of every class">
+                <EquationTerm label={say('Belt knot')} note={say('The start of every class')}>
                   <LogoParts parts={['knot']} viewBox="248 322 78 46" />
                 </EquationTerm>
-                <Operator symbol="+" label="plus" />
-                <EquationTerm label="Infinity sign" note="Learning without an end">
+                <Operator symbol="+" label={say('plus')} />
+                <EquationTerm label={say('Infinity sign')} note={say('Learning without an end')}>
                   <LogoParts parts={['left', 'right']} />
                 </EquationTerm>
-                <Operator symbol="=" label="equals" />
-                <EquationTerm label="Infinity mark" note="Our logo" highlight>
+                <Operator symbol="=" label={say('equals')} />
+                <EquationTerm label={say('Infinity mark')} note={say('Our logo')} highlight>
                   <LogoParts parts={['left', 'knot', 'right']} />
                 </EquationTerm>
               </div>
@@ -550,10 +553,10 @@ export default function AboutPage() {
               <SectionHeader
                 size="md"
                 eyebrowStyle="text"
-                eyebrow="Belt colours"
-                title="The mark in"
-                accent="every belt colour"
-                description="Choose a belt to see the mark in its colour and what the belt stands for."
+                eyebrow={say('Belt colours')}
+                title={say('The mark in')}
+                accent={say('every belt colour')}
+                description={say('Choose a belt to see the mark in its colour and what the belt stands for.')}
               />
               <div className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-8">
                 {beltPalette.map((belt) => {
@@ -641,10 +644,10 @@ export default function AboutPage() {
             <SectionHeader
               size="md"
               eyebrowStyle="text"
-              eyebrow="Our direction"
-              title="Vision, mission,"
-              accent="goal & dream"
-              description="Where we want to go, and what we do about it in class."
+              eyebrow={say('Our direction')}
+              title={say('Vision, mission,')}
+              accent={say('goal & dream')}
+              description={say('Where we want to go, and what we do about it in class.')}
             />
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
               {directions.map((item) => (
@@ -664,7 +667,7 @@ export default function AboutPage() {
             <SectionHeader
               size="md"
               eyebrowStyle="text"
-              eyebrow="What matters to us"
+              eyebrow={say('What matters to us')}
               title={t.about.valuesTitle1}
               accent={t.about.valuesTitle2}
               description={t.about.valuesSubtitle}
@@ -716,7 +719,7 @@ export default function AboutPage() {
                     </div>
                     <p className="mt-2 text-sm font-medium leading-relaxed text-zinc-700 dark:text-zinc-300">{tenet.principle}</p>
                     <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      <span className="font-semibold text-zinc-900 dark:text-white">In practice:</span> {tenet.application}
+                      <span className="font-semibold text-zinc-900 dark:text-white">{say('In practice:')}</span> {tenet.application}
                     </p>
                   </div>
                 </li>
@@ -750,19 +753,19 @@ export default function AboutPage() {
                 <SectionHeader
                   size="md"
                   eyebrowStyle="text"
-                  eyebrow="Our story"
-                  title="The journey of"
-                  accent="Infinity Taekwondo"
-                  description="From the SEA Games podium in 2023 to two dojangs in Phnom Penh, and the goals ahead."
+                  eyebrow={say('Our story')}
+                  title={say('The journey of')}
+                  accent={say('Infinity Taekwondo')}
+                  description={say('From the SEA Games podium in 2023 to two dojangs in Phnom Penh, and the goals ahead.')}
                 />
                 <div className="mt-8 flex justify-center">
                   <SegmentedControl
-                    label="Journey view"
+                    label={say('Journey view')}
                     value={journeyViewMode}
                     onChange={setJourneyViewMode}
                     options={[
-                      { value: 'interactive', label: 'Year by year' },
-                      { value: 'timeline', label: 'Full list' },
+                      { value: 'interactive', label: say('Year by year') },
+                      { value: 'timeline', label: say('Full list') },
                     ]}
                   />
                 </div>
@@ -828,7 +831,7 @@ export default function AboutPage() {
                           </p>
                         </div>
                         <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Key facts</p>
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{say('Key facts')}</p>
                           <ul className="mt-3 space-y-2.5">
                             {currentM.highlights.map((h, i) => (
                               <li key={i} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
@@ -845,7 +848,7 @@ export default function AboutPage() {
                             disabled={currentIndex === 0}
                             className={buttonStyles({ variant: 'outline', size: 'sm', className: 'flex-1' })}
                           >
-                            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous
+                            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> {say('Previous')}
                           </button>
                           <button
                             type="button"
@@ -853,7 +856,7 @@ export default function AboutPage() {
                             disabled={currentIndex === milestones.length - 1}
                             className={buttonStyles({ variant: 'outline', size: 'sm', className: 'flex-1' })}
                           >
-                            Next <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            {say('Next')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
@@ -914,7 +917,7 @@ export default function AboutPage() {
             <SectionHeader
               size="md"
               eyebrowStyle="text"
-              eyebrow="Our team"
+              eyebrow={say('Our team')}
               title={t.about.facultyTitle1}
               accent={t.about.facultyTitle2}
               description={t.about.facultySubtitle}
@@ -956,17 +959,17 @@ export default function AboutPage() {
               align="left"
               size="md"
               eyebrowStyle="text"
-              eyebrow="Partners"
-              title="Who we"
-              accent="work with"
-              description="The Taekwondo organisations we follow, and the people who work with us."
+              eyebrow={say('Partners')}
+              title={say('Who we')}
+              accent={say('work with')}
+              description={say('The Taekwondo organisations we follow, and the people who work with us.')}
               className="max-w-2xl"
             />
             <Link
               href="/collaborations"
               className={buttonStyles({ variant: 'outline', className: 'shrink-0 self-start md:self-auto' })}
             >
-              See all partners <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {say('See all partners')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -986,9 +989,9 @@ export default function AboutPage() {
                   {language === 'en' ? partner.summary : partner.translations[language].summary}
                 </p>
                 <div className="mt-auto flex items-center justify-between pt-4 text-xs text-zinc-500">
-                  <span>{partner.place}</span>
+                  <span>{place(partner.place)}</span>
                   <span className="inline-flex items-center gap-1 font-bold uppercase tracking-wider text-brand-red">
-                    View
+                    {say('View')}
                     <ArrowRight
                       className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -1006,12 +1009,12 @@ export default function AboutPage() {
       {/* ==================================================================== */}
       <section className="container mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
         <CtaBanner
-          eyebrow="Free trial"
-          title="Come and try a class"
-          description="Train at our Kouk Khleang headquarters or our Olympic Stadium branch with SEA Games medallists Keo Moni and Chon Sovan."
+          eyebrow={say('Free trial')}
+          title={say('Come and try a class')}
+          description={say('Train at our Kouk Khleang headquarters or our Olympic Stadium branch with SEA Games medallists Keo Moni and Chon Sovan.')}
           href="/contact"
-          label="Book Free Trial"
-          secondary={{ href: '/locations', label: 'View Dojang Branches' }}
+          label={say('Book Free Trial')}
+          secondary={{ href: '/locations', label: say('View Dojang Branches') }}
         />
       </section>
 
@@ -1039,7 +1042,7 @@ export default function AboutPage() {
               type="button"
               onClick={closeMember}
               className="absolute right-4 top-4 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/70"
-              aria-label="Close dialog"
+              aria-label={say('Close dialog')}
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -1063,7 +1066,7 @@ export default function AboutPage() {
               <div className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{selectedMember.bio}</div>
 
               <div>
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Credentials &amp; Dan Ranks</h4>
+                <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{say('Credentials & Dan Ranks')}</h4>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {selectedMember.credentials.map((cred) => (
                     <li
@@ -1117,7 +1120,7 @@ export default function AboutPage() {
                   href={`/contact?subject=Direct%20Inquiry%20with%20${encodeURIComponent(selectedMember.name)}`}
                   className={buttonStyles({ variant: 'primary', className: 'w-full sm:w-auto' })}
                 >
-                  Contact Dojang <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  {say('Contact Dojang')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </div>

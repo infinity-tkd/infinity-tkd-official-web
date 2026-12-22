@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
 import {
   libraryCategoriesMeta,
@@ -22,14 +22,15 @@ import {
   RuleCard,
 } from '@/components/library/TechniqueDisciplineCards'
 
-function MasterExplorerSkeleton({ title }: { title: string }) {
+function MasterExplorerSkeleton({ title }: { title: Phrase<typeof LIBRARY_KM> }) {
+  const say = useKhmer(LIBRARY_KM)
   return (
     <div className="w-full p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 animate-pulse space-y-4">
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 rounded-lg bg-zinc-800" />
         <div className="h-5 w-48 rounded bg-zinc-800" />
       </div>
-      <p className="text-xs text-zinc-500">{title}</p>
+      <p className="text-xs text-zinc-500">{say(title)}</p>
       <div className="h-44 w-full rounded-xl bg-zinc-800/40" />
     </div>
   )
@@ -87,6 +88,9 @@ import { LessonIndex } from '@/components/library/LessonIndex'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
+import { khmerDigits } from '@/components/seo/localized'
+import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
+import { useKhmer, useKhmerWords, type Phrase } from '@/lib/useKhmer'
 import {
   BookOpen,
   Zap,
@@ -123,6 +127,8 @@ interface CategoryViewClientProps {
 
 export function CategoryViewClient({ category, answer }: CategoryViewClientProps) {
   const { t, language, localize } = useLanguage()
+  const say = useKhmer(LIBRARY_KM)
+  const word = useKhmerWords(LEVELS_KM)
   const localizeItem = useLibraryLocalizer()
   const [viewMode, setViewMode] = React.useState<'detailed' | 'highlight'>('detailed')
 
@@ -156,7 +162,7 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
     <div className="clip-x pb-20 pt-24 sm:pb-28 sm:pt-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-4">
+        <nav aria-label={say('Breadcrumb')} className="flex items-center justify-between gap-4">
           <Link
             href="/library"
             className="inline-flex min-h-[44px] items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 transition-colors hover:text-zinc-900 touch-press dark:hover:text-white"
@@ -212,9 +218,13 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
                       ? '세계연맹 공인 표준 (겨루기 & 품새)'
                       : 'Official WT Standards (Kyorugi & Poomsae)'
                     : isPoomsaeCategory
-                    ? `${items.length} Patterns • 3 Master Series`
+                    ? language === 'km'
+                      ? `Poomsae ${khmerDigits(items.length)} • ៣ ក្រុម`
+                      : `${items.length} Patterns • 3 Master Series`
+                    : language === 'km'
+                    ? `${khmerDigits(items.length)} មេរៀន`
                     : `${items.length} Documented Techniques`}{' '}
-            · Kukkiwon WT Standards
+            · {say('Kukkiwon WT Standards')}
           </p>
 
           <h1 className="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tight text-zinc-900 sm:text-6xl dark:text-white">
@@ -276,10 +286,18 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
               <div>
                 <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                  {categoryMeta.title} <span className="text-brand-red">techniques</span>
+                  {language === 'km' ? (
+                    <>
+                      <span className="text-brand-red">បច្ចេកទេស</span> {categoryMeta.title}
+                    </>
+                  ) : (
+                    <>
+                      {categoryMeta.title} <span className="text-brand-red">techniques</span>
+                    </>
+                  )}
                 </h2>
                 <p className="text-xs text-zinc-500 uppercase tracking-wider mt-0.5">
-                  Choose one to see how it is done
+                  {say('Choose one to see how it is done')}
                 </p>
               </div>
 
@@ -440,7 +458,7 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
                                 </span>
                                 <span className="text-zinc-400">&bull;</span>
                                 <span className="text-xs text-zinc-500">
-                                  {item.difficulty} Level
+                                  {language === 'km' ? word(item.difficulty) : `${item.difficulty} Level`}
                                 </span>
                               </div>
                               <h3 className="text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">

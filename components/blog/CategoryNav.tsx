@@ -1,4 +1,8 @@
-import Link from 'next/link'
+'use client'
+
+import Link from '@/components/ui/SiteLink'
+import { BLOG_KM } from '@/data/khmer/blog'
+import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
 import type { BlogCategory } from '@/lib/blog'
 
@@ -17,16 +21,18 @@ export function CategoryNav({
   activeSlug?: string
   totalCount: number
 }) {
+  const say = useKhmer(BLOG_KM)
+  const subject = useKhmerWords(BLOG_KM)
   if (categories.length < 2 && !activeSlug) return null
 
   return (
-    <nav aria-label="Blog categories" className="flex flex-wrap items-center gap-2">
+    <nav aria-label={say('Blog categories')} className="flex flex-wrap items-center gap-2">
       <Link
         href="/blog"
         aria-current={!activeSlug ? 'page' : undefined}
         className={cn(pillBase, !activeSlug ? pillActive : pillInactive)}
       >
-        All ({totalCount})
+        {say('All')} ({totalCount})
       </Link>
       {categories.map((category) => (
         <Link
@@ -35,7 +41,7 @@ export function CategoryNav({
           aria-current={activeSlug === category.slug ? 'page' : undefined}
           className={cn(pillBase, activeSlug === category.slug ? pillActive : pillInactive)}
         >
-          {category.name} ({category.count})
+          {subject(category.name)} ({category.count})
         </Link>
       ))}
     </nav>

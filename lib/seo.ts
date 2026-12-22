@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { siteSettings } from '@/config/siteSettings'
+import { hasKhmerPage, khmerPath, pageLanguages } from '@/lib/khmerAddress'
 
 export const SITE_NAME = 'Infinity Taekwondo'
 export const SITE_URL = siteSettings.brand.canonicalDomain
@@ -103,6 +104,8 @@ export interface PageSeo {
   type?: 'website' | 'article'
   /** Ask search engines not to list the page (see lib/indexing.ts). Its links are still followed. */
   noindex?: boolean
+  /** 'km' for the Khmer address of `path` (which stays the English one). lib/khmerPages.ts has the words. */
+  lang?: 'en' | 'km'
 }
 
 /**
@@ -118,21 +121,26 @@ export function pageMetadata({
   image,
   type = 'website',
   noindex = false,
+  lang = 'en',
 }: PageSeo): Metadata {
-  const socialTitle = withBrand(title)
+  const khmerTitle = `${title} | ${siteSettings.brand.khmerName}`
+  const socialTitle = lang === 'km' ? khmerTitle : withBrand(title)
+  const address = lang === 'km' ? khmerPath(path) : path
+  const bilingual = hasKhmerPage(path)
   return {
     // Only set when asked: an absent value keeps the site-wide "index, follow" from app/layout.tsx.
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
-    title: { absolute: fitTitle(titleCandidates ?? titleForms(title)) },
+    title: { absolute: fitTitle(titleCandidates ?? (lang === 'km' ? [khmerTitle, title] : titleForms(title))) },
     description,
     keywords: [...new Set([...keywords, ...CORE_KEYWORDS])],
-    alternates: { canonical: path },
+    alternates: { canonical: address, ...(bilingual ? { languages: pageLanguages(path) } : {}) },
     openGraph: {
       title: socialTitle,
       description,
-      url: path,
+      url: address,
       siteName: SITE_NAME,
-      locale: 'en_US',
+      locale: lang === 'km' ? 'km_KH' : 'en_US',
+      ...(bilingual ? { alternateLocale: lang === 'km' ? 'en_US' : 'km_KH' } : {}),
       type,
       images: [image ?? SHARE_IMAGE],
     },

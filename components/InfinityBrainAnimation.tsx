@@ -7,6 +7,8 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
 import { cn } from '@/lib/utils'
+import { BRAIN_KM } from '@/data/khmer/about'
+import { useKhmer, type Phrase } from '@/lib/useKhmer'
 
 /**
  * Region positions on an 800 x 400 grid, read as percentages of the map (x / 800, y / 400). The
@@ -46,7 +48,7 @@ const brainNodes: BrainNode[] = [
     icon: Target,
     translations: {
       km: {
-        name: 'Prefrontal Cortex',
+        name: 'ខួរក្បាលផ្នែកខាងមុខ (Prefrontal Cortex)',
         region: 'ការផ្តោតអារម្មណ៍ និងការចងចាំ',
         desc: 'ផ្នែកខាងមុខនៃខួរក្បាលជួយអ្នករៀបចំផែនការ ចងចាំអ្វីដែលត្រូវធ្វើបន្ទាប់ និងមិនរំខានដោយអ្វីផ្សេង។ អ្នកប្រើវានៅពេលរៀន Poomsae ថ្មី។',
         practice: 'រៀន Poomsae ម្តងមួយផ្នែកតូចៗ បន្ទាប់មកធ្វើពីដើមដល់ចប់ដោយខ្លួនឯង។',
@@ -77,7 +79,7 @@ const brainNodes: BrainNode[] = [
     icon: Zap,
     translations: {
       km: {
-        name: 'Motor Cortex',
+        name: 'ខួរក្បាលផ្នែកចលនា (Motor Cortex)',
         region: 'ចលនា',
         desc: 'ផ្នែកនេះបញ្ជូនសញ្ញាទៅសាច់ដុំរបស់អ្នក។ កាលណាអ្នកទាត់ត្រឹមត្រូវម្តងហើយម្តងទៀត ការទាត់កាន់តែរលូន។',
         practice: 'ទាត់យឺតៗ និងត្រឹមត្រូវជាមុនសិន។ បន្ថែមល្បឿននៅពេលក្រោយ ហើយកម្ពស់ចុងក្រោយ។',
@@ -108,7 +110,7 @@ const brainNodes: BrainNode[] = [
     icon: Activity,
     translations: {
       km: {
-        name: 'Cerebellum',
+        name: 'ខួរក្បាលតូច (Cerebellum)',
         region: 'លំនឹង និងចង្វាក់',
         desc: 'ផ្នែកខាងក្រោយនៃខួរក្បាលជួយអ្នករក្សាលំនឹងលើជើងម្ខាង កំណត់ចង្វាក់ចលនា និងចុះចតលើជើងក្រោយការទាត់បង្វិល។',
         practice: 'លើកជង្គង់ ទុកវាមួយរយៈដង្ហើម បន្ទាប់មកទាត់ដោយមិនដាក់ជើងចុះ។',
@@ -162,6 +164,7 @@ const brainNodes: BrainNode[] = [
 
 export function InfinityBrainAnimation() {
   const { language } = useLanguage()
+  const say = useKhmer(BRAIN_KM)
   const [activeNodeId, setActiveNodeId] = React.useState<string>('prefrontal')
   // The first signal waits for the lines to draw; later ones answer the click straight away.
   const [hasChosen, setHasChosen] = React.useState(false)
@@ -241,10 +244,10 @@ export function InfinityBrainAnimation() {
       <SectionHeader
         size="md"
         eyebrowStyle="text"
-        eyebrow="Brain and mind"
-        title="What training does"
-        accent="for the mind"
-        description="A kick starts in the head. Choose a part to see what it does and how we train it."
+        eyebrow={say('Brain and mind')}
+        title={say('What training does')}
+        accent={say('for the mind')}
+        description={say('A kick starts in the head. Choose a part to see what it does and how we train it.')}
       />
 
       <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
@@ -331,7 +334,7 @@ export function InfinityBrainAnimation() {
                     setHasChosen(true)
                   }}
                   aria-pressed={isSelected}
-                  aria-label={node.name}
+                  aria-label={language === 'km' ? node.translations.km.name : node.name}
                   className={cn(
                     'bm-node absolute z-20 flex min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-2 rounded-xl border bg-white p-1.5 text-xs font-bold transition-colors duration-300 sm:pr-3 dark:bg-zinc-900',
                     isSelected
@@ -355,7 +358,7 @@ export function InfinityBrainAnimation() {
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="hidden sm:inline">{node.name.split(' ')[0]}</span>
+                  <span className="hidden sm:inline">{say(node.name.split(' ')[0] as Phrase<typeof BRAIN_KM>)}</span>
                 </button>
               )
             })}
@@ -391,14 +394,13 @@ export function InfinityBrainAnimation() {
       <div className="mt-5 flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 md:flex-row md:items-center md:justify-between lg:mt-6 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div className="max-w-xl">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-            <Timer className="h-3.5 w-3.5" aria-hidden="true" /> Reaction test
+            <Timer className="h-3.5 w-3.5" aria-hidden="true" /> {say('Reaction test')}
           </p>
           <h3 className="mt-2 text-lg font-black uppercase tracking-tight text-zinc-900 sm:text-xl dark:text-white">
-            How fast do you <span className="text-brand-red">react?</span>
+            {say('How fast do you')} <span className="text-brand-red">{say('react?')}</span>
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Start the test, wait for the button to turn green, then press it as fast as you can. Most people need about a quarter
-            of a second (250 milliseconds).
+            {say('Start the test, wait for the button to turn green, then press it as fast as you can. Most people need about a quarter of a second (250 milliseconds).')}
           </p>
         </div>
 
@@ -418,16 +420,16 @@ export function InfinityBrainAnimation() {
             >
               {testState === 'idle' && (
                 <>
-                  <Zap className="h-4 w-4" aria-hidden="true" /> Start the test
+                  <Zap className="h-4 w-4" aria-hidden="true" /> {say('Start the test')}
                 </>
               )}
               {testState === 'waiting' && (
                 <>
                   <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-zinc-400" />
-                  Wait for the green signal
+                  {say('Wait for the green signal')}
                 </>
               )}
-              {testState === 'ready' && 'Now!'}
+              {testState === 'ready' && say('Now!')}
             </button>
           )}
 
@@ -436,26 +438,26 @@ export function InfinityBrainAnimation() {
               role="alert"
               className="bm-pop flex min-h-[44px] w-full items-center justify-center rounded-xl border border-brand-red/30 bg-brand-red/5 px-6 text-xs font-bold uppercase tracking-wider text-brand-red md:w-auto"
             >
-              Too early. Wait for green.
+              {say('Too early. Wait for green.')}
             </div>
           )}
 
           {testState === 'result' && reactionTime !== null && (
             <div className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-5 pr-2 dark:border-zinc-800 dark:bg-zinc-900">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Your score</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{say('Your score')}</p>
                 <p className="text-2xl font-black tabular-nums text-zinc-900 dark:text-white">
                   {reactionTime} <span className="text-sm font-semibold text-zinc-500">ms</span>
                 </p>
               </div>
               <p className="border-l border-zinc-200 pl-4 text-sm font-semibold text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
-                {reactionTime < 200 ? 'Very fast' : reactionTime < 270 ? 'Fast' : 'Try again: it gets faster'}
+                {reactionTime < 200 ? say('Very fast') : reactionTime < 270 ? say('Fast') : say('Try again: it gets faster')}
               </p>
               <button
                 type="button"
                 onClick={startReactionTest}
-                aria-label="Try the reaction test again"
-                title="Retry"
+                aria-label={say('Try the reaction test again')}
+                title={say('Retry')}
                 className="ml-auto flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />

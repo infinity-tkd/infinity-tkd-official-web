@@ -33,7 +33,7 @@ const published = versions.filter((version) => version.published)
 const waiting = versions.filter((version) => !version.published)
 
 test('the build has a Khmer page for each checked version, and no other', () => {
-  expect(ROUTES.filter((route) => route.startsWith('/km/'))).toEqual(published.map((version) => version.khmerPath))
+  expect(ROUTES.filter((route) => route.startsWith('/km/blog/'))).toEqual(published.map((version) => version.khmerPath))
 })
 
 test.describe('a Khmer version nobody has checked yet', () => {

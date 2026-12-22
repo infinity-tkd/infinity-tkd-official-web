@@ -3,6 +3,8 @@ import { Montserrat, Kantumruy_Pro } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { ThemeColorSync } from '@/components/ThemeColorSync'
 import { LanguageProvider } from '@/context/LanguageContext'
+import { SITE_KM } from '@/data/khmer/site'
+import { khmerText } from '@/lib/khmerText'
 import { Navbar } from '@/components/Navbar'
 import { MobileBottomNav } from '@/components/MobileBottomNav'
 import { Footer } from '@/components/Footer'
@@ -81,9 +83,9 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: 'sports',
-  // Note: no site-wide canonical or language links, which every page would inherit. Language is switched in the browser
-  // on one address, so only articles with a Khmer version (/km/blog/...) have per-language addresses; they declare them
-  // themselves. Each page sets its own canonical.
+  // Note: no site-wide canonical or language links, which every page would inherit. Each page sets its own canonical, and
+  // a page with a Khmer address (lib/khmerAddress.ts) declares the pair itself: Chinese and Korean are only switched in
+  // the browser, on the same address.
   robots: {
     index: true,
     follow: true,
@@ -152,7 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-[calc(1rem+env(safe-area-inset-top,0px))] focus:left-[calc(1rem+env(safe-area-inset-left,0px))] focus:z-50 focus:px-4 focus:py-2.5 focus:bg-brand-red focus:text-white focus:font-bold focus:rounded-xl focus:shadow-xl focus:outline-none"
           >
-            Skip to main content
+            {khmerText(SITE_KM)('Skip to main content')}
           </a>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <ThemeColorSync />

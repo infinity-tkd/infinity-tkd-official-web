@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import {
   BookOpen,
   Zap,
@@ -48,6 +48,9 @@ import {
 } from '@/components/library/TechniqueDisciplineCards'
 import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
+import { khmerDigits } from '@/components/seo/localized'
+import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
+import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import dynamic from 'next/dynamic'
 
 const CompetitionRulesViewer = dynamic(
@@ -78,7 +81,9 @@ const iconMap: Record<string, React.ElementType> = {
 
 /** The library hub UI: discipline tiles, search and the full technique encyclopedia. */
 export function LibraryHubClient() {
-  const { t, language, localize, localizeList } = useLanguage()
+  const { t, language, localizeList } = useLanguage()
+  const say = useKhmer(LIBRARY_KM)
+  const word = useKhmerWords(LEVELS_KM)
   const [selectedCategory, setSelectedCategory] = React.useState<LibraryCategory | 'all'>('all')
   const [selectedDifficulty, setSelectedDifficulty] = React.useState<DifficultyLevel | 'all'>('all')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
@@ -203,7 +208,7 @@ export function LibraryHubClient() {
                 {t.library.disciplinesTitle}
               </h2>
             </div>
-            <span className="type-meta">{libraryItems.length} techniques documented</span>
+            <span className="type-meta">{language === 'km' ? `${khmerDigits(libraryItems.length)} មេរៀន` : `${libraryItems.length} techniques documented`}</span>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -229,7 +234,7 @@ export function LibraryHubClient() {
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span className="type-meta">
-                        {count} {count === 1 ? 'entry' : 'entries'}
+                        {language === 'km' ? `${khmerDigits(count)} មេរៀន` : `${count} ${count === 1 ? 'entry' : 'entries'}`}
                       </span>
                     </div>
 
@@ -253,14 +258,14 @@ export function LibraryHubClient() {
 
                   <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs font-semibold dark:border-zinc-800/80">
                     <span className={isSelected ? 'text-brand-red' : 'text-zinc-500 dark:text-zinc-400'}>
-                      {isSelected ? 'Showing below' : 'Filter list'}
+                      {isSelected ? say('Showing below') : say('Filter list')}
                     </span>
                     <Link
                       href={`/library/${cat.id}`}
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex min-h-[32px] items-center gap-1 text-brand-red transition-opacity hover:opacity-80"
                     >
-                      Open hub <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      {say('Open hub')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -279,7 +284,9 @@ export function LibraryHubClient() {
                 {t.library.encyclopediaTitle1} <span className="text-brand-red">{t.library.encyclopediaTitle2}</span>
               </h2>
               <p className="type-meta mt-1">
-                Showing {filteredItems.length} of {libraryItems.length} techniques
+                {language === 'km'
+                  ? `បង្ហាញ ${khmerDigits(filteredItems.length)} ក្នុងចំណោម ${khmerDigits(libraryItems.length)} មេរៀន`
+                  : `Showing ${filteredItems.length} of ${libraryItems.length} techniques`}
               </p>
             </div>
 
@@ -293,7 +300,7 @@ export function LibraryHubClient() {
                   placeholder={t.library.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label="Search curriculum encyclopedia"
+                  aria-label={say('Search curriculum encyclopedia')}
                   className="w-full sm:w-56 pl-9 pr-3 py-2 text-base lg:text-sm min-h-[44px] rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-brand-red transition-colors"
                 />
               </div>
@@ -311,7 +318,7 @@ export function LibraryHubClient() {
                         : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
                     }`}
                   >
-                    {diff === 'all' ? t.library.allRanks : diff}
+                    {diff === 'all' ? t.library.allRanks : word(diff)}
                   </button>
                 ))}
               </div>
@@ -337,8 +344,8 @@ export function LibraryHubClient() {
           ) : (
             <div className="p-12 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 max-w-xl mx-auto">
               <Search className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
-              <h4 className="text-base font-bold text-zinc-900 dark:text-white mb-1">No Entries Found</h4>
-              <p className="text-[13px] text-zinc-500 mb-4">No curriculum records match your query.</p>
+              <h4 className="text-base font-bold text-zinc-900 dark:text-white mb-1">{say('No Entries Found')}</h4>
+              <p className="text-[13px] text-zinc-500 mb-4">{say('No curriculum records match your query.')}</p>
               <button
                 onClick={() => {
                   setSearchQuery('')
@@ -347,7 +354,7 @@ export function LibraryHubClient() {
                 }}
                 className="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" /> Reset Filters
+                <RotateCcw className="w-3.5 h-3.5" /> {say('Reset Filters')}
               </button>
             </div>
           )}
@@ -385,7 +392,7 @@ export function LibraryHubClient() {
                 <button
                   onClick={() => setActiveItem(null)}
                   className="p-2.5 rounded-xl bg-black/60 text-white hover:bg-brand-red transition-colors backdrop-blur-md cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
-                  aria-label="Close modal"
+                  aria-label={say('Close modal')}
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -434,14 +441,14 @@ export function LibraryHubClient() {
                     <div className="flex items-center gap-2">
                       <User className="w-3.5 h-3.5 text-brand-red" />
                       <span className="font-bold text-zinc-800 dark:text-zinc-200">
-                        {modalItem.author || 'Infinity Taekwondo Coaching Team'}
+                        {word(modalItem.author || 'Infinity Taekwondo Coaching Team')}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span>{modalItem.publishDate || 'August 2026'}</span>
+                      <span>{word(modalItem.publishDate || 'August 2026')}</span>
                       <span>&bull;</span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-brand-red" /> {modalItem.readTime || '5 min read'}
+                        <Clock className="w-3 h-3 text-brand-red" /> {word(modalItem.readTime || '5 min read')}
                       </span>
                     </div>
                   </div>
@@ -508,7 +515,7 @@ export function LibraryHubClient() {
                         download
                         className="px-3 py-1.5 rounded-lg bg-brand-red text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm"
                       >
-                        <Download className="w-3.5 h-3.5" /> Download PDF
+                        <Download className="w-3.5 h-3.5" /> {say('Download PDF')}
                       </a>
                     </div>
                   )}
@@ -542,7 +549,7 @@ export function LibraryHubClient() {
                     {modalItem.diagramSymbol && (
                       <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-center">
                         <span className="text-[11px] text-zinc-400 font-bold uppercase block mb-1">
-                          Trigram / Symbol
+                          {say('Trigram / Symbol')}
                         </span>
                         <span className="text-2xl font-serif font-black text-brand-red">
                           {modalItem.diagramSymbol}
@@ -554,7 +561,7 @@ export function LibraryHubClient() {
                         {t.library.totalSteps}
                       </span>
                       <span className="text-xl font-bold text-zinc-900 dark:text-white">
-                        {modalItem.totalMovements || 18} {t.library.step}s
+                        {language === 'km' ? `${khmerDigits(modalItem.totalMovements || 18)} ចលនា` : `${modalItem.totalMovements || 18} ${t.library.step}s`}
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-center col-span-2 sm:col-span-1">

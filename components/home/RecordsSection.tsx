@@ -1,17 +1,19 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, ShieldCheck } from 'lucide-react'
 import { SafeGrid } from '@/components/SafeGrid'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { tournamentAchievements } from '@/data/achievements'
 import { useLanguage } from '@/context/LanguageContext'
+import { useMedalName } from '@/lib/useMedalName'
 
 const FEATURED_COUNT = 3
 
 export function RecordsSection() {
   const { t, localizeList } = useLanguage()
+  const medalName = useMedalName()
   // Localized so the featured records follow the selected language like the rest of the page.
   const records = React.useMemo(() => localizeList(tournamentAchievements).slice(0, FEATURED_COUNT), [localizeList])
 
@@ -42,7 +44,7 @@ export function RecordsSection() {
                 <div className="mb-3 flex items-center justify-between">
                   <span className="text-xs font-bold uppercase text-zinc-500">{record.year}</span>
                   <span className="rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                    {record.medal} Medal
+                    {medalName(record.medal)}
                   </span>
                 </div>
                 <h3 className="mb-1 text-lg font-black uppercase text-zinc-900 dark:text-white">{record.tournament}</h3>

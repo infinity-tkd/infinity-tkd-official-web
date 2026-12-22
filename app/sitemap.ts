@@ -7,6 +7,7 @@ import { athleteSpotlights } from '@/data/students'
 import { BRANCH_PAGES } from '@/data/branchPages'
 import { PROGRAM_IDS, programPath } from '@/data/programs'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
+import { hasKhmerPage, khmerPath, pageLanguages } from '@/lib/khmerAddress'
 import { isThinCategory, isThinCommunity, isThinNews } from '@/lib/indexing'
 import { articleSitemapEntries } from '@/lib/khmerPostParse'
 import { getListedKhmerPosts } from '@/lib/khmerPosts'
@@ -23,6 +24,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // A blanket `new Date()` would tell crawlers every page changed at every build.
     ...(lastModified ? { lastModified } : {}),
   })
+
+  /** A page with a Khmer address gets one line per language, and both lines name both addresses. */
+  const inBothLanguages = (english: Entry): Entry[] => {
+    const path = english.url.slice(baseUrl.length) || '/'
+    if (!hasKhmerPage(path)) return [english]
+    const url = (address: string) => (address === '/' ? baseUrl : `${baseUrl}${address}`)
+    const languages = Object.fromEntries(Object.entries(pageLanguages(path)).map(([language, address]) => [language, url(address)]))
+    return [
+      { ...english, alternates: { languages } },
+      { ...english, url: url(khmerPath(path)), alternates: { languages } },
+    ]
+  }
 
   const posts = getAllPostMetas()
   const latestPostDate = posts[0]?.updated ?? posts[0]?.date
@@ -67,5 +80,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const categoryRoutes = libraryCategoriesMeta.map((category) => entry(`/library/${category.id}`, 0.85, 'monthly'))
   const techniqueRoutes = libraryItems.map((item) => entry(`/library/${item.category}/${item.slug}`, 0.75, 'yearly'))
 
-  return [...staticRoutes, ...branchRoutes, ...programRoutes, ...blogCategoryRoutes, ...blogPostRoutes, ...categoryRoutes, ...techniqueRoutes]
+  return [...[...staticRoutes, ...branchRoutes, ...programRoutes].flatMap(inBothLanguages), ...blogCategoryRoutes, ...blogPostRoutes, ...categoryRoutes, ...techniqueRoutes]
 }

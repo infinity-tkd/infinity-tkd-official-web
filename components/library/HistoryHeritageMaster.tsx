@@ -2,7 +2,7 @@
 
 import { badgeColors } from '@/lib/color'
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import {
   Calendar,
   Clock,

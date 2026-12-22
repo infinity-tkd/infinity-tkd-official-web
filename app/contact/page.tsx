@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { useSearchParams } from 'next/navigation'
 import {
   MapPin,
@@ -34,6 +34,7 @@ import {
 import { Card3D } from '@/components/ui/Card3D'
 import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
+import { useCarriedForm } from '@/lib/useCarriedForm'
 import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 import { dojangBranches } from '@/data/locations'
@@ -107,6 +108,8 @@ const EMPTY_FORM = {
   branch: DEFAULT_BRANCH,
   subject: 'general' as SubjectKey,
   message: '',
+  /** The ready-made message last put in the box; a message that still equals it was not written by the visitor. */
+  readyMade: '',
   hp_security_token: '',
 }
 
@@ -142,12 +145,11 @@ function ContactContent() {
   const c = t.contact
   const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
 
-  const [formData, setFormData] = React.useState(EMPTY_FORM)
+  const [formData, setFormData] = useCarriedForm('contact', EMPTY_FORM)
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [errorMsg, setErrorMsg] = React.useState('')
 
-  const prefilled = React.useRef('')
   const scrolledToForm = React.useRef(false)
 
   // Synchronize URL deep-link parameters into form state
@@ -167,14 +169,13 @@ function ContactContent() {
     const resolvedBranch = BRANCH_CHOICES.find((choice) => choice.id === wantedId)?.value
 
     if (!resolvedSubject && !resolvedBranch) return
-    const readyMade = prefilled.current
-    prefilled.current = prefill
     setFormData((prev) => ({
       ...prev,
       subject: resolvedSubject ?? prev.subject,
       branch: resolvedBranch ?? prev.branch,
       // The ready-made message follows the language, until the visitor changes it.
-      message: prev.message && prev.message !== readyMade ? prev.message : prefill,
+      message: prev.message && prev.message !== prev.readyMade ? prev.message : prefill,
+      readyMade: prefill,
     }))
 
     // Go to the form once. This runs again when the language changes, and the page must not move then.
@@ -182,7 +183,7 @@ function ContactContent() {
       scrolledToForm.current = true
       document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-  }, [c])
+  }, [c, setFormData])
 
   const couldNotSend = fill(c.errors.failed, { telegram: TELEGRAM_HANDLE })
 

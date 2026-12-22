@@ -1,6 +1,5 @@
-import { beltProgression } from '@/data/belts'
 import { FactsClient } from '@/components/about/FactsClient'
-import { getLocalizedList } from '@/lib/i18n'
+import { BELT_NAMES } from '@/lib/beltNames'
 import { pageMetadata } from '@/lib/seo'
 import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/structuredData'
 
@@ -12,14 +11,6 @@ export const metadata = pageMetadata({
   path: '/about/facts',
   keywords: ['Infinity Taekwondo facts', 'Keo Moni Taekwondo', 'Chon Sovan Taekwondo', '2023 SEA Games freestyle poomsae Cambodia'],
 })
-
-/** The belt names in each language, from the one belt list (data/belts.ts). */
-const BELT_NAMES = {
-  en: beltProgression.map((belt) => belt.name),
-  km: getLocalizedList(beltProgression, 'km').map((belt) => belt.name),
-  zh: getLocalizedList(beltProgression, 'zh').map((belt) => belt.name),
-  ko: getLocalizedList(beltProgression, 'ko').map((belt) => belt.name),
-}
 
 export default function FactsPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

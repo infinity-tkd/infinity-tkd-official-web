@@ -5,7 +5,7 @@ import { Languages } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 
 /**
- * The link between the two addresses of one article ("read this in Khmer", "read this in English"). Following it is
+ * The link between the two addresses of one article or policy ("read this in Khmer", "read this in English"). Following it is
  * choosing that language, so the menus follow.
  */
 export function LanguageVersionLink({ href, lang, label, className }: { href: string; lang: 'en' | 'km'; label: string; className?: string }) {

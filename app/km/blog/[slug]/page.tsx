@@ -7,7 +7,7 @@
  * The article is Khmer in the HTML itself; the menus around it switch to Khmer in the browser (context/LanguageContext.tsx).
  */
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ChevronRight, Clock, UserRound } from 'lucide-react'
 import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'

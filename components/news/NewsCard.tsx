@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import { NewsPicture } from '@/components/news/NewsPicture'
 import type { NewsItem } from '@/lib/news'

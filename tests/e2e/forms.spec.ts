@@ -154,6 +154,8 @@ test.describe('contact form: how we reach the visitor', () => {
     const sent = await send(page, 'km', '/contact?subject=Free%20Trial%20Booking', async () => {
       await page.locator('#contact-name').fill('សុខា')
       await page.locator('#contact-reach').fill('@sokha_dara')
+      // The page's Khmer arrives a moment after the page; on a busy computer the test was faster.
+      await expect(page.locator('#contact-message')).toHaveValue(/\p{Script=Khmer}/u)
     })
     await expect(submitButton(page)).toBeHidden()
     expect(sent()).toMatchObject({ reach: '@sokha_dara', email: '', subject: 'Free trial class' })
@@ -181,10 +183,22 @@ test.describe('contact form: how we reach the visitor', () => {
       await page.locator('header').getByRole('button', { name: /Select language/ }).and(visible).click()
       await page.locator(`header button[lang="${language}"]`).and(visible).click()
     }
+    // Khmer has an address of its own; what the link asked for goes along.
     await choose('km')
+    await expect(page).toHaveURL('/km/contact?subject=Free%20Trial%20Booking')
     await expect(message).toHaveValue(/ថ្នាក់សាកល្បងឥតគិតថ្លៃ/)
+    await page.locator('#contact-name').fill('Sok Dara')
     await message.fill('My own words')
     await choose('en')
+    await expect(page).toHaveURL('/contact?subject=Free%20Trial%20Booking')
     await expect(message).toHaveValue('My own words')
+    await expect(page.locator('#contact-name')).toHaveValue('Sok Dara')
+
+    // Only for that one move: the next visit to the page starts empty.
+    await page.locator('footer a[href="/faq"]').first().click()
+    await expect(page).toHaveURL('/faq')
+    await page.locator('header').getByRole('link', { name: 'Book Free Trial' }).click()
+    await expect(message).toHaveValue(/book a free trial class/)
+    await expect(page.locator('#contact-name')).toHaveValue('')
   })
 })

@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { useDialogFocus } from '@/lib/a11y'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { academyCourses, type AcademyCourse } from '@/data/academy'
 import { BeltProgressionGuide } from '@/components/BeltProgressionGuide'
 import { ClassScheduleTable } from '@/components/ClassScheduleTable'
@@ -10,6 +10,8 @@ import { AgeDivisionsAndFormats } from '@/components/AgeDivisionsAndFormats'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { useLanguage } from '@/context/LanguageContext'
+import { ACADEMY_KM } from '@/data/khmer/academy'
+import { useKhmer } from '@/lib/useKhmer'
 import {
   BookOpen,
   CheckCircle2,
@@ -25,6 +27,7 @@ import {
 
 export default function AcademyPage() {
   const { t, localizeList } = useLanguage()
+  const say = useKhmer(ACADEMY_KM)
   const [selectedDivision, setSelectedDivision] = React.useState<string>('all')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
   const [activeCourse, setActiveCourse] = React.useState<AcademyCourse | null>(null)
@@ -130,7 +133,7 @@ export default function AcademyPage() {
                   : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
               }`}
             >
-              <Users className="w-3.5 h-3.5 shrink-0" /> All Ages &amp; Formats
+              <Users className="w-3.5 h-3.5 shrink-0" /> {say('All Ages & Formats')}
             </button>
 
             <button
@@ -186,10 +189,10 @@ export default function AcademyPage() {
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
                 <input
                   type="text"
-                  placeholder="Search program..."
+                  placeholder={say('Search program...')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label="Search academy programs"
+                  aria-label={say('Search academy programs')}
                   className="w-full pl-9 pr-3 py-2 text-base lg:text-sm min-h-[44px] rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-brand-red transition-colors"
                 />
               </div>
@@ -270,10 +273,10 @@ export default function AcademyPage() {
               <div className="p-12 text-center rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 max-w-xl mx-auto">
                 <Search className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
                 <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-1">
-                  No Programs Found
+                  {say('No Programs Found')}
                 </h2>
                 <p className="text-[13px] text-zinc-500 mb-4">
-                  No courses match your current search query.
+                  {say('No courses match your current search query.')}
                 </p>
                 <button
                   onClick={() => {
@@ -282,7 +285,7 @@ export default function AcademyPage() {
                   }}
                   className="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset Filters
+                  <RotateCcw className="w-3.5 h-3.5" /> {say('Reset Filters')}
                 </button>
               </div>
             )}
@@ -350,7 +353,7 @@ export default function AcademyPage() {
               <button
                 onClick={() => setActiveCourse(null)}
                 className="absolute top-4 right-4 z-30 p-2.5 rounded-xl bg-black/50 text-white hover:bg-brand-red transition-colors backdrop-blur-md cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
-                aria-label="Close modal"
+                aria-label={say('Close modal')}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -375,7 +378,7 @@ export default function AcademyPage() {
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6 touch-scroll">
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">
-                  About this course
+                  {say('About this course')}
                 </h4>
                 <p className="text-[13px] sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
                   {activeCourse.description}
@@ -386,7 +389,7 @@ export default function AcademyPage() {
               {activeCourse.learningObjectives && activeCourse.learningObjectives.length > 0 && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">
-                    What you learn
+                    {say('What you learn')}
                   </h4>
                   <div className="space-y-2.5">
                     {activeCourse.learningObjectives.map((obj, i) => (
@@ -405,7 +408,7 @@ export default function AcademyPage() {
               {/* Who it is for, and where the class times are */}
               <div className="grid grid-cols-1 gap-3 pt-2 text-xs sm:grid-cols-2">
                 <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">Before you start</span>
+                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">{say('Before you start')}</span>
                   <p className="break-words font-bold text-zinc-900 dark:text-white">{activeCourse.prerequisites}</p>
                 </div>
 
@@ -431,7 +434,7 @@ export default function AcademyPage() {
                   href={`/contact?subject=Enrollment%20in%20${encodeURIComponent(activeCourse.title)}`}
                   className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all text-center flex items-center justify-center gap-2"
                 >
-                  Ask about this course <ArrowRight className="w-3.5 h-3.5" />
+                  {say('Ask about this course')} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>

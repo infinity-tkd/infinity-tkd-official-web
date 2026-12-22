@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import { buttonStyles } from '@/components/ui/Button'
 import type { ButtonStyle } from '@/lib/blogBlocks'

@@ -1,12 +1,14 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { Facebook, Instagram, Linkedin, MessageCircle, Rss, Send, Youtube } from 'lucide-react'
 import { InfinityLogo } from './InfinityLogo'
 import { siteSettings } from '@/config/siteSettings'
 import { getFooterColumns, MESSAGING_LINKS, prefetchFor, type LinkedPages } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { SITE_KM } from '@/data/khmer/site'
+import { useKhmer } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
 
 function TikTokIcon({ className }: { className?: string }) {
@@ -43,7 +45,8 @@ const iconLinkClass =
 
 /** `linked`: which of the pages that can be empty have something to show, so the footer links to them (see getNavGroups). */
 export function Footer({ linked }: { linked: LinkedPages }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const say = useKhmer(SITE_KM)
   const columns = getFooterColumns(linked)
 
   const channels = [
@@ -60,7 +63,7 @@ export function Footer({ linked }: { linked: LinkedPages }) {
         <div className="grid grid-cols-1 gap-8 border-b border-zinc-200/80 dark:border-zinc-900 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           {/* Brand + channels */}
           <div className="space-y-4 sm:col-span-2 lg:col-span-4">
-            <Link href="/" className="group inline-flex items-center coarse:min-h-[44px]" aria-label="Infinity Taekwondo Home">
+            <Link href="/" className="group inline-flex items-center coarse:min-h-[44px]" aria-label={say('Infinity Taekwondo Home')}>
               <InfinityLogo
                 variant="full"
                 className="h-8 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
@@ -83,7 +86,7 @@ export function Footer({ linked }: { linked: LinkedPages }) {
                 </li>
               ))}
               <li>
-                <a href="/blog/feed.xml" className={iconLinkClass} aria-label="Blog RSS feed">
+                <a href="/blog/feed.xml" className={iconLinkClass} aria-label={say('Blog RSS feed')}>
                   <Rss className="h-4 w-4" />
                 </a>
               </li>
@@ -117,12 +120,12 @@ export function Footer({ linked }: { linked: LinkedPages }) {
             bottom-right corner on every screen size (phones: both sides, so the centred lines stay centred). */}
         <div className="flex flex-col items-center justify-between gap-3 px-14 pt-8 text-center text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:pl-0 sm:pr-16 sm:text-left">
           <p>
-            © {new Date().getFullYear()} Infinity Taekwondo. {t.footer.copyright}
+            © {new Date().getFullYear()} {language === 'km' ? `${siteSettings.brand.khmerName}។` : 'Infinity Taekwondo.'} {t.footer.copyright}
           </p>
           <p className="flex flex-wrap items-center justify-center gap-x-2 text-[11px] text-zinc-500">
-            <span>Kukkiwon curriculum</span>
+            <span>{say('Kukkiwon curriculum')}</span>
             <span aria-hidden="true">&bull;</span>
-            <span>World Taekwondo rules</span>
+            <span>{say('World Taekwondo rules')}</span>
           </p>
         </div>
       </div>

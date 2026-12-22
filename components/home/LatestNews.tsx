@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Megaphone } from 'lucide-react'
 import { NewsCard } from '@/components/news/NewsCard'
 import { SectionHeader } from '@/components/ui/SectionHeader'

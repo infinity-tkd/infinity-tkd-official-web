@@ -5,7 +5,11 @@ import { CtaBanner } from '@/components/ui/CtaBanner'
 import { PostCard } from '@/components/blog/PostCard'
 import { CategoryNav } from '@/components/blog/CategoryNav'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
+import { BLOG_KM } from '@/data/khmer/blog'
+import { khmerText } from '@/lib/khmerText'
 import { pageMetadata } from '@/lib/seo'
+
+const say = khmerText(BLOG_KM)
 
 const seo = pageMetadata({
   title: 'Taekwondo Blog: Training Tips, Belts & Poomsae',
@@ -31,20 +35,20 @@ export default function BlogIndexPage() {
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
       <PageHero
-        eyebrow="Blog"
+        eyebrow={say('Blog')}
         eyebrowIcon={Newspaper}
-        title="The Infinity"
-        accent="Journal"
-        description="Training guides, belt-test advice and stories from our Phnom Penh dojangs."
+        title={say('The Infinity')}
+        accent={say('Journal')}
+        description={say('Training guides, belt-test advice and stories from our Phnom Penh dojangs.')}
       />
 
       <section className="pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           {posts.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 p-10 text-center">
-              <p className="text-lg font-bold uppercase">New articles are on the way</p>
+              <p className="text-lg font-bold uppercase">{say('New articles are on the way')}</p>
               <p className="mt-2 text-sm font-light text-zinc-600 dark:text-zinc-400">
-                Check back soon for training guides and news from the dojang.
+                {say('Check back soon for training guides and news from the dojang.')}
               </p>
             </div>
           ) : (
@@ -74,11 +78,11 @@ export default function BlogIndexPage() {
 
           <div className="mt-16 sm:mt-24">
             <CtaBanner
-              eyebrow="Train with us"
-              title="Ready to step on the mat?"
-              description="Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team."
+              eyebrow={say('Train with us')}
+              title={say('Ready to step on the mat?')}
+              description={say('Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team.')}
               href="/contact?subject=Free%20Trial%20Booking"
-              label="Book a free trial"
+              label={say('Book a free trial')}
             />
           </div>
         </div>
