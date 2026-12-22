@@ -8,6 +8,7 @@ import { branchPagePath, type BranchPageId } from '@/data/branchPages'
 import { libraryCategoriesMeta } from '@/data/library/categories'
 import { MESSAGING_LINKS } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { ClassTime } from '@/components/ui/ClassTime'
 import { PageHero } from '@/components/ui/PageHero'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { buttonStyles } from '@/components/ui/Button'
@@ -167,7 +168,9 @@ export function BranchPageClient({ branchId }: { branchId: BranchPageId }) {
                 </p>
                 <ul className="mt-3 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
                   {group.slots.map((slot) => (
-                    <li key={slot}>{slot}</li>
+                    <li key={slot}>
+                      <ClassTime slot={slot} />
+                    </li>
                   ))}
                 </ul>
               </li>

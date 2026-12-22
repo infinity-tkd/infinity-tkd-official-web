@@ -8,6 +8,7 @@ import { branchPagePath } from '@/data/branchPages'
 import { useLanguage } from '@/context/LanguageContext'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
+import { ClassTime } from '@/components/ui/ClassTime'
 import { PageHero } from '@/components/ui/PageHero'
 import { buttonStyles } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
@@ -162,7 +163,7 @@ export default function LocationsPage() {
                               key={sIdx}
                               className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
                             >
-                              {slot}
+                              <ClassTime slot={slot} />
                             </span>
                           ))}
                         </div>

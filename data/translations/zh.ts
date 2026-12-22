@@ -256,6 +256,7 @@ export const zh: Translations = {
     joinClass: '试听这节课',
     pairsTitle: '选择您的两天',
     pairsText: '会员每周 {classes} 节课。课程表按两天一组安排，请选择适合您的一组。',
+    kidsClass: '儿童班',
     days: {
       Monday: '周一',
       Tuesday: '周二',

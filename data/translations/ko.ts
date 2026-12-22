@@ -256,6 +256,7 @@ export const ko: Translations = {
     joinClass: '이 수업 체험하기',
     pairsTitle: '수련할 이틀을 고르세요',
     pairsText: '회원은 주 {classes}회 수업을 듣습니다. 시간표는 이틀씩 짝지어 있으니 편한 요일을 고르세요.',
+    kidsClass: '어린이반',
     days: {
       Monday: '월요일',
       Tuesday: '화요일',

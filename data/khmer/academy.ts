@@ -34,6 +34,7 @@ export const AGES_KM = {
 /** Words in the timetable (content/schedule.json). A new word there is shown as written until it is added here. */
 export const TIMETABLE_KM = {
   'Taekwondo Class': 'ថ្នាក់តេក្វាន់ដូ',
+  'Kids Taekwondo Class': 'ថ្នាក់តេក្វាន់ដូសម្រាប់កុមារ',
   'Weekend Taekwondo Class': 'ថ្នាក់តេក្វាន់ដូចុងសប្តាហ៍',
   'Infinity coaching team': 'ក្រុមគ្រូបង្វឹករបស់យើង',
   'Kouk Khleang Branch': 'សាខាគោកឃ្លាង',

@@ -2,6 +2,16 @@
   "classes": [
     {
       "day": "Tuesday",
+      "time": "7:00 AM - 8:30 AM",
+      "program": "Kids Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Tuesday",
       "time": "9:00 AM - 11:00 AM",
       "program": "Taekwondo Class",
       "division": "taekwondo",
@@ -12,8 +22,18 @@
     },
     {
       "day": "Tuesday",
-      "time": "1:30 PM - 3:30 PM",
+      "time": "1:00 PM - 3:00 PM",
       "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Tuesday",
+      "time": "3:30 PM - 5:00 PM",
+      "program": "Kids Taekwondo Class",
       "division": "taekwondo",
       "level": "Ask us which group fits",
       "belt": "Ask which group fits",
@@ -32,6 +52,16 @@
     },
     {
       "day": "Wednesday",
+      "time": "7:00 AM - 8:30 AM",
+      "program": "Kids Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Wednesday",
       "time": "9:00 AM - 11:00 AM",
       "program": "Taekwondo Class",
       "division": "taekwondo",
@@ -42,8 +72,18 @@
     },
     {
       "day": "Wednesday",
-      "time": "1:30 PM - 3:30 PM",
+      "time": "1:00 PM - 3:00 PM",
       "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Wednesday",
+      "time": "3:30 PM - 5:00 PM",
+      "program": "Kids Taekwondo Class",
       "division": "taekwondo",
       "level": "Ask us which group fits",
       "belt": "Ask which group fits",
@@ -62,6 +102,16 @@
     },
     {
       "day": "Thursday",
+      "time": "7:00 AM - 8:30 AM",
+      "program": "Kids Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Thursday",
       "time": "9:00 AM - 11:00 AM",
       "program": "Taekwondo Class",
       "division": "taekwondo",
@@ -72,8 +122,18 @@
     },
     {
       "day": "Thursday",
-      "time": "1:30 PM - 3:30 PM",
+      "time": "1:00 PM - 3:00 PM",
       "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Thursday",
+      "time": "3:30 PM - 5:00 PM",
+      "program": "Kids Taekwondo Class",
       "division": "taekwondo",
       "level": "Ask us which group fits",
       "belt": "Ask which group fits",
@@ -92,6 +152,16 @@
     },
     {
       "day": "Friday",
+      "time": "7:00 AM - 8:30 AM",
+      "program": "Kids Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Friday",
       "time": "9:00 AM - 11:00 AM",
       "program": "Taekwondo Class",
       "division": "taekwondo",
@@ -102,7 +172,7 @@
     },
     {
       "day": "Friday",
-      "time": "1:30 PM - 3:30 PM",
+      "time": "1:00 PM - 3:00 PM",
       "program": "Taekwondo Class",
       "division": "taekwondo",
       "level": "Ask us which group fits",
@@ -112,7 +182,27 @@
     },
     {
       "day": "Friday",
+      "time": "3:30 PM - 5:00 PM",
+      "program": "Kids Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Friday",
       "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Saturday",
+      "time": "7:00 AM - 9:00 AM",
       "program": "Taekwondo Class",
       "division": "taekwondo",
       "level": "Ask us which group fits",
@@ -163,6 +253,16 @@
     {
       "day": "Saturday",
       "time": "6:00 PM - 8:00 PM",
+      "program": "Taekwondo Class",
+      "division": "taekwondo",
+      "level": "Ask us which group fits",
+      "belt": "Ask which group fits",
+      "instructor": "Infinity coaching team",
+      "room": "Kouk Khleang Branch"
+    },
+    {
+      "day": "Sunday",
+      "time": "7:00 AM - 9:00 AM",
       "program": "Taekwondo Class",
       "division": "taekwondo",
       "level": "Ask us which group fits",

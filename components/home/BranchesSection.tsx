@@ -5,6 +5,7 @@ import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Building2, Calendar, Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
+import { ClassTime } from '@/components/ui/ClassTime'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
 import { AnswerBox } from '@/components/seo/AnswerBox'
@@ -95,7 +96,7 @@ export function BranchesSection({ answer }: BranchesSectionProps) {
                                   key={slot}
                                   className="rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 sm:text-[11px]"
                                 >
-                                  {slot}
+                                  <ClassTime slot={slot} />
                                 </span>
                               ))}
                             </div>
