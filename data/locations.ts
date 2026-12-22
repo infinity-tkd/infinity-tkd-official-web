@@ -265,7 +265,7 @@ export const dojangBranches: DojangBranch[] = [
       {
         badge: 'Weekend',
         label: 'Weekend Class (Saturday & Sunday)',
-        slots: ['09:00 AM – 10:00 AM'],
+        slots: ['09:00 AM – 11:00 AM'],
         days: ['Saturday', 'Sunday'],
       },
     ],
@@ -289,7 +289,7 @@ export const dojangBranches: DojangBranch[] = [
           {
             badge: 'ចុងសប្តាហ៍',
             label: 'ថ្នាក់ចុងសប្តាហ៍ (សៅរ៍ & អាទិត្យ)',
-            slots: ['09:00 AM – 10:00 AM'],
+            slots: ['09:00 AM – 11:00 AM'],
           },
         ],
         features: [
@@ -312,7 +312,7 @@ export const dojangBranches: DojangBranch[] = [
           {
             badge: '周末特训',
             label: '周末精英班 (周六与周日)',
-            slots: ['09:00 AM – 10:00 AM'],
+            slots: ['09:00 AM – 11:00 AM'],
           },
         ],
         features: [
@@ -335,7 +335,7 @@ export const dojangBranches: DojangBranch[] = [
           {
             badge: '주말반',
             label: '주말 정규 클래스 (토요일 & 일요일)',
-            slots: ['09:00 AM – 10:00 AM'],
+            slots: ['09:00 AM – 11:00 AM'],
           },
         ],
         features: [

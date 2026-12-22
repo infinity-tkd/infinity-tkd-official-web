@@ -207,8 +207,8 @@ export const siteSettings: SiteSettings = {
     // A summary of the class times in data/locations.ts (the source the Locations page and the structured data use).
     operatingHours: {
       weekdays: 'Tuesday – Friday: 09:00 AM – 08:00 PM (Kouk Khleang)',
-      saturday: 'Saturday: 09:00 AM – 10:00 AM (Olympic), 09:30 AM – 08:00 PM (Kouk Khleang)',
-      sunday: 'Sunday: 09:00 AM – 10:00 AM (Olympic), 09:30 AM – 08:00 PM (Kouk Khleang)',
+      saturday: 'Saturday: 09:00 AM – 11:00 AM (Olympic), 09:30 AM – 08:00 PM (Kouk Khleang)',
+      sunday: 'Sunday: 09:00 AM – 11:00 AM (Olympic), 09:30 AM – 08:00 PM (Kouk Khleang)',
     },
   },
 
