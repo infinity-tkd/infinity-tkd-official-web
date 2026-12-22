@@ -147,7 +147,7 @@ the left (on a phone: the details first, then the text).
 | **Author** | Leave empty to show "Infinity Taekwondo Coaching Team". |
 | **Category** | One of the five: *Taekwondo Education*, *Personal Development*, *Children and Family*, *Training and Performance* or *Brand and Community*. Type it exactly like that. Posts with the same category are listed together. |
 | **Tags** | Short words about the topic (optional). |
-| **Cover picture** | The big picture at the top and on the post's card (optional). Use your own photo, never a stock photo. |
+| **Cover picture** | The big picture at the top and on the post's card (optional). Use your own photo first. A photo from the internet must be about Taekwondo and free to use, with its author and licence in the caption, and must never be shown as our own students or dojang. |
 | **Cover picture description** | Says what is in the picture, for people who cannot see it. |
 | **Cover picture caption** | A short line under the cover picture, such as who took the photo (optional). |
 | **Feature this post** | Shows it as the big lead story on the Blog page. |

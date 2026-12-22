@@ -1,6 +1,6 @@
 /**
- * The owner asked for photos of Infinity Taekwondo or none (2026-12-21): a stranger from a stock library is not our
- * student, our coach or our dojang. Where there is no photo yet, the page shows the Korean name of the technique
+ * Photos are the owner's own, or (since 2026-12-22) openly licensed Taekwondo photos that fit the page and name their
+ * author. An outside photo is never shown as our student, our coach or our dojang. Where there is no photo yet, the page shows the Korean name of the technique
  * (components/ui/HangulPlate.tsx). The site is also only about Taekwondo, and says only what we can show.
  * Run with: npm run test:unit
  */
@@ -11,6 +11,8 @@ import path from 'node:path'
 import { academyCourses } from '@/data/academy'
 import { studentAgeDivisions } from '@/data/ageDivisions'
 import { collaborationsData } from '@/data/collaborations'
+import { dojangBranches } from '@/data/locations'
+import { SITE_PHOTOS } from '@/data/sitePhotos'
 import { plateLines } from '@/lib/plateText'
 
 /** Every line a visitor can read, as `file:line text` (code comments left out). */
@@ -36,7 +38,7 @@ function linesWith(pattern: RegExp): string[] {
 }
 
 describe('photos', () => {
-  it('come from us, never from a stock library', () => {
+  it('are files of this site, never links to a stock library', () => {
     // The address of a picture. Bare host names only say where an editor may paste a link from.
     const stock =
       /https?:\/\/[^\s'"`]*(unsplash|pexels|pixabay|shutterstock|istockphoto|gettyimages|freepik|picsum|placehold|dicebear|pravatar|randomuser)[^\s'"`/]*\/[^\s'"`]+/i
@@ -48,8 +50,33 @@ describe('photos', () => {
       ...collaborationsData.map((partner) => partner.logo),
       ...studentAgeDivisions.map((division) => division.image),
       ...academyCourses.map((course) => course.image),
+      ...dojangBranches.map((branch) => branch.image),
     ].filter((src) => src?.startsWith('/'))
     assert.deepEqual(named.filter((src) => !existsSync(path.join('public', src ?? ''))), [])
+  })
+
+  it('in public/photos are all listed, described in four languages and light enough', () => {
+    const files = readdirSync('public/photos').map((name) => `/photos/${name}`)
+    assert.deepEqual(files.sort(), Object.keys(SITE_PHOTOS).sort())
+    for (const [src, photo] of Object.entries(SITE_PHOTOS)) {
+      assert.ok(statSync(path.join('public', src)).size < 400_000, `too heavy: ${src}`)
+      for (const text of Object.values(photo.alt)) assert.ok(text.trim().length > 10, `no description: ${src}`)
+    }
+  })
+
+  it('that are written in a page or an article are all listed', () => {
+    const used = SHOWN.flatMap((line) => line.match(/\/photos\/[\w-]+\.\w+/g) ?? [])
+    assert.deepEqual([...new Set(used)].filter((src) => !(src in SITE_PHOTOS)), [])
+  })
+
+  it('from outside name the author, the licence and the source', () => {
+    for (const [src, { credit }] of Object.entries(SITE_PHOTOS)) {
+      if (!credit) continue
+      assert.ok(credit.author, src)
+      assert.match(credit.licence, /^(CC0|CC BY(-SA)? \d\.\d|Public domain)$/, src)
+      assert.match(credit.licenceUrl, /^https:\/\/creativecommons\.org\//, src)
+      assert.match(credit.source, /^https:\/\//, src)
+    }
   })
 
   it('show a partner logo only when we have the real file, not a tiny stand-in', () => {

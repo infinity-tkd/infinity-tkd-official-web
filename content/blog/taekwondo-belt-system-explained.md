@@ -5,6 +5,8 @@ date: 2026-10-26
 updated: 2026-12-10
 author: Infinity Taekwondo Coaching Team
 category: Taekwondo Education
+cover: /photos/black-belt.jpg
+coverAlt: A rolled-up Taekwondo black belt with gold embroidery, lying on a white uniform
 tags: [belts, grading, kukkiwon, geup, dan]
 ---
 

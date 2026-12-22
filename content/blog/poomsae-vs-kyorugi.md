@@ -5,6 +5,8 @@ date: 2026-11-03
 updated: 2026-12-10
 author: Infinity Taekwondo Coaching Team
 category: Taekwondo Education
+cover: /photos/olympic-sparring.jpg
+coverAlt: Two fighters in red and blue protectors sparring at the 2008 Olympic Games, with the referee beside them
 tags: [poomsae, kyorugi, sparring, competition]
 ---
 

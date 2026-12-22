@@ -4,6 +4,8 @@ description: How Taekwondo builds discipline, confidence and self-control throug
 date: 2026-12-10
 author: Infinity Taekwondo Coaching Team
 category: Personal Development
+cover: /photos/punch.jpg
+coverAlt: A black belt in a white uniform punching towards the camera
 tags: [discipline, confidence, self-control, goal setting, kids]
 ---
 

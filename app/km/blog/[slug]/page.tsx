@@ -18,6 +18,7 @@ import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
+import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { siteSettings } from '@/config/siteSettings'
 import { KHMER_ARTICLE_TEXT as TEXT } from '@/data/khmerArticle'
 import { SEARCH_QUESTIONS } from '@/data/searchQuestions'
@@ -192,6 +193,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
                   {caption}
                 </figcaption>
               )}
+              <PhotoCredit src={english.cover.src} className="mt-3 text-zinc-500 dark:text-zinc-400" />
             </figure>
           )}
 

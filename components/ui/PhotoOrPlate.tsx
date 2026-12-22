@@ -1,8 +1,11 @@
 'use client'
 
 import * as React from 'react'
+import Image from 'next/image'
 import { SafeImage, type SafeImageProps } from '@/components/SafeImage'
 import { HangulPlate } from '@/components/ui/HangulPlate'
+import { useLanguage } from '@/context/LanguageContext'
+import { sitePhoto } from '@/data/sitePhotos'
 import { describeImage } from '@/lib/imageUrl'
 import { cn } from '@/lib/utils'
 
@@ -15,11 +18,28 @@ interface PhotoOrPlateProps extends Omit<SafeImageProps, 'fallbackSrc' | 'onExha
 
 /**
  * A real photo when there is one, and otherwise the Korean name of the subject on a plate. A photo that fails to load
- * becomes the plate too. Never fill the gap with a stock photo: tests/unit/photos.test.ts stops that.
+ * becomes the plate too. A photo from public/photos is resized to the space it fills, and described in the visitor's
+ * language by data/sitePhotos.ts. Every photo there must be listed: tests/unit/photos.test.ts checks it.
  */
 export function PhotoOrPlate({ src, plateName, plateLines, plateTone, className, ...props }: PhotoOrPlateProps) {
+  const { language } = useLanguage()
   const [failed, setFailed] = React.useState<string>()
   const usable = Boolean(src) && failed !== src && Boolean(describeImage(src).url)
   if (!usable) return <HangulPlate name={plateName} lines={plateLines} tone={plateTone} className={cn('h-full w-full', className)} />
+  const photo = sitePhoto(src)
+  if (src && photo) {
+    return (
+      <Image
+        src={src}
+        alt={photo.alt[language]}
+        width={photo.width}
+        height={photo.height}
+        sizes={props.sizes ?? '(min-width: 1024px) 50vw, 100vw'}
+        priority={props.priority}
+        onError={() => setFailed(src)}
+        className={className}
+      />
+    )
+  }
   return <SafeImage {...props} src={src} fallbackSrc="" onExhausted={() => setFailed(src)} className={className} />
 }

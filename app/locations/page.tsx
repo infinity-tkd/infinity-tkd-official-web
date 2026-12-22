@@ -7,6 +7,7 @@ import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
 import { useLanguage } from '@/context/LanguageContext'
 import { SafeGrid } from '@/components/SafeGrid'
+import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { ClassTime } from '@/components/ui/ClassTime'
 import { PageHero } from '@/components/ui/PageHero'
@@ -109,9 +110,10 @@ export default function LocationsPage() {
         <section key={activeBranch.id} className="container mx-auto max-w-6xl animate-fade-in px-4 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40">
             {/* Cover */}
-            <div className="dark relative aspect-[16/9] overflow-hidden bg-zinc-900 md:aspect-[21/9]">
-              <PhotoOrPlate src={activeBranch.image} plateLines={[activeBranch.isHeadquarters ? '본관' : '올림픽']} alt={activeBranch.name} className="h-full w-full object-cover" />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+            <div className="dark relative aspect-[4/3] overflow-hidden bg-zinc-900 sm:aspect-[16/9] md:aspect-[21/9]">
+              <PhotoOrPlate src={activeBranch.image} plateLines={[activeBranch.isHeadquarters ? '본관' : '올림픽']} alt={activeBranch.name} sizes="(min-width: 1152px) 1088px, 100vw" className="h-full w-full object-cover" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/20 sm:via-black/50 sm:to-transparent" />
+              <PhotoCredit src={activeBranch.image} className="absolute right-3 top-3 z-10 rounded-md bg-black/70 px-2 py-1 text-[11px] text-zinc-200" />
 
               <div className="absolute bottom-6 left-6 right-6 z-10 flex flex-col justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8 md:flex-row md:items-end">
                 <div>

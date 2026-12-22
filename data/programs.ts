@@ -37,6 +37,8 @@ export interface Program {
   /** The age groups (ids in content/ageDivisions.json) this page is about. */
   divisionIds: string[]
   hero: { eyebrow: Localized; title: Localized; accent: Localized; intro: Localized }
+  /** A photo from public/photos, shown above the age groups. */
+  photo?: string
   /** The line above the age groups. */
   groupsIntro: Localized
   /** The page's own sections, after the age groups. */
@@ -110,6 +112,7 @@ export const PROGRAMS: Record<ProgramId, Program> = {
 
   'adult-taekwondo': {
     id: 'adult-taekwondo',
+    photo: '/photos/four-black-belts.jpg',
     seo: {
       title: 'Adult Taekwondo Classes in Phnom Penh',
       description:

@@ -275,6 +275,7 @@ export const dojangBranches: DojangBranch[] = [
     name: 'Olympic Branch',
     tagline: 'Weekend classes at the National Olympic Stadium',
     isHeadquarters: false,
+    image: '/photos/olympic-stadium-seats.jpg',
     address: {
       street: 'National Olympic Stadium Complex, Charles de Gaulle Blvd',
       district: 'Khan 7 Makara',

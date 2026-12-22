@@ -71,7 +71,7 @@ export function PostCard({ post, featured = false, priority = false, headingLeve
           priority={priority}
           sizes={featured ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
         />
-        <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-brand-red text-white text-[11px] font-bold uppercase tracking-widest">
+        <span className="absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-brand-red text-white text-[11px] font-bold uppercase tracking-widest">
           {subject(post.category)}
         </span>
       </div>
