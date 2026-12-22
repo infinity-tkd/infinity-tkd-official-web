@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
+  const prices = membershipPrices(membership)
   // The one place on the site that answers "Where can I learn Taekwondo in Phnom Penh?" (data/searchQuestions.ts).
   const learnAnswer = getAnswerEntry('learn-in-phnom-penh')
   const faqJsonLd = buildFaqJsonLd([{ question: learnAnswer.question.en, answer: learnAnswer.answer.en }], '/')
@@ -32,14 +33,14 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden bg-white text-zinc-900 dark:bg-black dark:text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
-      <HeroSection />
+      <HeroSection prices={prices} />
 
       {/* Where the arrow under the hero lands. It always exists, so the arrow still works while the stats strip below is empty. */}
       <div id="overview" className="scroll-mt-2" />
       <StatsBanner />
 
       {/* What it costs to start, from content/pricing.json; shows nothing while no offer is running. */}
-      <NewStudentOffer prices={membershipPrices(membership)} />
+      <NewStudentOffer prices={prices} />
 
       {/* Short announcements; shows nothing until the first one is added in the content editor. */}
       <LatestNews />

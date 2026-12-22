@@ -363,7 +363,7 @@ test.describe('the header in the tightest desktop widths', () => {
       const gaps = await page.evaluate(() => {
         const visible = (element: Element) => element.getClientRects().length > 0
         const logo = document.querySelector('header a[aria-label="Infinity Taekwondo Home"]')!.getBoundingClientRect()
-        const titles = [...document.querySelectorAll('nav[aria-label="Primary"] > div > a')].filter(visible).map((title) => title.getBoundingClientRect())
+        const titles = [...document.querySelectorAll('nav[aria-label="Primary"] > a, nav[aria-label="Primary"] > div > a')].filter(visible).map((title) => title.getBoundingClientRect())
         const language = [...document.querySelectorAll('header button[aria-expanded]')].find(visible)!.getBoundingClientRect()
         return { logoToFirstTitle: Math.round(titles[0].left - logo.right), lastTitleToLanguage: Math.round(language.left - titles.at(-1)!.right) }
       })

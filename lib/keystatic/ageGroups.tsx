@@ -23,7 +23,7 @@ export const ageGroups = singleton({
         image: picture('age-groups', 'Picture'),
         developmentFocus: requiredText('What it develops', { multiline: true }),
         keyCurriculum: textList('Key lessons', 'Lesson'),
-        classDuration: requiredText('Class length', { description: 'For example 60 Minutes' }),
+        classDuration: requiredText('Class length', { description: 'For example 90 – 120 Minutes' }),
         safetyMeasures: requiredText('Safety', { multiline: true }),
         translations: translations({
           name: optionalText('Name'),

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Facebook, Instagram, Linkedin, MessageCircle, Rss, Send, Youtube } from 'lucide-react'
 import { InfinityLogo } from './InfinityLogo'
 import { siteSettings } from '@/config/siteSettings'
-import { getFooterColumns, MESSAGING_LINKS, prefetchFor } from '@/config/navigation'
+import { getFooterColumns, MESSAGING_LINKS, prefetchFor, type LinkedPages } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { cn } from '@/lib/utils'
 
@@ -41,10 +41,10 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
 const iconLinkClass =
   'flex h-11 w-11 min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-brand-red hover:text-white touch-press'
 
-/** `communityLinked`: the Coaches & Students page has someone to show, so the footer links to it (see getNavGroups). */
-export function Footer({ communityLinked }: { communityLinked: boolean }) {
+/** `linked`: which of the pages that can be empty have something to show, so the footer links to them (see getNavGroups). */
+export function Footer({ linked }: { linked: LinkedPages }) {
   const { t } = useLanguage()
-  const columns = getFooterColumns(communityLinked)
+  const columns = getFooterColumns(linked)
 
   const channels = [
     { label: 'WhatsApp', href: MESSAGING_LINKS.whatsapp, icon: MessageCircle },
@@ -67,6 +67,9 @@ export function Footer({ communityLinked }: { communityLinked: boolean }) {
               />
             </Link>
 
+            <p className="max-w-sm text-sm font-bold leading-relaxed text-zinc-900 dark:text-white">
+              {t.common.slogan}
+            </p>
             <p className="max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               {t.footer.tagline}
             </p>

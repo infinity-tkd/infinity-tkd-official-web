@@ -6,7 +6,7 @@ export const en = {
     library: 'Library',
     community: 'Coaches & Students',
     achievements: 'Achievements',
-    pricing: 'Memberships',
+    pricing: 'Prices',
     about: 'About',
     collaborations: 'Partners',
     locations: 'Locations',
@@ -33,6 +33,8 @@ export const en = {
     sendMessage: 'Send Message',
     bookSession: 'Book Session',
     viewDetails: 'View Details',
+    /** The one slogan, the same on every Infinity site (config/siteSettings.ts). */
+    slogan: 'A little courage. Infinite possibilities.',
   },
   // Hero
   hero: {
@@ -40,10 +42,12 @@ export const en = {
     title1: 'Infinity',
     title2: 'Taekwondo',
     subtitle:
-      'Traditional Kukkiwon Taekwondo in Phnom Penh for children, teenagers and adults. Learn poomsae, kicks and self-defence, from your first white belt to your black belt.',
+      'Traditional Kukkiwon Taekwondo in Phnom Penh, for children from age 4, teenagers and adults.',
     credential: 'Founded by Keo Moni and Chon Sovan, bronze medallists in freestyle poomsae at the 2023 SEA Games',
-    ctaPrimary: 'Start Training',
-    ctaSecondary: 'Coaches & Students',
+    ctaTrial: 'Try a free class',
+    ctaOffer: 'Start for {registration}',
+    offerNote: '{registration} covers your registration, a white uniform and your first month.',
+    ctaPrices: 'See prices',
     pauseMotion: 'Pause logo animation',
     playMotion: 'Play logo animation',
   },
@@ -110,7 +114,7 @@ export const en = {
   about: {
     badge: 'Our story',
     heroTitle1: 'About',
-    heroTitle2: 'Infinity',
+    heroTitle2: 'Infinity Taekwondo',
     heroSubtitle:
       'A Taekwondo academy in Phnom Penh, founded in 2025 by Keo Moni and Chon Sovan. We teach traditional Kukkiwon Taekwondo and freestyle poomsae.',
     valuesTitle1: 'Our three',
@@ -140,7 +144,7 @@ export const en = {
   },
   // Curriculum Library Hub
   library: {
-    badge: 'Infinity curriculum',
+    badge: 'Infinity Taekwondo curriculum',
     heroTitle1: 'Technique',
     heroTitle2: 'Library',
     heroSubtitle:
@@ -187,6 +191,7 @@ export const en = {
     officialStandards: 'World Taekwondo rules',
     documentedTechniques: 'Documented Techniques',
     patternsMasterSeries: 'Patterns • 3 Master Series',
+    floorDiagramNote: 'A simple floor diagram. Your coach shows you the exact steps in class.',
     step: 'Step',
     danMasterySpec: 'At black belt level',
     characteristicOfMaster: 'What it shows:',
@@ -260,7 +265,18 @@ export const en = {
     divDojang: 'The Dojang (Martial Arts)',
     divScience: 'Taekwondo Science',
     noClasses: 'No classes scheduled for the selected filters.',
-    joinClass: 'Join Class',
+    joinClass: 'Try this class',
+    pairsTitle: 'Pick your two days',
+    pairsText: 'A membership is {classes} classes a week. The timetable runs in pairs of days, so choose the pair that suits you.',
+    days: {
+      Monday: 'Monday',
+      Tuesday: 'Tuesday',
+      Wednesday: 'Wednesday',
+      Thursday: 'Thursday',
+      Friday: 'Friday',
+      Saturday: 'Saturday',
+      Sunday: 'Sunday',
+    },
   },
   // Program Pathfinder
   pathfinder: {
@@ -294,11 +310,11 @@ export const en = {
     emptyText:
       'We are preparing our coach and student profiles. Until then, read our story on the About page or book a free trial class to meet the team.',
     tabAll: 'All Community',
-    tabCoaches: 'Masters & Coaches',
+    tabCoaches: 'Coaches',
     tabStudents: 'Student Spotlights',
     tabPromotions: 'Belt Promotion Board',
     recentVictories: 'Recent Victories',
-    viewTrophyWall: 'View Full Trophy Wall',
+    viewTrophyWall: 'See our medals',
     recentGraduates: 'Recent Belt Graduates',
   },
   // News Page and the home page news section
@@ -376,7 +392,7 @@ export const en = {
     benefitsTitle1: 'Included with',
     benefitsTitle2: 'every membership',
     competeTitle: 'Compete in Cambodia and abroad',
-    competeText: 'As an Infinity student you can enter national competitions in Cambodia, and international ones.',
+    competeText: 'As our student you can enter national competitions in Cambodia, and international ones.',
     competeProof: 'Our founders won bronze for Cambodia at the 2023 SEA Games.',
     competeNational: 'National competitions',
     competeInternational: 'International competitions',
@@ -386,7 +402,7 @@ export const en = {
     appTitle1: 'Your student app,',
     appTitle2: 'your whole journey',
     appText:
-      'Every student gets an account in the Infinity student portal, on a phone or a computer, in English, Khmer or Chinese.',
+      'Every student gets an account in our student portal, on a phone or a computer, in English, Khmer or Chinese.',
     planTitle: 'A smart training plan',
     planText: 'Each day the app picks what to practise, so you always know the next step.',
     progressTitle: 'Progress you can see',
@@ -416,7 +432,7 @@ export const en = {
     step3Title: 'Keep training',
     step3Text: 'From month two, pay {monthly} a month, or pay ahead and get free months.',
     ageNote:
-      'The online form is for students aged 6 and over. For a younger child, book a free class first and ask the coaches.',
+      'We take students from age 4. The online form is for ages 6 and over. For a child of 4 or 5, book a free class first and register with the coaches.',
     agesLink: 'See age groups and class types',
     faqTitle1: 'Frequently Asked',
     faqTitle2: 'Questions',
@@ -442,6 +458,7 @@ export const en = {
     facilityHighlights: 'At this branch',
     leadInstructors: 'Lead Instructors on Mat',
     bookTrialAtBranch: 'Book Free Trial at this Branch',
+    trialText: 'Your first class is free. Meet the coaches, see the dojang and try a whole class before you decide.',
   },
   // Join Coaching Staff Page
   joinTeam: {
@@ -481,17 +498,54 @@ export const en = {
   contact: {
     badge: 'Get in touch',
     heroTitle1: 'Contact',
-    heroTitle2: 'Infinity TKD',
+    heroTitle2: 'Infinity Taekwondo',
     heroSubtitle:
       'Ask about classes, book a free trial or apply to teach with us, at either of our two branches in Phnom Penh.',
     sendMessageTitle: 'Send a Message',
     sendMessageSubtitle: 'We usually reply within a day.',
     fullName: 'Full Name',
-    emailAddress: 'Email Address',
+    emailAddress: 'Email (optional)',
     preferredBranch: 'Preferred Branch',
     subject: 'Subject',
     message: 'Message',
     sendBtn: 'Send Message',
+    reach: 'Phone or Telegram',
+    namePlaceholder: 'Your name',
+    reachPlaceholder: '012 345 678 or @yourname',
+    messagePlaceholder: 'For example: my child is 7 and has never trained. Which class should we try?',
+    eitherBranch: 'Either branch',
+    quickTitle: 'Message us now',
+    quickText: 'The fastest way to get an answer:',
+    channelsTitle: 'Our social media',
+    telegramCta: 'Write to us on Telegram',
+    sending: 'Sending...',
+    sentTitle: 'Message sent',
+    sentText: 'Thank you for writing to Infinity Taekwondo. We will answer you soon.',
+    subjects: {
+      general: 'General question',
+      trial: 'Free trial class',
+      register: 'New student registration',
+      membership: 'Membership and prices',
+      private: 'Private lessons',
+      gear: 'Uniforms and gear',
+      job: 'Coaching job',
+      project: 'Student project',
+    },
+    prefill: {
+      trial: 'Hi, I would like to book a free trial class at Infinity Taekwondo. Please tell me which days are free.',
+      register: 'Hi, I would like to register for Taekwondo classes. Please tell me about the timetable and age groups.',
+      membership: 'Hi, I have a question about membership at Infinity Taekwondo.',
+      private: 'Hi, I would like to ask about private lessons.',
+      gear: 'Hi, I would like to ask about uniforms and gear.',
+    },
+    errors: {
+      wait: 'Please wait a moment before sending another message.',
+      code: 'Please remove any HTML or code from your message and try again.',
+      required: 'Please fill in your name, a phone number or Telegram name, and a message.',
+      reach: 'Please give a phone number or a Telegram name, for example 012 345 678 or @yourname.',
+      email: 'Please check the email address, or leave it empty.',
+      failed: 'Your message could not be sent. Please write to us on Telegram {telegram}.',
+    },
   },
   // Footer
   footer: {
@@ -524,7 +578,6 @@ export const en = {
     privacy: 'Privacy Policy',
     contactAdmissions: 'Contact Us',
     copyright: 'All rights reserved.',
-    motto: 'Endless self-improvement.',
   },
 }
 

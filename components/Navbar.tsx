@@ -3,13 +3,13 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowRight, BookOpen, ChevronDown, Flame, Layers, Shield, Sparkles, X, Zap } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, CreditCard, Flame, Layers, Shield, Sparkles, X, Zap } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
 import { InfinityLogo } from './InfinityLogo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLanguage } from '@/context/LanguageContext'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
-import { getNavGroups, isGroupActive, prefetchFor, type NavGroup } from '@/config/navigation'
+import { FREE_TRIAL_HREF, getNavGroups, isGroupActive, prefetchFor, type LinkedPages, type NavGroup } from '@/config/navigation'
 // The small categories module, not the '@/data/library' barrel (which assembles the full technique list).
 import { libraryCategoriesMeta } from '@/data/library/categories'
 import { cn } from '@/lib/utils'
@@ -23,10 +23,10 @@ const categoryIcons: Record<string, React.ElementType> = { BookOpen, Zap, Flame,
 const triggerClass =
   "relative flex items-center gap-1.5 py-2 whitespace-nowrap text-xs font-bold uppercase tracking-wider transition-colors duration-300 hover:text-brand-red coarse:min-h-[44px] after:absolute after:inset-x-0 after:top-full after:h-4 after:content-['']"
 
-/** `communityLinked`: the Coaches & Students page has someone to show, so the menu links to it (see getNavGroups). */
-export function Navbar({ communityLinked }: { communityLinked: boolean }) {
+/** `linked`: which of the pages that can be empty have something to show, so the menu links to them (see getNavGroups). */
+export function Navbar({ linked }: { linked: LinkedPages }) {
   const { isNavVisible, isScrolled, revealNav, isMobileMenuOpen, setIsMobileMenuOpen } = useScrollNavContext()
-  const navGroups = React.useMemo(() => getNavGroups(communityLinked), [communityLinked])
+  const navGroups = React.useMemo(() => getNavGroups(linked), [linked])
   const [openMenu, setOpenMenu] = React.useState<NavGroup['id'] | null>(null)
   const menuWasOpenOnTouch = React.useRef(true)
   const navRef = React.useRef<HTMLElement>(null)
@@ -257,6 +257,27 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
               const active = isGroupActive(pathname, group)
               const isMega = group.kind === 'mega'
 
+              // A title with no panel (Prices): an ordinary link.
+              if (group.kind === 'link') {
+                return (
+                  <Link
+                    key={group.id}
+                    href={group.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(triggerClass, active ? 'font-black text-brand-red' : 'text-zinc-700 dark:text-zinc-300')}
+                  >
+                    <span>{group.label(t)}</span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        '-bottom-0.5 absolute inset-x-0 h-0.5 rounded-full bg-brand-red transition-opacity duration-300',
+                        active ? 'opacity-100' : 'opacity-0'
+                      )}
+                    />
+                  </Link>
+                )
+              }
+
               return (
                 <div
                   key={group.id}
@@ -399,7 +420,7 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
             <LanguageSwitcher variant="header" />
             <ThemeToggle />
             <Link
-              href="/contact"
+              href={FREE_TRIAL_HREF}
               className="group flex min-h-[40px] items-center gap-1.5 rounded-xl bg-brand-red px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-brand-700 touch-press coarse:min-h-[44px]"
             >
               {t.nav.bookTrial}
@@ -412,7 +433,7 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
             <LanguageSwitcher variant="header" />
             <ThemeToggle />
             <Link
-              href="/contact"
+              href={FREE_TRIAL_HREF}
               className="hidden min-h-[44px] items-center gap-1.5 rounded-xl bg-brand-red px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors duration-300 hover:bg-brand-700 sm:inline-flex touch-press"
             >
               <span>{t.nav.bookTrial}</span>
@@ -459,7 +480,20 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
         >
           <nav aria-label="Mobile" className="container mx-auto space-y-6 px-4 py-6">
             <div className="divide-y divide-zinc-100 dark:divide-zinc-900">
-              {navGroups.filter((group) => group.kind !== 'mega').map((group) => (
+              {/* Titles with no panel come first, as rows of their own. */}
+              {navGroups.filter((group) => group.kind === 'link').map((group) => (
+                <div key={group.id} className="pb-2">
+                  <Link
+                    href={group.href}
+                    onClick={closeMobile}
+                    className="flex min-h-[44px] items-center gap-2.5 rounded-xl p-3 text-xs font-bold uppercase text-zinc-800 transition-colors hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-zinc-900 sm:text-sm"
+                  >
+                    <CreditCard className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                    {group.label(t)}
+                  </Link>
+                </div>
+              ))}
+              {navGroups.filter((group) => group.kind === 'dropdown').map((group) => (
                 <div key={group.id} className="space-y-1 py-2">
                   <span className="block px-3 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
                     {group.label(t)}
@@ -502,7 +536,7 @@ export function Navbar({ communityLinked }: { communityLinked: boolean }) {
             </div>
 
             <Link
-              href="/contact"
+              href={FREE_TRIAL_HREF}
               onClick={closeMobile}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-red p-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-700 touch-press"
             >

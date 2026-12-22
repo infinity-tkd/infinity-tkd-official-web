@@ -2,15 +2,19 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { ArrowRight, Building2, ChevronDown, Medal, Pause, Play } from 'lucide-react'
+import { ArrowRight, ChevronDown, Medal, Pause, Play } from 'lucide-react'
 import { HeroLogoMotion } from '@/components/home/HeroLogoMotion'
 import { buttonStyles } from '@/components/ui/Button'
+import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 
 type Motion = 'auto' | 'playing' | 'paused'
 
-export function HeroSection() {
+/** The first screen: who we are, the slogan, and the two ways in (a free class, or the new student price). */
+export function HeroSection({ prices }: { prices: MembershipPrices }) {
   const { t } = useLanguage()
+  const words = { registration: dollars(prices.registration.now) }
   // The logo's light loops without end, so visitors get a pause control (WCAG 2.2.2). "auto" plays unless the
   // system asks for reduced motion; CSS reads that preference, so the logo and the button are right before hydration.
   const [motion, setMotion] = React.useState<Motion>('auto')
@@ -40,7 +44,14 @@ export function HeroSection() {
         </h1>
 
         <p
-          className="mx-auto mb-4 max-w-2xl animate-fade-in-up px-2 text-[15px] font-light leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-base md:text-lg lg:text-xl"
+          className="mx-auto mb-3 animate-fade-in-up px-2 text-lg font-bold leading-snug text-zinc-900 [text-wrap:balance] dark:text-white sm:mb-4 sm:text-2xl"
+          style={{ animationDelay: '0.2s' }}
+        >
+          {t.common.slogan}
+        </p>
+
+        <p
+          className="mx-auto mb-4 max-w-2xl animate-fade-in-up px-2 text-[15px] font-light leading-relaxed text-zinc-700 [text-wrap:balance] dark:text-zinc-300 sm:text-base md:text-lg lg:text-xl"
           style={{ animationDelay: '0.25s' }}
         >
           {t.hero.subtitle}
@@ -48,7 +59,7 @@ export function HeroSection() {
 
         {/* A result anyone can check (Wikipedia, "Taekwondo at the 2023 SEA Games"). */}
         <p
-          className="mx-auto mb-8 max-w-xl animate-fade-in-up px-2 text-[13px] font-semibold leading-relaxed text-zinc-800 dark:text-zinc-200 sm:mb-10"
+          className="mx-auto mb-7 max-w-xl animate-fade-in-up px-2 text-[13px] font-semibold leading-relaxed text-zinc-800 dark:text-zinc-200 sm:mb-9"
           style={{ animationDelay: '0.3s' }}
         >
           <Medal className="mr-1.5 inline h-4 w-4 -translate-y-px text-brand-red" aria-hidden="true" />
@@ -59,13 +70,20 @@ export function HeroSection() {
           className="mx-auto flex w-full max-w-md animate-fade-in-up flex-col items-center justify-center gap-3.5 px-4 sm:max-w-none sm:flex-row sm:gap-4"
           style={{ animationDelay: '0.35s' }}
         >
-          <Link href="/academy" className={buttonStyles({ variant: 'primary', size: 'lg', className: 'w-full sm:w-auto' })}>
-            {t.hero.ctaPrimary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <Link href={FREE_TRIAL_HREF} className={buttonStyles({ variant: 'primary', size: 'lg', className: 'w-full sm:w-auto' })}>
+            {t.hero.ctaTrial} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <Link href="/locations" className={buttonStyles({ variant: 'outline', size: 'lg', className: 'w-full sm:w-auto' })}>
-            <Building2 className="h-4 w-4" aria-hidden="true" /> {t.nav.locations}
+          <Link href="/pricing" className={buttonStyles({ variant: 'outline', size: 'lg', className: 'w-full sm:w-auto' })}>
+            {prices.offerOpen ? fill(t.hero.ctaOffer, words) : t.hero.ctaPrices}
           </Link>
         </div>
+
+        {/* What the price on the button covers, while the new student offer runs. */}
+        {prices.offerOpen && (
+          <p className="mx-auto mt-4 max-w-md animate-fade-in-up px-2 text-[13px] leading-relaxed text-zinc-600 [text-wrap:balance] dark:text-zinc-400" style={{ animationDelay: '0.4s' }}>
+            {fill(t.hero.offerNote, words)}
+          </p>
+        )}
       </div>
 
       <a

@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/structuredData'
 const SEO: Record<BranchPageId, { title: string; titleInResults: string; description: string; keywords: string[]; crumb: string }> = {
   'kouk-khleang-branch': {
     title: 'Taekwondo in Sen Sok (Kouk Khleang)',
-    titleInResults: 'Taekwondo in Sen Sok (Kouk Khleang) | Infinity',
+    titleInResults: 'Taekwondo in Sen Sok (Kouk Khleang) | Infinity Taekwondo',
     description:
       "Infinity Taekwondo's Sen Sok dojang in Kouk Khleang, open Tuesday to Sunday. Kids, teen and adult classes; free trial. Address, map and timetable.",
     keywords: ['Taekwondo Sen Sok', 'Taekwondo Kouk Khleang', 'kids martial arts Sen Sok'],

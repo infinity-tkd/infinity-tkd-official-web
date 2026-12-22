@@ -6,12 +6,12 @@ import { usePathname } from 'next/navigation'
 import {
   Home,
   GraduationCap,
-  BookOpen,
+  CreditCard,
   MapPin,
   Sparkles,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { prefetchFor } from '@/config/navigation'
+import { FREE_TRIAL_HREF, isPathActive } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
 
@@ -24,16 +24,16 @@ export function MobileBottomNav() {
   const labels = {
     home: language === 'km' ? 'ទំព័រដើម' : language === 'zh' ? '首页' : language === 'ko' ? '홈' : 'Home',
     academy: language === 'km' ? 'កម្មវិធី' : language === 'zh' ? '课程' : language === 'ko' ? '아카데미' : 'Academy',
-    library: language === 'km' ? 'បណ្ណាល័យ' : language === 'zh' ? '文库' : language === 'ko' ? '기술문고' : 'Library',
+    prices: language === 'km' ? 'តម្លៃ' : language === 'zh' ? '价格' : language === 'ko' ? '수련비' : 'Prices',
     locations: language === 'km' ? 'ទីតាំង' : language === 'zh' ? '道馆' : language === 'ko' ? '도장위치' : 'Locations',
     trial: language === 'km' ? 'សាកល្បង' : language === 'zh' ? '预约' : language === 'ko' ? '체험' : 'Trial',
   }
 
   const isHome = pathname === '/'
-  const isAcademy = pathname === '/academy' || pathname === '/pricing' || pathname === '/incubator'
-  const isLibrary = pathname?.startsWith('/library')
-  const isLocations = pathname === '/locations'
-  const isTrial = pathname === '/contact'
+  const isAcademy = ['/academy', '/programs', '/belt-journey', '/incubator'].some((href) => isPathActive(pathname, href))
+  const isPrices = isPathActive(pathname, '/pricing')
+  const isLocations = isPathActive(pathname, '/locations')
+  const isTrial = isPathActive(pathname, '/contact')
 
   const navItems = [
     {
@@ -49,10 +49,10 @@ export function MobileBottomNav() {
       isActive: isAcademy,
     },
     {
-      href: '/library',
-      label: labels.library,
-      icon: BookOpen,
-      isActive: isLibrary,
+      href: '/pricing',
+      label: labels.prices,
+      icon: CreditCard,
+      isActive: isPrices,
     },
     {
       href: '/locations',
@@ -61,7 +61,7 @@ export function MobileBottomNav() {
       isActive: isLocations,
     },
     {
-      href: '/contact?subject=Free%20Trial%20Booking',
+      href: FREE_TRIAL_HREF,
       label: labels.trial,
       icon: Sparkles,
       isActive: isTrial,
@@ -86,14 +86,14 @@ export function MobileBottomNav() {
           // 10px under 340px wide (a Galaxy Fold's cover display): "Academy" and "Locations" no longer end in "...".
           const labelClass = cn(
             'mt-1 max-w-full truncate px-1 text-[11px] font-semibold leading-none transition-colors max-[21.25em]:px-0 max-[21.25em]:text-[10px]',
-            item.isActive ? 'text-brand-red' : 'text-zinc-500 dark:text-zinc-400'
+            // Deeper than the brand red on white: 11px text needs the stronger contrast.
+            item.isActive ? 'text-brand-700 dark:text-brand-red' : 'text-zinc-500 dark:text-zinc-400'
           )
 
           return (
             <Link
               key={item.href}
               href={item.href}
-              prefetch={prefetchFor(item.href)}
               aria-current={item.isActive ? 'page' : undefined}
               className="group flex min-h-[44px] cursor-pointer flex-col items-center justify-center touch-press"
             >

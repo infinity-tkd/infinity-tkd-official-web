@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { newsItems } from '@/data/news'
 import { setPrefs, trackErrors } from './helpers'
 
 /**
@@ -44,8 +45,26 @@ test.describe('/news', () => {
   }
 })
 
+// The menus link to News from the first announcement on (config/navigation.ts); until then the page is only for
+// someone who knows its address.
+const hasNews = newsItems.length > 0
+
 test.describe('news in the navigation', () => {
+  test('is not linked from the header, the phone menu or the footer while there is no news', async ({ page }) => {
+    test.skip(hasNews, 'there is news')
+    await setPrefs(page)
+    await page.goto('/contact')
+    await page.getByRole('link', { name: 'About', exact: true }).first().hover()
+    await expect(page.locator('header a[href="/faq"]').first()).toBeVisible()
+    await expect(page.locator('a[href="/news"]')).toHaveCount(0)
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.getByRole('button', { name: /menu/i }).first().click()
+    await expect(page.locator('#mobile-menu a[href="/faq"]')).toBeAttached()
+    await expect(page.locator('a[href="/news"]')).toHaveCount(0)
+  })
+
   test('is in the About menu of the header, next to the blog', async ({ page }) => {
+    test.skip(!hasNews, 'no news yet')
     await setPrefs(page)
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
@@ -57,6 +76,7 @@ test.describe('news in the navigation', () => {
   })
 
   test('is in the footer, and the link opens the page', async ({ page }) => {
+    test.skip(!hasNews, 'no news yet')
     await setPrefs(page)
     await page.goto('/contact')
     const link = page.locator('footer a[href="/news"]')
@@ -68,6 +88,7 @@ test.describe('news in the navigation', () => {
   })
 
   test('is in the phone menu', async ({ page }) => {
+    test.skip(!hasNews, 'no news yet')
     await setPrefs(page)
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/')

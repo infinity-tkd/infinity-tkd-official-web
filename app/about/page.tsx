@@ -239,7 +239,7 @@ export default function AboutPage() {
         zh: {
           title: '为柬埔寨夺得东南亚运动会铜牌',
           subtitle: '自由品势 · 2023年金边东南亚运动会',
-          desc: '在创办 Infinity 跆拳道之前，两位创始人代表柬埔寨出战2023年金边东南亚运动会。Keo Moni 获得男子个人自由品势铜牌，Keo Moni 与 Chon Sovan 随柬埔寨混合团体自由品势队获得铜牌。',
+          desc: '在创办 无限跆拳道之前，两位创始人代表柬埔寨出战2023年金边东南亚运动会。Keo Moni 获得男子个人自由品势铜牌，Keo Moni 与 Chon Sovan 随柬埔寨混合团体自由品势队获得铜牌。',
           highlights: [
             'Keo Moni：男子个人自由品势铜牌',
             'Keo Moni 与 Chon Sovan：混合团体自由品势铜牌',
@@ -286,9 +286,9 @@ export default function AboutPage() {
           ],
         },
         zh: {
-          title: 'Infinity 跆拳道正式创立',
+          title: '无限跆拳道正式创立',
           subtitle: '金边 · 2025年8月16日',
-          desc: 'Keo Moni 与 Chon Sovan 于2025年8月16日在金边创办 Infinity 跆拳道，以公认品势与自由品势为训练核心。',
+          desc: 'Keo Moni 与 Chon Sovan 于2025年8月16日在金边创办 无限跆拳道，以公认品势与自由品势为训练核心。',
           highlights: ['创立于柬埔寨金边', '由两位东南亚运动会奖牌得主带领', '以公认品势与自由品势为核心'],
         },
         ko: {
@@ -329,7 +329,7 @@ export default function AboutPage() {
         zh: {
           title: '金边两座道馆',
           subtitle: '克良总馆 · 奥林匹克体育场',
-          desc: 'Infinity 跆拳道目前在两个校区授课：森速区克良总馆的工作日与周末班，以及国家奥林匹克体育场综合区的周末班。',
+          desc: '无限跆拳道目前在两个校区授课：森速区克良总馆的工作日与周末班，以及国家奥林匹克体育场综合区的周末班。',
           highlights: ['克良总馆：周二至周日上课', '奥林匹克校区：周六与周日上课', '具体课程时间请见校区页面'],
         },
         ko: {
@@ -752,7 +752,7 @@ export default function AboutPage() {
                   eyebrowStyle="text"
                   eyebrow="Our story"
                   title="The journey of"
-                  accent="Infinity TKD"
+                  accent="Infinity Taekwondo"
                   description="From the SEA Games podium in 2023 to two dojangs in Phnom Penh, and the goals ahead."
                 />
                 <div className="mt-8 flex justify-center">

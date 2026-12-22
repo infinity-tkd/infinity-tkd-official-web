@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
 
     const result = await dispatchLead({
       source: 'join-team',
-      title: 'New Infinity TKD Coaching Application',
+      title: 'New Infinity Taekwondo coaching application',
       fields: [
         { label: 'Position', value: cleanJob },
         { label: 'Name', value: cleanName },

@@ -9,7 +9,6 @@ import {
   Award,
   Briefcase,
   CircleHelp,
-  CreditCard,
   Dumbbell,
   Milestone,
   GraduationCap,
@@ -29,6 +28,9 @@ import { withoutKhmerPrefix } from '@/lib/khmerAddress'
 
 type Label = (t: Translations) => string
 
+/** Every "free trial" button: the contact form, already set to a free trial (app/contact/page.tsx reads `subject`). */
+export const FREE_TRIAL_HREF = '/contact?subject=Free%20Trial%20Booking'
+
 export interface NavItem {
   href: string
   label: Label
@@ -38,17 +40,17 @@ export interface NavItem {
 }
 
 export interface NavGroup {
-  id: 'academy' | 'library' | 'community' | 'achievements' | 'about'
+  id: 'academy' | 'pricing' | 'library' | 'community' | 'achievements' | 'about'
   href: string
   label: Label
-  /** `mega` groups render a custom panel (the library discipline grid); items are still used on mobile. */
-  kind: 'dropdown' | 'mega'
+  /** `mega` groups render a custom panel (the library discipline grid); a `link` is a plain title with no panel. */
+  kind: 'dropdown' | 'mega' | 'link'
   items: NavItem[]
 }
 
 /**
- * The whole menu, with every page linked. The site shows `getNavGroups(...)` instead, which leaves the
- * Coaches & Students page out while it has nobody to show.
+ * The whole menu, with every page linked. The site shows `getNavGroups(...)` instead, which leaves out the pages
+ * that have nothing to show yet (Coaches & Students, News).
  */
 export const NAV_GROUPS: NavGroup[] = [
   {
@@ -83,12 +85,6 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Milestone,
       },
       {
-        href: '/pricing',
-        label: (t) => t.footer.pricing,
-        description: 'Registration, monthly price & free months',
-        icon: CreditCard,
-      },
-      {
         href: '/incubator',
         label: (t) => t.footer.incubator,
         description: 'Share an idea and plan it with a coach',
@@ -102,6 +98,8 @@ export const NAV_GROUPS: NavGroup[] = [
       },
     ],
   },
+  // A title of its own: the price is the question parents ask first.
+  { id: 'pricing', href: '/pricing', label: (t) => t.nav.pricing, kind: 'link', items: [] },
   {
     id: 'library',
     href: '/library',
@@ -181,26 +179,36 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ]
 
+/** Which of the pages that can be empty have something to show (app/layout.tsx decides, with lib/indexing.ts). */
+export interface LinkedPages {
+  /** Coaches & Students has at least one profile. */
+  community: boolean
+  /** News has at least one announcement. */
+  news: boolean
+}
+
 /**
  * The menu groups to show. The Coaches & Students page (/community) is linked only when it has someone to show:
  * `app/layout.tsx` decides with `isThinCommunity`, the rule that also keeps the page out of the sitemap and asks search
  * engines to skip it. Until then its group is called "Achievements" and holds the other pages, so no link leads to a
  * page that says "Profiles coming soon". The link comes back by itself when the first coach or student is published.
+ * News follows the same rule with `isThinNews`: linked from the first announcement on.
  */
-export function getNavGroups(communityLinked: boolean): NavGroup[] {
-  if (communityLinked) return NAV_GROUPS
-  return NAV_GROUPS.map(
-    (group): NavGroup =>
-      group.id === 'community'
-        ? {
-            ...group,
-            id: 'achievements',
-            href: '/achievements',
-            label: (t) => t.nav.achievements,
-            items: group.items.filter((item) => item.href !== '/community'),
-          }
-        : group
-  )
+export function getNavGroups(linked: LinkedPages): NavGroup[] {
+  if (linked.community && linked.news) return NAV_GROUPS
+  return NAV_GROUPS.map((group): NavGroup => {
+    if (group.id === 'community' && !linked.community) {
+      return {
+        ...group,
+        id: 'achievements',
+        href: '/achievements',
+        label: (t) => t.nav.achievements,
+        items: group.items.filter((item) => item.href !== '/community'),
+      }
+    }
+    if (group.id === 'about' && !linked.news) return { ...group, items: group.items.filter((item) => item.href !== '/news') }
+    return group
+  })
 }
 
 /** Strips any query/hash so `/contact?subject=x` can be compared with a pathname. */
@@ -218,8 +226,9 @@ export function isPathActive(pathname: string | null, href: string): boolean {
 }
 
 export function isGroupActive(pathname: string | null, group: NavGroup): boolean {
-  if (group.kind === 'mega') return isPathActive(pathname, group.href)
-  return group.items.some((item) => isPathActive(pathname, item.href))
+  if (group.kind !== 'dropdown') return isPathActive(pathname, group.href)
+  // A link with a query (Uniforms & Gear opens the contact form) does not make its menu the one for that page.
+  return group.items.some((item) => !item.href.includes('?') && isPathActive(pathname, item.href))
 }
 
 /**
@@ -250,7 +259,7 @@ export interface FooterColumn {
   links: FooterLink[]
 }
 
-/** Every footer link. The site shows `getFooterColumns(...)`, which leaves the Coaches & Students link out (see `getNavGroups`). */
+/** Every footer link. The site shows `getFooterColumns(...)`, which leaves out pages with nothing to show (see `getNavGroups`). */
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: (t) => t.footer.colAcademy,
@@ -291,12 +300,12 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   },
 ]
 
-/** The footer columns to show: without the Coaches & Students link until that page has someone to show. */
-export function getFooterColumns(communityLinked: boolean): FooterColumn[] {
-  if (communityLinked) return FOOTER_COLUMNS
+/** The footer columns to show: without Coaches & Students, or News, until that page has something to show. */
+export function getFooterColumns(linked: LinkedPages): FooterColumn[] {
+  if (linked.community && linked.news) return FOOTER_COLUMNS
   return FOOTER_COLUMNS.map((column) => ({
     ...column,
-    links: column.links.filter((link) => link.href !== '/community'),
+    links: column.links.filter((link) => (link.href !== '/community' || linked.community) && (link.href !== '/news' || linked.news)),
   }))
 }
 

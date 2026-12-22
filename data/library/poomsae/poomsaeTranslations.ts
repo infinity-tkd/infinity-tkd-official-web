@@ -448,7 +448,7 @@ export const poomsaeI18n: Record<string, PoomsaeI18nDictionary> = {
     pillarPrefix: 'សសរស្តម្ភទី #',
     errorPrefix: 'កំហុសទី #',
     flawLabel: 'ចំណុចខ្វះខាត៖',
-    grandmasterCorrectionLabel: 'ការកែតម្រូវពីមេគ្រូ៖',
+    grandmasterCorrectionLabel: 'របៀបកែតម្រូវ៖',
     focusLabel: 'ការផ្តោតសំខាន់៖',
 
     cosmologyBadge: 'ចក្រវាលវិទ្យា & ទស្សនវិជ្ជាស្នូល',
@@ -638,7 +638,7 @@ export const poomsaeI18n: Record<string, PoomsaeI18nDictionary> = {
     pillarPrefix: '核心支柱 #',
     errorPrefix: '常见误区 #',
     flawLabel: '技术缺陷：',
-    grandmasterCorrectionLabel: '宗师正误要诀：',
+    grandmasterCorrectionLabel: '如何纠正：',
     focusLabel: '核心要领：',
 
     cosmologyBadge: '宇宙哲学与武道本体论',
@@ -828,7 +828,7 @@ export const poomsaeI18n: Record<string, PoomsaeI18nDictionary> = {
     pillarPrefix: '핵심 요결 #',
     errorPrefix: '빈출 오류 #',
     flawLabel: '오류 내용:',
-    grandmasterCorrectionLabel: '사범 교정 요결:',
+    grandmasterCorrectionLabel: '고치는 방법:',
     focusLabel: '수련 초점:',
 
     cosmologyBadge: '우주관과 무도 철학',

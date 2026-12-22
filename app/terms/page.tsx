@@ -144,7 +144,7 @@ export default function TermsPage() {
           You explicitly acknowledge these risks and voluntarily assume full responsibility for your participation (or the participation of your minor child).
         </li>
         <li>
-          You release and hold harmless Infinity Taekwondo, its Master Instructors, coaches, employees, and facility landlords from any liability, claims, or damages arising from physical injury sustained during training or sanctioned tournaments.
+          You release and hold harmless Infinity Taekwondo, its instructors, coaches, employees, and facility landlords from any liability, claims, or damages arising from physical injury sustained during training or sanctioned tournaments.
         </li>
         <li>
           <strong>Mandatory Protective Equipment:</strong> Appropriate protective gear (mouthguard, shin/forearm guards and, where instructed, padded body protection) must be worn during contact drills, Hosinsul practice and board breaking.

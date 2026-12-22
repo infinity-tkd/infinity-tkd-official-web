@@ -61,6 +61,34 @@ export function sanitizePhone(phone: string): string {
     .slice(0, maxLen)
 }
 
+/** How long a phone number or Telegram address may be ("https://t.me/" plus a 32-letter name fits). */
+export const MAX_REACH_LENGTH = 60
+
+/** Khmer digits (U+17E0 to U+17E9) as 0 to 9, so a number typed on a Khmer keyboard counts and can be dialled. */
+const latinDigits = (text: string) =>
+  text.replace(/[\u17E0-\u17E9]/g, (digit) => String(digit.charCodeAt(0) - 0x17e0))
+
+/** "How can we reach you?": a phone number or a Telegram name. Keeps only the characters those are written with. */
+export function sanitizeReach(value: string): string {
+  if (!value || typeof value !== 'string') return ''
+  return latinDigits(value)
+    .replace(/[\r\n\t]/g, ' ')
+    .replace(/[^\w@+()./:\s-]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, MAX_REACH_LENGTH)
+}
+
+/** True for a phone number (8 to 15 digits) or a Telegram name: @name, name, or t.me/name (5 to 32 letters, as Telegram asks). */
+export function isReachable(value: string): boolean {
+  const clean = sanitizeReach(value)
+  if (/^\+?[\d()\s./-]+$/.test(clean)) {
+    const digits = clean.replace(/\D/g, '').length
+    return digits >= 8 && digits <= 15
+  }
+  return /^(?:(?:https?:\/\/)?(?:t|telegram)\.me\/|@)?[A-Za-z]\w{4,31}$/.test(clean)
+}
+
 /**
  * Strict RFC 5322 compliant email validator regex.
  */

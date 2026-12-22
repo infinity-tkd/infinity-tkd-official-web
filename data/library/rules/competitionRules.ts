@@ -14,7 +14,7 @@ export const competitionRulesItems: LibraryItem[] = [
     badgeColor: '#EF2F38',
     pdfUrl: ruleDocuments.kyorugi.file,
     sourceName: 'World Taekwondo Official Competition Rules (2026 Edition)',
-    sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
+    sourceUrl: 'https://www.worldtaekwondo.org/inside/documents/rar/list',
     summary:
       'Official World Taekwondo (WT) competition sparring rules feature the Best-of-3 Rounds system, electronic PSS sensors, and distinct scoring values for linear vs spinning attacks.',
     meaning: 'Dynamic, spectator-friendly Olympic combat rewarding aggressive precision and high rotational kicking.',
@@ -61,7 +61,7 @@ export const competitionRulesItems: LibraryItem[] = [
     badgeColor: '#0042EA',
     pdfUrl: ruleDocuments.kyorugi.file,
     sourceName: 'World Taekwondo Official Referee Guidelines',
-    sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
+    sourceUrl: 'https://www.worldtaekwondo.org/inside/documents/rar/list',
     summary:
       'A comprehensive guide to illegal acts resulting in Gam-Jeom penalties (awarding +1 point to opponent) and coach Instant Video Replay (IVR) card challenge procedures.',
     meaning: 'Ensuring fair play, safety, and eliminating stalling or ungentlemanly combat tactics.',
@@ -106,7 +106,7 @@ export const competitionRulesItems: LibraryItem[] = [
     badgeColor: '#09BB00',
     pdfUrl: ruleDocuments.poomsae.file,
     sourceName: 'World Taekwondo Poomsae Competition Rules & Explanations',
-    sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
+    sourceUrl: 'https://www.worldtaekwondo.org/inside/documents/rar/list',
     summary:
       'In World Taekwondo Recognized Poomsae competition, the Accuracy score begins at 4.0 points. Judges deduct -0.1 for minor errors and -0.3 for major errors.',
     meaning: 'Exact technique, in line with traditional Kukkiwon geometry.',
@@ -151,7 +151,7 @@ export const competitionRulesItems: LibraryItem[] = [
     badgeColor: '#A855F7',
     pdfUrl: ruleDocuments.poomsae.file,
     sourceName: 'World Taekwondo Poomsae Competition Rules & Explanations',
-    sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
+    sourceUrl: 'https://www.worldtaekwondo.org/inside/documents/rar/list',
     summary:
       'The Presentation component (6.0 points base) evaluates Speed & Power (2.0), Control of Power & Rhythm (2.0), and Expression of Energy & Kihap (2.0).',
     meaning: 'The artistic, energetic soul of Taekwondo showing internal breath control, explosiveness, and martial dignity.',
@@ -194,7 +194,7 @@ export const competitionRulesItems: LibraryItem[] = [
     badgeColor: '#FF5733',
     pdfUrl: ruleDocuments.poomsae.file,
     sourceName: 'World Taekwondo Freestyle Poomsae Scoring Guidelines',
-    sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
+    sourceUrl: 'https://www.worldtaekwondo.org/inside/documents/rar/list',
     summary:
       'Freestyle Poomsae Technical Score (6.0 max) mandates five compulsory skills executed in chronological sequence: Jumping Side Kick, Multi-Kicks in One Jump, Spin Kick Gradient, Consecutive Sparring Kicks, and Acrobatic Kicking.',
     meaning: 'Dynamic fusion of Olympic Taekwondo power, high rotational acrobatics, and martial expression.',
@@ -242,7 +242,7 @@ export const competitionRulesItems: LibraryItem[] = [
     badgeColor: '#0042EA',
     pdfUrl: ruleDocuments.poomsae.file,
     sourceName: 'World Taekwondo Recognized Poomsae Slow Movement Standards',
-    sourceUrl: 'http://www.worldtaekwondo.org/rules-wt/rules.html',
+    sourceUrl: 'https://www.worldtaekwondo.org/inside/documents/rar/list',
     summary:
       'Official WT standard specifies 5–8 second recommended window for dynamic tension movements and a full 8-second fixed count for high-dan meditative postures.',
     meaning: 'The mastery of internal breath (Danjeon Hohup), isometric isometric tension, and spiritual composure.',

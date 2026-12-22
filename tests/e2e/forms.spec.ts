@@ -7,8 +7,10 @@ interface FormUnderTest {
   endpoint: string
   /** Fills every required field with valid values. */
   fill: (page: Page) => Promise<void>
-  /** The field that must hold a real email address. */
+  /** The field that, when filled, must hold a real email address. */
   email: string
+  /** A required field that must keep what the visitor typed when sending fails. */
+  kept: [selector: string, value: RegExp]
 }
 
 const FORMS: FormUnderTest[] = [
@@ -17,9 +19,10 @@ const FORMS: FormUnderTest[] = [
     path: '/contact',
     endpoint: '/api/contact',
     email: '#contact-email',
+    kept: ['#contact-reach', /012 345 678/],
     fill: async (page) => {
       await page.locator('#contact-name').fill('Test Student')
-      await page.locator('#contact-email').fill('student@example.com')
+      await page.locator('#contact-reach').fill('012 345 678')
       await page.locator('#contact-message').fill('Hello, I would like to book a free trial class.')
     },
   },
@@ -28,6 +31,7 @@ const FORMS: FormUnderTest[] = [
     path: '/join-team',
     endpoint: '/api/join-team',
     email: '#join-email',
+    kept: ['#join-email', /@/],
     fill: async (page) => {
       await page.locator('#join-name').fill('Master Test')
       await page.locator('#join-phone').fill('+855 12 345 678')
@@ -40,6 +44,7 @@ const FORMS: FormUnderTest[] = [
     path: '/incubator',
     endpoint: '/api/incubator',
     email: '#incubator-email',
+    kept: ['#incubator-email', /@/],
     fill: async (page) => {
       await page.locator('#incubator-name').fill('Test Student')
       await page.locator('#incubator-belt').fill('Green Belt')
@@ -107,7 +112,7 @@ for (const form of FORMS) {
       await submitButton(page).click()
       await expect(formAlert(page)).toBeVisible()
       await expect(submitButton(page)).toBeEnabled()
-      await expect(page.locator(form.email)).toHaveValue(/@/)
+      await expect(page.locator(form.kept[0])).toHaveValue(form.kept[1])
     })
 
     test('a network failure is explained and the form stays usable', async ({ page }) => {
@@ -130,3 +135,56 @@ for (const form of FORMS) {
     })
   })
 }
+
+test.describe('contact form: how we reach the visitor', () => {
+  const send = async (page: Page, lang: string, path: string, fill: () => Promise<void>) => {
+    let sent: Record<string, string> | undefined
+    await page.route('**/api/contact', async (route) => {
+      sent = route.request().postDataJSON()
+      await route.fulfill({ json: { success: true } })
+    })
+    await setPrefs(page, { lang })
+    await page.goto(path)
+    await fill()
+    await submitButton(page).click()
+    return () => sent
+  }
+
+  test('a Telegram name is enough: no email needed, and the academy always gets the subject in English', async ({ page }) => {
+    const sent = await send(page, 'km', '/contact?subject=Free%20Trial%20Booking', async () => {
+      await page.locator('#contact-name').fill('សុខា')
+      await page.locator('#contact-reach').fill('@sokha_dara')
+    })
+    await expect(submitButton(page)).toBeHidden()
+    expect(sent()).toMatchObject({ reach: '@sokha_dara', email: '', subject: 'Free trial class' })
+    // The ready-made message is in the visitor's language.
+    expect(sent()?.message).toContain('ថ្នាក់សាកល្បងឥតគិតថ្លៃ')
+  })
+
+  test('something that is neither a phone number nor a Telegram name is explained in the visitor’s language', async ({ page }) => {
+    const sent = await send(page, 'km', '/contact', async () => {
+      await page.locator('#contact-name').fill('សុខា')
+      await page.locator('#contact-reach').fill('123')
+      await page.locator('#contact-message').fill('សួស្តី')
+    })
+    await expect(formAlert(page)).toContainText('លេខទូរស័ព្ទ ឬឈ្មោះ Telegram')
+    expect(sent()).toBeUndefined()
+  })
+
+  test('the ready-made message follows the language, but never replaces what the visitor wrote', async ({ page }) => {
+    await setPrefs(page)
+    await page.goto('/contact?subject=Free%20Trial%20Booking')
+    const message = page.locator('#contact-message')
+    await expect(message).toHaveValue(/book a free trial class/)
+    const choose = async (language: string) => {
+      const visible = page.locator(':visible')
+      await page.locator('header').getByRole('button', { name: /Select language/ }).and(visible).click()
+      await page.locator(`header button[lang="${language}"]`).and(visible).click()
+    }
+    await choose('km')
+    await expect(message).toHaveValue(/ថ្នាក់សាកល្បងឥតគិតថ្លៃ/)
+    await message.fill('My own words')
+    await choose('en')
+    await expect(message).toHaveValue('My own words')
+  })
+})

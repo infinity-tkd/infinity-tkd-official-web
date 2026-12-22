@@ -3,6 +3,7 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { ArrowRight, Check, ChevronDown, Flag, Globe, Medal } from 'lucide-react'
+import { PickTwoDays } from '@/components/PickTwoDays'
 import { NewStudentPass } from '@/components/pricing/NewStudentPass'
 import { PaymentChoices } from '@/components/pricing/PaymentChoices'
 import { StudentAppSection } from '@/components/pricing/StudentAppSection'
@@ -12,13 +13,13 @@ import { CtaBanner } from '@/components/ui/CtaBanner'
 import { Eyebrow } from '@/components/ui/PageHero'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { ACADEMY_APPS } from '@/config/academyApps'
+import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import type { PricingFaq } from '@/data/pricing'
 import type { AnswerEntry } from '@/data/searchQuestions'
 import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 import { cn } from '@/lib/utils'
 
-const TRIAL_HREF = '/contact?subject=Free%20Trial%20Booking'
 const textLinkClass =
   'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-brand-red dark:text-white dark:decoration-zinc-700'
 
@@ -59,7 +60,7 @@ export function PricingPageClient({ prices, faqs, answer }: PricingPageClientPro
               <a href={ACADEMY_APPS.registration} className={buttonStyles({ variant: 'primary', size: 'lg' })}>
                 {fill(t.pricing.registerCta, words)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <Link href={TRIAL_HREF} className={buttonStyles({ variant: 'outline', size: 'lg' })}>
+              <Link href={FREE_TRIAL_HREF} className={buttonStyles({ variant: 'outline', size: 'lg' })}>
                 {t.pricing.trialCta}
               </Link>
             </div>
@@ -89,6 +90,7 @@ export function PricingPageClient({ prices, faqs, answer }: PricingPageClientPro
           <div className="mt-10">
             <PaymentChoices prices={prices} />
           </div>
+          <PickTwoDays className="mt-12" />
         </section>
 
         {/* What a member gets */}
@@ -179,7 +181,7 @@ export function PricingPageClient({ prices, faqs, answer }: PricingPageClientPro
             description={offerOpen ? t.pricing.closeText : t.pricing.closeTextRegular}
             href={ACADEMY_APPS.registration}
             label={fill(t.pricing.registerCta, words)}
-            secondary={{ href: TRIAL_HREF, label: t.pricing.trialCta }}
+            secondary={{ href: FREE_TRIAL_HREF, label: t.pricing.trialCta }}
           />
         </div>
       </div>

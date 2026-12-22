@@ -25,6 +25,7 @@ import {
   type PoomsaeWalkthrough as WalkthroughData,
   type Stance,
 } from '@/data/library/poomsae/poomsaeWalkthroughs'
+import { useLanguage } from '@/context/LanguageContext'
 import { cn } from '@/lib/utils'
 
 gsap.registerPlugin(useGSAP)
@@ -184,6 +185,7 @@ function GhostPerformer({ point, facing, stance }: { point: FloorPoint; facing: 
 }
 
 export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }: PoomsaeWalkthroughProps) {
+  const { t } = useLanguage()
   const rootRef = React.useRef<HTMLDivElement>(null)
   const listRef = React.useRef<HTMLOListElement>(null)
   const sliderRef = React.useRef<HTMLInputElement>(null)
@@ -543,7 +545,7 @@ export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }:
         <div>
           <span className="type-kicker block text-brand-red">Floor-pattern walkthrough</span>
           <h2 className="text-lg font-black uppercase tracking-tight">{formName}</h2>
-          {!walkthrough.verified && <span className="type-meta">Schematic preview · pending coach review</span>}
+          {!walkthrough.verified && <span className="type-meta">{t.library.floorDiagramNote}</span>}
         </div>
         <div className="inline-flex rounded-xl border border-zinc-800 bg-zinc-900 p-1" role="group" aria-label="Mode">
           {(

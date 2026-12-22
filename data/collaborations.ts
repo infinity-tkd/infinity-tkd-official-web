@@ -99,7 +99,6 @@ export const collaborationsData: CollaborationItem[] = [
     kind: 'National federation',
     logo: '/Collaboration/CambodiaTaekwondoFederation.png',
     place: 'Phnom Penh, Cambodia',
-    websiteUrl: 'https://olympic.org.kh/member-federations',
     summary: 'The national federation for Taekwondo in Cambodia, a member of the National Olympic Committee of Cambodia.',
     relation: 'It is responsible for the sport in Cambodia, including the national team our founders competed for.',
     translations: {
@@ -156,23 +155,23 @@ export const collaborationsData: CollaborationItem[] = [
   },
   {
     id: 'collab-gravzero',
-    name: 'Gravzero',
-    koreanName: '그라브제로',
+    name: 'Gravzero Studio',
+    koreanName: '그라브제로 스튜디오',
     group: 'partner',
     kind: 'Photo and video',
     logo: '/Collaboration/Gravzero.png',
     place: 'Phnom Penh, Cambodia',
-    summary: 'A media team in Phnom Penh.',
+    summary: 'A professional media team in Phnom Penh.',
     relation: 'Works with us on photos and videos of our Taekwondo.',
     translations: {
       km: {
-        name: 'Gravzero',
+        name: 'Gravzero Studio',
         kind: 'រូបថត និងវីដេអូ',
-        summary: 'ក្រុមផលិតមេឌៀនៅភ្នំពេញ។',
+        summary: 'ក្រុមមេឌៀអាជីពនៅភ្នំពេញ។',
         relation: 'ធ្វើការជាមួយយើងលើរូបថត និងវីដេអូតេក្វាន់ដូរបស់យើង។',
       },
-      zh: { name: 'Gravzero', kind: '摄影与视频', summary: '位于金边的媒体团队。', relation: '与我们合作拍摄跆拳道照片与视频。' },
-      ko: { name: 'Gravzero', kind: '사진과 영상', summary: '프놈펜의 미디어 팀입니다.', relation: '우리 태권도의 사진과 영상을 함께 만듭니다.' },
+      zh: { name: 'Gravzero Studio', kind: '摄影与视频', summary: '位于金边的专业媒体团队。', relation: '与我们合作拍摄跆拳道照片与视频。' },
+      ko: { name: '그라브제로 스튜디오', kind: '사진과 영상', summary: '프놈펜의 전문 미디어 팀입니다.', relation: '우리 태권도의 사진과 영상을 함께 만듭니다.' },
     },
   },
   {
@@ -186,7 +185,7 @@ export const collaborationsData: CollaborationItem[] = [
     relation: 'Works with us on the look of Infinity Taekwondo.',
     translations: {
       km: { name: 'Sela Studio', kind: 'ការរចនា', summary: 'ស្ទូឌីយោរចនានៅភ្នំពេញ។', relation: 'ធ្វើការជាមួយយើងលើរូបរាងរបស់ អុីនហ្វីនីធី តេក្វាន់ដូ។' },
-      zh: { name: 'Sela Studio', kind: '设计', summary: '位于金边的设计工作室。', relation: '与我们合作设计 Infinity 跆拳道的形象。' },
+      zh: { name: 'Sela Studio', kind: '设计', summary: '位于金边的设计工作室。', relation: '与我们合作设计 无限跆拳道的形象。' },
       ko: { name: '셀라 스튜디오', kind: '디자인', summary: '프놈펜의 디자인 스튜디오입니다.', relation: '인피니티 태권도의 디자인을 함께합니다.' },
     },
   },

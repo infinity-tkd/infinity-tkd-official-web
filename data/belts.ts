@@ -13,7 +13,7 @@
  * field, update the same field there too (lists and `tracks` are replaced whole, so give every item).
  */
 
-/** What each Infinity TKD discipline covers at a belt. */
+/** What each discipline covers at a belt. */
 export interface BeltTracks {
   poomsae: string
   demonstration: string

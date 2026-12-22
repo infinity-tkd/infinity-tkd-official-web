@@ -219,7 +219,7 @@ export function HistoryChronicleReader() {
               <div className="flex items-center justify-between">
                 <span className="text-[11px] text-zinc-400 uppercase">Author / Archival Body</span>
                 <strong className="text-zinc-900 dark:text-white font-bold">
-                  {activeLesson.author || 'Infinity TKD Directorate'}
+                  {activeLesson.author || 'Infinity Taekwondo Coaching Team'}
                 </strong>
               </div>
               <div className="flex items-center justify-between">

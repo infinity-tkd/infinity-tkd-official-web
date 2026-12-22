@@ -138,12 +138,12 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     pillar: 'C',
     answer: {
-      en: 'There is no official minimum age, because each school sets its own. Many children start between ages 4 and 6, once they can follow simple instructions and take turns. Infinity Taekwondo has a Little Tigers group for the youngest children. Book a free trial class and the coaches can help you decide whether your child is ready.',
-      km: 'មិនមានអាយុអប្បបរមាផ្លូវការទេ ព្រោះសាលានីមួយៗកំណត់ដោយខ្លួនឯង។ កុមារជាច្រើនចាប់ផ្តើមនៅអាយុពី ៤ ទៅ ៦ ឆ្នាំ នៅពេលដែលពួកគេអាចធ្វើតាមការណែនាំសាមញ្ញ និងរង់ចាំវេនរបស់ខ្លួនបាន។ អុីនហ្វីនីធី តេក្វាន់ដូ មានក្រុម Little Tigers សម្រាប់កុមារតូចជាងគេ។ សូមចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ ហើយគ្រូបង្វឹកអាចជួយអ្នកសម្រេចថាកូនរបស់អ្នករួចរាល់ឬនៅ។',
+      en: 'Infinity Taekwondo takes children from age 4. There is no official minimum age in Taekwondo, because each school sets its own. What matters is that a child can follow simple instructions and take turns. Our youngest group, Little Tigers, is for ages 4 to 6. Book a free trial class and the coaches can help you decide whether your child is ready.',
+      km: 'អុីនហ្វីនីធី តេក្វាន់ដូ ទទួលកុមារចាប់ពីអាយុ ៤ ឆ្នាំឡើងទៅ។ តេក្វាន់ដូមិនមានអាយុអប្បបរមាផ្លូវការទេ ព្រោះសាលានីមួយៗកំណត់ដោយខ្លួនឯង។ អ្វីដែលសំខាន់គឺកុមារអាចធ្វើតាមការណែនាំសាមញ្ញ និងរង់ចាំវេនរបស់ខ្លួនបាន។ ក្រុមតូចជាងគេរបស់យើង Little Tigers សម្រាប់កុមារអាយុ ៤ ដល់ ៦ ឆ្នាំ។ សូមចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ ហើយគ្រូបង្វឹកអាចជួយអ្នកសម្រេចថាកូនរបស់អ្នករួចរាល់ឬនៅ។',
     },
     more: [{ href: '/programs/kids-taekwondo', label: { en: 'Kids Taekwondo classes and age groups', km: 'ថ្នាក់តេក្វាន់ដូសម្រាប់កុមារ និងក្រុមអាយុ' } }],
     related: ['benefits-for-children', 'child-safety', 'beginners-first-class'],
-    updated: CHECKED,
+    updated: '2026-12-22',
   },
   {
     id: 'what-is-taekwondo',
