@@ -6,6 +6,7 @@ import { ArrowRight, Building2, Clock, GraduationCap, MapPin } from 'lucide-reac
 import { PageHero } from '@/components/ui/PageHero'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { buttonStyles } from '@/components/ui/Button'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { prefetchFor } from '@/config/navigation'
@@ -86,6 +87,12 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks }:
 
       <div className="container mx-auto max-w-5xl space-y-14 px-4 sm:space-y-16 sm:px-6 lg:px-8">
         {answer && <AnswerBox entry={answer} className="mx-auto max-w-3xl" />}
+
+        {program.photo && (
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-[16/9]">
+            <PhotoOrPlate src={program.photo} alt="" sizes="(min-width: 1024px) 960px, 100vw" className="h-full w-full object-cover" />
+          </div>
+        )}
 
         <section aria-labelledby="age-groups">
           <h2 id="age-groups" className={headingClass}>

@@ -5,6 +5,7 @@ import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Building2, Calendar, Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
+import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { ClassTime } from '@/components/ui/ClassTime'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
@@ -53,6 +54,7 @@ export function BranchesSection({ answer }: BranchesSectionProps) {
                     className="h-full w-full object-cover"
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                  <PhotoCredit src={branch.image} className="absolute right-3 top-3 z-10 rounded-md bg-black/70 px-2 py-1 text-[11px] text-zinc-200" />
 
                   <div className="absolute inset-x-4 bottom-4 z-10">
                     <span className="mb-1.5 inline-block rounded-lg bg-brand-red px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-white">

@@ -4,6 +4,8 @@ description: "How Taekwondo develops leadership: leading by example, helping new
 date: 2026-12-10
 author: Infinity Taekwondo Coaching Team
 category: Personal Development
+cover: /photos/four-black-belts.jpg
+coverAlt: Four black belts in white uniforms, two of them facing each other in low stances
 tags: [leadership, responsibility, respect, black belt]
 ---
 

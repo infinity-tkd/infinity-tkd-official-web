@@ -33,6 +33,7 @@ import { InfinityBrainAnimation } from '@/components/InfinityBrainAnimation'
 import { SafeImage } from '@/components/SafeImage'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PageHero } from '@/components/ui/PageHero'
+import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { CtaBanner } from '@/components/ui/CtaBanner'
@@ -269,6 +270,7 @@ export default function AboutPage() {
       koreanEra: '도장 창립 (2025)',
       title: 'Infinity Taekwondo Is Founded',
       subtitle: 'Phnom Penh · 16 August 2025',
+      photo: '/photos/chon-sovan-flying-kick.jpg',
       badge: say('Foundation'),
       badgeColor: '#EF2F38',
       desc: 'Keo Moni and Chon Sovan opened Infinity Taekwondo in Phnom Penh on 16 August 2025, building its training around recognized and freestyle poomsae.',
@@ -821,6 +823,11 @@ export default function AboutPage() {
                         </h3>
                         <p className="mt-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">{currentM.subtitle}</p>
                         <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">{currentM.desc}</p>
+                        {currentM.photo && (
+                          <div className="mt-6 aspect-[4/3] overflow-hidden rounded-xl bg-zinc-900">
+                            <PhotoOrPlate src={currentM.photo} alt="" sizes="(min-width: 1024px) 560px, 100vw" className="h-full w-full object-cover" />
+                          </div>
+                        )}
                       </div>
 
                       <div className="space-y-4 md:col-span-5">
@@ -889,6 +896,11 @@ export default function AboutPage() {
                             </h3>
                             <p className="mt-1 text-sm font-semibold text-zinc-700 dark:text-zinc-300">{lm.subtitle}</p>
                             <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{lm.desc}</p>
+                            {m.photo && (
+                              <div className="mt-4 aspect-[4/3] max-w-lg overflow-hidden rounded-xl bg-zinc-900">
+                                <PhotoOrPlate src={m.photo} alt="" sizes="(min-width: 640px) 512px, 100vw" className="h-full w-full object-cover" />
+                              </div>
+                            )}
                             <ul className="mt-4 flex flex-wrap gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                               {lm.highlights.map((h, i) => (
                                 <li
@@ -947,6 +959,12 @@ export default function AboutPage() {
             </SafeGrid>
           </section>
         )}
+      </div>
+
+      <div className="container mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6 lg:px-8">
+        <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-[16/9]">
+          <PhotoOrPlate src="/photos/upside-down-kick.jpg" alt="" sizes="(min-width: 1152px) 1088px, 100vw" className="h-full w-full object-cover object-[55%_50%]" />
+        </div>
       </div>
 
       {/* ==================================================================== */}

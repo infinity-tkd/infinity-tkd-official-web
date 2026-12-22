@@ -7,7 +7,7 @@ export interface AcademyCourse {
   beltRequirement?: string
   /** The Korean word shown large on the card when the course has no photo of its own. */
   plate: string
-  /** A real photo of this course. */
+  /** A photo that shows what the course teaches (listed in data/sitePhotos.ts). */
   image?: string
   badge: string
   description: string
@@ -34,6 +34,7 @@ export const academyCourses: AcademyCourse[] = [
     level: 'All Levels',
     beltRequirement: 'White belt and above',
     plate: '품새',
+    image: '/photos/punch.jpg',
     badge: 'Taekwondo',
     description: 'Our core belt programme in traditional Kukkiwon Taekwondo: basic movements (gibon), etiquette and the recognized poomsae, from Taegeuk 1 to 8 through the black belt forms (Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Cheonkwon, Hansu, Ilyeo). Black belts also learn the Kukkiwon New Poomsae.',
     learningObjectives: [
@@ -79,6 +80,7 @@ export const academyCourses: AcademyCourse[] = [
     level: 'Intermediate',
     beltRequirement: 'Green belt and above',
     plate: '자유품새',
+    image: '/photos/spin-in-the-air.jpg',
     badge: 'Taekwondo',
     description: 'Learn jumping, spinning and acrobatic kicks one step at a time, then put them into a freestyle poomsae with music. Every new kick starts low and simple, and gets higher only when the landing is safe.',
     learningObjectives: [
@@ -124,6 +126,7 @@ export const academyCourses: AcademyCourse[] = [
     level: 'All Levels',
     beltRequirement: 'White belt and above',
     plate: '호신술 격파',
+    image: '/photos/board-break-in-the-air.jpg',
     badge: 'Taekwondo',
     description: 'Practical Kukkiwon self-defence and board breaking. Learn to get out of grabs, chokes and strikes with releases, locks and throws, then build accuracy and power by breaking one board, and later several in a row.',
     learningObjectives: [
@@ -169,6 +172,7 @@ export const academyCourses: AcademyCourse[] = [
     level: 'Advanced',
     beltRequirement: 'By selection',
     plate: '선수부',
+    image: '/photos/spinning-kick.jpg',
     badge: 'Elite performance',
     description: 'Training for students who want to compete in recognized poomsae, freestyle poomsae and demonstration, in Cambodia and abroad.',
     learningObjectives: [
@@ -215,6 +219,7 @@ export const academyCourses: AcademyCourse[] = [
     subtitle: 'Kick higher, hold your balance, land softly',
     level: 'All Levels',
     plate: '근력 유연성',
+    image: '/photos/high-kick.jpg',
     badge: 'Taekwondo Science',
     description: 'Body-weight training that serves your Taekwondo: stronger legs and hips for kicking, a strong middle for balance, and the flexibility to raise the leg without straining it.',
     learningObjectives: [
@@ -258,6 +263,7 @@ export const academyCourses: AcademyCourse[] = [
     subtitle: 'Movement, warm-up and recovery',
     level: 'All Levels',
     plate: '부상 예방',
+    image: '/photos/kick-towards-a-held-board.jpg',
     badge: 'Taekwondo Science',
     description: 'Why a kick works, and how to keep training for years. Students learn the order in which the hip, knee and ankle move, how to warm up, and what to do after a hard session.',
     learningObjectives: [

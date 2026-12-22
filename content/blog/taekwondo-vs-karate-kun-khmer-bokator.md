@@ -4,6 +4,8 @@ description: "How Taekwondo differs from karate, Kun Khmer and Bokator: origins,
 date: 2026-12-10
 author: Infinity Taekwondo Coaching Team
 category: Taekwondo Education
+cover: /photos/high-kick.jpg
+coverAlt: A high kick held under a single light, the leg pointing almost straight up
 tags: [karate, kun khmer, bokator, comparison, martial arts]
 ---
 
