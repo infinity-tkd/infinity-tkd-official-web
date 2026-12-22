@@ -8,6 +8,7 @@ import { branchPagePath } from '@/data/branchPages'
 import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { ClassTime } from '@/components/ui/ClassTime'
 import { PageHero } from '@/components/ui/PageHero'
 
 /**
@@ -154,7 +155,13 @@ export function FactsClient({ beltNames }: { beltNames: Record<'en' | 'km' | 'zh
                   </p>
                   {branch.scheduleGroups.map((group) => (
                     <p key={group.label} className="mt-1 text-zinc-600 dark:text-zinc-400">
-                      {group.label}: {group.slots.join(', ')}
+                      {group.label}:{' '}
+                      {group.slots.map((slot, index) => (
+                        <React.Fragment key={slot}>
+                          {index > 0 && ', '}
+                          <ClassTime slot={slot} />
+                        </React.Fragment>
+                      ))}
                     </p>
                   ))}
                 </li>

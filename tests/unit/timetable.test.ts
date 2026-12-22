@@ -7,7 +7,7 @@
  */
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { dojangBranches } from '@/data/locations'
+import { dojangBranches, KIDS_CLASS_TIMES } from '@/data/locations'
 import { weeklySchedule } from '@/data/schedule'
 import { slotTimes } from '@/lib/openingHours'
 
@@ -26,6 +26,24 @@ describe('weekly timetable (/academy)', () => {
 
   it('lists exactly the classes the Locations page shows, at each branch', () => {
     assert.deepEqual(fromTimetable, fromBranches)
+  })
+
+  it('has the Kouk Khleang times the registration form offers (the owner confirmed them on 2026-12-22)', () => {
+    const at = (day: string) =>
+      weeklySchedule.filter((slot) => slot.day === day && slot.room === 'Kouk Khleang Branch').map((slot) => slotTimes(slot.time).join('-'))
+    for (const day of ['Tuesday', 'Wednesday', 'Thursday', 'Friday'])
+      assert.deepEqual(at(day), ['07:00-08:30', '09:00-11:00', '13:00-15:00', '15:30-17:00', '18:00-20:00'], day)
+    for (const day of ['Saturday', 'Sunday'])
+      assert.deepEqual(at(day), ['07:00-09:00', '09:30-11:30', '13:00-15:00', '15:30-17:30', '18:00-20:00'], day)
+  })
+
+  it('calls the same classes "kids" as the Locations page, in every language', () => {
+    const kidsTimes = KIDS_CLASS_TIMES.map((time) => slotTimes(time).join('-'))
+    for (const slot of weeklySchedule)
+      assert.equal(slot.program === 'Kids Taekwondo Class', kidsTimes.includes(slotTimes(slot.time).join('-')), `${slot.day} ${slot.time}`)
+    for (const branch of dojangBranches)
+      for (const [language, translation] of Object.entries(branch.translations ?? {}))
+        assert.deepEqual(translation?.scheduleGroups?.map((group) => group.slots), branch.scheduleGroups.map((group) => group.slots), `${branch.id} ${language}`)
   })
 
   it('has no class on Monday, the rest day', () => {

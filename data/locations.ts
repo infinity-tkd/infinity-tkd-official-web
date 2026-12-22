@@ -39,6 +39,12 @@ export interface DojangBranch {
   }
 }
 
+/**
+ * The class times that are for children only, at Kouk Khleang from Tuesday to Friday. ClassTime
+ * (components/ui/ClassTime.tsx) writes "Kids class" after them, and the timetable calls them "Kids Taekwondo Class".
+ */
+export const KIDS_CLASS_TIMES: readonly string[] = ['07:00 AM – 08:30 AM', '03:30 PM – 05:00 PM']
+
 export const dojangBranches: DojangBranch[] = [
   // ============================================================================
   // 1. KOUK KHLEANG BRANCH (HEADQUARTERS)
@@ -65,8 +71,10 @@ export const dojangBranches: DojangBranch[] = [
         badge: 'Weekday',
         label: 'Tuesday & Wednesday Class',
         slots: [
+          '07:00 AM – 08:30 AM',
           '09:00 AM – 11:00 AM',
-          '01:30 PM – 03:30 PM',
+          '01:00 PM – 03:00 PM',
+          '03:30 PM – 05:00 PM',
           '06:00 PM – 08:00 PM',
         ],
         days: ['Tuesday', 'Wednesday'],
@@ -75,8 +83,10 @@ export const dojangBranches: DojangBranch[] = [
         badge: 'Weekday',
         label: 'Thursday & Friday Class',
         slots: [
+          '07:00 AM – 08:30 AM',
           '09:00 AM – 11:00 AM',
-          '01:30 PM – 03:30 PM',
+          '01:00 PM – 03:00 PM',
+          '03:30 PM – 05:00 PM',
           '06:00 PM – 08:00 PM',
         ],
         days: ['Thursday', 'Friday'],
@@ -85,6 +95,7 @@ export const dojangBranches: DojangBranch[] = [
         badge: 'Weekend',
         label: 'Weekend Class (Saturday & Sunday)',
         slots: [
+          '07:00 AM – 09:00 AM',
           '09:30 AM – 11:30 AM',
           '01:00 PM – 03:00 PM',
           '03:30 PM – 05:30 PM',
@@ -114,8 +125,10 @@ export const dojangBranches: DojangBranch[] = [
             badge: 'ថ្ងៃធ្វើការ',
             label: 'ថ្នាក់ថ្ងៃអង្គារ & ពុធ (Tuesday & Wednesday Class)',
             slots: [
+              '07:00 AM – 08:30 AM',
               '09:00 AM – 11:00 AM',
-              '01:30 PM – 03:30 PM',
+              '01:00 PM – 03:00 PM',
+              '03:30 PM – 05:00 PM',
               '06:00 PM – 08:00 PM',
             ],
           },
@@ -123,8 +136,10 @@ export const dojangBranches: DojangBranch[] = [
             badge: 'ថ្ងៃធ្វើការ',
             label: 'ថ្នាក់ថ្ងៃព្រហស្បតិ៍ & សុក្រ (Thursday & Friday Class)',
             slots: [
+              '07:00 AM – 08:30 AM',
               '09:00 AM – 11:00 AM',
-              '01:30 PM – 03:30 PM',
+              '01:00 PM – 03:00 PM',
+              '03:30 PM – 05:00 PM',
               '06:00 PM – 08:00 PM',
             ],
           },
@@ -132,6 +147,7 @@ export const dojangBranches: DojangBranch[] = [
             badge: 'ចុងសប្តាហ៍',
             label: 'ថ្នាក់ចុងសប្តាហ៍ (សៅរ៍ & អាទិត្យ)',
             slots: [
+              '07:00 AM – 09:00 AM',
               '09:30 AM – 11:30 AM',
               '01:00 PM – 03:00 PM',
               '03:30 PM – 05:30 PM',
@@ -160,8 +176,10 @@ export const dojangBranches: DojangBranch[] = [
             badge: '工作日',
             label: '周二与周三班 (Tuesday & Wednesday Class)',
             slots: [
+              '07:00 AM – 08:30 AM',
               '09:00 AM – 11:00 AM',
-              '01:30 PM – 03:30 PM',
+              '01:00 PM – 03:00 PM',
+              '03:30 PM – 05:00 PM',
               '06:00 PM – 08:00 PM',
             ],
           },
@@ -169,8 +187,10 @@ export const dojangBranches: DojangBranch[] = [
             badge: '工作日',
             label: '周四与周五班 (Thursday & Friday Class)',
             slots: [
+              '07:00 AM – 08:30 AM',
               '09:00 AM – 11:00 AM',
-              '01:30 PM – 03:30 PM',
+              '01:00 PM – 03:00 PM',
+              '03:30 PM – 05:00 PM',
               '06:00 PM – 08:00 PM',
             ],
           },
@@ -178,6 +198,7 @@ export const dojangBranches: DojangBranch[] = [
             badge: '周末',
             label: '周末综合班 (周六与周日)',
             slots: [
+              '07:00 AM – 09:00 AM',
               '09:30 AM – 11:30 AM',
               '01:00 PM – 03:00 PM',
               '03:30 PM – 05:30 PM',
@@ -206,8 +227,10 @@ export const dojangBranches: DojangBranch[] = [
             badge: '평일반',
             label: '화·수 정규반 (Tuesday & Wednesday Class)',
             slots: [
+              '07:00 AM – 08:30 AM',
               '09:00 AM – 11:00 AM',
-              '01:30 PM – 03:30 PM',
+              '01:00 PM – 03:00 PM',
+              '03:30 PM – 05:00 PM',
               '06:00 PM – 08:00 PM',
             ],
           },
@@ -215,8 +238,10 @@ export const dojangBranches: DojangBranch[] = [
             badge: '평일반',
             label: '목·금 정규반 (Thursday & Friday Class)',
             slots: [
+              '07:00 AM – 08:30 AM',
               '09:00 AM – 11:00 AM',
-              '01:30 PM – 03:30 PM',
+              '01:00 PM – 03:00 PM',
+              '03:30 PM – 05:00 PM',
               '06:00 PM – 08:00 PM',
             ],
           },
@@ -224,6 +249,7 @@ export const dojangBranches: DojangBranch[] = [
             badge: '주말반',
             label: '주말 종합반 (토요일 & 일요일)',
             slots: [
+              '07:00 AM – 09:00 AM',
               '09:30 AM – 11:30 AM',
               '01:00 PM – 03:00 PM',
               '03:30 PM – 05:30 PM',

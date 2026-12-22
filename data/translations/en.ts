@@ -268,6 +268,7 @@ export const en = {
     joinClass: 'Try this class',
     pairsTitle: 'Pick your two days',
     pairsText: 'A membership is {classes} classes a week. The timetable runs in pairs of days, so choose the pair that suits you.',
+    kidsClass: 'Kids class',
     days: {
       Monday: 'Monday',
       Tuesday: 'Tuesday',

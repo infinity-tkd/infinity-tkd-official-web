@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { ClassTime } from '@/components/ui/ClassTime'
 import { useLanguage } from '@/context/LanguageContext'
 import { dojangBranches } from '@/data/locations'
 import { fill } from '@/lib/membership'
@@ -50,7 +51,9 @@ export function PickTwoDays({ headingLevel: Heading = 'h3', className }: { headi
                 <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">{branchName(branchId)}</p>
                 <ul className="mt-1 space-y-0.5 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">
                   {slots.map((slot) => (
-                    <li key={slot}>{slot}</li>
+                    <li key={slot}>
+                      <ClassTime slot={slot} />
+                    </li>
                   ))}
                 </ul>
               </div>
