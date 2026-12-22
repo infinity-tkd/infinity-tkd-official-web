@@ -4,9 +4,12 @@ import * as React from 'react'
 import Link from 'next/link'
 import { weeklySchedule, type ScheduleSlot } from '@/data/schedule'
 import { Calendar, Clock, MapPin, User, ArrowRight, Filter } from 'lucide-react'
+import { PickTwoDays } from '@/components/PickTwoDays'
 import { SafeGrid } from '@/components/SafeGrid'
 import { Card3D } from '@/components/ui/Card3D'
+import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import type { DayOfWeek } from '@/data/locations'
 
 export function ClassScheduleTable() {
   const { t } = useLanguage()
@@ -45,12 +48,14 @@ export function ClassScheduleTable() {
         </div>
 
         <Link
-          href="/contact?subject=Free%20Trial%20Booking"
+          href={FREE_TRIAL_HREF}
           className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all self-start md:self-auto shrink-0 touch-press"
         >
           {t.schedule.bookTrial} <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
+
+      <PickTwoDays headingLevel="h4" className="mb-8 border-b border-zinc-200 pb-8 dark:border-zinc-800" />
 
       {/* Filter Bars */}
       <div className="flex flex-col gap-4 mb-8">
@@ -67,7 +72,7 @@ export function ClassScheduleTable() {
                   : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
               }`}
             >
-              {day === 'All' ? t.schedule.allDays : day}
+              {day === 'All' ? t.schedule.allDays : t.schedule.days[day as DayOfWeek]}
             </button>
           ))}
         </div>
@@ -117,7 +122,7 @@ export function ClassScheduleTable() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-                        {slot.day}
+                        {t.schedule.days[slot.day as DayOfWeek]}
                       </span>
                       <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-widest border ${badgeBg}`}>
                         {slot.division}
@@ -149,7 +154,7 @@ export function ClassScheduleTable() {
                       {slot.belt}
                     </span>
                     <Link
-                      href={`/contact?subject=Booking%20for%20${encodeURIComponent(slot.program)}`}
+                      href={FREE_TRIAL_HREF}
                       className="text-[11px] font-bold text-zinc-500 hover:text-brand-red uppercase tracking-wider flex items-center gap-1 transition-colors touch-press"
                     >
                       {t.schedule.joinClass} <ArrowRight className="w-3 h-3" />

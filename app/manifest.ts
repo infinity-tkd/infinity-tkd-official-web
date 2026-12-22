@@ -6,8 +6,9 @@ const icon = (src: string, sizes: string) => ({ src, sizes, type: 'image/png' })
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Infinity Taekwondo Academy',
-    short_name: 'Infinity TKD',
+    name: siteSettings.brand.name,
+    // Under an icon a phone shows about 12 letters, so the full name would be cut off ("Infinity Tae...").
+    short_name: 'Infinity',
     description: siteSettings.brand.tagline,
     lang: 'en',
     dir: 'ltr',

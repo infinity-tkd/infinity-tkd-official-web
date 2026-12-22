@@ -14,7 +14,7 @@ export default function GlobalError({
   reset: () => void
 }) {
   React.useEffect(() => {
-    console.error('Infinity TKD Root Global Exception:', error)
+    console.error('Infinity Taekwondo site error:', error)
   }, [error])
 
   return (

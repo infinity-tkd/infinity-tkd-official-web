@@ -23,6 +23,9 @@ import {
 import {
   sanitizeInput,
   sanitizeEmail,
+  sanitizeReach,
+  isReachable,
+  MAX_REACH_LENGTH,
   isValidEmail,
   validateHoneypot,
   checkRateLimit,
@@ -35,6 +38,7 @@ import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
+import { fill } from '@/lib/membership'
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -81,6 +85,44 @@ const BRANCH_CHOICES = dojangBranches.map((branch) => ({
   value: branch.isHeadquarters ? `${branch.name} (HQ)` : branch.name,
 }))
 const DEFAULT_BRANCH = BRANCH_CHOICES[0].value
+const EITHER_BRANCH = 'Either branch'
+
+/** The form's subjects: what the academy receives (always English), and which translated label the visitor sees. */
+const SUBJECTS = [
+  { key: 'general', value: 'General question' },
+  { key: 'trial', value: 'Free trial class' },
+  { key: 'register', value: 'New student registration' },
+  { key: 'membership', value: 'Membership and prices' },
+  { key: 'private', value: 'Private lessons' },
+  { key: 'gear', value: 'Uniforms and gear' },
+  { key: 'job', value: 'Coaching job' },
+  { key: 'project', value: 'Student project' },
+] as const
+type SubjectKey = (typeof SUBJECTS)[number]['key']
+
+const EMPTY_FORM = {
+  name: '',
+  reach: '',
+  email: '',
+  branch: DEFAULT_BRANCH,
+  subject: 'general' as SubjectKey,
+  message: '',
+  hp_security_token: '',
+}
+
+/** The subject a link asks for with `?subject=`. The words are the ones used across the site and in links already shared. */
+function subjectFromLink(rawSubject: string): SubjectKey | null {
+  const text = rawSubject.toLowerCase()
+  const has = (...words: string[]) => words.some((word) => text.includes(word))
+  if (has('trial', 'free')) return 'trial'
+  if (has('shop', 'uniform', 'gear')) return 'gear'
+  if (has('junior', 'warrior', 'kid', 'enrollment', 'registration')) return 'register'
+  if (has('athlete', 'member')) return 'membership'
+  if (has('private')) return 'private'
+  if (has('faculty', 'coach', 'career')) return 'job'
+  if (has('incubator', 'project')) return 'project'
+  return null
+}
 
 /**
  * Reads the deep-link query (?subject=, ?branch=, ?plan=, ?coach=) in its own Suspense boundary.
@@ -96,54 +138,24 @@ function ContactQueryPrefill({ onParams }: { onParams: (params: URLSearchParams)
 }
 
 function ContactContent() {
-  const { t, localizeList } = useLanguage()
+  const { t, language, localizeList } = useLanguage()
+  const c = t.contact
   const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
 
-  const [formData, setFormData] = React.useState({
-    name: '',
-    email: '',
-    branch: DEFAULT_BRANCH,
-    subject: 'General Inquiry',
-    message: '',
-    hp_security_token: '',
-  })
+  const [formData, setFormData] = React.useState(EMPTY_FORM)
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [errorMsg, setErrorMsg] = React.useState('')
+
+  const prefilled = React.useRef('')
+  const scrolledToForm = React.useRef(false)
 
   // Synchronize URL deep-link parameters into form state
   const applyDeepLink = React.useCallback((searchParams: URLSearchParams) => {
     const rawSubject = searchParams.get('subject') || ''
     const rawBranch = searchParams.get('branch') || ''
-    const plan = searchParams.get('plan') || ''
-    const coach = searchParams.get('coach') || ''
-
-    let resolvedSubject = ''
-    let resolvedBranch = ''
-    let defaultMsg = ''
-
-    const subLower = rawSubject.toLowerCase()
-    if (subLower.includes('trial') || subLower.includes('free')) {
-      resolvedSubject = 'Free Trial Class Booking'
-      defaultMsg = 'Hi, I would like to book a free trial class at Infinity Taekwondo. Please let me know available training times.'
-    } else if (subLower.includes('junior') || subLower.includes('warrior') || subLower.includes('kid')) {
-      resolvedSubject = 'New Student Registration'
-      defaultMsg = 'Hi, I would like to register my child for Taekwondo classes. Please share the schedule and age group details.'
-    } else if (subLower.includes('athlete') || subLower.includes('member')) {
-      resolvedSubject = 'Membership Question'
-      defaultMsg = plan
-        ? `Hi, I have a question about the ${plan} membership.`
-        : 'Hi, I have a question about membership at Infinity Taekwondo.'
-    } else if (subLower.includes('private') || subLower.includes('master') || subLower.includes('dan')) {
-      resolvedSubject = 'Private Master Dan Coaching'
-      defaultMsg = coach
-        ? `Hi, I would like to inquire about private 1-on-1 coaching sessions with ${coach}.`
-        : 'Hi, I would like to inquire about 1-on-1 private Master Dan coaching.'
-    } else if (subLower.includes('faculty') || subLower.includes('coach') || subLower.includes('career')) {
-      resolvedSubject = 'Coaching Job'
-    } else if (subLower.includes('incubator') || subLower.includes('project')) {
-      resolvedSubject = 'Student Project'
-    }
+    const resolvedSubject = subjectFromLink(rawSubject)
+    const prefill = resolvedSubject && resolvedSubject in c.prefill ? c.prefill[resolvedSubject as keyof typeof c.prefill] : ''
 
     // "olympic" is checked first: links made before the headquarters moved say "Olympic Branch (HQ)".
     const branchLower = (rawBranch || rawSubject).toLowerCase()
@@ -152,28 +164,27 @@ function ContactContent() {
       : ['kouk', 'khleang', 'bkk1', 'factory', 'hq'].some((word) => branchLower.includes(word))
         ? 'kouk-khleang-branch'
         : ''
-    resolvedBranch = BRANCH_CHOICES.find((choice) => choice.id === wantedId)?.value ?? ''
+    const resolvedBranch = BRANCH_CHOICES.find((choice) => choice.id === wantedId)?.value
 
-    if (rawSubject.includes('inspired by')) {
-      const studentName = rawSubject.replace(/Enrollment inspired by /i, '').trim()
-      defaultMsg = `Hi, I was inspired by ${studentName}'s journey at Infinity Taekwondo and want to begin training.`
+    if (!resolvedSubject && !resolvedBranch) return
+    const readyMade = prefilled.current
+    prefilled.current = prefill
+    setFormData((prev) => ({
+      ...prev,
+      subject: resolvedSubject ?? prev.subject,
+      branch: resolvedBranch ?? prev.branch,
+      // The ready-made message follows the language, until the visitor changes it.
+      message: prev.message && prev.message !== readyMade ? prev.message : prefill,
+    }))
+
+    // Go to the form once. This runs again when the language changes, and the page must not move then.
+    if (!scrolledToForm.current) {
+      scrolledToForm.current = true
+      document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
+  }, [c])
 
-    if (resolvedSubject || resolvedBranch || defaultMsg) {
-      setFormData((prev) => ({
-        ...prev,
-        subject: resolvedSubject || prev.subject,
-        branch: resolvedBranch || prev.branch,
-        message: prev.message || defaultMsg,
-      }))
-
-      // Smooth scroll to form element when query parameters are supplied
-      const formAnchor = document.getElementById('contact-form')
-      if (formAnchor) {
-        formAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }
-    }
-  }, [])
+  const couldNotSend = fill(c.errors.failed, { telegram: TELEGRAM_HANDLE })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -189,34 +200,42 @@ function ContactContent() {
     // 2. Client-Side Rate Limit / Cooldown Check
     const rateCheck = checkRateLimit('contact_form_submit', 3)
     if (!rateCheck.allowed) {
-      setErrorMsg('Please wait a moment before sending another message.')
+      setErrorMsg(c.errors.wait)
       return
     }
 
     // 3. Proactive Malicious Payload Detection
     if (
       detectMaliciousPayload(formData.name) ||
+      detectMaliciousPayload(formData.reach) ||
       detectMaliciousPayload(formData.email) ||
       detectMaliciousPayload(formData.message, { prose: true })
     ) {
-      setErrorMsg('Please remove any HTML or code from your message and try again.')
+      setErrorMsg(c.errors.code)
       return
     }
 
     // 4. Strict Input Sanitization
     const cleanName = sanitizeInput(formData.name, 100)
+    const cleanReach = sanitizeReach(formData.reach)
     const cleanEmail = sanitizeEmail(formData.email)
     const cleanBranch = sanitizeInput(formData.branch, 100)
-    const cleanSubject = sanitizeInput(formData.subject, 100)
+    const cleanSubject = SUBJECTS.find((subject) => subject.key === formData.subject)?.value ?? SUBJECTS[0].value
     const cleanMessage = sanitizeInput(formData.message, 2000)
 
-    if (!cleanName || !cleanEmail || !cleanMessage) {
-      setErrorMsg('Please complete all required fields.')
+    if (!cleanName || !cleanReach || !cleanMessage) {
+      setErrorMsg(c.errors.required)
       return
     }
 
-    if (!isValidEmail(cleanEmail)) {
-      setErrorMsg('Please enter a valid email address.')
+    if (!isReachable(cleanReach)) {
+      setErrorMsg(c.errors.reach)
+      return
+    }
+
+    // The email is optional; when given, it must be a real address.
+    if (formData.email.trim() && !isValidEmail(cleanEmail)) {
+      setErrorMsg(c.errors.email)
       return
     }
 
@@ -227,6 +246,7 @@ function ContactContent() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: cleanName,
+          reach: cleanReach,
           email: cleanEmail,
           branch: cleanBranch,
           subject: cleanSubject,
@@ -235,25 +255,20 @@ function ContactContent() {
         }),
       })
 
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to send message.')
+        // The server explains itself in English; other visitors get our own sentence in their language.
+        setErrorMsg(language === 'en' && data.error ? data.error : couldNotSend)
+        return
       }
 
       setSubmitted(true)
       setTimeout(() => {
         setSubmitted(false)
-        setFormData({
-          name: '',
-          email: '',
-          branch: DEFAULT_BRANCH,
-          subject: 'General Inquiry',
-          message: '',
-          hp_security_token: '',
-        })
+        setFormData(EMPTY_FORM)
       }, 5000)
-    } catch (err: any) {
-      setErrorMsg(err.message || `An error occurred while sending your message. Please reach out via Telegram ${TELEGRAM_HANDLE}.`)
+    } catch {
+      setErrorMsg(couldNotSend)
     } finally {
       setIsSubmitting(false)
     }
@@ -285,18 +300,17 @@ function ContactContent() {
             <div className="p-5 rounded-2xl border border-zinc-200 bg-zinc-50 space-y-3 dark:border-zinc-800 dark:bg-zinc-900/40">
               <div className="flex items-center gap-2 text-zinc-900 dark:text-white text-xs font-black uppercase tracking-wider">
                 <MessageCircle className="h-4 w-4 text-brand-red" aria-hidden="true" />
-                Instant Inquiry &amp; Trial Booking
+                {c.quickTitle}
               </div>
               <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                In a hurry? Chat with us:
+                {c.quickText}
               </p>
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <a
-                  href="https://wa.me/85512220124?text=Hello%20Infinity%20Taekwondo%2C%20I%20would%20like%20to%20book%20a%20free%20trial%20class!"
+                  href={MESSAGING_LINKS.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={buttonStyles({ variant: 'outline', className: 'w-full' })}
-                  aria-label="Chat on WhatsApp"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
                 </a>
@@ -305,7 +319,6 @@ function ContactContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={buttonStyles({ variant: 'outline', className: 'w-full' })}
-                  aria-label="Chat on Telegram"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" /> Telegram
                 </a>
@@ -354,7 +367,9 @@ function ContactContent() {
                     </p>
                     <p className="flex items-center gap-2">
                       <Mail className="w-3.5 h-3.5 text-brand-red shrink-0" aria-hidden="true" />
-                      <span>{branch.email}</span>
+                      <a href={`mailto:${branch.email}`} className="inline-flex min-h-[32px] items-center break-all hover:text-brand-red">
+                        {branch.email}
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -365,7 +380,7 @@ function ContactContent() {
             <Card3D max={3} depth={2} className="w-full">
               <div className="bg-white dark:bg-zinc-900/50 rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-zinc-800 backdrop-blur-sm shadow-sm">
                 <h2 className="text-xs font-bold uppercase tracking-widest text-brand-red mb-4">
-                  Official Channels
+                  {c.channelsTitle}
                 </h2>
                 <div className="flex flex-wrap gap-2.5 sm:gap-3">
                   {socials.map((social) => {
@@ -394,7 +409,7 @@ function ContactContent() {
                     className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#229ED9]/10 text-[#1A6FA0] dark:text-[#229ED9] hover:bg-[#1A6FA0] hover:text-white dark:hover:text-white transition-all text-xs font-bold uppercase tracking-wider touch-press"
                   >
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                    Write to us on Telegram
+                    {c.telegramCta}
                   </a>
                 </div>
               </div>
@@ -403,7 +418,7 @@ function ContactContent() {
 
           {/* RIGHT COLUMN: Form (14px radius) */}
           <div className="md:col-span-7" id="contact-form">
-            <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 md:p-10 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-black/50 h-full flex flex-col justify-center">
+            <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 md:p-10 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-black/50 h-full">
               <div className="mb-6 sm:mb-8">
                 <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
                   {t.contact.sendMessageTitle}
@@ -416,10 +431,10 @@ function ContactContent() {
               {submitted ? (
                 <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
                   <h3 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                    Message sent
+                    {c.sentTitle}
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
-                    Thank you for contacting Infinity Taekwondo. We will get back to you shortly.
+                    {c.sentText}
                   </p>
                 </div>
               ) : (
@@ -458,30 +473,49 @@ function ContactContent() {
                         autoComplete="name"
                         aria-required="true"
                         aria-invalid={!!errorMsg}
-                        placeholder="Your Name"
+                        placeholder={c.namePlaceholder}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-email" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                        {t.contact.emailAddress} *
+                      <label htmlFor="contact-reach" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                        {c.reach} *
                       </label>
+                      {/* Plain text, not type="tel": a Telegram name has letters, and "tel" opens a number pad. */}
                       <input
-                        id="contact-email"
-                        type="email"
+                        id="contact-reach"
+                        type="text"
                         required
-                        autoComplete="email"
-                        inputMode="email"
+                        maxLength={MAX_REACH_LENGTH}
+                        autoComplete="tel"
+                        autoCapitalize="none"
+                        spellCheck={false}
                         aria-required="true"
                         aria-invalid={!!errorMsg}
-                        placeholder="name@example.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder={c.reachPlaceholder}
+                        value={formData.reach}
+                        onChange={(e) => setFormData({ ...formData, reach: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
                       />
                     </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-email" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                      {t.contact.emailAddress}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      autoComplete="email"
+                      inputMode="email"
+                      placeholder="name@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
@@ -494,12 +528,14 @@ function ContactContent() {
                           id="contact-branch"
                           value={formData.branch}
                           onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none"
+                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
                         >
                           {BRANCH_CHOICES.map((choice) => (
-                            <option key={choice.id}>{choice.value}</option>
+                            <option key={choice.id} value={choice.value}>
+                              {(branches.find((branch) => branch.id === choice.id)?.name ?? choice.value).split(' (')[0]}
+                            </option>
                           ))}
-                          <option>Either Branch</option>
+                          <option value={EITHER_BRANCH}>{c.eitherBranch}</option>
                         </select>
                         <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
                       </div>
@@ -513,16 +549,14 @@ function ContactContent() {
                         <select
                           id="contact-subject"
                           value={formData.subject}
-                          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none"
+                          onChange={(e) => setFormData({ ...formData, subject: e.target.value as SubjectKey })}
+                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
                         >
-                          <option>General Inquiry</option>
-                          <option>Free Trial Class Booking</option>
-                          <option>New Student Registration</option>
-                          <option>Membership Question</option>
-                          <option>Private Master Dan Coaching</option>
-                          <option>Coaching Job</option>
-                          <option>Student Project</option>
+                          {SUBJECTS.map(({ key }) => (
+                            <option key={key} value={key}>
+                              {c.subjects[key]}
+                            </option>
+                          ))}
                         </select>
                         <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
                       </div>
@@ -539,7 +573,7 @@ function ContactContent() {
                       required
                       aria-required="true"
                       aria-invalid={!!errorMsg}
-                      placeholder="Tell us about your martial arts background, training goals, or questions..."
+                      placeholder={c.messagePlaceholder}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 resize-none text-zinc-900 dark:text-white"
@@ -554,7 +588,7 @@ function ContactContent() {
                     >
                       {isSubmitting ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin" /> Sending Message...
+                          <Loader2 className="w-4 h-4 animate-spin" /> {c.sending}
                         </>
                       ) : (
                         <>

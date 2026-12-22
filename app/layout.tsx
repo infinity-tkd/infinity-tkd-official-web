@@ -11,11 +11,13 @@ import { HtmlDocument } from '@/components/HtmlDocument'
 import { ScrollNavProvider } from '@/context/ScrollNavContext'
 import { AutoErrorHandler } from '@/components/AutoErrorHandler'
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister'
+import type { LinkedPages } from '@/config/navigation'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { BackToTop } from '@/components/ui/BackToTop'
 import { coachFaculty } from '@/data/coaches'
 import { athleteSpotlights } from '@/data/students'
-import { isThinCommunity } from '@/lib/indexing'
+import { newsItems } from '@/data/news'
+import { isThinCommunity, isThinNews } from '@/lib/indexing'
 import { THEME_COLOR } from '@/lib/themeColor'
 import { buildSiteJsonLd, jsonLdString } from '@/lib/structuredData'
 import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, SHARE_DESCRIPTION, SHARE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo'
@@ -119,15 +121,19 @@ export const metadata: Metadata = {
     apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   // iOS home-screen name and look (iOS 16.4+ also reads the manifest's display: standalone).
-  appleWebApp: { capable: true, title: 'Infinity TKD', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Infinity', statusBarStyle: 'default' },
   alternates: {
     types: { 'application/rss+xml': '/blog/feed.xml' },
   },
 }
 
-// The menu and footer link to Coaches & Students only once it has someone to show: the same rule that lists the page
-// in the sitemap and lets search engines index it (lib/indexing.ts). The link appears by itself with the first profile.
-const communityLinked = !isThinCommunity(coachFaculty.length + athleteSpotlights.length)
+// The menu and footer link to Coaches & Students, and to News, only once the page has something to show: the same rule
+// that lists a page in the sitemap and lets search engines index it (lib/indexing.ts). Each link appears by itself with
+// the first profile or the first announcement.
+const linked: LinkedPages = {
+  community: !isThinCommunity(coachFaculty.length + athleteSpotlights.length),
+  news: !isThinNews(newsItems.length),
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -157,12 +163,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <AutoErrorHandler />
                     <ServiceWorkerRegister />
                     <ScrollProgressBar />
-                    <Navbar communityLinked={communityLinked} />
+                    <Navbar linked={linked} />
                   </>
                 }
                 after={
                   <>
-                    <Footer communityLinked={communityLinked} />
+                    <Footer linked={linked} />
                     <MobileBottomNav />
                     <BackToTop />
                   </>

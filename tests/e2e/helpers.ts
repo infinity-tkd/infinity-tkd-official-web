@@ -26,6 +26,11 @@ export function contentList(file: string, key: string): Record<string, unknown>[
   return Array.isArray(list) ? (list as Record<string, unknown>[]) : []
 }
 
+/** One content file as it is saved (content/<file>.json). */
+export function contentObject(file: string): any {
+  return JSON.parse(readFileSync(path.join(process.cwd(), 'content', `${file}.json`), 'utf8'))
+}
+
 /**
  * Language and theme live in localStorage; set them before the page's own scripts run. A value the visitor has
  * already chosen is kept, so a test can change it and check that a reload remembers the choice.

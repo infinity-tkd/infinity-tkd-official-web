@@ -84,6 +84,14 @@ export default function AchievementsPage() {
     ]
   }, [localizedAchievements])
 
+  // The medal buttons: only the kinds in the list. With one kind there is nothing to choose, so none are shown.
+  const medalFilters = React.useMemo(() => {
+    const won = new Set<string>(localizedAchievements.map((item) => (item.medal === 'Grand Champion' ? 'Gold' : item.medal)))
+    allStudentCompetitors.forEach((student) => won.add(student.medal))
+    const kinds = ['Gold', 'Silver', 'Bronze', 'Special Honor'].filter((kind) => won.has(kind))
+    return kinds.length > 1 ? ['All', ...kinds] : []
+  }, [localizedAchievements, allStudentCompetitors])
+
   // Filter trophies dynamically by category, medal filter, and live search query
   const filteredTrophies = React.useMemo(() => {
     return localizedAchievements.filter((item) => {
@@ -372,11 +380,12 @@ export default function AchievementsPage() {
             ) : null}
 
             {/* Medal Type Filter */}
+            {medalFilters.length > 0 && (
             <div className="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
               <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 mr-1 hidden sm:inline-block shrink-0">
                 Medal:
               </span>
-              {['All', 'Gold', 'Silver', 'Bronze', 'Special Honor'].map((m) => (
+              {medalFilters.map((m) => (
                 <button
                   key={m}
                   onClick={() => setSelectedMedalFilter(m)}
@@ -390,6 +399,7 @@ export default function AchievementsPage() {
                 </button>
               ))}
             </div>
+            )}
           </div>
         </div>
 
@@ -822,7 +832,7 @@ export default function AchievementsPage() {
               {/* Modal Footer CTA */}
               <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span className="text-xs text-zinc-500">
-                  Infinity Competition Squad Record #{selectedTrophy.id}
+                  Competition record
                 </span>
                 <Link
                   href={`/contact?subject=Inquiry%20regarding%20${encodeURIComponent(selectedTrophy.tournament)}`}

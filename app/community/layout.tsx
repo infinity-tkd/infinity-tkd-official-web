@@ -7,12 +7,12 @@ import { pageMetadata } from '@/lib/seo'
 const noProfilesYet = isThinCommunity(coachFaculty.length + athleteSpotlights.length)
 
 export const metadata = pageMetadata({
-  title: 'Taekwondo Masters, Coaches & Students',
+  title: 'Taekwondo Coaches & Students',
   description: noProfilesYet
     ? 'The coaches and students of Infinity Taekwondo in Phnom Penh, Cambodia. Profiles are being prepared; book a free trial class to meet the team.'
     : 'Meet the coaches and students of Infinity Taekwondo, who train Taekwondo with us in Phnom Penh, Cambodia.',
   path: '/community',
-  keywords: ['Taekwondo coaches Phnom Penh', 'Taekwondo masters Cambodia', 'Taekwondo students'],
+  keywords: ['Taekwondo coaches Phnom Penh', 'Taekwondo teachers Cambodia', 'Taekwondo students'],
   noindex: noProfilesYet,
 })
 

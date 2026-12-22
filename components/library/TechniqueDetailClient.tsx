@@ -335,7 +335,7 @@ export function TechniqueDetailClient({
                   </span>
                 </div>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  {item.danMastery.danRank} Grandmaster Kukkiwon Dan rank standard.
+                  Kukkiwon standard for {item.danMastery.danRank}.
                 </span>
               </div>
             </div>
@@ -654,7 +654,7 @@ export function TechniqueDetailClient({
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4 text-brand-red" />
                 <span className="font-bold text-zinc-800 dark:text-zinc-200">
-                  {item.author || 'Infinity TKD Historian'}
+                  {item.author || 'Infinity Taekwondo Coaching Team'}
                 </span>
               </div>
               <div className="flex items-center gap-3">

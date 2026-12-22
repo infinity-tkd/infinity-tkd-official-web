@@ -2,6 +2,8 @@ import type { NextRequest } from 'next/server'
 import {
   sanitizeInput,
   sanitizeEmail,
+  sanitizeReach,
+  isReachable,
   isValidEmail,
   validateHoneypot,
   detectMaliciousPayload,
@@ -31,11 +33,13 @@ export async function POST(request: NextRequest) {
     }
 
     const name = str(body.name)
+    const reach = str(body.reach)
     const email = str(body.email)
     const message = str(body.message)
 
     if (
       detectMaliciousPayload(name) ||
+      detectMaliciousPayload(reach) ||
       detectMaliciousPayload(email) ||
       detectMaliciousPayload(message, { prose: true })
     ) {
@@ -43,24 +47,30 @@ export async function POST(request: NextRequest) {
     }
 
     const cleanName = sanitizeInput(name, 100)
+    const cleanReach = sanitizeReach(reach)
     const cleanEmail = sanitizeEmail(email)
     const cleanBranch = sanitizeInput(str(body.branch) || 'Kouk Khleang Branch (HQ)', 100)
-    const cleanSubject = sanitizeInput(str(body.subject) || 'General Inquiry', 100)
+    const cleanSubject = sanitizeInput(str(body.subject) || 'General question', 100)
     const cleanMessage = sanitizeInput(message, 3000)
 
-    if (!cleanName || !cleanEmail || !cleanMessage) {
-      return jsonError('Please provide name, email, and message.', 400)
+    // One way to answer is enough: a phone number or Telegram name, or an email address.
+    if (!cleanName || !cleanMessage || (!cleanReach && !cleanEmail)) {
+      return jsonError('Please give your name, a phone number or Telegram name, and a message.', 400)
     }
-    if (!isValidEmail(cleanEmail)) {
+    if (cleanReach && !isReachable(cleanReach)) {
+      return jsonError('Please give a phone number or a Telegram name we can reach you on.', 400)
+    }
+    if (cleanEmail && !isValidEmail(cleanEmail)) {
       return jsonError('Please provide a valid email address.', 400)
     }
 
     const result = await dispatchLead({
       source: 'contact',
-      title: 'New Infinity TKD Inquiry',
+      title: 'New Infinity Taekwondo website message',
       fields: [
         { label: 'Name', value: cleanName },
-        { label: 'Email', value: cleanEmail },
+        { label: 'Phone or Telegram', value: cleanReach || 'Not given' },
+        { label: 'Email', value: cleanEmail || 'Not given' },
         { label: 'Branch', value: cleanBranch },
         { label: 'Subject', value: cleanSubject },
       ],

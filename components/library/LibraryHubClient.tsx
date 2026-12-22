@@ -434,7 +434,7 @@ export function LibraryHubClient() {
                     <div className="flex items-center gap-2">
                       <User className="w-3.5 h-3.5 text-brand-red" />
                       <span className="font-bold text-zinc-800 dark:text-zinc-200">
-                        {modalItem.author || 'Infinity TKD Historian'}
+                        {modalItem.author || 'Infinity Taekwondo Coaching Team'}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">

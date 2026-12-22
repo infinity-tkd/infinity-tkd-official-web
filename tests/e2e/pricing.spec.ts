@@ -57,8 +57,8 @@ test.describe('the membership page', () => {
   test('says how many classes a week the price includes, and the Terms say the same', async ({ page }) => {
     await setPrefs(page)
     await page.goto('/pricing')
-    // Beside the price, in the payment section and in the price answer.
-    expect((await mainText(page)).split(`${prices.classesPerWeek} classes a week`).length - 1).toBe(3)
+    // Beside the price, in the payment section, in "Pick your two days" and in the price answer.
+    expect((await mainText(page)).split(`${prices.classesPerWeek} classes a week`).length - 1).toBe(4)
     await page.goto('/terms')
     await expect(page.locator('main')).toContainText(`${prices.classesPerWeek} classes a week`)
   })
@@ -162,16 +162,18 @@ test.describe('the offer on the home page', () => {
 
 test.describe('links to the contact form', () => {
   for (const [subject, expected] of [
-    ['Free%20Trial%20Booking', 'Free Trial Class Booking'],
-    ['membership', 'Membership Question'],
+    ['Free%20Trial%20Booking', 'Free trial class'],
+    ['Free%20Trial%20Class%20Booking', 'Free trial class'],
+    ['membership', 'Membership and prices'],
     // These two used to be read as a "Pro" membership, because of the letters "pro".
-    ['pro-shop', 'General Inquiry'],
-    ['Student%20Project%20Incubator', 'Student Project'],
+    ['pro-shop', 'Uniforms and gear'],
+    ['Student%20Project%20Incubator', 'Student project'],
+    ['Something%20else', 'General question'],
   ]) {
     test(`?subject=${subject} chooses "${expected}"`, async ({ page }) => {
       await setPrefs(page)
       await page.goto(`/contact?subject=${subject}`)
-      await expect(page.locator('#contact-subject')).toHaveValue(expected)
+      await expect(page.locator('#contact-subject option:checked')).toHaveText(expected)
     })
   }
 })

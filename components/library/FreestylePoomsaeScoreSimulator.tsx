@@ -146,7 +146,7 @@ export function FreestylePoomsaeScoreSimulator() {
   // Handlers for Presets
   const applyPreset = (preset: 'gold' | 'silver' | 'penalty' | 'blank') => {
     if (preset === 'gold') {
-      setContestantInfo('#101 - Min-Jun Kim (KOR) - World Champion')
+      setContestantInfo('#101 - Example athlete')
       setHasHakdariSeogi(true)
       setHasBeomSeogi(true)
       setHasDwitkubi(true)

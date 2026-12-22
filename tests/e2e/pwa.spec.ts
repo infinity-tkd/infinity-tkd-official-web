@@ -56,7 +56,7 @@ test.describe('web app manifest', () => {
     await expect(page.locator('meta[name="theme-color"]')).not.toHaveCount(0)
     await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-touch-icon\.png/)
     await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/)
-    await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'Infinity TKD')
+    await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'Infinity')
   })
 })
 

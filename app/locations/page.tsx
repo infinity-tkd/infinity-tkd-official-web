@@ -259,7 +259,7 @@ export default function LocationsPage() {
                       Train At {activeBranch.name.split(' (')[0]}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                      Step onto the mat, experience our high-caliber coaching, and tour the facilities firsthand.
+                      {t.locations.trialText}
                     </p>
                   </div>
 

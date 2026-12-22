@@ -139,7 +139,8 @@ export const siteSettings: SiteSettings = {
     khmerName: 'អុីនហ្វីនីធី តេក្វាន់ដូ',
     chineseName: '无限跆拳道',
     tagline: 'Traditional Taekwondo and freestyle poomsae in Phnom Penh',
-    slogan: 'Endless self-improvement',
+    // The one slogan, on every Infinity site. Visitors read it from t.common.slogan, in their language.
+    slogan: 'A little courage. Infinite possibilities.',
     // Founded on 16 August 2025 (lib/structuredData.ts gives the full date).
     foundedYear: 2025,
     headquartersCity: 'Phnom Penh, Cambodia',

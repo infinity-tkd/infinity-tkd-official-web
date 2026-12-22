@@ -41,7 +41,7 @@ test.describe('home page', () => {
     const section = page.locator('section', { has: page.getByRole('heading', { name: 'Recent Victories' }) })
     await expect(section.getByRole('heading', { level: 3, name: 'SEA Games' }).first()).toBeVisible()
     await expect(section.getByText('Keo Moni').first()).toBeVisible()
-    await expect(section.getByRole('link', { name: /View Full Trophy Wall/ })).toHaveAttribute('href', '/achievements')
+    await expect(section.getByRole('link', { name: /See our medals/ })).toHaveAttribute('href', '/achievements')
   })
 })
 

@@ -151,17 +151,15 @@ test.describe('search and empty states', () => {
     await expect(page.locator('main [role="button"]')).toHaveCount(cardCount)
   })
 
-  test('a medal filter with no result says so without quoting an empty search', async ({ page }) => {
-    // A medal that no result has (the Grand Champion title counts as Gold). Skipped once every kind has a result.
-    const present = new Set(contentList('achievements', 'records').map((record) => (record.medal === 'Grand Champion' ? 'Gold' : record.medal)))
-    const missing = ['Gold', 'Silver', 'Special Honor'].find((medal) => !present.has(medal))
-    test.skip(!missing, 'every medal has a result')
-    const label = missing ?? ''
+  test('the medal buttons offer only medals somebody has won, and none when every result has the same one', async ({ page }) => {
+    // The Grand Champion title counts as Gold.
+    const won = new Set(contentList('achievements', 'records').map((record) => (record.medal === 'Grand Champion' ? 'Gold' : record.medal)))
 
     await setPrefs(page)
     await page.goto('/achievements')
-    await page.getByRole('button', { name: label, exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'No Achievements Found' })).toBeVisible()
-    await expect(page.getByText('No championship records match the filters you chose.')).toBeVisible()
+    await expect(page.locator('main [role="button"]').first()).toBeVisible()
+    for (const medal of ['Gold', 'Silver', 'Bronze', 'Special Honor']) {
+      await expect(page.locator('main').getByRole('button', { name: medal, exact: true }), medal).toHaveCount(won.size > 1 && won.has(medal) ? 1 : 0)
+    }
   })
 })

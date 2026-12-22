@@ -66,12 +66,12 @@ const COPY = {
   },
   zh: {
     eyebrow: '基本资料',
-    title: 'Infinity 跆拳道',
+    title: '无限跆拳道',
     accent: '基本资料',
     intro:
-      'Infinity 跆拳道是位于柬埔寨金边的跆拳道学院，由 Keo Moni 与 Chon Sovan 于 2025 年 8 月 16 日创立。现有两所道馆，总馆位于森速区 Kouk Khleang。',
+      '无限跆拳道是位于柬埔寨金边的跆拳道学院，由 Keo Moni 与 Chon Sovan 于 2025 年 8 月 16 日创立。现有两所道馆，总馆位于森速区 Kouk Khleang。',
     name: '名称',
-    nameValue: 'Infinity 跆拳道，柬埔寨金边',
+    nameValue: '无限跆拳道，柬埔寨金边',
     founded: '成立日期',
     foundedValue: '2025年8月16日',
     founders: '创始人',

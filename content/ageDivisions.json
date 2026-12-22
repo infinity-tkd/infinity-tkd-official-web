@@ -5,7 +5,7 @@
         "name": "Little Tigers",
         "slug": "tigers"
       },
-      "ageRange": "Ages 3 – 6",
+      "ageRange": "Ages 4 – 6",
       "koreanTitle": "어린이 호랑이반",
       "tagline": "Balance, listening and good manners through play",
       "badgeColor": "#FFD505",
@@ -16,7 +16,7 @@
         "Bowing, and respect for parents and teachers",
         "Saying no, and asking an adult for help"
       ],
-      "classDuration": "45 Minutes",
+      "classDuration": "90 – 120 Minutes",
       "safetyMeasures": "Short exercises, soft pads and no sparring.",
       "translations": [
         {
@@ -76,7 +76,7 @@
         "Partner drills and the first hosinsul escapes",
         "Getting ready for a belt test"
       ],
-      "classDuration": "60 Minutes",
+      "classDuration": "90 – 120 Minutes",
       "safetyMeasures": "Mats, pads, and a coach beside every board break.",
       "translations": [
         {
@@ -136,7 +136,7 @@
         "540 kicks and tricking, one step at a time",
         "Preparing for national competitions"
       ],
-      "classDuration": "75 – 90 Minutes",
+      "classDuration": "90 – 120 Minutes",
       "safetyMeasures": "Every jump is learned in steps, with a coach spotting.",
       "translations": [
         {
@@ -196,7 +196,7 @@
         "Escapes from a grab and from close range",
         "From white belt to black belt at your own pace"
       ],
-      "classDuration": "60 – 75 Minutes",
+      "classDuration": "90 – 120 Minutes",
       "safetyMeasures": "You work at your own level, and beginners are welcome.",
       "translations": [
         {
@@ -256,7 +256,7 @@
         "Breathing with the movement",
         "Light strength work without jumping"
       ],
-      "classDuration": "45 – 60 Minutes",
+      "classDuration": "90 – 120 Minutes",
       "safetyMeasures": "No jumps. Movements are adapted to you.",
       "translations": [
         {
@@ -362,8 +362,8 @@
       "subtitle": "Only for children",
       "iconName": "Smile",
       "accentColor": "#FFD505",
-      "badge": "Ages 3 – 11",
-      "description": "A class only for children from 3 to 11. Shorter exercises, more games, and time to learn how to listen and how to behave with others.",
+      "badge": "Ages 4 – 11",
+      "description": "A class only for children from 4 to 11. Shorter exercises, more games, and time to learn how to listen and how to behave with others.",
       "idealFor": "Parents who want their child to move, listen and grow in confidence.",
       "benefits": [
         "Soft pads and games that train balance and speed",
@@ -375,7 +375,7 @@
           "language": "km",
           "title": "ថ្នាក់សម្រាប់កុមារ",
           "subtitle": "សម្រាប់តែកុមារ",
-          "description": "ថ្នាក់សម្រាប់តែកុមារអាយុ ៣ ដល់ ១១ ឆ្នាំ។ លំហាត់ខ្លីជាង ល្បែងច្រើនជាង និងពេលវេលារៀនស្តាប់ និងប្រព្រឹត្តល្អជាមួយអ្នកដទៃ។",
+          "description": "ថ្នាក់សម្រាប់តែកុមារអាយុ ៤ ដល់ ១១ ឆ្នាំ។ លំហាត់ខ្លីជាង ល្បែងច្រើនជាង និងពេលវេលារៀនស្តាប់ និងប្រព្រឹត្តល្អជាមួយអ្នកដទៃ។",
           "benefits": [
             "បន្ទះទន់ និងល្បែងហ្វឹកលំនឹង និងល្បឿន",
             "គ្រូនិយាយជាមួយឪពុកម្តាយអំពីការរីកចម្រើន",
@@ -386,7 +386,7 @@
           "language": "zh",
           "title": "儿童班",
           "subtitle": "仅限儿童",
-          "description": "专为 3 至 11 岁儿童开设。练习更短、游戏更多，学习倾听以及与人相处。",
+          "description": "专为 4 至 11 岁儿童开设。练习更短、游戏更多，学习倾听以及与人相处。",
           "benefits": [
             "用软靶与游戏训练平衡和速度",
             "教练与家长沟通孩子的进步",
@@ -397,7 +397,7 @@
           "language": "ko",
           "title": "키즈 & 카뎃 전용 클래스",
           "subtitle": "어린이만을 위한 수업",
-          "description": "3세부터 11세까지 어린이만을 위한 수업입니다. 운동은 더 짧고 놀이는 더 많으며, 듣는 법과 함께 지내는 법을 배웁니다.",
+          "description": "4세부터 11세까지 어린이만을 위한 수업입니다. 운동은 더 짧고 놀이는 더 많으며, 듣는 법과 함께 지내는 법을 배웁니다.",
           "benefits": [
             "부드러운 미트와 놀이로 균형과 속도 기르기",
             "지도자가 부모님과 성장 과정을 이야기합니다",

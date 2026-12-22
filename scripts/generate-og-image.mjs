@@ -1,5 +1,5 @@
 /**
- * Draws public/og-image-v2.png: the picture Telegram, Facebook, Messenger, WhatsApp and X show when a link to the
+ * Draws public/og-image-v3.png: the picture Telegram, Facebook, Messenger, WhatsApp and X show when a link to the
  * website is shared. It follows the layout all Infinity sites share (the "Link Preview (Open Graph) Handoff"): only
  * the headline and the site label differ between sites. Sizes are px on the 1200 x 630 canvas.
  *
@@ -7,7 +7,8 @@
  *
  * Needs Google Chrome (set PW_CHANNEL= to use Playwright's own Chromium) and the internet, for the two brand fonts.
  * Facebook and others keep a copy of a picture by its address: after changing the picture, give it a new file name
- * (og-image-v3.png) here and in lib/seo.ts. The first version, public/og-image.png, stays for links already shared.
+ * (og-image-v4.png) here and in lib/seo.ts. The older pictures, og-image.png and og-image-v2.png, stay for links
+ * already shared.
  */
 import { readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -15,13 +16,12 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const OUTPUT = path.join(ROOT, 'public', 'og-image-v2.png')
+const OUTPUT = path.join(ROOT, 'public', 'og-image-v3.png')
 
-// The headline is the one the owner chose from the handoff. Its Khmer line is the website's own wording for "from
-// the first white belt to black belt" (the home page introduction in data/translations/km.ts); "and beyond" has no
-// approved Khmer yet. "Phnom Penh, Cambodia" and its Khmer are the website's too.
-const HEADLINE_LINES = ['From first white', 'belt to black belt', 'and beyond.']
-const HEADLINE_KHMER = 'ចាប់ពីខ្សែក្រវាត់សដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ។'
+// The slogan of every Infinity site (config/siteSettings.ts), chosen by the owner. Its Khmer line is the one on the
+// registration page (t.common.slogan in data/translations/km.ts).
+const HEADLINE_LINES = ['A little courage.', 'Infinite', 'possibilities.']
+const HEADLINE_KHMER = 'ភាពក្លាហានបន្តិច។ លទ្ធភាពគ្មានដែនកំណត់។'
 const SITE_LABEL = 'Phnom Penh, Cambodia'
 const SITE_LABEL_KHMER = 'រាជធានីភ្នំពេញ កម្ពុជា'
 

@@ -23,7 +23,7 @@ export default function AcademyLayout({ children }: { children: React.ReactNode 
         description: course.description,
         provider: {
           '@type': 'Organization',
-          name: 'Infinity Taekwondo Academy',
+          name: 'Infinity Taekwondo',
           sameAs: SITE_URL,
         },
       },

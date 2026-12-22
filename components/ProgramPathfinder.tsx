@@ -31,10 +31,10 @@ interface Recommendation {
 const ageGroupOptions: OptionItem<AgeGroupId>[] = [
   {
     id: 'kids',
-    labelEn: 'Kids (Ages 5-11)',
-    labelKm: 'កុមារ (អាយុ ៥-១១ ឆ្នាំ)',
-    labelZh: '少儿组 (5-11岁)',
-    labelKo: '유소년부 (5~11세)',
+    labelEn: 'Kids (Ages 4-11)',
+    labelKm: 'កុមារ (អាយុ ៤-១១ ឆ្នាំ)',
+    labelZh: '少儿组 (4-11岁)',
+    labelKo: '유소년부 (4~11세)',
     sublabelEn: 'Balance, respect and fun',
   },
   {
@@ -137,7 +137,7 @@ export function ProgramPathfinder() {
       return {
         title: 'Kids Taekwondo',
         division: 'Taekwondo',
-        level: 'White belt and above (ages 5-11)',
+        level: 'White belt and above (ages 4-11)',
         description: 'Basic stances, blocks and kicks taught through games, with the first Taegeuk poomsae and good manners in class.',
         pathway: 'Start with a free trial class',
       }
@@ -331,7 +331,7 @@ export function ProgramPathfinder() {
 
           <div className="flex flex-col gap-3 pt-2 sm:flex-row">
             <Link
-              href={`/contact?subject=Enrollment%20Pathfinder%20Result%3A%20${encodeURIComponent(rec.title)}`}
+              href={`/contact?subject=${encodeURIComponent(`Free Trial Booking: ${rec.title}`)}`}
               className={buttonStyles({ variant: 'primary', size: 'lg', className: 'flex-1' })}
             >
               {t.pathfinder.claimTrial} <ArrowRight className="h-4 w-4" aria-hidden="true" />
