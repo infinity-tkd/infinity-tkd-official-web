@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowUpRight, Milestone } from 'lucide-react'
 import { BeltProgressionGuide } from '@/components/BeltProgressionGuide'
 import { PageHero } from '@/components/ui/PageHero'

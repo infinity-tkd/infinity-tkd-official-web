@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { MapPin, Phone, Clock, CheckCircle2, ArrowRight, Building2, Navigation, MessageCircle, Calendar } from 'lucide-react'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
@@ -11,6 +11,8 @@ import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { PageHero } from '@/components/ui/PageHero'
 import { buttonStyles } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
+import { LOCATIONS_KM } from '@/data/khmer/locations'
+import { useKhmer } from '@/lib/useKhmer'
 
 const labelClass =
   'mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 sm:mb-4'
@@ -21,6 +23,7 @@ const contactLinkClass =
 
 export default function LocationsPage() {
   const { t, localizeList } = useLanguage()
+  const say = useKhmer(LOCATIONS_KM)
   const localizedBranches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
   const [activeBranchId, setActiveBranchId] = React.useState<string>(dojangBranches[0].id)
 
@@ -39,12 +42,12 @@ export default function LocationsPage() {
       />
 
       {/* Branch choice */}
-      <section aria-label="Choose a branch" className="container mx-auto mb-10 max-w-5xl px-4 sm:mb-12 sm:px-6 lg:px-8">
+      <section aria-label={say('Choose a branch')} className="container mx-auto mb-10 max-w-5xl px-4 sm:mb-12 sm:px-6 lg:px-8">
         <SafeGrid
           className="grid grid-cols-1 gap-4 md:grid-cols-2"
           isEmpty={!localizedBranches || localizedBranches.length === 0}
-          emptyTitle="No Branches Available"
-          emptyMessage="Branch locations are currently updating. Please check back shortly."
+          emptyTitle={say('No Branches Available')}
+          emptyMessage={say('Branch locations are currently updating. Please check back shortly.')}
         >
           {localizedBranches.map((branch) => {
             const isSelected = activeBranch?.id === branch.id
@@ -83,7 +86,7 @@ export default function LocationsPage() {
                       <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {branch.address.district}
                     </span>
                     <span className={cn('text-[11px] font-bold uppercase tracking-wider', isSelected ? 'text-brand-red' : 'text-zinc-500')}>
-                      {isSelected ? 'Viewing Branch' : 'Select Branch'}
+                      {isSelected ? say('Viewing Branch') : say('Select Branch')}
                     </span>
                   </span>
                 </button>
@@ -129,7 +132,7 @@ export default function LocationsPage() {
                   rel="noopener noreferrer"
                   className="flex min-h-[44px] items-center gap-2 self-start rounded-xl bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-900 transition-colors hover:bg-zinc-200 touch-press md:self-auto"
                 >
-                  <Navigation className="h-3.5 w-3.5" aria-hidden="true" /> Open in Google Maps
+                  <Navigation className="h-3.5 w-3.5" aria-hidden="true" /> {say('Open in Google Maps')}
                 </a>
               </div>
             </div>
@@ -174,7 +177,7 @@ export default function LocationsPage() {
                   </h3>
                   <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className={contactBoxClass}>
-                      <dt className={contactTermClass}>Desk Phone</dt>
+                      <dt className={contactTermClass}>{say('Desk Phone')}</dt>
                       <dd>
                         <a href={`tel:${activeBranch.phone.replace(/\s+/g, '')}`} className={contactLinkClass}>
                           {activeBranch.phone}
@@ -182,7 +185,7 @@ export default function LocationsPage() {
                       </dd>
                     </div>
                     <div className={contactBoxClass}>
-                      <dt className={contactTermClass}>Admissions Email</dt>
+                      <dt className={contactTermClass}>{say('Admissions Email')}</dt>
                       <dd className="min-w-0">
                         <a href={`mailto:${activeBranch.email}`} className={cn(contactLinkClass, 'block truncate leading-8')}>
                           {activeBranch.email}
@@ -190,7 +193,7 @@ export default function LocationsPage() {
                       </dd>
                     </div>
                     <div className={cn(contactBoxClass, 'sm:col-span-2')}>
-                      <dt className={contactTermClass}>WhatsApp Hotline</dt>
+                      <dt className={contactTermClass}>{say('WhatsApp Hotline')}</dt>
                       <dd>
                         <a
                           href={`https://wa.me/${activeBranch.whatsapp.replace(/[^0-9]/g, '')}`}
@@ -228,7 +231,9 @@ export default function LocationsPage() {
                   <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-3 dark:border-zinc-800 dark:bg-zinc-900/60">
                     <span className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                       <MapPin className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
-                      <span className="truncate">{activeBranch.name} Map</span>
+                      <span className="truncate">
+                        {say('Map')}: {activeBranch.name}
+                      </span>
                     </span>
                     <a
                       href={activeBranch.googleMapsUrl}
@@ -236,7 +241,7 @@ export default function LocationsPage() {
                       rel="noopener noreferrer"
                       className="flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap pl-3 text-xs font-bold text-brand-red hover:underline"
                     >
-                      Full Map <Navigation className="h-3 w-3" aria-hidden="true" />
+                      {say('Full Map')} <Navigation className="h-3 w-3" aria-hidden="true" />
                     </a>
                   </div>
                   <iframe
@@ -254,9 +259,9 @@ export default function LocationsPage() {
 
                 <div className="dark space-y-4 rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-white sm:p-8">
                   <div>
-                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">Free Trial Booking</span>
+                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">{say('Free Trial Booking')}</span>
                     <h3 className="text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
-                      Train At {activeBranch.name.split(' (')[0]}
+                      {say('Train At')} {activeBranch.name.split(' (')[0]}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-zinc-400">
                       {t.locations.trialText}

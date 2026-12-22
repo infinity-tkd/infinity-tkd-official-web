@@ -25,12 +25,12 @@ export function Eyebrow({
 }
 
 interface PageHeroProps {
-  eyebrow: string
+  eyebrow: React.ReactNode
   eyebrowIcon?: React.ElementType
-  title: string
+  title: React.ReactNode
   /** Optional second line rendered in brand red. */
-  accent?: string
-  description?: string
+  accent?: React.ReactNode
+  description?: React.ReactNode
   align?: 'left' | 'center'
   children?: React.ReactNode
 }

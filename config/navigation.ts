@@ -34,7 +34,7 @@ export const FREE_TRIAL_HREF = '/contact?subject=Free%20Trial%20Booking'
 export interface NavItem {
   href: string
   label: Label
-  /** Short helper line shown under the label in dropdown menus (currently English-only). */
+  /** Short helper line shown under the label in dropdown menus. Its Khmer is in data/khmer/site.ts. */
   description: string
   icon: LucideIcon
 }
@@ -219,9 +219,9 @@ function pathOf(href: string): string {
 export function isPathActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false
   const target = pathOf(href)
-  if (target === '/') return pathname === '/'
-  // A Khmer article (/km/blog/...) belongs to the same menu entry as the English one.
+  // A Khmer address (/km/...) belongs to the same menu entry as the English one.
   const current = withoutKhmerPrefix(pathname)
+  if (target === '/') return current === '/'
   return current === target || current.startsWith(`${target}/`)
 }
 

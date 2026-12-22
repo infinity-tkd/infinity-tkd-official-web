@@ -1,8 +1,15 @@
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Clock } from 'lucide-react'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { cn } from '@/lib/utils'
+import { KhmerText } from '@/components/ui/KhmerText'
+import { BLOG_KM } from '@/data/khmer/blog'
 import { formatPostDate, type BlogPostMeta } from '@/lib/blog'
+import { khmerText, khmerWords } from '@/lib/khmerText'
+import { formatDay, khmerDigits } from '@/components/seo/localized'
+
+const say = khmerText(BLOG_KM)
+const subject = khmerWords(BLOG_KM)
 
 interface PostCardProps {
   post: BlogPostMeta
@@ -65,17 +72,19 @@ export function PostCard({ post, featured = false, priority = false, headingLeve
           sizes={featured ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
         />
         <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-brand-red text-white text-[11px] font-bold uppercase tracking-widest">
-          {post.category}
+          {subject(post.category)}
         </span>
       </div>
 
       <div className={cn('flex flex-col flex-1', featured ? 'p-6 sm:p-8 lg:p-10 justify-center' : 'p-5 sm:p-6')}>
         <div className="flex items-center gap-3 text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
-          <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+          <time dateTime={post.date}>
+            <KhmerText en={formatPostDate(post.date)} km={formatDay(post.date, 'km')} />
+          </time>
           <span aria-hidden="true">•</span>
           <span className="inline-flex items-center gap-1">
             <Clock className="w-3 h-3" aria-hidden="true" />
-            {post.readingMinutes} min read
+            <KhmerText en={`${post.readingMinutes} min read`} km={`អាន ${khmerDigits(post.readingMinutes)} នាទី`} />
           </span>
         </div>
 
@@ -86,12 +95,13 @@ export function PostCard({ post, featured = false, priority = false, headingLeve
           )}
         >
           {/* The stretched ::after makes the whole card one link target. */}
-          <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+          <Link href={`/blog/${post.slug}`} lang="en" className="after:absolute after:inset-0 focus-visible:outline-none">
             {post.title}
           </Link>
         </Heading>
 
         <p
+          lang="en"
           className={cn(
             'leading-relaxed text-zinc-600 dark:text-zinc-400',
             featured ? 'text-base sm:text-lg line-clamp-4' : 'text-sm line-clamp-3'
@@ -101,7 +111,7 @@ export function PostCard({ post, featured = false, priority = false, headingLeve
         </p>
 
         <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red">
-          Read article
+          {say('Read article')}
           <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </span>
       </div>

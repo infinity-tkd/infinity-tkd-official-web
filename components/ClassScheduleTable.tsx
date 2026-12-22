@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { weeklySchedule, type ScheduleSlot } from '@/data/schedule'
 import { Calendar, Clock, MapPin, User, ArrowRight, Filter } from 'lucide-react'
 import { PickTwoDays } from '@/components/PickTwoDays'
@@ -9,10 +9,13 @@ import { SafeGrid } from '@/components/SafeGrid'
 import { Card3D } from '@/components/ui/Card3D'
 import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { TIMETABLE_KM } from '@/data/khmer/academy'
+import { useKhmerWords } from '@/lib/useKhmer'
 import type { DayOfWeek } from '@/data/locations'
 
 export function ClassScheduleTable() {
   const { t } = useLanguage()
+  const word = useKhmerWords(TIMETABLE_KM)
   const [selectedDay, setSelectedDay] = React.useState<string>('All')
   const [selectedDivision, setSelectedDivision] = React.useState<'all' | 'taekwondo' | 'science'>('all')
 
@@ -125,12 +128,12 @@ export function ClassScheduleTable() {
                         {t.schedule.days[slot.day as DayOfWeek]}
                       </span>
                       <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-widest border ${badgeBg}`}>
-                        {slot.division}
+                        {word(slot.division)}
                       </span>
                     </div>
 
                     <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight mb-2">
-                      {slot.program}
+                      {word(slot.program)}
                     </h4>
 
                     <div className="space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400">
@@ -140,18 +143,18 @@ export function ClassScheduleTable() {
                       </div>
                       <div className="flex items-center gap-2">
                         <User className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                        <span>{slot.instructor}</span>
+                        <span>{word(slot.instructor)}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <MapPin className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                        <span>{slot.room}</span>
+                        <span>{word(slot.room)}</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between">
                     <span className="text-[11px] font-bold text-brand-red uppercase">
-                      {slot.belt}
+                      {word(slot.belt)}
                     </span>
                     <Link
                       href={FREE_TRIAL_HREF}

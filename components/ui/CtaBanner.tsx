@@ -1,16 +1,17 @@
-import Link from 'next/link'
+import type { ReactNode } from 'react'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight } from 'lucide-react'
 import { buttonStyles } from './Button'
 import { cn } from '@/lib/utils'
 
 interface CtaBannerProps {
-  eyebrow?: string
-  title: string
-  description?: string
+  eyebrow?: ReactNode
+  title: ReactNode
+  description?: ReactNode
   href: string
-  label: string
+  label: ReactNode
   /** Optional second, quieter action (outline button). */
-  secondary?: { href: string; label: string }
+  secondary?: { href: string; label: ReactNode }
 }
 
 /**

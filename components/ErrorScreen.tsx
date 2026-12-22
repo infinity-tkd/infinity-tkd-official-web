@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import {
   AlertTriangle,
   Compass,
@@ -19,6 +19,8 @@ import {
 } from 'lucide-react'
 import { InfinityLogo } from './InfinityLogo'
 import { useLanguage } from '@/context/LanguageContext'
+import { SITE_KM } from '@/data/khmer/site'
+import { useKhmer } from '@/lib/useKhmer'
 
 export type ErrorType = '404' | '500' | '501' | '502' | '503' | '504' | 'server-error'
 
@@ -171,6 +173,7 @@ const errorConfigs: Record<ErrorType, ErrorConfig> = {
 
 export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorScreenProps) {
   const { language } = useLanguage()
+  const say = useKhmer(SITE_KM)
   const config = errorConfigs[code] || errorConfigs['404']
   const Icon = config.icon
 
@@ -241,14 +244,14 @@ export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorSc
               onClick={() => reset()}
               className="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-red text-white font-bold uppercase tracking-widest text-xs hover:bg-zinc-900 transition-all flex items-center justify-center gap-2 touch-press cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" /> Try Again
+              <RotateCcw className="w-4 h-4" /> {say('Try Again')}
             </button>
           ) : (
             <Link
               href="/"
               className="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-red text-white font-bold uppercase tracking-widest text-xs hover:bg-zinc-900 dark:hover:bg-white dark:hover:text-black transition-all flex items-center justify-center gap-2 touch-press"
             >
-              <Home className="w-4 h-4" /> Return to Homepage
+              <Home className="w-4 h-4" /> {say('Return to Homepage')}
             </Link>
           )}
 
@@ -256,33 +259,33 @@ export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorSc
             href="/academy"
             className="w-full sm:w-auto px-8 py-4 rounded-full border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white font-bold uppercase tracking-widest text-xs hover:border-brand-red hover:text-brand-red transition-all flex items-center justify-center gap-2 touch-press"
           >
-            See our classes <ArrowRight className="w-4 h-4" />
+            {say('See our classes')} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {/* Quick Route Directory Helper */}
         <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800">
           <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block mb-4">
-            Go to
+            {say('Go to')}
           </span>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs">
             <Link href="/about" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
-              About us
+              {say('About us')}
             </Link>
             <Link href="/academy" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
-              Courses and belts
+              {say('Courses and belts')}
             </Link>
             <Link href="/achievements" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
-              Medals and results
+              {say('Medals and results')}
             </Link>
             <Link href="/locations" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
-              Branches
+              {say('Branches')}
             </Link>
             <Link href="/pricing" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
-              Memberships
+              {say('Memberships')}
             </Link>
             <Link href="/contact" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
-              Contact us
+              {say('Contact us')}
             </Link>
           </div>
         </div>

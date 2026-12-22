@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ChevronRight, Clock, UserRound } from 'lucide-react'
 import { PostBody } from '@/components/blog/PostBody'
@@ -10,6 +10,10 @@ import { PillarLinks } from '@/components/blog/PillarLinks'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'
 import { CtaBanner } from '@/components/ui/CtaBanner'
+import { KhmerText } from '@/components/ui/KhmerText'
+import { BLOG_KM } from '@/data/khmer/blog'
+import { khmerText, khmerWords } from '@/lib/khmerText'
+import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, shareImageUrl, toMeta } from '@/lib/blog'
 import { DEFAULT_AUTHOR } from '@/lib/blogParse'
@@ -126,6 +130,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   // "On this page": automatic from 3 headings up, or always / never when the editor says so.
   const hasToc = post.tableOfContents === 'hide' ? false : post.headings.length >= (post.tableOfContents === 'show' ? 1 : 3)
 
+  // The article is English; the words around it follow the visitor's language.
+  const say = khmerText(BLOG_KM)
+
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
       {jsonLd.map((data, index) => (
@@ -137,18 +144,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
             <Link href="/" className="inline-flex min-h-[32px] items-center transition-colors hover:text-zinc-900 dark:hover:text-white">
-              Home
+              {say('Home')}
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
             <Link href="/blog" className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center transition-colors hover:text-zinc-900 dark:hover:text-white">
-              Blog
+              {say('Blog')}
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
             <Link
               href={`/blog/category/${post.categorySlug}`}
               className="inline-flex min-h-[32px] items-center transition-colors hover:text-zinc-900 dark:hover:text-white"
             >
-              {post.category}
+              {khmerWords(BLOG_KM)(post.category)}
             </Link>
           </nav>
 
@@ -164,13 +171,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <UserRound className="w-4 h-4 text-zinc-400" aria-hidden="true" />
                 {post.author}
               </span>
-              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              <time dateTime={post.date}>
+                <KhmerText en={formatPostDate(post.date)} km={formatDay(post.date, 'km')} />
+              </time>
               {post.updated && post.updated !== post.date && (
-                <span>Updated {formatPostDate(post.updated)}</span>
+                <span>
+                  {say('Updated')} <KhmerText en={formatPostDate(post.updated)} km={formatDay(post.updated, 'km')} />
+                </span>
               )}
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="w-4 h-4" aria-hidden="true" />
-                {post.readingMinutes} min read
+                <KhmerText en={`${post.readingMinutes} min read`} km={`អាន ${khmerDigits(post.readingMinutes)} នាទី`} />
               </span>
             </div>
             {khmer && (
@@ -244,7 +255,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   href="/blog"
                   className="inline-flex min-h-[44px] items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red hover:underline"
                 >
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" /> All articles
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {say('All articles')}
                 </Link>
               </div>
             </div>
@@ -255,7 +266,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {related.length > 0 && (
           <section aria-labelledby="related-heading" className="container mx-auto mt-16 sm:mt-24 px-4 sm:px-6 lg:px-8 max-w-7xl">
             <h2 id="related-heading" className="mb-6 text-2xl sm:text-3xl font-black uppercase tracking-tight">
-              Keep <span className="text-brand-red">reading</span>
+              {say('Keep')} <span className="text-brand-red">{say('reading')}</span>
             </h2>
             <ul className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
@@ -269,11 +280,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         <div className="container mx-auto mt-16 sm:mt-20 px-4 sm:px-6 lg:px-8 max-w-7xl">
           <CtaBanner
-            eyebrow="Train with us"
-            title="Ready to step on the mat?"
-            description="Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team."
+            eyebrow={say('Train with us')}
+            title={say('Ready to step on the mat?')}
+            description={say('Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team.')}
             href="/contact?subject=Free%20Trial%20Booking"
-            label="Book a free trial"
+            label={say('Book a free trial')}
           />
         </div>
       </article>

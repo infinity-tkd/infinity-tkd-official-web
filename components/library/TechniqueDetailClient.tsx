@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import type { LibraryItem, LibraryCategoryMeta } from '@/data/library'
 import {
   ArrowLeft,
@@ -53,6 +53,9 @@ import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { prefetchFor } from '@/config/navigation'
 import type { AnswerEntry, QuestionLink } from '@/data/searchQuestions'
+import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
+import { khmerDigits } from '@/components/seo/localized'
+import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 
 interface TechniqueDetailClientProps {
   item: LibraryItem
@@ -72,6 +75,9 @@ export function TechniqueDetailClient({
   questionLinks,
 }: TechniqueDetailClientProps) {
   const { t, language, localize } = useLanguage()
+  const say = useKhmer(LIBRARY_KM)
+  const word = useKhmerWords(LEVELS_KM)
+  const sectionTitle = categoryMeta && localize(categoryMeta).title
 
   const isPoomsae = rawItem.category === 'poomsae'
   const isStance = rawItem.category === 'stances'
@@ -145,7 +151,7 @@ export function TechniqueDetailClient({
             href={`/library/${item.category}`}
             className="inline-flex min-h-[32px] items-center hover:text-brand-red transition-colors text-brand-red"
           >
-            {categoryMeta?.title || item.category}
+            {sectionTitle || item.category}
           </Link>
           <span>/</span>
           <span className="text-zinc-900 dark:text-white truncate">{item.name}</span>
@@ -174,7 +180,7 @@ export function TechniqueDetailClient({
                 />
               )}
               <span className="text-zinc-400" aria-hidden="true">&bull;</span>
-              <span className="text-[11px] text-zinc-500">{item.difficulty}</span>
+              <span className="text-[11px] text-zinc-500">{word(item.difficulty)}</span>
               {item.danMastery && (
                 <>
                   <span className="text-zinc-400" aria-hidden="true">&bull;</span>
@@ -199,7 +205,7 @@ export function TechniqueDetailClient({
                 <>
                   <span className="text-zinc-400" aria-hidden="true">&bull;</span>
                   <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border border-zinc-500/20 flex items-center gap-1">
-                    <span>Form #{item.newPoomsaeSpec.formNumber}</span>
+                    <span>{language === 'km' ? `ទម្រង់ទី ${khmerDigits(item.newPoomsaeSpec.formNumber)}` : `Form #${item.newPoomsaeSpec.formNumber}`}</span>
                     <span aria-hidden="true">&bull;</span>
                     <span>{item.newPoomsaeSpec.targetAge.split('(')[0].trim()}</span>
                     <span aria-hidden="true">&bull;</span>
@@ -280,14 +286,16 @@ export function TechniqueDetailClient({
                   {item.danMastery.meaningOfName}
                 </strong>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Forms the spiritual baseline of {item.danMastery.formName} Dan technique.
+                  {language === 'km'
+                    ? `មូលដ្ឋានស្មារតីនៃបច្ចេកទេស Dan របស់ ${item.danMastery.formName}។`
+                    : `Forms the spiritual baseline of ${item.danMastery.formName} Dan technique.`}
                 </span>
               </div>
 
               {/* Floor Pattern Symbol */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Floor Pattern (Line)
+                  {say('Floor Pattern (Line)')}
                 </span>
                 <div className="flex items-center gap-2">
                   <span className="text-2xl font-serif font-black text-zinc-600 dark:text-zinc-400">
@@ -298,14 +306,14 @@ export function TechniqueDetailClient({
                   </strong>
                 </div>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Direction in the WT standard.
+                  {say('Direction in the WT standard.')}
                 </span>
               </div>
 
               {/* Meaning of Symbol */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Meaning of Symbol
+                  {say('Meaning of Symbol')}
                 </span>
                 <div className="flex items-center gap-2">
                   <span className="text-lg font-serif font-black text-zinc-900 dark:text-white px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700">
@@ -316,14 +324,14 @@ export function TechniqueDetailClient({
                   </strong>
                 </div>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Hanja calligraphy symbolism.
+                  {say('Hanja calligraphy symbolism.')}
                 </span>
               </div>
 
               {/* Belt Stripes Badge & Rank */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Belt Embroidery Stripes
+                  {say('Belt Embroidery Stripes')}
                 </span>
                 <div className="flex items-center gap-2">
                   <BlackBeltStripesBadge
@@ -335,7 +343,7 @@ export function TechniqueDetailClient({
                   </span>
                 </div>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Kukkiwon standard for {item.danMastery.danRank}.
+                  {language === 'km' ? `ស្តង់ដារ Kukkiwon សម្រាប់ ${item.danMastery.danRank}។` : `Kukkiwon standard for ${item.danMastery.danRank}.`}
                 </span>
               </div>
             </div>
@@ -344,7 +352,7 @@ export function TechniqueDetailClient({
             {item.danMastery.introducedKeyTechniques && item.danMastery.introducedKeyTechniques.length > 0 && (
               <div className="pt-6 relative z-10 space-y-4">
                 <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold">
-                  <Zap className="w-4 h-4" /> Core Yudanja Dan Techniques
+                  <Zap className="w-4 h-4" /> {say('Core Yudanja Dan Techniques')}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {item.danMastery.introducedKeyTechniques.map((tech: string, idx: number) => (
@@ -389,18 +397,18 @@ export function TechniqueDetailClient({
                   </div>
                   <div>
                     <h2 className="text-base font-black uppercase text-zinc-900 dark:text-white">
-                      Trigram Philosophy: {item.taegeukPhilosophy.trigramName} (
+                      {language === 'km' ? 'ទស្សនវិជ្ជា Trigram៖' : 'Trigram Philosophy:'} {item.taegeukPhilosophy.trigramName} (
                       {item.taegeukPhilosophy.koreanTrigramName})
                     </h2>
                     <span className="text-xs text-brand-red font-bold">
-                      Natural Element: {item.taegeukPhilosophy.naturalElement}
+                      {language === 'km' ? 'ធាតុធម្មជាតិ៖' : 'Natural Element:'} {item.taegeukPhilosophy.naturalElement}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <span className="px-3 py-1 rounded-lg text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-                    Rank: {item.taegeukPhilosophy.practitionerRank}
+                    {language === 'km' ? 'កម្រិត៖' : 'Rank:'} {item.taegeukPhilosophy.practitionerRank}
                   </span>
                 </div>
               </div>
@@ -408,7 +416,7 @@ export function TechniqueDetailClient({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs leading-relaxed">
                 <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 space-y-1.5">
                   <strong className="text-zinc-900 dark:text-white uppercase font-bold block">
-                    Core Philosophical Concept
+                    {say('Core Philosophical Concept')}
                   </strong>
                   <p className="text-zinc-600 dark:text-zinc-400">
                     {item.taegeukPhilosophy.coreConcept}
@@ -416,7 +424,7 @@ export function TechniqueDetailClient({
                 </div>
                 <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 space-y-1.5">
                   <strong className="text-zinc-900 dark:text-white uppercase font-bold block">
-                    Dialectic Role &amp; Balance
+                    {say('Dialectic Role & Balance')}
                   </strong>
                   <p className="text-zinc-600 dark:text-zinc-400">
                     {item.taegeukPhilosophy.dialecticRole}
@@ -428,7 +436,7 @@ export function TechniqueDetailClient({
               {item.taegeukPhilosophy.introducedKeyTechniques && (
                 <div className="pt-2">
                   <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold block mb-2">
-                    New techniques in this form:
+                    {say('New techniques in this form:')}
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {item.taegeukPhilosophy.introducedKeyTechniques.map((tech, idx) => (
@@ -448,7 +456,7 @@ export function TechniqueDetailClient({
             {item.taegeukPhilosophy.executionPrinciples && (
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
                 <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-brand-red font-bold">
-                  <Flame className="w-4 h-4" /> 8 WT Performance Principles &amp; Criteria
+                  <Flame className="w-4 h-4" /> {say('8 WT Performance Principles & Criteria')}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {item.taegeukPhilosophy.executionPrinciples.map((principle, idx) => (
@@ -485,10 +493,10 @@ export function TechniqueDetailClient({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
-                      New poomsae (for competition)
+                      {say('New poomsae (for competition)')}
                     </span>
                     <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/20 text-zinc-700 dark:text-zinc-300 border border-zinc-500/30">
-                      Form #{item.newPoomsaeSpec.formNumber}
+                      {language === 'km' ? `ទម្រង់ទី ${khmerDigits(item.newPoomsaeSpec.formNumber)}` : `Form #${item.newPoomsaeSpec.formNumber}`}
                     </span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white flex items-center gap-2 flex-wrap">
@@ -503,7 +511,7 @@ export function TechniqueDetailClient({
               </div>
 
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-zinc-400/10 border border-zinc-400/30 text-zinc-700 dark:text-zinc-300 text-xs font-bold">
-                <span>Length:</span>
+                <span>{say('Length:')}</span>
                 <span className="text-zinc-900 dark:text-white font-black tracking-wide uppercase">
                   {item.newPoomsaeSpec.officialDuration}
                 </span>
@@ -515,20 +523,20 @@ export function TechniqueDetailClient({
               {/* Competition Division */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Target Age Division
+                  {say('Target Age Division')}
                 </span>
                 <strong className="text-sm font-bold text-zinc-900 dark:text-white block">
                   {item.newPoomsaeSpec.targetAge}
                 </strong>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Designated division in international championships.
+                  {say('Designated division in international championships.')}
                 </span>
               </div>
 
               {/* Line Symbol Meaning */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Movement Concept
+                  {say('Movement Concept')}
                 </span>
                 <strong className="text-sm font-bold text-zinc-600 dark:text-zinc-400 block">
                   {item.newPoomsaeSpec.englishConcept}
@@ -541,20 +549,20 @@ export function TechniqueDetailClient({
               {/* Total Movements */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Total Movement Count
+                  {say('Total Movement Count')}
                 </span>
                 <strong className="text-sm font-bold text-zinc-900 dark:text-white block">
-                  {item.totalMovements || 20} Movements
+                  {language === 'km' ? `${khmerDigits(item.totalMovements || 20)} ចលនា` : `${item.totalMovements || 20} Movements`}
                 </strong>
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 leading-snug block">
-                  Judged by the World Taekwondo rules.
+                  {say('Judged by the World Taekwondo rules.')}
                 </span>
               </div>
 
               {/* Research Institute Context */}
               <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  Meaning
+                  {say('Meaning')}
                 </span>
                 <p className="text-[13px] text-zinc-700 dark:text-zinc-300 leading-snug">
                   {item.newPoomsaeSpec.officialMeaning}
@@ -566,7 +574,7 @@ export function TechniqueDetailClient({
             <div className="pt-6 relative z-10 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold">
-                  <Zap className="w-4 h-4" /> The movements
+                  <Zap className="w-4 h-4" /> {say('The movements')}
                 </div>
                 {item.newPoomsaeSpec.technicalCharacteristics?.specialtyFocus && (
                   <span className="text-xs text-zinc-600 dark:text-zinc-400 font-sans">
@@ -579,7 +587,7 @@ export function TechniqueDetailClient({
                 item.newPoomsaeSpec.technicalCharacteristics.signatureKicks.length > 0 && (
                   <div className="space-y-2">
                     <span className="text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold block">
-                      Signature Kicking Techniques:
+                      {say('Signature Kicking Techniques:')}
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {item.newPoomsaeSpec.technicalCharacteristics.signatureKicks.map((kick, idx) => (
@@ -599,7 +607,7 @@ export function TechniqueDetailClient({
                 item.newPoomsaeSpec.technicalCharacteristics.signatureHands.length > 0 && (
                   <div className="space-y-2">
                     <span className="text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold block">
-                      Signature Hand &amp; Blocking Systems:
+                      {say('Signature Hand & Blocking Systems:')}
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {item.newPoomsaeSpec.technicalCharacteristics.signatureHands.map((hand, idx) => (
@@ -618,7 +626,7 @@ export function TechniqueDetailClient({
               {item.newPoomsaeSpec.etymologyOrigin && (
                 <div className="p-3.5 rounded-xl bg-zinc-500/10 border border-zinc-500/20 text-xs text-zinc-700 dark:text-zinc-300">
                   <span className="font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mr-2">
-                    Classical Origin &amp; Etymology:
+                    {say('Classical Origin & Etymology:')}
                   </span>
                   {item.newPoomsaeSpec.etymologyOrigin}
                 </div>
@@ -654,16 +662,16 @@ export function TechniqueDetailClient({
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4 text-brand-red" />
                 <span className="font-bold text-zinc-800 dark:text-zinc-200">
-                  {item.author || 'Infinity Taekwondo Coaching Team'}
+                  {word(item.author || 'Infinity Taekwondo Coaching Team')}
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5" /> {item.publishDate || 'August 2026'}
+                  <Calendar className="w-3.5 h-3.5" /> {word(item.publishDate || 'August 2026')}
                 </span>
                 <span aria-hidden="true">&bull;</span>
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-brand-red" /> {item.readTime || '5 min read'}
+                  <Clock className="w-3.5 h-3.5 text-brand-red" /> {word(item.readTime || '5 min read')}
                 </span>
               </div>
             </div>
@@ -729,10 +737,10 @@ export function TechniqueDetailClient({
               <FileText className="w-6 h-6 text-brand-red shrink-0" />
               <div>
                 <h3 className="text-sm sm:text-base font-black uppercase text-zinc-900 dark:text-white">
-                  World Taekwondo Official Competition Rulebook
+                  {say('World Taekwondo Official Competition Rulebook')}
                 </h3>
                 <span className="text-xs text-zinc-500">
-                  Online document preview &bull; PDF format
+                  {say('Online document preview • PDF format')}
                 </span>
               </div>
             </div>
@@ -742,7 +750,7 @@ export function TechniqueDetailClient({
               download
               className="px-5 py-2.5 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center gap-2"
             >
-              <Download className="w-4 h-4" /> Download Official PDF
+              <Download className="w-4 h-4" /> {say('Download Official PDF')}
             </a>
           </div>
         ) : null}
@@ -899,7 +907,7 @@ export function TechniqueDetailClient({
                   className="p-4 rounded-xl bg-zinc-500/5 dark:bg-zinc-500/10 border border-zinc-500/20 text-xs space-y-1"
                 >
                   <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 font-bold">
-                    <Sparkles className="w-3.5 h-3.5" /> Insight #{tipIdx + 1}
+                    <Sparkles className="w-3.5 h-3.5" /> {language === 'km' ? `គន្លឹះទី ${khmerDigits(tipIdx + 1)}` : `Insight #${tipIdx + 1}`}
                   </div>
                   <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{tip}</p>
                 </div>
@@ -975,7 +983,7 @@ export function TechniqueDetailClient({
           <div className="mb-12">
             <div className="flex items-center justify-between gap-4 mb-4">
               <h3 className="text-lg font-black uppercase tracking-tight">
-                {t.library.moreInDiscipline} {categoryMeta?.title}
+                {t.library.moreInDiscipline} {sectionTitle}
               </h3>
               <Link
                 href={`/library/${item.category}`}

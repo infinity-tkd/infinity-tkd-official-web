@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import {
   Activity,
   AlertCircle,
@@ -26,6 +26,9 @@ import {
 } from '@/lib/security'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
+import { useCarriedForm } from '@/lib/useCarriedForm'
+import { INCUBATOR_KM } from '@/data/khmer/forms'
+import { useKhmer, type Phrase } from '@/lib/useKhmer'
 
 interface IncubatorTrack {
   id: string
@@ -98,8 +101,8 @@ const tracks: IncubatorTrack[] = [
     ideas: ['A poomsae day for your branch', 'A demonstration for parents', 'A freestyle kick session with music'],
     translations: {
       km: {
-        title: 'ព្រឹត្តិការណ៍នៅដូជ៉ាង',
-        description: 'រៀបចំ និងដឹកនាំព្រឹត្តិការណ៍មួយនៅដូជ៉ាង ចាប់ពីគំនិតដំបូងរហូតដល់ការគោរពចុងក្រោយ។',
+        title: 'ព្រឹត្តិការណ៍នៅដូជាំង',
+        description: 'រៀបចំ និងដឹកនាំព្រឹត្តិការណ៍មួយនៅដូជាំង ចាប់ពីគំនិតដំបូងរហូតដល់ការគោរពចុងក្រោយ។',
         ideas: ['ទិវា Poomsae សម្រាប់សាខារបស់អ្នក', 'ការសម្តែងសម្រាប់ឪពុកម្តាយ', 'វគ្គទាត់ Freestyle ជាមួយភ្លេង'],
       },
       zh: {
@@ -116,7 +119,10 @@ const tracks: IncubatorTrack[] = [
   },
 ]
 
-const incubatorResources = [
+/** Every sentence below has Khmer in data/khmer/forms.ts. */
+type Text = Phrase<typeof INCUBATOR_KM>
+
+const incubatorResources: { icon: React.ElementType; title: Text; desc: Text }[] = [
   {
     icon: MessagesSquare,
     title: 'Planning with a coach',
@@ -134,7 +140,7 @@ const incubatorResources = [
   },
 ]
 
-const incubationSteps = [
+const incubationSteps: { step: string; title: Text; desc: Text }[] = [
   { step: '01', title: 'Send your idea', desc: 'A few sentences are enough. Use the form at the end of this page.' },
   { step: '02', title: 'We reply', desc: 'We read every idea and get in touch by phone or email.' },
   { step: '03', title: 'Agree a plan', desc: 'You and a coach decide what to do, when, and what help you need.' },
@@ -143,10 +149,11 @@ const incubationSteps = [
 
 export default function IncubatorPage() {
   const { t, language } = useLanguage()
+  const say = useKhmer(INCUBATOR_KM)
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [errorMsg, setErrorMsg] = React.useState('')
-  const [formData, setFormData] = React.useState({
+  const [formData, setFormData] = useCarriedForm('project', {
     studentName: '',
     beltRank: 'Blue Belt',
     phone: '',
@@ -175,7 +182,7 @@ export default function IncubatorPage() {
 
     const rateCheck = checkRateLimit('incubator_pitch_submit', 3)
     if (!rateCheck.allowed) {
-      setErrorMsg('Please wait a moment before sending another idea.')
+      setErrorMsg(say('Please wait a moment before sending another idea.'))
       return
     }
 
@@ -185,7 +192,7 @@ export default function IncubatorPage() {
       detectMaliciousPayload(formData.title, { prose: true }) ||
       detectMaliciousPayload(formData.summary, { prose: true })
     ) {
-      setErrorMsg('Please remove any HTML or code from your text and try again.')
+      setErrorMsg(say('Please remove any HTML or code from your text and try again.'))
       return
     }
 
@@ -198,12 +205,12 @@ export default function IncubatorPage() {
     const cleanSummary = sanitizeInput(formData.summary, 2000)
 
     if (!cleanStudentName || !cleanEmail || !cleanPhone || !cleanSummary) {
-      setErrorMsg('Please complete all required fields.')
+      setErrorMsg(say('Please complete all required fields.'))
       return
     }
 
     if (!isValidEmail(cleanEmail)) {
-      setErrorMsg('Please enter a valid email address.')
+      setErrorMsg(say('Please enter a valid email address.'))
       return
     }
 
@@ -244,7 +251,9 @@ export default function IncubatorPage() {
         })
       }, 4000)
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+      // The server answers in English.
+      const inEnglish = err instanceof Error && language !== 'km' ? err.message : ''
+      setErrorMsg(inEnglish || say('We could not send your idea. Please try again.'))
     } finally {
       setIsSubmitting(false)
     }
@@ -275,7 +284,7 @@ export default function IncubatorPage() {
         <div className="p-6 sm:p-10 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-              How it works
+              {say('How it works')}
             </h2>
           </div>
 
@@ -290,10 +299,10 @@ export default function IncubatorPage() {
                     {s.step}
                   </span>
                   <h3 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight mb-1.5">
-                    {s.title}
+                    {say(s.title)}
                   </h3>
                   <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    {s.desc}
+                    {say(s.desc)}
                   </p>
                 </div>
               </div>
@@ -323,10 +332,10 @@ export default function IncubatorPage() {
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-lg font-black uppercase tracking-tight text-zinc-900 dark:text-white mb-2">
-                      {res.title}
+                      {say(res.title)}
                     </h3>
                     <p className="text-[13px] sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      {res.desc}
+                      {say(res.desc)}
                     </p>
                   </div>
                 </div>
@@ -372,7 +381,7 @@ export default function IncubatorPage() {
 
                     <div className="space-y-2 mb-6">
                       <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block">
-                        Ideas to start from
+                        {say('Ideas to start from')}
                       </span>
                       {text.ideas.map((idea) => (
                         <div key={idea} className="flex items-start gap-2 text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">
@@ -389,7 +398,7 @@ export default function IncubatorPage() {
                       onClick={() => handleTrackSelect(track.title)}
                       className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs font-bold text-zinc-900 transition-colors hover:text-brand-red touch-press dark:text-white"
                     >
-                      Choose this &rarr;
+                      {say('Choose this')} &rarr;
                     </button>
                   </div>
                 </div>
@@ -414,10 +423,10 @@ export default function IncubatorPage() {
           {submitted ? (
             <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
               <h4 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                We have your idea
+                {say('We have your idea')}
               </h4>
               <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
-                Thank you. We will read it and get in touch by phone or email.
+                {say('Thank you. We will read it and get in touch by phone or email.')}
               </p>
             </div>
           ) : (
@@ -456,7 +465,7 @@ export default function IncubatorPage() {
                     autoComplete="name"
                     aria-required="true"
                     aria-invalid={!!errorMsg}
-                    placeholder="Your Full Name"
+                    placeholder={say('Your Full Name')}
                     value={formData.studentName}
                     onChange={(e) => setFormData({ ...formData, studentName: e.target.value })}
                     className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-900 dark:text-white"
@@ -473,7 +482,7 @@ export default function IncubatorPage() {
                     required
                     aria-required="true"
                     aria-invalid={!!errorMsg}
-                    placeholder="e.g. Green Belt, 1st Dan"
+                    placeholder={say('e.g. Green Belt, 1st Dan')}
                     value={formData.beltRank}
                     onChange={(e) => setFormData({ ...formData, beltRank: e.target.value })}
                     className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-900 dark:text-white"
@@ -484,7 +493,7 @@ export default function IncubatorPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="incubator-phone" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                    WhatsApp / Phone *
+                    {say('WhatsApp / Phone')} *
                   </label>
                   <input
                     id="incubator-phone"
@@ -503,7 +512,7 @@ export default function IncubatorPage() {
 
                 <div className="space-y-1.5">
                   <label htmlFor="incubator-email" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                    Email Address *
+                    {say('Email Address')} *
                   </label>
                   <input
                     id="incubator-email"
@@ -549,7 +558,7 @@ export default function IncubatorPage() {
                   required
                   aria-required="true"
                   aria-invalid={!!errorMsg}
-                  placeholder="What do you want to do, who is it for, and what help do you need?"
+                  placeholder={say('What do you want to do, who is it for, and what help do you need?')}
                   value={formData.summary}
                   onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                   className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red resize-none text-zinc-900 dark:text-white"
@@ -563,7 +572,7 @@ export default function IncubatorPage() {
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" /> Sending...
+                    <Loader2 className="w-4 h-4 animate-spin" /> {say('Sending...')}
                   </>
                 ) : (
                   <>

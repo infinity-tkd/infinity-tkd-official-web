@@ -4,6 +4,8 @@ import { ExternalLink } from 'lucide-react'
 import { PartnerLogo } from '@/components/collaborations/PartnerLogo'
 import { useLanguage } from '@/context/LanguageContext'
 import { collaborationsData, type CollaborationItem } from '@/data/collaborations'
+import { PLACES_KM } from '@/data/khmer/collaborations'
+import { useKhmerWords } from '@/lib/useKhmer'
 
 const TEXT = {
   en: { follow: 'Who we follow', partner: 'Who we work with', since: 'Since', website: 'Website' },
@@ -40,6 +42,7 @@ export function CollaborationShowcase() {
 function PartnerCard({ partner }: { partner: CollaborationItem }) {
   const { language } = useLanguage()
   const text = TEXT[language]
+  const place = useKhmerWords(PLACES_KM)
   const words = language === 'en' ? partner : partner.translations[language]
 
   return (
@@ -60,7 +63,7 @@ function PartnerCard({ partner }: { partner: CollaborationItem }) {
       <p className="mt-2 text-sm font-semibold leading-relaxed text-zinc-900 dark:text-white">{words.relation}</p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 pt-5 text-xs text-zinc-500">
         <span className="py-2">
-          {partner.place}
+          {place(partner.place)}
           {partner.establishedYear && ` · ${text.since} ${partner.establishedYear}`}
         </span>
         {partner.websiteUrl && (

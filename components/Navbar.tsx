@@ -1,13 +1,16 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { usePathname } from 'next/navigation'
 import { ArrowRight, BookOpen, ChevronDown, CreditCard, Flame, Layers, Shield, Sparkles, X, Zap } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
 import { InfinityLogo } from './InfinityLogo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLanguage } from '@/context/LanguageContext'
+import { SITE_KM } from '@/data/khmer/site'
+import { khmerDigits } from '@/components/seo/localized'
+import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
 import { FREE_TRIAL_HREF, getNavGroups, isGroupActive, prefetchFor, type LinkedPages, type NavGroup } from '@/config/navigation'
 // The small categories module, not the '@/data/library' barrel (which assembles the full technique list).
@@ -34,7 +37,9 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
   const menuTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const restoringFocus = React.useRef(false)
   const pathname = usePathname()
-  const { t, localizeList } = useLanguage()
+  const { t, language, localizeList } = useLanguage()
+  const say = useKhmer(SITE_KM)
+  const helperLine = useKhmerWords(SITE_KM)
 
   const categories = React.useMemo(() => localizeList(libraryCategoriesMeta), [localizeList])
 
@@ -241,7 +246,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
           <Link
             href="/"
             className="group flex min-h-[44px] shrink-0 items-center gap-2 transition-transform duration-300 hover:scale-[1.02] sm:gap-3"
-            aria-label="Infinity Taekwondo Home"
+            aria-label={say('Infinity Taekwondo Home')}
           >
             <InfinityLogo
               variant="full"
@@ -251,7 +256,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
 
           {/* Desktop navigation */}
           {/* Tighter titles from 1024px: Khmer titles are long and used to touch the logo and the language button. */}
-          <nav ref={navRef} aria-label="Primary" className="hidden items-center gap-4 lg:flex min-[68.75em]:gap-6 xl:gap-8">
+          <nav ref={navRef} aria-label={say('Primary')} className="hidden items-center gap-4 lg:flex min-[68.75em]:gap-6 xl:gap-8">
             {navGroups.map((group) => {
               const isOpen = openMenu === group.id
               const active = isGroupActive(pathname, group)
@@ -357,9 +362,9 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
                         <div className="mb-3 flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
                           <div>
                             <span className="block text-[11px] font-bold uppercase tracking-widest text-brand-red">
-                              Techniques, step by step
+                              {say('Techniques, step by step')}
                             </span>
-                            <h4 className="text-sm font-black uppercase text-zinc-900 dark:text-white">Technique library</h4>
+                            <h4 className="text-sm font-black uppercase text-zinc-900 dark:text-white">{say('Technique library')}</h4>
                           </div>
                           <Link
                             href="/library"
@@ -367,7 +372,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
                             onClick={() => setOpenMenu(null)}
                             className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-brand-red hover:underline"
                           >
-                            View all {categories.length} disciplines <ArrowRight className="h-3 w-3" />
+                            {language === 'km' ? `មើលទាំង ${khmerDigits(categories.length)} ផ្នែក` : `View all ${categories.length} disciplines`} <ArrowRight className="h-3 w-3" />
                           </Link>
                         </div>
                         <div className="grid grid-cols-3 gap-2">{renderCategoryGrid('desktop')}</div>
@@ -401,7 +406,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
                                   <span className="block text-xs font-bold uppercase text-zinc-900 dark:text-white transition-colors group-hover:text-brand-red">
                                     {item.label(t)}
                                   </span>
-                                  <span className="block text-[13px] leading-snug text-zinc-500">{item.description}</span>
+                                  <span className="block text-[13px] leading-snug text-zinc-500">{helperLine(item.description)}</span>
                                 </span>
                               </Link>
                             </li>
@@ -443,7 +448,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-2.5 text-zinc-900 dark:text-white transition-colors touch-press"
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={isMobileMenuOpen ? say('Close menu') : say('Open menu')}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
             >
@@ -478,7 +483,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
           tabIndex={-1}
           className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top,0px))] z-50 h-[calc(100dvh-4rem-env(safe-area-inset-top,0px))] animate-fade-in overflow-y-auto border-t border-zinc-200 dark:border-zinc-900 bg-white dark:bg-black pb-28 pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] touch-scroll lg:hidden"
         >
-          <nav aria-label="Mobile" className="container mx-auto space-y-6 px-4 py-6">
+          <nav aria-label={say('Mobile')} className="container mx-auto space-y-6 px-4 py-6">
             <div className="divide-y divide-zinc-100 dark:divide-zinc-900">
               {/* Titles with no panel come first, as rows of their own. */}
               {navGroups.filter((group) => group.kind === 'link').map((group) => (
@@ -529,7 +534,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
                   onClick={closeMobile}
                   className="-mr-2 inline-flex min-h-[44px] items-center px-2 text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-brand-red"
                 >
-                  View all →
+                  {say('View all')} →
                 </Link>
               </div>
               <div className="grid grid-cols-2 gap-2">{renderCategoryGrid('mobile')}</div>

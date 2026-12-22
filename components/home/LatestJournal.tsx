@@ -1,10 +1,13 @@
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Newspaper } from 'lucide-react'
 import { PostCard } from '@/components/blog/PostCard'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { BLOG_KM } from '@/data/khmer/blog'
 import { getAllPostMetas } from '@/lib/blog'
+import { khmerText } from '@/lib/khmerText'
 
 const TEASER_COUNT = 3
+const say = khmerText(BLOG_KM)
 
 /** Homepage teaser for the blog. Server component: reads Markdown at build time, ships no JS. */
 export function LatestJournal() {
@@ -17,17 +20,17 @@ export function LatestJournal() {
         <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
           <SectionHeader
             align="left"
-            eyebrow="Blog"
+            eyebrow={say('Blog')}
             eyebrowIcon={Newspaper}
-            title="Latest from the"
-            accent="dojang"
+            title={say('Latest from the')}
+            accent={say('dojang')}
           />
 
           <Link
             href="/blog"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-widest text-brand-red hover:underline touch-press"
           >
-            All articles <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {say('All articles')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 

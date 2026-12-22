@@ -32,6 +32,20 @@ interface LanguageContextType {
   localizeList: <T extends Record<string, any>>(items: T[] | null | undefined) => T[]
 }
 
+/**
+ * The Khmer dictionary for a page that arrives in Khmer (/km/...). One promise for the whole visit, because React needs
+ * the same one each time it asks. Other visitors never download it.
+ */
+let khmerDictionary: Promise<Translations> | undefined
+const khmerFromTheStart = () => (khmerDictionary ??= loadTranslations('km'))
+
+/**
+ * Whether the first page is written in Khmer. The server goes by the address; the browser goes by what the server wrote,
+ * so the two always agree (a wrong address under /km/ gets the English "not found" page).
+ */
+const startsInKhmer = (pathname: string | null) =>
+  typeof document === 'undefined' ? isKhmerAddress(pathname) : document.documentElement.lang === 'km'
+
 const LanguageContext = React.createContext<LanguageContextType | undefined>(undefined)
 
 /** Korean typography uses Pretendard; it is only fetched when Korean is actually selected. */
@@ -58,9 +72,13 @@ function readSavedLanguage(): Language | null {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   // `language` and its dictionary always change together, so the UI never shows a
   // mismatched pair (e.g. Khmer language code with English labels).
+  // A Khmer address is Khmer in the HTML itself, menus and footer included; every other page starts in English.
+  const pathname = usePathname()
+  const [firstIsKhmer] = React.useState(() => startsInKhmer(pathname))
+  const firstDictionary = firstIsKhmer ? React.use(khmerFromTheStart()) : translationsEn
   const [state, setState] = React.useState<{ language: Language; t: Translations }>({
-    language: 'en',
-    t: translationsEn,
+    language: firstIsKhmer ? 'km' : 'en',
+    t: firstDictionary,
   })
   const latestRequest = React.useRef(0)
 
@@ -71,13 +89,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (requestId !== latestRequest.current) return // a newer selection superseded this one
       if (lang === 'ko') ensurePretendardLoaded()
       // <html lang> follows this state (components/HtmlDocument.tsx).
-      setState({ language: lang, t: dictionary })
+      setState((current) => (current.language === lang ? current : { language: lang, t: dictionary }))
     } catch (err) {
       console.error(`[i18n] Failed to load "${lang}" dictionary; keeping current language.`, err)
     }
   }, [])
 
-  // Restore the visitor's saved language after hydration (server HTML is always English).
+  // Restore the visitor's saved language after hydration (the server does not know it).
   React.useEffect(() => {
     const saved = readSavedLanguage()
     if (saved && saved !== 'en') void applyLanguage(saved)
@@ -95,10 +113,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     [applyLanguage]
   )
 
-  // A Khmer address (/km/...) asks for Khmer, so the menus and buttons follow the article. It is remembered only for a
+  // A Khmer address (/km/...) asks for Khmer, so the menus and buttons follow the page. It is remembered only for a
   // visitor who has never chosen a language: following a link does not overwrite a choice, and leaving the Khmer page
   // goes back to it. (Declared after the effect above, so on a Khmer address this one has the last word.)
-  const pathname = usePathname()
   const onKhmerAddress = React.useRef(false)
   React.useEffect(() => {
     const wasOnKhmerAddress = onKhmerAddress.current
@@ -129,6 +146,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+}
+
+/**
+ * The language being read, for small parts that are also shown without the site around them (the editor's preview, a
+ * test): English there, instead of an error.
+ */
+export function useReadingLanguage(): Language {
+  return React.useContext(LanguageContext)?.language ?? 'en'
 }
 
 export function useLanguage() {

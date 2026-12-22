@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import {
   Trophy,
   Medal,
@@ -36,9 +36,15 @@ import { Avatar } from '@/components/ui/Avatar'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
 import { pressable, useDialogFocus } from '@/lib/a11y'
+import { ACHIEVEMENTS_KM, MEDALS_KM } from '@/data/khmer/achievements'
+import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
+import { useMedalName } from '@/lib/useMedalName'
 
 export default function AchievementsPage() {
   const { t, localizeList } = useLanguage()
+  const say = useKhmer(ACHIEVEMENTS_KM)
+  const medalWord = useKhmerWords(MEDALS_KM)
+  const medalName = useMedalName()
   const [selectedView, setSelectedView] = React.useState<'all' | 'tournaments' | 'students'>('all')
   const [selectedCategory, setSelectedCategory] = React.useState<string>('All')
   const [selectedMedalFilter, setSelectedMedalFilter] = React.useState<string>('All')
@@ -75,7 +81,7 @@ export default function AchievementsPage() {
   const dynamicCategories = React.useMemo(() => {
     const uniqueCats = Array.from(new Set(localizedAchievements.map((item) => item.category)))
     return [
-      { id: 'All', label: 'All Categories', count: localizedAchievements.length },
+      { id: 'All', label: 'All', count: localizedAchievements.length },
       ...uniqueCats.map((cat) => ({
         id: cat,
         label: cat,
@@ -274,7 +280,7 @@ export default function AchievementsPage() {
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
-              <Trophy className="w-3.5 h-3.5" /> All Trophies ({tournamentAchievements.length})
+              <Trophy className="w-3.5 h-3.5" /> {say('All Trophies')} ({tournamentAchievements.length})
             </button>
 
             <button
@@ -285,7 +291,7 @@ export default function AchievementsPage() {
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
-              <Users className="w-3.5 h-3.5" /> Student Medalists ({allStudentCompetitors.length})
+              <Users className="w-3.5 h-3.5" /> {say('Student Medalists')} ({allStudentCompetitors.length})
             </button>
           </div>
         </section>
@@ -312,18 +318,18 @@ export default function AchievementsPage() {
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
                 {selectedView === 'students' ? (
                   <>
-                    Student <span className="text-brand-red">Medalist Roster</span>
+                    {say('Student')} <span className="text-brand-red">{say('Medalist Roster')}</span>
                   </>
                 ) : (
                   <>
-                    Medals <span className="text-brand-red">and results</span>
+                    {say('Medals')} <span className="text-brand-red">{say('and results')}</span>
                   </>
                 )}
               </h2>
               <p className="text-xs text-zinc-500 uppercase tracking-wider mt-0.5">
                 {selectedView === 'students'
-                  ? `Showcasing ${filteredStudentCompetitors.length} student athlete medal finishes`
-                  : `Choose a result to see the details`}
+                  ? `${say('Student Medalists')}: ${filteredStudentCompetitors.length}`
+                  : say('Choose a result to see the details')}
               </p>
             </div>
 
@@ -334,18 +340,18 @@ export default function AchievementsPage() {
                 type="text"
                 placeholder={
                   selectedView === 'students'
-                    ? 'Search student, belt, division...'
-                    : 'Search tournament, athlete, technique...'
+                    ? say('Search student, belt, division...')
+                    : say('Search tournament, athlete, technique...')
                 }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search tournament records and student competitors"
+                aria-label={say('Search tournament records and student competitors')}
                 className="w-full sm:w-72 pl-9 pr-8 py-2.5 text-base lg:text-sm min-h-[44px] rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-brand-red transition-colors"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  aria-label="Clear search input"
+                  aria-label={say('Clear search input')}
                   className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -359,7 +365,7 @@ export default function AchievementsPage() {
             {/* Category Pills (for Trophy View). With one category the pills would only repeat the total. */}
             {selectedView === 'students' ? (
               <div className="text-xs text-zinc-400">
-                Displaying individual student athletes across official tournaments
+                {say('Displaying individual student athletes across official tournaments')}
               </div>
             ) : dynamicCategories.length > 2 ? (
               <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
@@ -373,7 +379,7 @@ export default function AchievementsPage() {
                         : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
                     }`}
                   >
-                    {cat.label} ({cat.count})
+                    {medalWord(cat.label)} ({cat.count})
                   </button>
                 ))}
               </div>
@@ -383,7 +389,7 @@ export default function AchievementsPage() {
             {medalFilters.length > 0 && (
             <div className="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
               <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 mr-1 hidden sm:inline-block shrink-0">
-                Medal:
+                {say('Medal:')}
               </span>
               {medalFilters.map((m) => (
                 <button
@@ -395,7 +401,7 @@ export default function AchievementsPage() {
                       : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
-                  {m}
+                  {medalWord(m)}
                 </button>
               ))}
             </div>
@@ -426,7 +432,7 @@ export default function AchievementsPage() {
                             <span
                               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${styles.bg}`}
                             >
-                              {record.medal}
+                              {medalName(record.medal)}
                             </span>
                           </div>
 
@@ -495,12 +501,12 @@ export default function AchievementsPage() {
               <div className="p-12 text-center rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 max-w-xl mx-auto">
                 <Search className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
                 <h4 className="text-lg font-bold text-zinc-900 dark:text-white mb-1">
-                  No Achievements Found
+                  {say('No Achievements Found')}
                 </h4>
                 <p className="text-[13px] text-zinc-500 mb-4">
                   {searchQuery.trim()
                     ? `No championship records match "${searchQuery}".`
-                    : 'No championship records match the filters you chose.'}
+                    : say('No championship records match the filters you chose.')}
                 </p>
                 <button
                   onClick={() => {
@@ -510,7 +516,7 @@ export default function AchievementsPage() {
                   }}
                   className="px-4 py-2.5 min-h-[44px] rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset Filters
+                  <RotateCcw className="w-3.5 h-3.5" /> {say('Reset Filters')}
                 </button>
               </div>
             )}
@@ -560,7 +566,7 @@ export default function AchievementsPage() {
                             <span
                               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${medalStyles.bg}`}
                             >
-                              {student.medal}
+                              {medalName(student.medal)}
                             </span>
                           </div>
 
@@ -585,10 +591,10 @@ export default function AchievementsPage() {
                         {/* Footer: Score / Action */}
                         <div className="pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between text-xs">
                           <span className="text-zinc-400 text-xs">
-                            {student.score ? `Score: ${student.score}` : 'Official Podium Finish'}
+                            {student.score ? `Score: ${student.score}` : say('Official Podium Finish')}
                           </span>
                           <span className="font-bold text-brand-red group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 text-[11px] uppercase tracking-wide">
-                            View Profile <ChevronRight className="w-3 h-3" />
+                            {say('View Profile')} <ChevronRight className="w-3 h-3" />
                           </span>
                         </div>
                       </div>
@@ -600,12 +606,12 @@ export default function AchievementsPage() {
               <div className="p-12 text-center rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 max-w-xl mx-auto">
                 <Search className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
                 <h4 className="text-lg font-bold text-zinc-900 dark:text-white mb-1">
-                  No Student Competitors Found
+                  {say('No Student Competitors Found')}
                 </h4>
                 <p className="text-[13px] text-zinc-500 mb-4">
                   {searchQuery.trim()
                     ? `No student athlete matches "${searchQuery}".`
-                    : 'No student athlete matches the filters you chose.'}
+                    : say('No student athlete matches the filters you chose.')}
                 </p>
                 <button
                   onClick={() => {
@@ -614,7 +620,7 @@ export default function AchievementsPage() {
                   }}
                   className="px-4 py-2.5 min-h-[44px] rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset Filters
+                  <RotateCcw className="w-3.5 h-3.5" /> {say('Reset Filters')}
                 </button>
               </div>
             )}
@@ -646,7 +652,7 @@ export default function AchievementsPage() {
             <button
               onClick={closeTrophyModal}
               className="absolute top-4 right-4 z-30 p-2.5 rounded-xl bg-black/40 text-white hover:bg-brand-red transition-colors backdrop-blur-md cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
-              aria-label="Close modal"
+              aria-label={say('Close modal')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -657,10 +663,10 @@ export default function AchievementsPage() {
               <div className="relative z-10 pr-8">
                 <div className="flex flex-wrap items-center gap-2.5 mb-3">
                   <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest bg-brand-red text-white">
-                    {selectedTrophy.category}
+                    {medalWord(selectedTrophy.category)}
                   </span>
                   <span className="text-xs font-bold text-zinc-400">
-                    {selectedTrophy.year} Tournament Season
+                    {selectedTrophy.year}
                   </span>
                   {selectedTrophy.score && (
                     <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wide bg-white/10 text-amber-300 border border-white/10">
@@ -684,7 +690,7 @@ export default function AchievementsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                   <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block mb-1">
-                    Athlete / Representing Unit
+                    {say('Athlete / Representing Unit')}
                   </span>
                   <p className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5 break-words">
                     <ShieldCheck className="w-4 h-4 text-brand-red shrink-0" />
@@ -694,7 +700,7 @@ export default function AchievementsPage() {
 
                 <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                   <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block mb-1">
-                    Championship Venue &amp; Country
+                    {say('Championship Venue & Country')}
                   </span>
                   <p className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5 break-words">
                     <MapPin className="w-4 h-4 text-brand-red shrink-0" />
@@ -708,7 +714,7 @@ export default function AchievementsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-brand-red" /> Participating Student Competitors &amp; Medalists
+                      <Users className="w-3.5 h-3.5 text-brand-red" /> {say('Participating Student Competitors & Medalists')}
                     </h4>
                     <span className="text-[11px] text-zinc-400">
                       {selectedTrophy.studentCompetitors.length} Fielded Athletes
@@ -743,7 +749,7 @@ export default function AchievementsPage() {
                                 <span
                                   className={`px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${medalStyles.bg}`}
                                 >
-                                  {student.medal}
+                                  {medalName(student.medal)}
                                 </span>
                               </div>
                               <div className="flex items-center gap-1.5 text-xs text-zinc-500 mt-0.5">
@@ -773,7 +779,7 @@ export default function AchievementsPage() {
               {/* Match Description */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">
-                  Official Match &amp; Performance Summary
+                  {say('Official Match & Performance Summary')}
                 </h4>
                 <p className="text-[13px] sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
                   {selectedTrophy.description}
@@ -784,7 +790,7 @@ export default function AchievementsPage() {
               {selectedTrophy.highlights && selectedTrophy.highlights.length > 0 && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">
-                    Tournament Milestones &amp; Records
+                    {say('Tournament Milestones & Records')}
                   </h4>
                   <div className="space-y-2.5">
                     {selectedTrophy.highlights.map((h, i) => (
@@ -804,7 +810,7 @@ export default function AchievementsPage() {
               {selectedTrophy.keyTechniques && selectedTrophy.keyTechniques.length > 0 && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">
-                    Key Technical Weaponry &amp; Forms
+                    {say('Key Technical Weaponry & Forms')}
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedTrophy.keyTechniques.map((tech, i) => (
@@ -822,7 +828,7 @@ export default function AchievementsPage() {
               {/* Verification Authority */}
               {selectedTrophy.verifiedBy && (
                 <div className="p-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 flex items-center justify-between gap-2">
-                  <span className="font-medium">Sanctioning Body:</span>
+                  <span className="font-medium">{say('Sanctioning Body:')}</span>
                   <span className="font-bold text-zinc-900 dark:text-white truncate">
                     {selectedTrophy.verifiedBy}
                   </span>
@@ -832,13 +838,13 @@ export default function AchievementsPage() {
               {/* Modal Footer CTA */}
               <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span className="text-xs text-zinc-500">
-                  Competition record
+                  {say('Competition record')}
                 </span>
                 <Link
                   href={`/contact?subject=Inquiry%20regarding%20${encodeURIComponent(selectedTrophy.tournament)}`}
                   className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all text-center flex items-center justify-center gap-2"
                 >
-                  Join Competition Team <ArrowRight className="w-3.5 h-3.5" />
+                  {say('Join Competition Team')} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
@@ -867,7 +873,7 @@ export default function AchievementsPage() {
             <button
               onClick={closeCompetitorModal}
               className="absolute top-4 right-4 z-30 p-2.5 rounded-xl bg-black/40 text-white hover:bg-brand-red transition-colors backdrop-blur-md cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
-              aria-label="Close modal"
+              aria-label={say('Close modal')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -886,7 +892,7 @@ export default function AchievementsPage() {
                       getMedalStyles(selectedCompetitor.medal).bg
                     }`}
                   >
-                    {selectedCompetitor.medal} Medalist
+                    {medalName(selectedCompetitor.medal)}
                   </span>
                   <h3 id="competitor-modal-title" className="text-2xl font-black uppercase text-zinc-900 dark:text-white leading-none">
                     {selectedCompetitor.name}
@@ -903,7 +909,7 @@ export default function AchievementsPage() {
 
               <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-brand-red block">
-                  Championship Division
+                  {say('Championship Division')}
                 </span>
                 <p className="text-sm font-bold text-zinc-900 dark:text-white">
                   {selectedCompetitor.division}
@@ -918,7 +924,7 @@ export default function AchievementsPage() {
               {selectedCompetitor.highlight && (
                 <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                   <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block mb-1">
-                    Athlete Highlight &amp; Achievement
+                    {say('Athlete Highlight & Achievement')}
                   </span>
                   <p className="text-[13px] sm:text-sm text-zinc-700 dark:text-zinc-300 italic leading-relaxed">
                     &ldquo;{selectedCompetitor.highlight}&rdquo;
@@ -946,7 +952,7 @@ export default function AchievementsPage() {
 
           <div className="relative z-10 max-w-xl">
             <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-2">
-              Compete for Infinity
+              {say('Compete for Infinity')}
             </span>
             <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight mb-2 break-words">
               {t.achievements.auditionTitle1} <span className="text-brand-red">{t.achievements.auditionTitle2}</span>

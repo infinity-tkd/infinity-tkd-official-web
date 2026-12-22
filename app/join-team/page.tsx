@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import {
   Award,
   CheckCircle2,
@@ -26,17 +26,24 @@ import {
 } from '@/lib/security'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
+import { useCarriedForm } from '@/lib/useCarriedForm'
 import { pressable } from '@/lib/a11y'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
+import { JOIN_TEAM_KM } from '@/data/khmer/forms'
+import { useKhmer, type Phrase } from '@/lib/useKhmer'
+
+/** Every sentence below has Khmer in data/khmer/forms.ts. */
+type Text = Phrase<typeof JOIN_TEAM_KM>
 
 interface JobOpening {
   id: string
-  title: string
-  type: string
-  branch: string
-  minDan: string
-  description: string
-  responsibilities: string[]
+  title: Text
+  type: Text
+  branch: Text
+  minDan: Text
+  description: Text
+  responsibilities: Text[]
+  /** Not on the page: for the interview. */
   requirements: string[]
 }
 
@@ -63,7 +70,7 @@ const jobOpenings: JobOpening[] = [
   },
 ]
 
-const coachPerks = [
+const coachPerks: { icon: React.ElementType; title: Text; desc: Text }[] = [
   {
     icon: Users,
     title: 'Teach at two branches',
@@ -87,12 +94,13 @@ const coachPerks = [
 ]
 
 export default function JoinTeamPage() {
-  const { t } = useLanguage()
-  const [selectedJob, setSelectedJob] = React.useState<JobOpening>(jobOpenings[0])
+  const { t, language } = useLanguage()
+  const say = useKhmer(JOIN_TEAM_KM)
+  const [selectedJob, setSelectedJob] = useCarriedForm<JobOpening>('job', jobOpenings[0])
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [errorMsg, setErrorMsg] = React.useState('')
-  const [formData, setFormData] = React.useState({
+  const [formData, setFormData] = useCarriedForm('job-application', {
     name: '',
     phone: '',
     email: '',
@@ -116,7 +124,7 @@ export default function JoinTeamPage() {
     // 2. Client-Side Rate Limit / Cooldown Check
     const rateCheck = checkRateLimit('career_form_submit', 3)
     if (!rateCheck.allowed) {
-      setErrorMsg('Please wait a moment before submitting another application.')
+      setErrorMsg(say('Please wait a moment before submitting another application.'))
       return
     }
 
@@ -125,7 +133,7 @@ export default function JoinTeamPage() {
       detectMaliciousPayload(formData.email) ||
       detectMaliciousPayload(formData.whyJoin, { prose: true })
     ) {
-      setErrorMsg('Please remove any HTML or code from your statement and try again.')
+      setErrorMsg(say('Please remove any HTML or code from your statement and try again.'))
       return
     }
 
@@ -137,12 +145,12 @@ export default function JoinTeamPage() {
     const cleanWhyJoin = sanitizeInput(formData.whyJoin, 2000)
 
     if (!cleanName || !cleanEmail || !cleanPhone || !cleanWhyJoin) {
-      setErrorMsg('Please complete all required fields.')
+      setErrorMsg(say('Please complete all required fields.'))
       return
     }
 
     if (!isValidEmail(cleanEmail)) {
-      setErrorMsg('Please enter a valid email address.')
+      setErrorMsg(say('Please enter a valid email address.'))
       return
     }
 
@@ -182,7 +190,9 @@ export default function JoinTeamPage() {
         })
       }, 5000)
     } catch (err: any) {
-      setErrorMsg(err.message || `An error occurred while submitting your application. You can also contact us via Telegram ${TELEGRAM_HANDLE}.`)
+      // The server answers in English.
+      if (language === 'km') setErrorMsg(say('We could not send your application. Please try again, or write to us on Telegram.'))
+      else setErrorMsg(err.message || `An error occurred while submitting your application. You can also contact us via Telegram ${TELEGRAM_HANDLE}.`)
     } finally {
       setIsSubmitting(false)
     }
@@ -211,7 +221,7 @@ export default function JoinTeamPage() {
       {/* Perks Grid (14px radius) */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20 max-w-7xl">
         {/* The perk cards read as one list; this heading keeps the outline h1 -> h2 -> h3 for screen readers. */}
-        <h2 className="sr-only">Why coach at Infinity Taekwondo</h2>
+        <h2 className="sr-only">{say('Why coach at Infinity Taekwondo')}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {coachPerks.map((perk) => {
             const Icon = perk.icon
@@ -225,10 +235,10 @@ export default function JoinTeamPage() {
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-base font-black uppercase tracking-tight text-zinc-900 dark:text-white mb-1.5">
-                      {perk.title}
+                      {say(perk.title)}
                     </h3>
                     <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      {perk.desc}
+                      {say(perk.desc)}
                     </p>
                   </div>
                 </div>
@@ -248,7 +258,7 @@ export default function JoinTeamPage() {
                 {t.joinTeam.openPositions}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white mt-1">
-                Who we are looking for
+                {say('Who we are looking for')}
               </h2>
             </div>
 
@@ -266,16 +276,16 @@ export default function JoinTeamPage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest bg-brand-red text-white">
-                        {job.type}
+                        {say(job.type)}
                       </span>
-                      <span className="text-xs text-zinc-400 font-semibold">{job.branch}</span>
+                      <span className="text-xs text-zinc-400 font-semibold">{say(job.branch)}</span>
                     </div>
 
                     <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight mb-2">
-                      {job.title}
+                      {say(job.title)}
                     </h3>
                     <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-                      {job.description}
+                      {say(job.description)}
                     </p>
 
                     <div className="space-y-2 mb-4">
@@ -285,15 +295,15 @@ export default function JoinTeamPage() {
                       {job.responsibilities.map((resp, i) => (
                         <div key={i} className="flex items-start gap-2 text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-red" aria-hidden="true" />
-                          <span>{resp}</span>
+                          <span>{say(resp)}</span>
                         </div>
                       ))}
                     </div>
 
                     <div className="pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between text-xs">
-                      <span className="text-zinc-500 font-medium">Rank: {job.minDan}</span>
+                      <span className="text-zinc-500 font-medium">{say('Rank:')} {say(job.minDan)}</span>
                       <span className="font-bold text-brand-red uppercase text-[11px]">
-                        {isSelected ? 'Selected' : 'Choose'}
+                        {isSelected ? say('Selected') : say('Choose')}
                       </span>
                     </div>
                   </div>
@@ -310,20 +320,20 @@ export default function JoinTeamPage() {
                   {t.joinTeam.applyFor}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                  {selectedJob.title}
+                  {say(selectedJob.title)}
                 </h3>
                 <p className="text-[13px] text-zinc-500 mt-1">
-                  {selectedJob.branch} • {selectedJob.minDan}
+                  {say(selectedJob.branch)} • {say(selectedJob.minDan)}
                 </p>
               </div>
 
               {submitted ? (
                 <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
                   <h4 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                    We have your application
+                    {say('We have your application')}
                   </h4>
                   <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
-                    Thank you. We will read it and get in touch about an interview and a trial class.
+                    {say('Thank you. We will read it and get in touch about an interview and a trial class.')}
                   </p>
                 </div>
               ) : (
@@ -361,7 +371,7 @@ export default function JoinTeamPage() {
                       autoComplete="name"
                       aria-required="true"
                       aria-invalid={!!errorMsg}
-                      placeholder="Your full name"
+                      placeholder={say('Your full name')}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 text-zinc-900 dark:text-white"
@@ -415,7 +425,7 @@ export default function JoinTeamPage() {
                     <input
                       id="join-dan"
                       type="text"
-                      placeholder="e.g. Kukkiwon 3rd Dan / Acrobatics Coach"
+                      placeholder={say('e.g. Kukkiwon 3rd Dan / Acrobatics Coach')}
                       value={formData.danRank}
                       onChange={(e) => setFormData({ ...formData, danRank: e.target.value })}
                       className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 text-zinc-900 dark:text-white"
@@ -432,7 +442,7 @@ export default function JoinTeamPage() {
                       required
                       aria-required="true"
                       aria-invalid={!!errorMsg}
-                      placeholder="Summarize your martial arts coaching history, tournament medals, and why you want to teach at Infinity..."
+                      placeholder={say('Summarize your martial arts coaching history, tournament medals, and why you want to teach at Infinity...')}
                       value={formData.whyJoin}
                       onChange={(e) => setFormData({ ...formData, whyJoin: e.target.value })}
                       className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 resize-none text-zinc-900 dark:text-white"
@@ -446,7 +456,7 @@ export default function JoinTeamPage() {
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" /> Submitting Application...
+                        <Loader2 className="w-4 h-4 animate-spin" /> {say('Submitting Application...')}
                       </>
                     ) : (
                       <>
@@ -462,7 +472,7 @@ export default function JoinTeamPage() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center gap-1.5 text-xs text-zinc-500 hover:text-brand-red font-medium transition-colors"
                     >
-                      <span>Prefer direct messaging? Reach out on Telegram {TELEGRAM_HANDLE}</span>
+                      <span>{say('Prefer direct messaging? Reach out on Telegram')} {TELEGRAM_HANDLE}</span>
                     </a>
                   </div>
                 </form>

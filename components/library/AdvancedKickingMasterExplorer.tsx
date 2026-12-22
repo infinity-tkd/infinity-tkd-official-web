@@ -34,6 +34,8 @@ import {
 import type { LibraryItem } from '@/data/library/types'
 import { badgeColors } from '@/lib/color'
 import { useLanguage } from '@/context/LanguageContext'
+import { LEVELS_KM } from '@/data/khmer/library'
+import { useKhmerWords } from '@/lib/useKhmer'
 import {
   getAdvancedKickingOverview,
   kickingAdvancedI18n,
@@ -50,6 +52,7 @@ type DetailTabType = 'overview' | 'process' | 'drills' | 'mistakes' | 'applicati
 
 export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterExplorerProps) {
   const { language } = useLanguage()
+  const word = useKhmerWords(LEVELS_KM)
   const lang = language as 'en' | 'km' | 'zh' | 'ko'
   const t = kickingAdvancedI18n[lang] || kickingAdvancedI18n.en
 
@@ -286,7 +289,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                     }`}
                     style={isSelected ? undefined : badgeColors(kick.badgeColor)}
                   >
-                    {kick.difficulty}
+                    {word(kick.difficulty)}
                   </span>
                   <span
                     className={`text-[11px] px-1.5 py-0.5 rounded ${
@@ -319,7 +322,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                     : 'border-zinc-100 dark:border-zinc-800 text-zinc-400'
                 }`}
               >
-                <span className="truncate">{kick.beltLevel}</span>
+                <span className="truncate">{word(kick.beltLevel)}</span>
                 <ChevronRight className="w-3.5 h-3.5 opacity-60 flex-shrink-0" />
               </div>
             </div>
@@ -348,9 +351,9 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                   className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase"
                   style={badgeColors(activeKick.badgeColor)}
                 >
-                  {activeKick.difficulty}
+                  {word(activeKick.difficulty)}
                 </span>
-                <span className="text-xs text-zinc-400">&bull; {activeKick.beltLevel}</span>
+                <span className="text-xs text-zinc-400">&bull; {word(activeKick.beltLevel)}</span>
                 {activeKick.targetCount && (
                   <span className="text-xs text-zinc-600 dark:text-zinc-400 font-bold">
                     &bull; {activeKick.targetCount} Air Targets

@@ -2,6 +2,8 @@
 
 import * as React from 'react'
 import { useLanguage } from '@/context/LanguageContext'
+import { LEVELS_KM } from '@/data/khmer/library'
+import type { KhmerCard } from '@/data/khmer/libraryCards'
 import type { LibraryItem } from '@/data/library/types'
 
 interface Tables {
@@ -10,6 +12,15 @@ interface Tables {
 }
 
 let pending: Promise<Tables> | null = null
+let pendingCards: Promise<Readonly<Record<string, KhmerCard>>> | null = null
+
+/** Khmer names and short descriptions of the lessons without any of their own; fetched by a Khmer reader only. */
+function loadKhmerCards() {
+  pendingCards ??= import('@/data/khmer/libraryCards').then((module) => module.LIBRARY_CARDS_KM)
+  return pendingCards
+}
+
+const levels: Readonly<Record<string, string>> = LEVELS_KM
 
 /** The Poomsae and kicking translation tables are about 300 KB of Khmer, Chinese and Korean text; fetched once, on demand. */
 function loadTables(): Promise<Tables> {
@@ -30,6 +41,7 @@ function loadTables(): Promise<Tables> {
 export function useLibraryLocalizer() {
   const { language, localize } = useLanguage()
   const [tables, setTables] = React.useState<Tables | null>(null)
+  const [khmerCards, setKhmerCards] = React.useState<Readonly<Record<string, KhmerCard>>>({})
 
   React.useEffect(() => {
     if (language === 'en') return
@@ -37,12 +49,17 @@ export function useLibraryLocalizer() {
     loadTables().then((loaded) => {
       if (active) setTables(loaded)
     })
+    if (language === 'km') {
+      loadKhmerCards().then((loaded) => {
+        if (active) setKhmerCards(loaded)
+      })
+    }
     return () => {
       active = false
     }
   }, [language])
 
-  return React.useCallback(
+  const translate = React.useCallback(
     (item: LibraryItem): LibraryItem => {
       if (language === 'en') return item
       if (tables && item.category === 'poomsae') return tables.poomsae(item, language)
@@ -52,5 +69,14 @@ export function useLibraryLocalizer() {
       return localize(item)
     },
     [language, localize, tables]
+  )
+
+  return React.useCallback(
+    (item: LibraryItem): LibraryItem => {
+      const translated = translate(item)
+      if (language !== 'km') return translated
+      return { ...translated, ...khmerCards[item.id], beltLevel: levels[translated.beltLevel] ?? translated.beltLevel }
+    },
+    [khmerCards, language, translate]
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Building2, Calendar, Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'

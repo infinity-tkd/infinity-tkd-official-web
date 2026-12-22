@@ -1,12 +1,14 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, ChevronDown, Medal, Pause, Play } from 'lucide-react'
 import { HeroLogoMotion } from '@/components/home/HeroLogoMotion'
 import { buttonStyles } from '@/components/ui/Button'
 import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { SITE_KM } from '@/data/khmer/site'
+import { useKhmer } from '@/lib/useKhmer'
 import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 
 type Motion = 'auto' | 'playing' | 'paused'
@@ -14,6 +16,7 @@ type Motion = 'auto' | 'playing' | 'paused'
 /** The first screen: who we are, the slogan, and the two ways in (a free class, or the new student price). */
 export function HeroSection({ prices }: { prices: MembershipPrices }) {
   const { t } = useLanguage()
+  const say = useKhmer(SITE_KM)
   const words = { registration: dollars(prices.registration.now) }
   // The logo's light loops without end, so visitors get a pause control (WCAG 2.2.2). "auto" plays unless the
   // system asks for reduced motion; CSS reads that preference, so the logo and the button are right before hydration.
@@ -88,7 +91,7 @@ export function HeroSection({ prices }: { prices: MembershipPrices }) {
 
       <a
         href="#overview"
-        aria-label="Scroll to the dojang overview"
+        aria-label={say('Scroll to the dojang overview')}
         className="absolute bottom-6 left-1/2 z-20 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-zinc-500 dark:hover:text-white"
       >
         <ChevronDown className="h-6 w-6" aria-hidden="true" />

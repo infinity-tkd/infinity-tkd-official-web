@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { TRAINING_DISCIPLINES, beltProgression, type BeltRank } from '@/data/belts'
 import type { BeltFormLink } from '@/lib/beltForms'
 import { DanBars } from '@/components/belts/DanBars'

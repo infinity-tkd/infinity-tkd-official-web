@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Flame } from 'lucide-react'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useLanguage } from '@/context/LanguageContext'

@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Building2, Calendar, Mail, MessageCircle, Navigation, Phone, Send } from 'lucide-react'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath, type BranchPageId } from '@/data/branchPages'

@@ -3,17 +3,17 @@ import { cn } from '@/lib/utils'
 import { Eyebrow } from './PageHero'
 
 interface SectionHeaderProps {
-  eyebrow?: string
+  eyebrow?: React.ReactNode
   eyebrowIcon?: React.ElementType
   /**
    * text (default): a quiet grey label. pill: the red badge, which the calm design system keeps for
    * the page hero (PageHero) only.
    */
   eyebrowStyle?: 'pill' | 'text'
-  title: string
+  title: React.ReactNode
   /** Optional trailing words rendered in brand red. */
-  accent?: string
-  description?: string
+  accent?: React.ReactNode
+  description?: React.ReactNode
   align?: 'center' | 'left'
   /** lg (default): home-page sections. md: sections inside a content page (28-40px). */
   size?: 'md' | 'lg'

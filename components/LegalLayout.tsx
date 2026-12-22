@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { usePathname } from 'next/navigation'
 import {
   ChevronDown,
@@ -21,6 +21,10 @@ import {
   Zap,
 } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'
+import { hasKhmerPage, isKhmerAddress, khmerPath, withoutKhmerPrefix } from '@/lib/khmerAddress'
+import { SITE_KM } from '@/data/khmer/site'
+import { useKhmer } from '@/lib/useKhmer'
 
 interface LegalLayoutProps {
   title: string
@@ -43,7 +47,11 @@ export function LegalLayout({
   const [searchQuery, setSearchQuery] = React.useState('')
   const [activeSectionId, setActiveSectionId] = React.useState<string>('')
   const { language } = useLanguage()
+  const say = useKhmer(SITE_KM)
+  // A policy is written once per language, each on its own address (/privacy and /km/privacy).
   const pathname = usePathname()
+  const englishPath = withoutKhmerPrefix(pathname)
+  const inKhmer = isKhmerAddress(pathname)
 
   // ScrollSpy to highlight active section in TOC
   React.useEffect(() => {
@@ -85,7 +93,7 @@ export function LegalLayout({
         <div className="mb-6 overflow-x-auto pb-2">
           <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm w-max min-w-full sm:min-w-0">
             {legalPolicies.map((pol) => {
-              const isCurrent = pathname === pol.href
+              const isCurrent = englishPath === pol.href
               const Icon = pol.icon
               const label =
                 language === 'km'
@@ -125,13 +133,22 @@ export function LegalLayout({
                 {title}
               </h1>
               <div className="flex items-center gap-2 text-zinc-500 text-xs mt-2">
-                <span>Last updated:</span>
+                <span>{say('Last updated:')}</span>
                 <span className="font-bold text-zinc-800 dark:text-zinc-200 px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
                   {lastUpdated}
                 </span>
                 <span>•</span>
-                <span>Phnom Penh, Cambodia</span>
+                <span>{say('Phnom Penh, Cambodia')}</span>
               </div>
+              {hasKhmerPage(englishPath) &&
+                (inKhmer ? (
+                  <>
+                    <p className="mt-3 text-xs text-zinc-500">ទំព័រនេះបកប្រែពីភាសាអង់គ្លេស។</p>
+                    <LanguageVersionLink href={englishPath} lang="en" label="Read this page in English" />
+                  </>
+                ) : (
+                  <LanguageVersionLink href={khmerPath(englishPath)} lang="km" label="អានទំព័រនេះជាភាសាខ្មែរ" className="mt-2" />
+                ))}
             </div>
 
             {/* Quick Actions (Print) */}
@@ -140,7 +157,7 @@ export function LegalLayout({
                 onClick={handlePrint}
                 className="px-4 py-2.5 min-h-[44px] rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 touch-press cursor-pointer border border-zinc-200 dark:border-zinc-700"
               >
-                <Printer className="w-3.5 h-3.5 text-zinc-500" /> Print
+                <Printer className="w-3.5 h-3.5 text-zinc-500" /> {say('Print')}
               </button>
             </div>
           </div>
@@ -154,7 +171,7 @@ export function LegalLayout({
             <div className="hidden lg:block p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm">
               <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-200 dark:border-zinc-800">
                 <span className="font-bold uppercase tracking-widest text-xs text-zinc-400">
-                  On this page
+                  {say('On this page')}
                 </span>
               </div>
               <nav className="space-y-1">{sidebar}</nav>
@@ -168,7 +185,7 @@ export function LegalLayout({
               >
                 <span className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-brand-red" />
-                  On this page
+                  {say('On this page')}
                 </span>
                 {isTocOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
@@ -183,10 +200,10 @@ export function LegalLayout({
             {/* Governance Contact Card */}
             <div className="dark p-5 rounded-2xl bg-zinc-900 text-white border border-zinc-800 space-y-3">
               <span className="text-[11px] font-bold uppercase tracking-widest text-brand-red block">
-                Questions?
+                {say('Questions?')}
               </span>
               <p className="text-[13px] text-zinc-400 leading-relaxed">
-                Write to us about anything on this page.
+                {say('Write to us about anything on this page.')}
               </p>
               <a
                 href="mailto:infinity.tkd.kh@gmail.com?subject=Policy%20question"

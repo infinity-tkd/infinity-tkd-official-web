@@ -1,11 +1,16 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { Sparkles, ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { buttonStyles } from '@/components/ui/Button'
+import { PATHFINDER_KM } from '@/data/khmer/home'
+import { khmerDigits } from '@/components/seo/localized'
+import { useKhmer, type Phrase } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
+
+type Text = Phrase<typeof PATHFINDER_KM>
 
 type AgeGroupId = 'kids' | 'teens' | 'adults'
 type GoalId = 'poomsae' | 'tricking' | 'strength' | 'compete'
@@ -17,15 +22,15 @@ interface OptionItem<T extends string> {
   labelKm: string
   labelZh: string
   labelKo: string
-  sublabelEn?: string
+  sublabelEn?: Text
 }
 
 interface Recommendation {
-  title: string
-  division: string
-  level: string
-  description: string
-  pathway: string
+  title: Text
+  division: Text
+  level: Text
+  description: Text
+  pathway: Text
 }
 
 const ageGroupOptions: OptionItem<AgeGroupId>[] = [
@@ -119,6 +124,7 @@ const experienceOptions: OptionItem<ExperienceId>[] = [
 
 export function ProgramPathfinder() {
   const { t, language } = useLanguage()
+  const say = useKhmer(PATHFINDER_KM)
   const [step, setStep] = React.useState<number>(1)
   const [ageGroup, setAgeGroup] = React.useState<AgeGroupId | null>(null)
   const [goal, setGoal] = React.useState<GoalId | null>(null)
@@ -206,7 +212,7 @@ export function ProgramPathfinder() {
 
       {/* Step indicator */}
       <p className="sr-only" aria-live="polite">
-        {step <= 3 ? `Step ${step} of 3` : 'Your recommendation'}
+        {step > 3 ? say('Your recommendation') : language === 'km' ? `ជំហានទី ${khmerDigits(step)} ក្នុងចំណោម ៣` : `Step ${step} of 3`}
       </p>
       <div className="mb-8 flex items-center justify-center gap-2" aria-hidden="true">
         {[1, 2, 3].map((s) => (
@@ -236,7 +242,7 @@ export function ProgramPathfinder() {
                 className={cn(optionClass, 'items-center text-center')}
               >
                 <span className={optionLabelClass}>{getLocalizedLabel(item)}</span>
-                {item.sublabelEn && <span className="mt-1 block text-[13px] text-zinc-500">{item.sublabelEn}</span>}
+                {item.sublabelEn && <span className="mt-1 block text-[13px] text-zinc-500">{say(item.sublabelEn)}</span>}
               </button>
             ))}
           </div>
@@ -260,7 +266,7 @@ export function ProgramPathfinder() {
               >
                 <span>
                   <span className={cn(optionLabelClass, 'block')}>{getLocalizedLabel(item)}</span>
-                  {item.sublabelEn && <span className="mt-0.5 block text-[13px] text-zinc-500">{item.sublabelEn}</span>}
+                  {item.sublabelEn && <span className="mt-0.5 block text-[13px] text-zinc-500">{say(item.sublabelEn)}</span>}
                 </span>
                 <ArrowRight
                   className="ml-2 h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5"
@@ -288,7 +294,7 @@ export function ProgramPathfinder() {
                 className={cn(optionClass, 'items-center text-center')}
               >
                 <span className={optionLabelClass}>{getLocalizedLabel(item)}</span>
-                {item.sublabelEn && <span className="mt-1 block text-[13px] text-zinc-500">{item.sublabelEn}</span>}
+                {item.sublabelEn && <span className="mt-1 block text-[13px] text-zinc-500">{say(item.sublabelEn)}</span>}
               </button>
             ))}
           </div>
@@ -301,31 +307,30 @@ export function ProgramPathfinder() {
           <div className="flex flex-col justify-between gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-center dark:border-zinc-800">
             <div>
               <span className="mb-2 inline-block rounded-lg bg-zinc-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                {rec.division}
+                {say(rec.division)}
               </span>
               <h4 className="text-xl font-black uppercase leading-tight tracking-tight text-zinc-900 sm:text-2xl md:text-3xl dark:text-white">
-                {rec.title}
+                {say(rec.title)}
               </h4>
-              <span className="mt-1 block text-xs text-zinc-500">{rec.level}</span>
+              <span className="mt-1 block text-xs text-zinc-500">{say(rec.level)}</span>
             </div>
 
             <button
               type="button"
               onClick={handleReset}
               className="flex min-h-[44px] cursor-pointer items-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 touch-press sm:self-auto dark:hover:bg-zinc-800 dark:hover:text-white"
-              aria-label="Retake pathfinder assessment"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> {t.pathfinder.retake}
             </button>
           </div>
 
-          <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{rec.description}</p>
+          <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{say(rec.description)}</p>
 
           <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-xs dark:border-zinc-800 dark:bg-zinc-900">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
             <div>
               <span className="block text-[11px] font-bold uppercase text-zinc-500">{t.pathfinder.recommendedRhythm}</span>
-              <span className="font-semibold text-zinc-900 dark:text-white">{rec.pathway}</span>
+              <span className="font-semibold text-zinc-900 dark:text-white">{say(rec.pathway)}</span>
             </div>
           </div>
 

@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Building2, Clock, GraduationCap, MapPin } from 'lucide-react'
 import { PageHero } from '@/components/ui/PageHero'
 import { CtaBanner } from '@/components/ui/CtaBanner'

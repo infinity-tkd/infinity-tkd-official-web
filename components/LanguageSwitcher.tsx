@@ -6,6 +6,7 @@ import { Globe, ChevronDown, Check } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { type Language } from '@/data/translations'
 import { isKhmerAddress, withoutKhmerPrefix } from '@/lib/khmerAddress'
+import { carryForms } from '@/lib/useCarriedForm'
 import { cn } from '@/lib/utils'
 
 interface LanguageSwitcherProps {
@@ -14,8 +15,8 @@ interface LanguageSwitcherProps {
 }
 
 /**
- * An article with a Khmer version has one address per language, so choosing a language there also goes to that
- * language's address. Every other page has a single address and changes language where it is (null).
+ * A page with a Khmer address (lib/khmerAddress.ts) has one address per language, so choosing a language there also
+ * goes to that language's address. Every other page has a single address and changes language where it is (null).
  */
 function addressFor(language: Language, pathname: string): string | null {
   if (isKhmerAddress(pathname)) return language === 'km' ? null : withoutKhmerPrefix(pathname)
@@ -58,7 +59,10 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
   const choose = (code: Language) => {
     const address = addressFor(code, pathname)
     setLanguage(code)
-    if (address) router.push(address)
+    if (!address) return
+    // The same page in the other language: what a link asked for (?subject=...) and what is typed in a form go along.
+    carryForms()
+    router.push(`${address}${window.location.search}${window.location.hash}`)
   }
 
   if (variant === 'mobile') {

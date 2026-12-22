@@ -1,13 +1,15 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Check, Clock, ShieldCheck, Smile, Target, Users } from 'lucide-react'
 import { studentAgeDivisions, classFormats } from '@/data/ageDivisions'
 import { useLanguage } from '@/context/LanguageContext'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { AGES_KM } from '@/data/khmer/academy'
+import { useKhmer } from '@/lib/useKhmer'
 
 const iconMap = {
   Users,
@@ -24,6 +26,7 @@ const agePlate = (ageRange: string) => {
 
 export function AgeDivisionsAndFormats() {
   const { localizeList } = useLanguage()
+  const say = useKhmer(AGES_KM)
   const [selectedAgeId, setSelectedAgeId] = React.useState<string>(studentAgeDivisions[0].id)
 
   const localizedAges = React.useMemo(() => localizeList(studentAgeDivisions), [localizeList])
@@ -37,17 +40,17 @@ export function AgeDivisionsAndFormats() {
         <SectionHeader
           size="md"
           eyebrowStyle="text"
-          eyebrow="All ages"
-          title="A Class for"
-          accent="Every Age"
-          description="Small children learn through play, teenagers train for the black belt and competitions, and adults train for fitness, self-defence and their own goals."
+          eyebrow={say('All ages')}
+          title={say('A Class for')}
+          accent={say('Every Age')}
+          description={say('Small children learn through play, teenagers train for the black belt and competitions, and adults train for fitness, self-defence and their own goals.')}
         />
 
         <div className="mt-10 flex justify-center">
           <SegmentedControl
             semantics="tabs"
             idBase="age"
-            label="Age group"
+            label={say('Age group')}
             value={selectedAgeId}
             onChange={setSelectedAgeId}
             scrollable
@@ -74,7 +77,7 @@ export function AgeDivisionsAndFormats() {
             <div className="aspect-[4/3] overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
               <PhotoOrPlate
                 src={activeAge.image}
-                plateLines={agePlate(activeAge.ageRange)}
+                plateLines={agePlate(studentAgeDivisions.find((group) => group.id === activeAge.id)?.ageRange ?? activeAge.ageRange)}
                 plateTone="solid"
                 alt={activeAge.name}
                 className="h-full w-full object-cover"
@@ -92,7 +95,7 @@ export function AgeDivisionsAndFormats() {
             <p className="mt-2 text-base font-semibold leading-snug text-zinc-800 dark:text-zinc-200">{activeAge.tagline}</p>
             <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{activeAge.developmentFocus}</p>
 
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">What they learn</p>
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{say('What they learn')}</p>
             <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {activeAge.keyCurriculum.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
@@ -105,7 +108,7 @@ export function AgeDivisionsAndFormats() {
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-zinc-200 pt-5 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
               <span className="inline-flex items-center gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
-                Class length:{' '}
+                {say('Class length:')}{' '}
                 <strong className="font-semibold text-zinc-900 dark:text-white">{activeAge.classDuration}</strong>
               </span>
               <span className="inline-flex min-w-0 items-center gap-2">
@@ -122,10 +125,10 @@ export function AgeDivisionsAndFormats() {
         <SectionHeader
           size="md"
           eyebrowStyle="text"
-          eyebrow="Class types"
-          title="Choose Your"
-          accent="Class"
-          description="Train in a group, join a class only for children, or book a private lesson with one coach."
+          eyebrow={say('Class types')}
+          title={say('Choose Your')}
+          accent={say('Class')}
+          description={say('Train in a group, join a class only for children, or book a private lesson with one coach.')}
         />
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
@@ -166,8 +169,8 @@ export function AgeDivisionsAndFormats() {
                       href={`/contact?subject=Inquiry%20regarding%20${encodeURIComponent(format.title)}`}
                       className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-red after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                     >
-                      Inquire
-                      <span className="sr-only"> about {format.title}</span>
+                      {say('Inquire')}
+                      <span className="sr-only"> {say('about')} {format.title}</span>
                       <ArrowRight
                         className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
                         aria-hidden="true"

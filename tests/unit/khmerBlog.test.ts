@@ -176,7 +176,7 @@ describe('the two addresses of an article', () => {
   it('are /blog/<name> in English and /km/blog/<name> in Khmer, declared as one article in two languages', () => {
     assert.deepEqual(articleLanguages('a-post'), { en: '/blog/a-post', km: '/km/blog/a-post', 'x-default': '/blog/a-post' })
     assert.equal(isKhmerAddress('/km/blog/a-post'), true)
-    for (const other of ['/blog/a-post', '/blog/km/a-post', '/kmer', '/km', '', null]) assert.equal(isKhmerAddress(other), false, String(other))
+    for (const other of ['/blog/a-post', '/blog/km/a-post', '/kmer', '', null]) assert.equal(isKhmerAddress(other), false, String(other))
     assert.equal(withoutKhmerPrefix('/km/blog/a-post'), '/blog/a-post')
     assert.equal(withoutKhmerPrefix('/blog/a-post'), '/blog/a-post')
   })

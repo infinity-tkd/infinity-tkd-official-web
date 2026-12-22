@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Check, ChevronDown, Flag, Globe, Medal } from 'lucide-react'
 import { PickTwoDays } from '@/components/PickTwoDays'
 import { NewStudentPass } from '@/components/pricing/NewStudentPass'

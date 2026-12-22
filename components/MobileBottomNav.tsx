@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { usePathname } from 'next/navigation'
 import {
   Home,
@@ -13,11 +13,14 @@ import {
 import { cn } from '@/lib/utils'
 import { FREE_TRIAL_HREF, isPathActive } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { SITE_KM } from '@/data/khmer/site'
+import { useKhmer } from '@/lib/useKhmer'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
 
 export function MobileBottomNav() {
   const pathname = usePathname()
   const { language } = useLanguage()
+  const say = useKhmer(SITE_KM)
   const { isNavVisible, revealNav } = useScrollNavContext()
 
   // Labels per language for bottom tabs
@@ -29,7 +32,7 @@ export function MobileBottomNav() {
     trial: language === 'km' ? 'សាកល្បង' : language === 'zh' ? '预约' : language === 'ko' ? '체험' : 'Trial',
   }
 
-  const isHome = pathname === '/'
+  const isHome = isPathActive(pathname, '/')
   const isAcademy = ['/academy', '/programs', '/belt-journey', '/incubator'].some((href) => isPathActive(pathname, href))
   const isPrices = isPathActive(pathname, '/pricing')
   const isLocations = isPathActive(pathname, '/locations')
@@ -72,7 +75,7 @@ export function MobileBottomNav() {
   // Native-style tab bar: frosted glass, hairline edge, tint-only active state, sentence-case labels.
   return (
     <nav
-      aria-label="Mobile navigation"
+      aria-label={say('Mobile navigation')}
       // Keyboard focus on a tab brings the bar back if it is tucked away.
       onFocus={revealNav}
       className={cn(

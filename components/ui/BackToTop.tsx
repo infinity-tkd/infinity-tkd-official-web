@@ -2,6 +2,8 @@
 
 import * as React from 'react'
 import { ChevronUp } from 'lucide-react'
+import { SITE_KM } from '@/data/khmer/site'
+import { useKhmer } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
 
 const RADIUS = 17
@@ -13,6 +15,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
  * so scrolling does not re-render the component every frame.
  */
 export function BackToTop() {
+  const say = useKhmer(SITE_KM)
   const [isVisible, setIsVisible] = React.useState(false)
   const ringRef = React.useRef<SVGCircleElement>(null)
 
@@ -43,7 +46,7 @@ export function BackToTop() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      aria-label="Back to top of page"
+      aria-label={say('Back to top of page')}
       tabIndex={isVisible ? 0 : -1}
       className={cn(
         'group fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] right-[calc(1rem+env(safe-area-inset-right,0px))] z-40 flex h-11 w-11 items-center justify-center rounded-full',
