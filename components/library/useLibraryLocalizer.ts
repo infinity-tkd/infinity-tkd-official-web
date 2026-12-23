@@ -5,6 +5,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { LEVELS_KM } from '@/data/khmer/library'
 import type { KhmerCard } from '@/data/khmer/libraryCards'
 import type { LibraryItem } from '@/data/library/types'
+import { prepareForLanguage } from '@/lib/languageArrival'
 
 interface Tables {
   poomsae: (item: LibraryItem, language: string) => LibraryItem
@@ -44,18 +45,24 @@ export function useLibraryLocalizer() {
   const [khmerCards, setKhmerCards] = React.useState<Readonly<Record<string, KhmerCard>>>({})
 
   React.useEffect(() => {
-    if (language === 'en') return
     let active = true
-    loadTables().then((loaded) => {
-      if (active) setTables(loaded)
-    })
-    if (language === 'km') {
-      loadKhmerCards().then((loaded) => {
-        if (active) setKhmerCards(loaded)
-      })
+    const load = async (wanted: string) => {
+      if (wanted === 'en') return
+      const [loadedTables, loadedCards] = await Promise.all([loadTables(), wanted === 'km' ? loadKhmerCards() : null])
+      if (!active) return
+      setTables(loadedTables)
+      if (loadedCards) setKhmerCards(loadedCards)
     }
+    // Without a connection the lessons keep the translation they carry themselves, and the next visit asks again.
+    load(language).catch(() => {
+      pending = null
+      pendingCards = null
+    })
+    // A page that is about to change language waits for the same tables, so its lessons change with the rest of it.
+    const forget = prepareForLanguage(load)
     return () => {
       active = false
+      forget()
     }
   }, [language])
 

@@ -279,7 +279,7 @@ export const siteSettings: SiteSettings = {
       permissionsPolicy:
         'camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()',
       strictTransportSecurity: 'max-age=63072000; includeSubDomains; preload',
-      xXssProtection: '1; mode=block',
+      xXssProtection: '0', // off on purpose, see next.config.mjs
       crossOriginOpenerPolicy: 'same-origin',
       crossOriginResourcePolicy: 'same-origin',
     },

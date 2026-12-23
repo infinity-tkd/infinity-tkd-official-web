@@ -274,6 +274,7 @@ export default function AchievementsPage() {
           <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 p-1.5 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 max-w-lg mx-auto">
             <button
               onClick={() => setSelectedView('all')}
+              aria-pressed={selectedView === 'all'}
               className={`flex-1 min-w-[120px] py-2.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
                 selectedView === 'all'
                   ? 'bg-brand-red text-white'
@@ -285,6 +286,7 @@ export default function AchievementsPage() {
 
             <button
               onClick={() => setSelectedView('students')}
+              aria-pressed={selectedView === 'students'}
               className={`flex-1 min-w-[120px] py-2.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
                 selectedView === 'students'
                   ? 'bg-brand-red text-white'
@@ -373,6 +375,7 @@ export default function AchievementsPage() {
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
+                    aria-pressed={selectedCategory === cat.id}
                     className={`px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                       selectedCategory === cat.id
                         ? 'bg-brand-red text-white'
@@ -395,6 +398,7 @@ export default function AchievementsPage() {
                 <button
                   key={m}
                   onClick={() => setSelectedMedalFilter(m)}
+                  aria-pressed={selectedMedalFilter === m}
                   className={`px-2.5 py-1.5 min-h-[36px] rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                     selectedMedalFilter === m
                       ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm font-bold'

@@ -159,6 +159,7 @@ export function CompetitionRulesReader() {
             <div className="flex items-center p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700">
               <button
                 onClick={() => setViewStyle('specs')}
+                aria-pressed={viewStyle === 'specs'}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewStyle === 'specs'
                     ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm'
@@ -169,6 +170,7 @@ export function CompetitionRulesReader() {
               </button>
               <button
                 onClick={() => setViewStyle('mindmap')}
+                aria-pressed={viewStyle === 'mindmap'}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewStyle === 'mindmap'
                     ? 'bg-brand-red text-white font-black'
@@ -372,6 +374,7 @@ export function CompetitionRulesReader() {
           <div className="p-2 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-1.5">
             <button
               onClick={() => setKyorugiSubCategory('overview')}
+              aria-pressed={kyorugiSubCategory === 'overview'}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 kyorugiSubCategory === 'overview'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
@@ -384,6 +387,7 @@ export function CompetitionRulesReader() {
 
             <button
               onClick={() => setKyorugiSubCategory('divisions')}
+              aria-pressed={kyorugiSubCategory === 'divisions'}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 kyorugiSubCategory === 'divisions'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
@@ -396,6 +400,7 @@ export function CompetitionRulesReader() {
 
             <button
               onClick={() => setKyorugiSubCategory('scoring')}
+              aria-pressed={kyorugiSubCategory === 'scoring'}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 kyorugiSubCategory === 'scoring'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
@@ -408,6 +413,7 @@ export function CompetitionRulesReader() {
 
             <button
               onClick={() => setKyorugiSubCategory('safety')}
+              aria-pressed={kyorugiSubCategory === 'safety'}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 kyorugiSubCategory === 'safety'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
@@ -420,6 +426,7 @@ export function CompetitionRulesReader() {
 
             <button
               onClick={() => setKyorugiSubCategory('guide')}
+              aria-pressed={kyorugiSubCategory === 'guide'}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 kyorugiSubCategory === 'guide'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
@@ -844,6 +851,7 @@ export function CompetitionRulesReader() {
                   <div className="p-1 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center gap-1 self-start sm:self-auto">
                     <button
                       onClick={() => setSelectedCadetGender('Male')}
+                      aria-pressed={selectedCadetGender === 'Male'}
                       className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         selectedCadetGender === 'Male'
                           ? 'bg-brand-red text-white shadow-sm'
@@ -854,6 +862,7 @@ export function CompetitionRulesReader() {
                     </button>
                     <button
                       onClick={() => setSelectedCadetGender('Female')}
+                      aria-pressed={selectedCadetGender === 'Female'}
                       className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         selectedCadetGender === 'Female'
                           ? 'bg-zinc-600 text-white shadow-sm'
@@ -1519,6 +1528,7 @@ export function CompetitionRulesReader() {
                     <div className="flex gap-1.5 pt-1">
                       <button
                         onClick={() => setIsPassiveChung(!isPassiveChung)}
+                        aria-pressed={isPassiveChung}
                         className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer transition-all ${
                           isPassiveChung ? 'bg-zinc-500 text-black' : 'bg-zinc-800 text-zinc-300'
                         }`}
@@ -1543,6 +1553,7 @@ export function CompetitionRulesReader() {
                     <div className="flex gap-1.5 pt-1">
                       <button
                         onClick={() => setIsPassiveHong(!isPassiveHong)}
+                        aria-pressed={isPassiveHong}
                         className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer transition-all ${
                           isPassiveHong ? 'bg-zinc-500 text-black' : 'bg-zinc-800 text-zinc-300'
                         }`}
@@ -1741,6 +1752,7 @@ export function CompetitionRulesReader() {
           <div className="p-2 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-1.5">
             <button
               onClick={() => setPoomsaeSubCategory('common')}
+              aria-pressed={poomsaeSubCategory === 'common'}
               className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
                 poomsaeSubCategory === 'common'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
@@ -1753,6 +1765,7 @@ export function CompetitionRulesReader() {
 
             <button
               onClick={() => setPoomsaeSubCategory('recognized')}
+              aria-pressed={poomsaeSubCategory === 'recognized'}
               className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
                 poomsaeSubCategory === 'recognized'
                   ? 'bg-white dark:bg-zinc-900 text-brand-red border border-zinc-200 dark:border-zinc-800 font-black'
@@ -1765,6 +1778,7 @@ export function CompetitionRulesReader() {
 
             <button
               onClick={() => setPoomsaeSubCategory('freestyle')}
+              aria-pressed={poomsaeSubCategory === 'freestyle'}
               className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
                 poomsaeSubCategory === 'freestyle'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-500 border border-zinc-200 dark:border-zinc-800 font-black'
@@ -3040,6 +3054,7 @@ export function CompetitionRulesReader() {
                       <button
                         key={sk.id}
                         onClick={() => setActiveFreestyleSkillId(sk.id)}
+                        aria-pressed={activeFreestyleSkillId === sk.id}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
                           activeFreestyleSkillId === sk.id
                             ? 'bg-brand-red text-white'

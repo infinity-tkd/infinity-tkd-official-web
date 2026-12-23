@@ -145,6 +145,7 @@ export const ko: Translations = {
     encyclopediaTitle1: '전체',
     encyclopediaTitle2: '기술',
     allRanks: '전체 급/단',
+    beltLevel: '띠 / 단',
     searchPlaceholder: '품새, 발차기, 서기 검색...',
     noTechniques: '검색된 기술이 없습니다',
     resetFilters: '필터 초기화',

@@ -43,10 +43,9 @@ import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SafeGrid } from '@/components/SafeGrid'
 import { getWalkthrough } from '@/data/library/poomsae/poomsaeWalkthroughs'
 
-// Code-split: GSAP is only downloaded on forms that have a walkthrough.
-const PoomsaeWalkthrough = dynamic(() => import('@/components/library/PoomsaeWalkthrough'), {
-  loading: () => <div className="h-[460px] animate-pulse rounded-2xl border border-zinc-800 bg-zinc-950" aria-hidden="true" />,
-})
+// Code-split: GSAP is only downloaded on forms that have a walkthrough. No `loading` box, so the steps are readable in the
+// page as it is sent (see CategoryViewClient).
+const PoomsaeWalkthrough = dynamic(() => import('@/components/library/PoomsaeWalkthrough'))
 import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { AnswerBox } from '@/components/seo/AnswerBox'
@@ -624,7 +623,7 @@ export function TechniqueDetailClient({
                 )}
 
               {item.newPoomsaeSpec.etymologyOrigin && (
-                <div className="p-3.5 rounded-xl bg-zinc-500/10 border border-zinc-500/20 text-xs text-zinc-700 dark:text-zinc-300">
+                <div className="p-3.5 rounded-xl bg-zinc-500/10 border border-zinc-500/20 text-xs text-zinc-700 dark:text-zinc-300 [overflow-wrap:anywhere]">
                   <span className="font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mr-2">
                     {say('Classical Origin & Etymology:')}
                   </span>

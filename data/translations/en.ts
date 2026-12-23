@@ -154,6 +154,7 @@ export const en = {
     encyclopediaTitle1: 'All',
     encyclopediaTitle2: 'techniques',
     allRanks: 'All Ranks',
+    beltLevel: 'Belt level',
     searchPlaceholder: 'Search form, kick, stance...',
     noTechniques: 'No Techniques Found',
     resetFilters: 'Reset Filters',

@@ -619,6 +619,7 @@ export function FreestylePoomsaeScoreSimulator() {
                                   [rule.id]: { ...prev[rule.id], basicScore: val },
                                 }))
                               }
+                              aria-pressed={isSelected}
                               className={`px-2 py-1 rounded text-xs font-bold border transition-all cursor-pointer ${
                                 isSelected
                                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-black border-zinc-900 dark:border-white shadow-sm ring-2 ring-zinc-500 scale-105'
@@ -655,6 +656,7 @@ export function FreestylePoomsaeScoreSimulator() {
                                 [rule.id]: { ...prev[rule.id], difficultyBonus: tier.val },
                               }))
                             }
+                            aria-pressed={current.difficultyBonus === tier.val}
                             className={`w-full text-left px-2.5 py-1 rounded text-xs transition-all border flex items-center justify-between cursor-pointer ${
                               current.difficultyBonus === tier.val
                                 ? 'bg-zinc-600 text-white border-zinc-600 font-bold shadow-sm'
@@ -712,6 +714,7 @@ export function FreestylePoomsaeScoreSimulator() {
                       <button
                         key={val}
                         onClick={() => setBasicMovementsScore(val)}
+                        aria-pressed={isSelected}
                         className={`px-2.5 py-1 rounded text-xs font-bold border transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-zinc-900 dark:bg-white text-white dark:text-black border-zinc-900 dark:border-white ring-2 ring-brand-red scale-105 shadow-sm'
@@ -770,6 +773,7 @@ export function FreestylePoomsaeScoreSimulator() {
                       <button
                         key={v}
                         onClick={() => setFallingDeductions(v)}
+                        aria-pressed={fallingDeductions === v}
                         className={`px-2 py-0.5 rounded text-[11px] cursor-pointer ${
                           fallingDeductions === v
                             ? 'bg-brand-red text-white font-bold'
@@ -903,6 +907,7 @@ export function FreestylePoomsaeScoreSimulator() {
                           <button
                             key={val}
                             onClick={() => pres.setVal(val)}
+                            aria-pressed={isSelected}
                             className={`px-2.5 py-1 rounded text-xs font-bold border transition-all cursor-pointer ${
                               isSelected
                                 ? 'bg-zinc-600 text-white border-zinc-600 ring-2 ring-zinc-400 scale-105'

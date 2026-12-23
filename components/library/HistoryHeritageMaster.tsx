@@ -274,6 +274,7 @@ export function HistoryHeritageMaster() {
                   <button
                     key={era.id}
                     onClick={() => setSelectedEra(era.id)}
+                    aria-pressed={selectedEra === era.id}
                     className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                       selectedEra === era.id
                         ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold shadow-sm'
@@ -288,6 +289,7 @@ export function HistoryHeritageMaster() {
               <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 shrink-0">
                 <button
                   onClick={() => setTimelineView('timeline')}
+                  aria-pressed={timelineView === 'timeline'}
                   className={`px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer transition-colors ${
                     timelineView === 'timeline'
                       ? 'bg-brand-red text-white font-bold'
@@ -298,6 +300,7 @@ export function HistoryHeritageMaster() {
                 </button>
                 <button
                   onClick={() => setTimelineView('table')}
+                  aria-pressed={timelineView === 'table'}
                   className={`px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer transition-colors ${
                     timelineView === 'table'
                       ? 'bg-brand-red text-white font-bold'
@@ -458,6 +461,7 @@ export function HistoryHeritageMaster() {
                   <button
                     key={tab.id}
                     onClick={() => setPhilosophySubTab(tab.id as any)}
+                    aria-pressed={philosophySubTab === tab.id}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                       philosophySubTab === tab.id
                         ? 'bg-brand-red text-white'
@@ -966,6 +970,7 @@ export function HistoryHeritageMaster() {
               <div className="flex flex-wrap items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800">
                 <button
                   onClick={() => setSelectedOrgId('matrix')}
+                  aria-pressed={selectedOrgId === 'matrix'}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                     selectedOrgId === 'matrix'
                       ? 'bg-brand-red text-white'
@@ -978,6 +983,7 @@ export function HistoryHeritageMaster() {
                   <button
                     key={org.id}
                     onClick={() => setSelectedOrgId(org.id)}
+                    aria-pressed={selectedOrgId === org.id}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                       selectedOrgId === org.id
                         ? 'bg-brand-red text-white'

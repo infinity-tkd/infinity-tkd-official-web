@@ -90,7 +90,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {jsonLd.map((data, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
       ))}
-      <CategoryViewClient category={category} answer={answer} />
+      <CategoryViewClient category={category} items={seo.items} answer={answer} />
     </>
   )
 }

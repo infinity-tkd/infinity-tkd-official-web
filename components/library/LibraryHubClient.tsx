@@ -29,13 +29,8 @@ import {
   ExternalLink,
   User,
 } from 'lucide-react'
-import {
-  libraryCategoriesMeta,
-  libraryItems,
-  type LibraryCategory,
-  type DifficultyLevel,
-  type LibraryItem,
-} from '@/data/library'
+import { libraryCategoriesMeta } from '@/data/library/categories'
+import type { LibraryCategory, DifficultyLevel, LibraryItem } from '@/data/library/types'
 import {
   PoomsaeCard,
   StanceCard,
@@ -79,8 +74,24 @@ const iconMap: Record<string, React.ElementType> = {
   Calendar,
 }
 
+let lessons: Promise<readonly LibraryItem[]> | null = null
+
+/** All lessons in full are about 110 KB, so they are fetched when someone opens a card or points at one with a mouse. */
+function loadLessons() {
+  lessons ??= import('@/data/library').then((library) => library.libraryItems)
+  lessons.catch(() => {
+    lessons = null // no connection: the next card asks again
+  })
+  return lessons
+}
+
+interface LibraryHubClientProps {
+  /** Every lesson, cut down to its card (lib/libraryCards.ts). */
+  items: LibraryItem[]
+}
+
 /** The library hub UI: discipline tiles, search and the full technique encyclopedia. */
-export function LibraryHubClient() {
+export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps) {
   const { t, language, localizeList } = useLanguage()
   const say = useKhmer(LIBRARY_KM)
   const word = useKhmerWords(LEVELS_KM)
@@ -96,8 +107,21 @@ export function LibraryHubClient() {
   }, [localizeList])
 
   const localizeItem = useLibraryLocalizer()
-  const localizedItems = React.useMemo(() => libraryItems.map(localizeItem), [localizeItem])
+  const localizedItems = React.useMemo(() => libraryItems.map(localizeItem), [libraryItems, localizeItem])
   const modalItem = React.useMemo(() => (activeItem ? localizeItem(activeItem) : null), [activeItem, localizeItem])
+
+  // The dialog opens at once with what the card knows; the steps follow as soon as the full lesson is here. Without a
+  // connection it keeps the short version, with the link to the lesson's own page.
+  const openLesson = React.useCallback((card: LibraryItem) => {
+    setActiveItem(card)
+    loadLessons().then(
+      (all) => {
+        const lesson = all.find((item) => item.id === card.id)
+        if (lesson) setActiveItem((open) => (open?.id === card.id ? lesson : open))
+      },
+      () => undefined
+    )
+  }, [])
 
   // Lock body scroll & Escape key listener when modal is open
   React.useEffect(() => {
@@ -143,40 +167,40 @@ export function LibraryHubClient() {
   }, [activeItem])
 
   // The ~90 cards are rebuilt only when the list itself changes: opening or closing a technique's dialog must not
-  // re-render every card (that made a tap on a card take ~370ms on a slow phone). setActiveItem is stable.
+  // re-render every card (that made a tap on a card take ~370ms on a slow phone). openLesson is stable.
   const cardGrid = React.useMemo(
     () => (
       <SafeGrid className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" isolateItems>
         {filteredItems.map((item) => {
           if (item.category === 'poomsae') {
-            return <PoomsaeCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <PoomsaeCard key={item.id} item={item} onSelect={openLesson} />
           }
           if (item.category === 'stances') {
-            return <StanceCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <StanceCard key={item.id} item={item} onSelect={openLesson} />
           }
           if (item.category === 'kicking-fundamentals' || item.category === 'kicking-advanced') {
-            return <KickingCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <KickingCard key={item.id} item={item} onSelect={openLesson} />
           }
           if (item.category === 'hand-techniques') {
-            return <HandCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <HandCard key={item.id} item={item} onSelect={openLesson} />
           }
           if (item.category === 'tricking-acrobatics') {
-            return <AcrobaticCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <AcrobaticCard key={item.id} item={item} onSelect={openLesson} />
           }
           if (item.category === 'history') {
-            return <HistoryCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <HistoryCard key={item.id} item={item} onSelect={openLesson} />
           }
           if (item.category === 'competition-rules') {
-            return <RuleCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <RuleCard key={item.id} item={item} onSelect={openLesson} />
           }
           if (item.category === 'hosinsul') {
-            return <HosinsulCard key={item.id} item={item} onSelect={setActiveItem} />
+            return <HosinsulCard key={item.id} item={item} onSelect={openLesson} />
           }
-          return <PoomsaeCard key={item.id} item={item} onSelect={setActiveItem} />
+          return <PoomsaeCard key={item.id} item={item} onSelect={openLesson} />
         })}
       </SafeGrid>
     ),
-    [filteredItems]
+    [filteredItems, openLesson]
   )
 
   return (
@@ -340,7 +364,7 @@ export function LibraryHubClient() {
 
           {/* Compact Cards Grid (3-4 columns) */}
           {filteredItems.length > 0 ? (
-            cardGrid
+            <div onPointerEnter={(event) => event.pointerType === 'mouse' && loadLessons().catch(() => undefined)}>{cardGrid}</div>
           ) : (
             <div className="p-12 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 max-w-xl mx-auto">
               <Search className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
@@ -566,7 +590,7 @@ export function LibraryHubClient() {
                     </div>
                     <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-center col-span-2 sm:col-span-1">
                       <span className="text-[11px] text-zinc-400 font-bold uppercase block mb-1">
-                        {t.library.allRanks}
+                        {t.library.beltLevel}
                       </span>
                       <span className="text-xs font-bold text-brand-red">
                         {modalItem.beltLevel}

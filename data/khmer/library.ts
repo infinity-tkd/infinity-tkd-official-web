@@ -23,11 +23,6 @@ export const LIBRARY_KM = {
   Breadcrumb: 'ទីតាំងទំព័រ',
   'Kukkiwon WT Standards': 'ស្តង់ដារ Kukkiwon និង WT',
   'Choose one to see how it is done': 'ជ្រើសរើសមួយ ដើម្បីមើលរបៀបធ្វើ',
-  'Loading the rules...': 'កំពុងបើកវិធាន...',
-  'Loading the history...': 'កំពុងបើកប្រវត្តិ...',
-  'Loading the forms...': 'កំពុងបើក Poomsae...',
-  'Loading self-defence...': 'កំពុងបើកក្បាច់ការពារខ្លួន...',
-  'Loading the kicks...': 'កំពុងបើកក្បាច់ទាត់...',
   // A lesson
   'Floor Pattern (Line)': 'គំនូសលើកម្រាល (ខ្សែដើរ)',
   'Direction in the WT standard.': 'ទិសដៅតាមស្តង់ដារ WT។',

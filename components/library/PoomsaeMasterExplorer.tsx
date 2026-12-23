@@ -452,7 +452,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
       {activeMasterTab === 'catalog' && (
         <div className="animate-fade-in space-y-8">
           {/* Series and search */}
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <SegmentedControl
               label="Poomsae series"
               value={activeSeries}
@@ -472,7 +472,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
               }))}
             />
 
-            <div className="relative w-full lg:w-80">
+            <div className="relative w-full xl:w-80">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" aria-hidden="true" />
               <input
                 type="search"
@@ -1241,6 +1241,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                     <button
                       key={formId}
                       onClick={() => setSelectedWangFormId(formId)}
+                      aria-pressed={isSelected}
                       className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-brand-red text-white border-brand-red scale-[1.02]'
@@ -1513,6 +1514,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                 <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700 shrink-0">
                   <button
                     onClick={() => setPalgweViewMode('table')}
+                    aria-pressed={palgweViewMode === 'table'}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       palgweViewMode === 'table'
                         ? 'bg-white dark:bg-zinc-900 text-brand-red shadow-sm'
@@ -1523,6 +1525,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                   </button>
                   <button
                     onClick={() => setPalgweViewMode('cards')}
+                    aria-pressed={palgweViewMode === 'cards'}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       palgweViewMode === 'cards'
                         ? 'bg-white dark:bg-zinc-900 text-brand-red shadow-sm'
@@ -2014,6 +2017,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
               <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700 shrink-0">
                 <button
                   onClick={() => setDanViewMode('table')}
+                  aria-pressed={danViewMode === 'table'}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                     danViewMode === 'table'
                       ? 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 shadow-sm'
@@ -2024,6 +2028,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                 </button>
                 <button
                   onClick={() => setDanViewMode('cards')}
+                  aria-pressed={danViewMode === 'cards'}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                     danViewMode === 'cards'
                       ? 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 shadow-sm'
@@ -3032,6 +3037,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
               <div className="flex flex-wrap items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700">
                 <button
                   onClick={() => setStepViewMode('list')}
+                  aria-pressed={stepViewMode === 'list' || stepViewMode === 'stepper'}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                     stepViewMode === 'list' || stepViewMode === 'stepper'
                       ? 'bg-white dark:bg-zinc-900 text-brand-red shadow-sm'
@@ -3044,6 +3050,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                 {terminologyList.length > 0 && (
                   <button
                     onClick={() => setStepViewMode('terminology' as any)}
+                    aria-pressed={(stepViewMode as string) === 'terminology'}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                       (stepViewMode as string) === 'terminology'
                         ? 'bg-white dark:bg-zinc-900 text-brand-red shadow-sm'
@@ -3057,6 +3064,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                 {coachingTipsList.length > 0 && (
                   <button
                     onClick={() => setStepViewMode('tips' as any)}
+                    aria-pressed={(stepViewMode as string) === 'tips'}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                       (stepViewMode as string) === 'tips'
                         ? 'bg-white dark:bg-zinc-900 text-brand-red shadow-sm'
@@ -3083,6 +3091,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                       <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-lg self-start sm:self-auto">
                         <button
                           onClick={() => setStepViewMode('list')}
+                          aria-pressed={stepViewMode === 'list'}
                           className={`px-3 py-1 rounded text-xs cursor-pointer transition-colors ${
                             stepViewMode === 'list'
                               ? 'bg-white dark:bg-zinc-900 font-bold text-brand-red shadow-sm'
@@ -3093,6 +3102,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                         </button>
                         <button
                           onClick={() => setStepViewMode('stepper')}
+                          aria-pressed={stepViewMode === 'stepper'}
                           className={`px-3 py-1 rounded text-xs cursor-pointer transition-colors ${
                             stepViewMode === 'stepper'
                               ? 'bg-white dark:bg-zinc-900 font-bold text-brand-red shadow-sm'

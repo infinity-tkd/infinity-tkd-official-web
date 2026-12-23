@@ -145,6 +145,7 @@ export const zh: Translations = {
     encyclopediaTitle1: '全部',
     encyclopediaTitle2: '技术',
     allRanks: '所有段位',
+    beltLevel: '腰带级别',
     searchPlaceholder: '搜索品势、腿法、步型...',
     noTechniques: '未找到相关动作',
     resetFilters: '重置筛选',

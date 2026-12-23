@@ -153,6 +153,7 @@ export const km: Translations = {
     encyclopediaTitle1: 'បច្ចេកទេស',
     encyclopediaTitle2: 'ទាំងអស់',
     allRanks: 'គ្រប់កម្រិតខ្សែក្រវាត់',
+    beltLevel: 'កម្រិតខ្សែក្រវាត់',
     searchPlaceholder: 'ស្វែងរកមេគុន, ក្បាច់ទាត់, ជំហរ...',
     noTechniques: 'រកមិនឃើញបច្ចេកទេសដែលត្រូវគ្នាទេ',
     resetFilters: 'កំណត់ឡើងវិញ',

@@ -33,6 +33,7 @@ import {
 } from '@/lib/security'
 import { Card3D } from '@/components/ui/Card3D'
 import { buttonStyles } from '@/components/ui/Button'
+import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
 import { siteSettings } from '@/config/siteSettings'
@@ -264,10 +265,6 @@ function ContactContent() {
       }
 
       setSubmitted(true)
-      setTimeout(() => {
-        setSubmitted(false)
-        setFormData(EMPTY_FORM)
-      }, 5000)
     } catch {
       setErrorMsg(couldNotSend)
     } finally {
@@ -430,14 +427,9 @@ function ContactContent() {
               </div>
 
               {submitted ? (
-                <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
-                  <h3 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                    {c.sentTitle}
-                  </h3>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
-                    {c.sentText}
-                  </p>
-                </div>
+                <FormSent heading="h3" title={c.sentTitle}>
+                  {c.sentText}
+                </FormSent>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   {/* Anti-Spam Honeypot Field */}

@@ -49,6 +49,7 @@ export function HistoryTimetable() {
             <button
               key={era.id}
               onClick={() => setSelectedEra(era.id)}
+              aria-pressed={selectedEra === era.id}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 selectedEra === era.id
                   ? 'bg-brand-red text-white'
@@ -64,6 +65,7 @@ export function HistoryTimetable() {
         <div className="flex items-center gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 self-start md:self-auto shrink-0">
           <button
             onClick={() => setViewStyle('timeline')}
+            aria-pressed={viewStyle === 'timeline'}
             className={`px-3 py-1 rounded-lg text-xs font-bold uppercase transition-colors flex items-center gap-1.5 cursor-pointer ${
               viewStyle === 'timeline'
                 ? 'bg-white dark:bg-zinc-900 text-brand-red shadow-sm'
@@ -74,6 +76,7 @@ export function HistoryTimetable() {
           </button>
           <button
             onClick={() => setViewStyle('table')}
+            aria-pressed={viewStyle === 'table'}
             className={`px-3 py-1 rounded-lg text-xs font-bold uppercase transition-colors flex items-center gap-1.5 cursor-pointer ${
               viewStyle === 'table'
                 ? 'bg-white dark:bg-zinc-900 text-brand-red shadow-sm'
