@@ -66,6 +66,7 @@ import {
 } from '@/data/library/history/historyOrganizationsTranslations'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { pressable, useDialogFocus } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 
 type HistoryPillarKey = 'timeline' | 'philosophy' | 'heritage' | 'organizations'
 
@@ -86,6 +87,7 @@ export function HistoryHeritageMaster() {
   const [selectedEra, setSelectedEra] = React.useState<string>('all')
   const [timelineView, setTimelineView] = React.useState<'timeline' | 'table'>('timeline')
   const [timelineSearch, setTimelineSearch] = React.useState('')
+  const timelineSearchBox = useEarlySearch(setTimelineSearch)
   const [selectedMilestone, setSelectedMilestone] = React.useState<LocalizedTimelineItem | null>(null)
 
   // 2. Philosophy State
@@ -247,6 +249,7 @@ export function HistoryHeritageMaster() {
               <div className="relative min-w-[260px] sm:min-w-[320px]">
                 <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
+                  ref={timelineSearchBox}
                   type="text"
                   value={timelineSearch}
                   onChange={(e) => setTimelineSearch(e.target.value)}

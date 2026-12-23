@@ -6,8 +6,8 @@ Infinity Taekwondo website, 23 December 2026. The other reports go deeper:
 
 ## Summary
 
-The website was already in good shape, so it was not rebuilt. The audit found no critical or high problem. It found 19 smaller
-ones; all 19 are fixed in this pull request.
+The website was already in good shape, so it was not rebuilt. The audit found no critical or high problem. It found 23 smaller
+ones; all 23 are fixed. U9 to U12 came from a second round on the same day, with Safari's engine and Firefox.
 
 The three that mattered most to visitors:
 
@@ -46,6 +46,10 @@ The three that mattered most to visitors:
 | U6 | Bigak lesson in Korean: a word did not fit at 320 px | Low | A long word without a break | It may break |
 | U7 | Poomsae library: the search box covered a filter button in Chinese and Korean | Low | Side by side too early | Own line until 1280 px |
 | U8 | Library cards labelled a form's belt "All ranks" | Low | Label of the filter used again | "Belt level" in four languages |
+| U9 | Words typed, or choices made, before a page was ready were ignored in every search box and form | Medium | The fields are on the page before its scripts, and the scripts did not look at them | They are taken over when the page is ready; the send button waits until then |
+| U10 | Contact form: changing the language undid a subject or branch the visitor had chosen | Medium | The link that opened the form was applied again | A link is applied once |
+| U11 | An error message under a form stayed in the old language when the language changed | Low | The words were kept, not the reason | The reason is kept; the words are chosen when shown |
+| U12 | Safari's engine: Escape did not close the language menu, closing a menu or dialog lost the visitor's place, and the Tab key could leave an open dialog | Medium | Safari does not focus a button that is clicked, and its Tab key passes over links | The site remembers the button that was pressed and keeps the Tab key inside the dialog |
 | S1 | An unused library with 8 packages | Low | Left over | Removed |
 | S2 | An outdated security header | Low | Old advice | Set to `0` |
 | C1 | Two unused components | Low | Left over | Removed |
@@ -60,6 +64,7 @@ The files are listed in [CHANGELOG.md](CHANGELOG.md).
 - Accessibility rules on every page of the sitemap, light and dark: 0 problems.
 - Script errors and endless loading: none found on any page that was opened.
 - Form checks on the server, time limits on outside calls, error pages without technical details.
+- Memory: after 55 page changes in one visit the page holds as many elements as after 11, and memory grew by 0.7 MB.
 - Offline page and the settings for installing to the home screen.
 
 ## Parts of the brief that do not apply
@@ -70,10 +75,8 @@ Database queries, row-level security, sessions, password storage, file uploads b
 
 | What | Why |
 | :--- | :--- |
-| Speed on the live site | The host's protection stopped automated visits from this connection, and it was not bypassed. Speed was measured on a local copy of the finished site |
-| Real phones, tablets and Safari | Only Chrome at each size |
+| Real phones, tablets and Safari on Apple devices | Tested in Chrome, Firefox and Safari's engine on a computer |
 | INP, the response time real visitors feel | Needs data from real visitors |
-| Memory use over a long visit | Not measured |
 | Student portal, registration form backend, hosting accounts | Separate systems; the portal and the registration form need an audit of their own |
 
 ## Answers to the brief's checklist
@@ -82,7 +85,7 @@ Database queries, row-level security, sessions, password storage, file uploads b
 | :--- | :--- |
 | All routes audited | Yes: every address in the sitemap, plus the error page. Of the 50 articles, six were checked at all 15 widths |
 | Major design defects fixed | Yes |
-| Phone, tablet and desktop layouts | Yes, in Chrome |
+| Phone, tablet and desktop layouts | Yes, in Chrome; see TESTING_REPORT.md for Safari's engine and Firefox |
 | Buttons and forms tested | Yes |
 | API endpoints audited | Yes, all three |
 | Database permissions, authentication | Do not apply |
@@ -90,7 +93,7 @@ Database queries, row-level security, sessions, password storage, file uploads b
 | Known exposed secrets | None found |
 | Security headers | Reviewed, one corrected |
 | Performance improved, measured | See PERFORMANCE_REPORT.md |
-| Core Web Vitals | LCP and CLS measured locally; INP not verified |
+| Core Web Vitals | LCP and CLS measured, also on the live site; INP not verified |
 | Offline, accessibility, SEO | Tested |
 | Automated tests | See TESTING_REPORT.md |
 | All reports written | Yes |

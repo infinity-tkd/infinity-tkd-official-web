@@ -13,7 +13,8 @@ consistent, so this audit repaired what was wrong and left the look alone.
 - **Accessibility:** the axe rules on every page in the sitemap, light and dark.
 - **By eye:** screenshots of the parts that changed.
 
-These are Chrome on a computer set to each size. Real phones and tablets: **NOT VERIFIED.**
+These are browsers on a computer set to each size: Chrome for all of it, Firefox and Safari's engine as listed in
+[TESTING_REPORT.md](TESTING_REPORT.md). Real phones and tablets: **NOT VERIFIED.**
 
 ## Findings
 
@@ -27,6 +28,10 @@ These are Chrome on a computer set to each size. Real phones and tablets: **NOT 
 | U6 | Bigak lesson: a long Korean word wider than its box at 320 px | Korean readers on small phones | Low | Fixed |
 | U7 | Poomsae library: the search box covered part of a filter button at 1024 to 1100 px | Chinese and Korean readers | Low | Fixed |
 | U8 | Library cards: the box with a form's belt was labelled "All ranks" | Everyone who opened a poomsae card | Low | Fixed |
+| U9 | Words typed, or choices made, before the page was ready were ignored: 8 search boxes and all three forms | Everyone on a slow connection | Medium | Fixed |
+| U10 | Contact form: changing the language undid a subject or branch chosen by hand | Visitors who came through a link such as "Book Free Trial" | Medium | Fixed |
+| U11 | An error message under a form stayed in the old language when the language changed | Readers of another language | Low | Fixed |
+| U12 | Safari's engine: Escape did not close the language menu, closing a menu or dialog lost the visitor's place, and the Tab key could leave an open dialog | Keyboard and screen reader users of Safari | Medium | Fixed |
 
 ## What changed
 
@@ -39,6 +44,14 @@ These are Chrome on a computer set to each size. Real phones and tablets: **NOT 
 - **U4 to U7.** Small layout corrections in `BeltProgressionGuide.tsx`, `BeltJourneyPageContent.tsx`,
   `TechniqueDetailClient.tsx` and `PoomsaeMasterExplorer.tsx`.
 - **U8.** The label says "Belt level", in all four languages (`LibraryHubClient.tsx`, `data/translations`).
+- **U9.** When the page is ready it takes over what is already in its fields. The send button waits until then: pressing it
+  earlier made the browser reload the page and lose everything. (`lib/earlyTyping.ts`, the three form pages, nine search boxes;
+  the ninth, for coaches, is not shown yet)
+- **U10.** A link chooses the subject and branch once. A new link chooses again. (`app/contact/page.tsx`)
+- **U11.** The three forms remember which problem it was, and choose the words when they show it. (contact, incubator and
+  join-team pages)
+- **U12.** Focus returns to the button that was pressed, also when the browser never focused it, and the Tab key goes on to the
+  next control inside the dialog. (`lib/a11y.ts`, `LanguageSwitcher.tsx`)
 
 ## Looked wrong to the script, and is right
 

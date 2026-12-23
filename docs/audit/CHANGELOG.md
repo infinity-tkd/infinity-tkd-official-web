@@ -15,6 +15,12 @@
 
 ## Repaired
 
+- Words typed into a search box or a form before the page is ready are used. The send button waits until the page is ready.
+  (`lib/earlyTyping.ts`)
+- Contact form: the subject and branch a visitor chose stay when the language changes. (`app/contact/page.tsx`)
+- Error messages under the three forms follow the language. (contact, incubator, join-team)
+- Safari: Escape closes the language menu, focus returns to the button that opened a menu or dialog, and the Tab key stays inside
+  an open dialog. (`lib/a11y.ts`, `LanguageSwitcher.tsx`)
 - Text or controls that did not fit: belt journey at 320 and 1024 px, the Bigak lesson in Korean at 320 px, the poomsae search
   box in Chinese and Korean at 1024 to 1100 px.
 - Poomsae cards label the belt "Belt level" instead of "All ranks", in four languages.
@@ -38,8 +44,9 @@
 
 - `tests/e2e/arrival.spec.ts`: language changes without jumps, a language that cannot load, Library links, opening and searching
   Library cards, chosen buttons.
+- `tests/e2e/early-typing.spec.ts`: typing before the scripts arrive, in every search box and form; subjects chosen by hand.
 - `tests/unit/libraryLoading.test.ts`: the Library must not hold back its lessons again.
-- More checks in `no-javascript.spec.ts` and `forms.spec.ts`.
+- More checks in `no-javascript.spec.ts` and `forms.spec.ts`, such as error messages that follow the language.
 
 ## Dependencies
 

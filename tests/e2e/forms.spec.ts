@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test'
+import { km } from '../../data/translations/km'
 import { setPrefs } from './helpers'
 
 interface FormUnderTest {
@@ -143,6 +144,48 @@ for (const form of FORMS) {
   })
 }
 
+test.describe('an error message follows the language', () => {
+  for (const form of FORMS) {
+    test(`that arrives after it (${form.name})`, async ({ page }) => {
+      await mockApi(page, form.endpoint, (route) => route.fulfill({ status: 502, json: { error: 'Delivery failed.' } }))
+      await setPrefs(page, { lang: 'km' })
+      // On a slow connection the page is still English when the visitor presses Send.
+      let arrive = () => {}
+      const arrived = new Promise<void>((resolve) => {
+        arrive = resolve
+      })
+      await page.route('**/_next/static/**/*.js*', async (route) => {
+        const response = await route.fetch()
+        const body = await response.text()
+        if (body.includes(km.contact.errors.reach)) await arrived
+        await route.fulfill({ response, body })
+      })
+      await page.goto(form.path)
+      await form.fill(page)
+      await submitButton(page).click()
+      await expect(formAlert(page)).toHaveText('Delivery failed.')
+      arrive()
+      await expect(page.locator('html')).toHaveAttribute('lang', 'km')
+      await expect(formAlert(page)).toHaveText(/\p{Script=Khmer}/u)
+      // Pages fetched in the background may still be on their way.
+      await page.unrouteAll({ behavior: 'ignoreErrors' })
+    })
+  }
+
+  test('that the visitor chooses while it is shown (contact)', async ({ page }) => {
+    await setPrefs(page)
+    await page.goto('/contact')
+    await FORMS[0].fill(page)
+    await page.locator('#contact-reach').fill('123')
+    await submitButton(page).click()
+    await expect(formAlert(page)).toContainText('Please give a phone number')
+    const visible = page.locator(':visible')
+    await page.locator('header').getByRole('button', { name: /select language/i }).and(visible).click()
+    await page.locator('header button[lang="ko"]').and(visible).click()
+    await expect(formAlert(page)).toHaveText(/\p{Script=Hangul}/u)
+  })
+})
+
 test.describe('contact form: how we reach the visitor', () => {
   const send = async (page: Page, lang: string, path: string, fill: () => Promise<void>) => {
     let sent: Record<string, string> | undefined
@@ -152,6 +195,9 @@ test.describe('contact form: how we reach the visitor', () => {
     })
     await setPrefs(page, { lang })
     await page.goto(path)
+    // The page is English until the saved language has arrived. Send is pressed after that.
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await expect(page.locator('html')).not.toHaveAttribute('data-language-arriving')
     await fill()
     await submitButton(page).click()
     return () => sent

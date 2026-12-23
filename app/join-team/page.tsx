@@ -28,6 +28,7 @@ import { Card3D } from '@/components/ui/Card3D'
 import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
+import { useEarlyForm } from '@/lib/earlyTyping'
 import { pressable } from '@/lib/a11y'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 import { JOIN_TEAM_KM } from '@/data/khmer/forms'
@@ -100,7 +101,9 @@ export default function JoinTeamPage() {
   const [selectedJob, setSelectedJob] = useCarriedForm<JobOpening>('job', jobOpenings[0])
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
-  const [errorMsg, setErrorMsg] = React.useState('')
+  // The words are chosen when they are shown, so they follow the language when it changes. The server answers in English.
+  const [problem, setProblem] = React.useState<{ ours: Parameters<typeof say>[0]; server?: string } | null>(null)
+  const errorMsg = problem ? (language !== 'km' && problem.server) || say(problem.ours) : ''
   const [formData, setFormData] = useCarriedForm('job-application', {
     name: '',
     phone: '',
@@ -110,11 +113,12 @@ export default function JoinTeamPage() {
     whyJoin: '',
     hp_security_token: '',
   })
+  const { formRef, ready } = useEarlyForm(setFormData)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (isSubmitting) return
-    setErrorMsg('')
+    setProblem(null)
 
     // 1. Anti-Spam Honeypot Check
     if (!validateHoneypot(formData.hp_security_token)) {
@@ -125,7 +129,7 @@ export default function JoinTeamPage() {
     // 2. Client-Side Rate Limit / Cooldown Check
     const rateCheck = checkRateLimit('career_form_submit', 3)
     if (!rateCheck.allowed) {
-      setErrorMsg(say('Please wait a moment before submitting another application.'))
+      setProblem({ ours: 'Please wait a moment before submitting another application.' })
       return
     }
 
@@ -134,7 +138,7 @@ export default function JoinTeamPage() {
       detectMaliciousPayload(formData.email) ||
       detectMaliciousPayload(formData.whyJoin, { prose: true })
     ) {
-      setErrorMsg(say('Please remove any HTML or code from your statement and try again.'))
+      setProblem({ ours: 'Please remove any HTML or code from your statement and try again.' })
       return
     }
 
@@ -146,12 +150,12 @@ export default function JoinTeamPage() {
     const cleanWhyJoin = sanitizeInput(formData.whyJoin, 2000)
 
     if (!cleanName || !cleanEmail || !cleanPhone || !cleanWhyJoin) {
-      setErrorMsg(say('Please complete all required fields.'))
+      setProblem({ ours: 'Please complete all required fields.' })
       return
     }
 
     if (!isValidEmail(cleanEmail)) {
-      setErrorMsg(say('Please enter a valid email address.'))
+      setProblem({ ours: 'Please enter a valid email address.' })
       return
     }
 
@@ -179,9 +183,12 @@ export default function JoinTeamPage() {
 
       setSubmitted(true)
     } catch (err: any) {
-      // The server answers in English.
-      if (language === 'km') setErrorMsg(say('We could not send your application. Please try again, or write to us on Telegram.'))
-      else setErrorMsg(err.message || `An error occurred while submitting your application. You can also contact us via Telegram ${TELEGRAM_HANDLE}.`)
+      setProblem({
+        ours: 'We could not send your application. Please try again, or write to us on Telegram.',
+        server:
+          err.message ||
+          `An error occurred while submitting your application. You can also contact us via Telegram ${TELEGRAM_HANDLE}.`,
+      })
     } finally {
       setIsSubmitting(false)
     }
@@ -321,7 +328,7 @@ export default function JoinTeamPage() {
                   {say('Thank you. We will read it and get in touch about an interview and a trial class.')}
                 </FormSent>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
                   {/* Anti-Spam Honeypot Trap */}
                   <input
                     type="text"
@@ -356,6 +363,7 @@ export default function JoinTeamPage() {
                       aria-required="true"
                       aria-invalid={!!errorMsg}
                       placeholder={say('Your full name')}
+                      data-field="name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 text-zinc-900 dark:text-white"
@@ -376,6 +384,7 @@ export default function JoinTeamPage() {
                         aria-required="true"
                         aria-invalid={!!errorMsg}
                         placeholder="+855 12 345 678"
+                        data-field="phone"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 text-zinc-900 dark:text-white"
@@ -395,6 +404,7 @@ export default function JoinTeamPage() {
                         aria-required="true"
                         aria-invalid={!!errorMsg}
                         placeholder="coach@example.com"
+                        data-field="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 text-zinc-900 dark:text-white"
@@ -410,6 +420,7 @@ export default function JoinTeamPage() {
                       id="join-dan"
                       type="text"
                       placeholder={say('e.g. Kukkiwon 3rd Dan / Acrobatics Coach')}
+                      data-field="danRank"
                       value={formData.danRank}
                       onChange={(e) => setFormData({ ...formData, danRank: e.target.value })}
                       className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 text-zinc-900 dark:text-white"
@@ -427,6 +438,7 @@ export default function JoinTeamPage() {
                       aria-required="true"
                       aria-invalid={!!errorMsg}
                       placeholder={say('Summarize your martial arts coaching history, tournament medals, and why you want to teach at Infinity...')}
+                      data-field="whyJoin"
                       value={formData.whyJoin}
                       onChange={(e) => setFormData({ ...formData, whyJoin: e.target.value })}
                       className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 resize-none text-zinc-900 dark:text-white"
@@ -435,8 +447,9 @@ export default function JoinTeamPage() {
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-4 rounded-xl bg-brand-red disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all flex items-center justify-center gap-2 touch-press cursor-pointer"
+                    disabled={isSubmitting || !ready}
+                    aria-busy={isSubmitting}
+                    className="w-full py-4 rounded-xl bg-brand-red aria-busy:opacity-60 aria-busy:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all flex items-center justify-center gap-2 touch-press cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>

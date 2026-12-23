@@ -7,8 +7,10 @@ Measured 23 December 2026 with Lighthouse, on finished builds of the old version
 - The site was already fast: 93 to 99 on a slow phone and 100 on a desktop, before any change.
 - The scores hardly moved. What changed is how much a phone downloads: reading the Library front page to the end now takes 651 KB
   instead of 1,542 KB.
-- Every page measured scores 94 or more on a phone. The largest text or picture appears after 2.1 to 2.7 seconds. The target is
-  2.5, so the home page, the Taegeuk 1 lesson and two Library pages still miss it by 0.1 to 0.2 seconds.
+- On the live site, Google's own test gives seven pages 98 to 100 on a phone. The largest text or picture appears after 1.1 to
+  2.0 seconds; the target is 2.5.
+- The local comparison below is stricter. There the pages score 94 or more, and the home page, the Taegeuk 1 lesson and two
+  Library pages miss the 2.5 seconds by 0.1 to 0.2.
 
 ## How it was measured
 
@@ -16,8 +18,24 @@ Both versions ran on the same computer, behind the same local https server with 
 times each, as a mid-range phone on a slow connection; the tables show the middle value. The computer was also doing other work.
 Measuring in turns makes that fair to both sides, but single scores can still move by 2 to 3 points.
 
-**Not verified: the live site.** Its host stopped automated visits from this connection, and that protection was not bypassed.
-Real phones and INP, the response time that real visitors feel, are not verified either.
+**Not verified:** real phones, and INP, the response time that real visitors feel.
+
+## The live site
+
+Measured on 23 December 2026, after the changes went live, with Google PageSpeed Insights: a mid-range phone on a slow 4G
+connection, one run for each page. There is no such measurement from before the changes.
+
+| Page | Score | LCP, seconds | Blocking time, ms |
+| :--- | :---: | :---: | :---: |
+| Home | 100 | 1.1 | 20 |
+| Library front page | 100 | 1.4 | 30 |
+| Taegeuk 1 lesson | 100 | 1.1 | 20 |
+| Blog | 100 | 1.1 | 50 |
+| Article "What Is Taekwondo?" | 99 | 2.0 | 20 |
+| Prices | 99 | 1.5 | 0 |
+| Kouk Khleang branch | 98 | 1.1 | 160 |
+
+Accessibility, best practices and SEO are 100 on all seven.
 
 ## Phone
 
@@ -34,7 +52,7 @@ The differences on Home, Taegeuk 1, Blog and Contact are within the noise: their
 its three runs, Taegeuk 1 scored 97 with 63 ms of blocking time, against 96 and 71 ms before.
 
 Accessibility, best practices and SEO are 100 on every page, before and after. The local server answered within 20 ms; the answer
-time of the live site is not verified.
+time of the live server was not measured separately.
 
 An earlier run, made while the computer was at its busiest, showed 78 for the Taegeuk 1 lesson. It was measured again right away
 (95), and that is why the final comparison was made in turns.

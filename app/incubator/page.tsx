@@ -28,6 +28,7 @@ import { Card3D } from '@/components/ui/Card3D'
 import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
+import { useEarlyForm } from '@/lib/earlyTyping'
 import { INCUBATOR_KM } from '@/data/khmer/forms'
 import { useKhmer, type Phrase } from '@/lib/useKhmer'
 
@@ -153,7 +154,9 @@ export default function IncubatorPage() {
   const say = useKhmer(INCUBATOR_KM)
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
-  const [errorMsg, setErrorMsg] = React.useState('')
+  // The words are chosen when they are shown, so they follow the language when it changes. The server answers in English.
+  const [problem, setProblem] = React.useState<{ ours: Parameters<typeof say>[0]; server?: string } | null>(null)
+  const errorMsg = problem ? (language !== 'km' && problem.server) || say(problem.ours) : ''
   const [formData, setFormData] = useCarriedForm('project', {
     studentName: '',
     beltRank: 'Blue Belt',
@@ -164,6 +167,7 @@ export default function IncubatorPage() {
     summary: '',
     hp_security_token: '',
   })
+  const { formRef, ready } = useEarlyForm(setFormData)
 
   const handleTrackSelect = (trackTitle: string) => {
     setFormData((prev) => ({ ...prev, track: trackTitle }))
@@ -174,7 +178,7 @@ export default function IncubatorPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (isSubmitting) return
-    setErrorMsg('')
+    setProblem(null)
 
     if (!validateHoneypot(formData.hp_security_token)) {
       setSubmitted(true)
@@ -183,7 +187,7 @@ export default function IncubatorPage() {
 
     const rateCheck = checkRateLimit('incubator_pitch_submit', 3)
     if (!rateCheck.allowed) {
-      setErrorMsg(say('Please wait a moment before sending another idea.'))
+      setProblem({ ours: 'Please wait a moment before sending another idea.' })
       return
     }
 
@@ -193,7 +197,7 @@ export default function IncubatorPage() {
       detectMaliciousPayload(formData.title, { prose: true }) ||
       detectMaliciousPayload(formData.summary, { prose: true })
     ) {
-      setErrorMsg(say('Please remove any HTML or code from your text and try again.'))
+      setProblem({ ours: 'Please remove any HTML or code from your text and try again.' })
       return
     }
 
@@ -206,12 +210,12 @@ export default function IncubatorPage() {
     const cleanSummary = sanitizeInput(formData.summary, 2000)
 
     if (!cleanStudentName || !cleanEmail || !cleanPhone || !cleanSummary) {
-      setErrorMsg(say('Please complete all required fields.'))
+      setProblem({ ours: 'Please complete all required fields.' })
       return
     }
 
     if (!isValidEmail(cleanEmail)) {
-      setErrorMsg(say('Please enter a valid email address.'))
+      setProblem({ ours: 'Please enter a valid email address.' })
       return
     }
 
@@ -239,9 +243,10 @@ export default function IncubatorPage() {
 
       setSubmitted(true)
     } catch (err) {
-      // The server answers in English.
-      const inEnglish = err instanceof Error && language !== 'km' ? err.message : ''
-      setErrorMsg(inEnglish || say('We could not send your idea. Please try again.'))
+      setProblem({
+        ours: 'We could not send your idea. Please try again.',
+        server: err instanceof Error ? err.message : undefined,
+      })
     } finally {
       setIsSubmitting(false)
     }
@@ -413,7 +418,7 @@ export default function IncubatorPage() {
               {say('Thank you. We will read it and get in touch by phone or email.')}
             </FormSent>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
               {/* Anti-Spam Honeypot Trap */}
               <input
                 type="text"
@@ -449,6 +454,7 @@ export default function IncubatorPage() {
                     aria-required="true"
                     aria-invalid={!!errorMsg}
                     placeholder={say('Your Full Name')}
+                    data-field="studentName"
                     value={formData.studentName}
                     onChange={(e) => setFormData({ ...formData, studentName: e.target.value })}
                     className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-900 dark:text-white"
@@ -466,6 +472,7 @@ export default function IncubatorPage() {
                     aria-required="true"
                     aria-invalid={!!errorMsg}
                     placeholder={say('e.g. Green Belt, 1st Dan')}
+                    data-field="beltRank"
                     value={formData.beltRank}
                     onChange={(e) => setFormData({ ...formData, beltRank: e.target.value })}
                     className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-900 dark:text-white"
@@ -487,6 +494,7 @@ export default function IncubatorPage() {
                     aria-required="true"
                     aria-invalid={!!errorMsg}
                     placeholder="+855 12 345 678"
+                    data-field="phone"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-900 dark:text-white"
@@ -506,6 +514,7 @@ export default function IncubatorPage() {
                     aria-required="true"
                     aria-invalid={!!errorMsg}
                     placeholder="student@example.com"
+                    data-field="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-900 dark:text-white"
@@ -519,6 +528,7 @@ export default function IncubatorPage() {
                 </label>
                 <select
                   id="incubator-track"
+                  data-field="track"
                   value={formData.track}
                   onChange={(e) => setFormData({ ...formData, track: e.target.value })}
                   className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-700 dark:text-zinc-300"
@@ -542,6 +552,7 @@ export default function IncubatorPage() {
                   aria-required="true"
                   aria-invalid={!!errorMsg}
                   placeholder={say('What do you want to do, who is it for, and what help do you need?')}
+                  data-field="summary"
                   value={formData.summary}
                   onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                   className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red resize-none text-zinc-900 dark:text-white"
@@ -550,8 +561,9 @@ export default function IncubatorPage() {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="w-full py-4 rounded-xl bg-brand-red disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all flex items-center justify-center gap-2 touch-press cursor-pointer"
+                disabled={isSubmitting || !ready}
+                aria-busy={isSubmitting}
+                className="w-full py-4 rounded-xl bg-brand-red aria-busy:opacity-60 aria-busy:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all flex items-center justify-center gap-2 touch-press cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

@@ -11,14 +11,14 @@ minute.
 - [x] No keys or passwords in the code or its history
 - [x] No change to the address of any page, to prices, or to facts about the school
 - [x] No new environment variable and no change of settings on Vercel
-- [ ] The owner says yes
+- [x] The owner says yes (first round merged 23 December 2026; every later change is asked again)
 
 ## After merging
 
 - [ ] Open the home page, a Library page and a blog article on a real phone
-- [ ] Choose Khmer, close the page, open it again: the page appears in Khmer without jumping
+- [x] Choose Khmer, open the page again: it appears in Khmer without jumping (blog page, Chrome, 23 December 2026)
 - [ ] Send one real message with the contact form and see it arrive
-- [ ] Run [PageSpeed Insights](https://pagespeed.web.dev) on the live home page and compare it with PERFORMANCE_REPORT.md
+- [x] Run [PageSpeed Insights](https://pagespeed.web.dev) on the live site (results in PERFORMANCE_REPORT.md)
 
 The first visitor to see each picture after the change may wait a little longer, because Vercel makes the smaller version once.
 

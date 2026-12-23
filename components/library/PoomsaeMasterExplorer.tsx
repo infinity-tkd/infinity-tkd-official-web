@@ -44,6 +44,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { buttonStyles } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 import { useDialogFocus } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 import {
   poomsaeI18n,
   getLocalizedSeriesConfig,
@@ -212,6 +213,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
   const [viewLayout, setViewLayout] = React.useState<ViewLayoutMode>('grid')
   const [subFilter, setSubFilter] = React.useState<string>('all')
   const [searchQuery, setSearchQuery] = React.useState('')
+  const searchBox = useEarlySearch(setSearchQuery)
   const [selectedPoomsae, setSelectedPoomsae] = React.useState<LibraryItem | null>(null)
   const dossierDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(selectedPoomsae), dossierDialogRef)
@@ -475,6 +477,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
             <div className="relative w-full xl:w-80">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" aria-hidden="true" />
               <input
+                ref={searchBox}
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

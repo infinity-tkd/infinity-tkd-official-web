@@ -50,6 +50,7 @@ import {
   hosinsulI18n,
 } from '@/data/library/hosinsul/hosinsulTranslations'
 import { pressable, useDialogFocus } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 
 interface HosinsulMasterExplorerProps {
   items: LibraryItem[]
@@ -67,9 +68,11 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
   const [selectedBeltId, setSelectedBeltId] = React.useState<string>('white-belt')
   const [curriculumCategoryFilter, setCurriculumCategoryFilter] = React.useState<string>('all')
   const [curriculumSearch, setCurriculumSearch] = React.useState<string>('')
+  const curriculumSearchBox = useEarlySearch(setCurriculumSearch)
   const [selectedSafetyTier, setSelectedSafetyTier] = React.useState<string>('Level 1')
   const [activeFilter, setActiveFilter] = React.useState<SubFilterType>('all')
   const [searchQuery, setSearchQuery] = React.useState('')
+  const searchBox = useEarlySearch(setSearchQuery)
   const [selectedItem, setSelectedItem] = React.useState<LibraryItem | null>(null)
   const techniqueDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(selectedItem), techniqueDialogRef)
@@ -363,6 +366,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
             <div className="relative w-full md:w-80">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
               <input
+                ref={curriculumSearchBox}
                 type="text"
                 value={curriculumSearch}
                 onChange={(e) => setCurriculumSearch(e.target.value)}
@@ -826,6 +830,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
             <div className="relative w-full md:w-96">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
               <input
+                ref={searchBox}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

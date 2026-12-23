@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { useDialogFocus } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 import Link from '@/components/ui/SiteLink'
 import { academyCourses, type AcademyCourse } from '@/data/academy'
 import { BeltProgressionGuide } from '@/components/BeltProgressionGuide'
@@ -30,6 +31,7 @@ export default function AcademyPage() {
   const say = useKhmer(ACADEMY_KM)
   const [selectedDivision, setSelectedDivision] = React.useState<string>('all')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
+  const searchBox = useEarlySearch(setSearchQuery)
   const [activeCourse, setActiveCourse] = React.useState<AcademyCourse | null>(null)
   const courseDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(activeCourse), courseDialogRef)
@@ -193,6 +195,7 @@ export default function AcademyPage() {
               <div className="relative w-full sm:w-64">
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
                 <input
+                  ref={searchBox}
                   type="text"
                   placeholder={say('Search program...')}
                   value={searchQuery}
