@@ -9,6 +9,7 @@ import { khmerText, khmerWords } from '@/lib/khmerText'
 import { getAllPostMetas, getCategories, getPostsByCategory } from '@/lib/blog'
 import { isThinCategory } from '@/lib/indexing'
 import { pageMetadata, snippet } from '@/lib/seo'
+import { newestThenPlan } from '@/lib/blogOrder'
 import { pillarByCategory } from '@/data/searchQuestions'
 
 // Unknown categories 404 instead of rendering an empty archive.
@@ -35,8 +36,8 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   return pageMetadata({
     title: `${label} Articles`,
     description: pillar
-      ? snippet(`${pillar.description} Articles from the Infinity Taekwondo coaching team in Phnom Penh.`)
-      : `Infinity Taekwondo articles about ${category.name.toLowerCase()}: practical Taekwondo guides and advice from our coaching team in Phnom Penh.`,
+      ? snippet(`${pillar.description} Articles from Infinity Taekwondo in Phnom Penh.`)
+      : `Infinity Taekwondo articles about ${category.name.toLowerCase()}: practical Taekwondo guides from our academy in Phnom Penh.`,
     path: `/blog/category/${slug}`,
     keywords: [label.toLowerCase(), 'Taekwondo blog', 'Taekwondo guides'],
     noindex: isThinCategory(getPostsByCategory(slug).length),
@@ -49,7 +50,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
   const category = categories.find((c) => c.slug === slug)
   if (!category) notFound()
 
-  const posts = getPostsByCategory(slug)
+  const posts = newestThenPlan(getPostsByCategory(slug))
   const pillar = pillarByCategory(category.name)
 
   return (

@@ -140,7 +140,7 @@ Posts can be written in the content editor at `/keystatic` or by hand. Each post
 title: "Your title"                  # quote it if it contains a colon (:)
 description: One or two sentences for cards and search results.
 date: 2026-11-20                     # YYYY-MM-DD
-author: Infinity Taekwondo Coaching Team
+author: Infinity Taekwondo
 category: Training
 tags: [poomsae, kids]
 cover: /blog/my-photo.jpg            # optional; a file in public/ or any picture link (Google Drive, Dropbox, Imgur, https://...)

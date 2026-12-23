@@ -1,15 +1,24 @@
 import type { Metadata } from 'next'
-import { Newspaper } from 'lucide-react'
+import { ArrowRight, Newspaper } from 'lucide-react'
+import Link from '@/components/ui/SiteLink'
 import { PageHero } from '@/components/ui/PageHero'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { PostCard } from '@/components/blog/PostCard'
 import { CategoryNav } from '@/components/blog/CategoryNav'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
+import { newestThenPlan } from '@/lib/blogOrder'
 import { BLOG_KM } from '@/data/khmer/blog'
-import { khmerText } from '@/lib/khmerText'
+import { PILLARS } from '@/data/searchQuestions'
+import { khmerText, khmerWords } from '@/lib/khmerText'
 import { pageMetadata } from '@/lib/seo'
 
 const say = khmerText(BLOG_KM)
+const subject = khmerWords(BLOG_KM)
+
+/** How many articles of a subject the blog page shows; the subject's own page has them all. */
+const SHOWN_PER_SUBJECT = 6
+/** On a phone the cards stand in one column, so fewer of them: the page would be thirty cards long. */
+const SHOWN_ON_PHONE = 3
 
 const seo = pageMetadata({
   title: 'Taekwondo Blog: Training Tips, Belts & Poomsae',
@@ -30,7 +39,15 @@ export default function BlogIndexPage() {
 
   // Lead story: an explicitly featured post, otherwise the newest.
   const lead = posts.find((post) => post.featured) ?? posts[0]
-  const rest = posts.filter((post) => post.slug !== lead?.slug)
+  const rest = newestThenPlan(posts.filter((post) => post.slug !== lead?.slug))
+
+  // The five subjects in the order of the content plan, then any category the plan does not know.
+  const planned = PILLARS.map((pillar) => pillar.name)
+  const place = (name: string) => (planned.includes(name) ? planned.indexOf(name) : planned.length)
+  const subjects = [...categories]
+    .sort((a, b) => place(a.name) - place(b.name))
+    .map((category) => ({ category, shown: rest.filter((post) => post.categorySlug === category.slug).slice(0, SHOWN_PER_SUBJECT) }))
+    .filter(({ shown }) => shown.length > 0)
 
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
@@ -63,16 +80,30 @@ export default function BlogIndexPage() {
                 </div>
               )}
 
-              {rest.length > 0 && (
-                // Two leftover posts fill a 2-column grid instead of leaving an empty third column.
-                <ul className={`grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 ${rest.length === 2 ? '' : 'lg:grid-cols-3'}`}>
-                  {rest.map((post) => (
-                    <li key={post.slug}>
-                      <PostCard post={post} headingLevel={2} />
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {subjects.map(({ category, shown }) => (
+                <section key={category.slug} aria-labelledby={`subject-${category.slug}`} className="mt-14 sm:mt-20">
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                    <h2 id={`subject-${category.slug}`} className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+                      {subject(category.name)}
+                    </h2>
+                    <Link
+                      href={`/blog/category/${category.slug}`}
+                      className="inline-flex min-h-[44px] items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red hover:underline"
+                    >
+                      {say('All articles')} ({category.count})
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                  {/* Two posts fill a 2-column grid instead of leaving an empty third column. */}
+                  <ul className={`grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 ${shown.length === 2 ? '' : 'lg:grid-cols-3'}`}>
+                    {shown.map((post, index) => (
+                      <li key={post.slug} className={index < SHOWN_ON_PHONE ? undefined : 'hidden sm:block'}>
+                        <PostCard post={post} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
             </>
           )}
 

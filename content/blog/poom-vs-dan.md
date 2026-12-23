@@ -1,0 +1,81 @@
+---
+title: "Poom vs Dan: Junior Black Belt Ranks Explained"
+description: "Poom is the Taekwondo black belt for children under 15, and Dan is the rank from 15 up. How a Poom becomes a Dan, with ages, waiting times and the fee."
+date: 2026-12-23
+author: Infinity Taekwondo
+category: Taekwondo Education
+tags: [poom, dan, black belt, kids, kukkiwon]
+related: [how-long-to-get-black-belt, kukkiwon-certificate-cambodia, taekwondo-belt-system-explained]
+---
+
+Poom is the black belt rank for children under 15. Dan is the rank for everyone from 15 up. A child who passes the test earns a 1st Poom, wears a red and black belt, and can change it to a 1st Dan after turning 15. The change needs a form and a fee, but no new test.
+
+## The difference at a glance
+
+| | Poom | Dan |
+| --- | --- | --- |
+| Age | Under 15 (4th Poom: under 18) | 15 and over (4th Dan: 18 and over) |
+| Levels | 1st to 4th | 1st to 9th |
+| Belt | Half red, half black | Black |
+| Uniform collar | Red and black | Black |
+| Wait from 1st to 2nd | 1 year | 1 year |
+| Wait from 2nd to 3rd | 2 years | 2 years |
+| Wait from 3rd to 4th | 3 years | 3 years |
+| Registered by | Kukkiwon | Kukkiwon |
+
+The ages come from [Kukkiwon's regulation of May 2026](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073), and the waits and belts from its [test rules of June 2026](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072).
+
+## Why children have their own rank
+
+The rules do not explain it, so this is our reading. A nine-year-old can learn eight forms and kick beautifully. The same child is still growing, and we would not ask them to teach a class or judge how hard to hit someone. A separate name says that the technique is there and the adult part comes later.
+
+It is a full Kukkiwon rank all the same, with a [certificate](/blog/kukkiwon-certificate-cambodia) of its own. The child gets a number and [keeps it for life](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073). It is also the more common of the two: by the end of November 2026 Kukkiwon had registered [6.8 million Poom promotions and 5.7 million Dan promotions](https://kukkiwon.or.kr/eng/board/read?boardManagementNo=79&boardNo=4212&menuLevel=2&menuNo=121).
+
+## An example, year by year
+
+Take a girl who starts at 6 and passes her 1st Poom at 9.
+
+- At 10 she may test for 2nd Poom, after one year.
+- At 12 she may test for 3rd Poom, after two more.
+- At 15 she may test for 4th Poom. If she waits until she is 18, the test is for 4th Dan.
+
+Those are the earliest dates the rules allow. Most students [take longer](/blog/how-long-to-get-black-belt), and a pause for school exams is normal.
+
+Now take her cousin who starts at 14 and is ready at 17. He tests for 1st Dan directly and never holds a Poom.
+
+## Changing Poom to Dan at 15
+
+From the 15th birthday, a 1st, 2nd or 3rd Poom can be exchanged for the Dan of the same number. Kukkiwon's [guide for overseas applicants](https://tkdcon.net/en/portale/promotion/reissuingGuideView.do?selectMenuCode=PE043400) lists the fee as 30 USD in December 2026, plus shipping. Nobody does this for you automatically, so put a note in the calendar.
+
+The 4th Poom is different. It changes to 4th Dan at 18, and the rules ask for a [refresher course](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) as well. Kukkiwon may make exceptions for people living abroad, and its English guide does not mention the course, so a family in Cambodia should ask before applying.
+
+## Starting young pays a small bonus
+
+A student who began with Poom may take several Dan levels earlier than one who began with Dan. For 3rd Dan the youngest age is 15 instead of 18. For 4th Dan it is 18 instead of 21. By 6th Dan the two paths meet again at 30.
+
+We would not choose a starting age for that reason. A better guide is whether the child is [ready for a class](/blog/best-age-to-start-taekwondo).
+
+## Questions about Poom and Dan
+
+{% faq question="Is a Poom a real black belt?" %}
+Yes. It is a rank registered by Kukkiwon, tested on the same subjects as 1st Dan: basic movements, forms and sparring.
+{% /faq %}
+
+{% faq question="Which belt does a child wear on test day?" %}
+A candidate for 1st Poom wears a red belt at Kukkiwon's own tests. The red and black belt comes after passing.
+{% /faq %}
+
+{% faq question="What if we forget to change it at 15?" %}
+The Poom stays on record, and the rules set no last date for the change. The exception is a 4th Poom, which has to become a 4th Dan before you can test for 5th Dan. If a Dan test is coming up, ask your school what to do first.
+{% /faq %}
+
+{% faq question="Does a Poom holder count as a black belt at Infinity?" %}
+Yes. Our [belt page](/belt-journey) shows 1st Dan and 1st Poom as the same step, for students over and under 15.
+{% /faq %}
+
+## Sources
+
+- [Regulation on Promotion Test](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073), Kukkiwon (in Korean), May 2026
+- [Rules of Promotion Test, Article 33 and Appendices 1 and 6](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072), Kukkiwon (in Korean), June 2026
+- [Reissuing Poom and Dan certification](https://tkdcon.net/en/portale/promotion/reissuingGuideView.do?selectMenuCode=PE043400), Kukkiwon TCON, December 2026
+- [Poom and Dan statistics](https://kukkiwon.or.kr/eng/board/read?boardManagementNo=79&boardNo=4212&menuLevel=2&menuNo=121), Kukkiwon, 8 December 2026

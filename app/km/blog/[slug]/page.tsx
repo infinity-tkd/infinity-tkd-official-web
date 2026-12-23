@@ -89,7 +89,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
   const path = khmerArticlePath(post.slug)
   const englishPath = englishArticlePath(post.slug)
   const updated = post.updated ?? english.updated
-  const author = english.author === DEFAULT_AUTHOR ? TEXT.coachingTeam : english.author
+  const author = english.author === DEFAULT_AUTHOR ? TEXT.academy : english.author
   const content = withKhmerLinks(post.content, new Set(getPublishedKhmerPosts().map((item) => item.slug)))
 
   // The search question the English article answers; this is the same answer in Khmer. Only questions whose answer can

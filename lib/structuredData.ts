@@ -159,7 +159,7 @@ export interface ArticleJsonLdInput {
   publishedAt: string
   updatedAt?: string
   author: string
-  /** The author is the academy's team rather than one person (the default "Infinity Taekwondo Coaching Team"). */
+  /** The author is the academy itself rather than one person (the default author, see DEFAULT_AUTHOR). */
   authorIsTeam?: boolean
   section?: string
   keywords?: string[]
@@ -167,13 +167,15 @@ export interface ArticleJsonLdInput {
   lang?: 'en' | 'km'
   /** For a translation: the address of the article it translates. */
   translationOf?: string
+  /** The sources the article names in its Sources list (lib/blogSources.ts). */
+  sources?: { name: string; url: string }[]
 }
 
 /** BlogPosting schema for a single article page. */
 export function buildArticleJsonLd(post: ArticleJsonLdInput) {
   const url = `${SITE_URL}${post.path}`
-  // A team is an organization, not a person: marking it as a Person tells search engines a person called "Infinity
-  // Taekwondo Coaching Team" wrote the article.
+  // The academy is an organization, not a person: marking it as a Person tells search engines someone called "Infinity
+  // Taekwondo" wrote the article.
   const author = post.authorIsTeam
     ? { '@type': 'Organization', '@id': ORG_ID, name: 'Infinity Taekwondo', url: SITE_URL }
     : { '@type': 'Person', name: post.author }
@@ -194,6 +196,7 @@ export function buildArticleJsonLd(post: ArticleJsonLdInput) {
     articleSection: post.section,
     keywords: post.keywords?.join(', '),
     inLanguage: post.lang ?? 'en',
+    ...(post.sources?.length ? { citation: post.sources.map(({ name, url }) => ({ '@type': 'CreativeWork', name, url })) } : {}),
     ...(post.translationOf ? { translationOfWork: { '@type': 'BlogPosting', '@id': `${SITE_URL}${post.translationOf}#article` } } : {}),
   }
 }

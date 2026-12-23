@@ -122,6 +122,11 @@ const nextConfig = {
       { source: '/blog/category/getting-started', destination: '/blog/category/children-and-family', permanent: true },
       { source: '/blog/category/belts-grading', destination: '/blog/category/taekwondo-education', permanent: true },
       { source: '/blog/category/training', destination: '/blog/category/taekwondo-education', permanent: true },
+      // Articles rewritten under a new address on 2026-12-23: the old address leads to the new article.
+      { source: '/blog/benefits-of-taekwondo-for-children', destination: '/blog/is-taekwondo-good-for-kids', permanent: true },
+      { source: '/blog/taekwondo-discipline-and-confidence', destination: '/blog/taekwondo-discipline', permanent: true },
+      { source: '/blog/taekwondo-leadership', destination: '/blog/leadership-in-the-dojang', permanent: true },
+      { source: '/blog/taekwondo-vs-karate-kun-khmer-bokator', destination: '/blog/taekwondo-kun-khmer-bokator', permanent: true },
     ]
   },
 }

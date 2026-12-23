@@ -89,7 +89,7 @@ export const historyItems: LibraryItem[] = [
       {
         heading: 'How is Taekwondo different from other martial arts?',
         paragraphs: ['Taekwondo is best known for its kicks. How it compares with karate, Kun Khmer and Bokator has its own guide.'],
-        links: [{ href: '/blog/taekwondo-vs-karate-kun-khmer-bokator', label: 'Taekwondo vs karate, Kun Khmer and Bokator' }],
+        links: [{ href: '/blog/taekwondo-kun-khmer-bokator', label: 'Taekwondo vs karate, Kun Khmer and Bokator' }],
       },
     ],
     steps: [
@@ -174,7 +174,7 @@ export const historyItems: LibraryItem[] = [
           {
             heading: 'តើតេក្វាន់ដូខុសពីក្បាច់គុនផ្សេងទៀតយ៉ាងដូចម្តេច?',
             paragraphs: ['តេក្វាន់ដូល្បីខាងការទាត់។ ការប្រៀបធៀបជាមួយការ៉ាតេ គុនខ្មែរ និង Bokator មានមគ្គុទ្ទេសក៍ដាច់ដោយឡែក។'],
-            links: [{ href: '/blog/taekwondo-vs-karate-kun-khmer-bokator', label: 'តេក្វាន់ដូ ទល់នឹងការ៉ាតេ គុនខ្មែរ និង Bokator' }],
+            links: [{ href: '/blog/taekwondo-kun-khmer-bokator', label: 'តេក្វាន់ដូ ទល់នឹងការ៉ាតេ គុនខ្មែរ និង Bokator' }],
           },
         ],
         steps: [

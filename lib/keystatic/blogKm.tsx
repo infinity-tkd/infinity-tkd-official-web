@@ -22,7 +22,7 @@ export const postsKm = collection({
       slug: {
         label: 'Web address of the English post',
         description:
-          'Copy it exactly from the English post (its box "Web address of the post"), for example benefits-of-taekwondo-for-children.',
+          'Copy it exactly from the English post (its box "Web address of the post"), for example is-taekwondo-good-for-kids.',
         // Never made up from the Khmer title: it has to be the English post's.
         generate: () => '',
         validation: {

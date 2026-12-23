@@ -58,7 +58,7 @@ describe('readPost', () => {
   it('uses defaults for the optional fields', () => {
     const result = readPost('short', '---\ntitle: T\ndescription: D\ncategory: C\ndate: "2026-01-02"\n---\nBody')
     assert.ok(result.ok)
-    assert.equal(result.post.author, 'Infinity Taekwondo Coaching Team')
+    assert.equal(result.post.author, 'Infinity Taekwondo')
     assert.deepEqual(result.post.tags, [])
     assert.equal(result.post.cover, undefined)
     assert.equal(result.post.featured, false)

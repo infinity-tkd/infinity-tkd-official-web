@@ -19,6 +19,7 @@ import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, shareImageUrl, toMeta } from '@/lib/blog'
 import { DEFAULT_AUTHOR } from '@/lib/blogParse'
 import { faqItemsOf } from '@/lib/blogFaq'
+import { sourcesOf } from '@/lib/blogSources'
 import { relatedLinks } from '@/lib/answers'
 import { articleLanguages, khmerArticlePath } from '@/lib/khmerAddress'
 import { getKhmerPost } from '@/lib/khmerPosts'
@@ -114,10 +115,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       publishedAt: post.date,
       updatedAt: post.updated,
       author: post.author,
-      // Posts by the coaching team are credited to the academy itself, not to a person who does not exist.
+      // Posts without a named writer are credited to the academy itself, not to a person who does not exist.
       authorIsTeam: post.author === DEFAULT_AUTHOR,
       section: post.category,
       keywords: post.tags,
+      sources: sourcesOf(post.content),
     }),
     buildBreadcrumbJsonLd([
       { name: 'Home', path: '/' },
