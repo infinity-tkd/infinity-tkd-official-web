@@ -36,6 +36,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { getKickingOverview, kickingI18n } from '@/data/library/kicking/kickingTranslations'
 import { getLocalizedKickingItem } from '@/data/library/kicking/kickingTranslationsDetailed'
 import { pressable } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 
 interface KickingMasterExplorerProps {
   items: LibraryItem[]
@@ -52,6 +53,7 @@ export function KickingMasterExplorer({ items }: KickingMasterExplorerProps) {
   const [activeKickId, setActiveKickId] = React.useState<string>(items[0]?.id || 'front-kick-ap-chagi')
   const [trajectoryFilter, setTrajectoryFilter] = React.useState<KickTrajectoryFilter>('all')
   const [searchQuery, setSearchQuery] = React.useState('')
+  const searchBox = useEarlySearch(setSearchQuery)
   const [activeTab, setActiveTab] = React.useState<DetailTabType>('overview')
   const [currentStepIndex, setCurrentStepIndex] = React.useState(0)
   const [showPhilosophyGuide, setShowPhilosophyGuide] = React.useState(true)
@@ -184,6 +186,7 @@ export function KickingMasterExplorer({ items }: KickingMasterExplorerProps) {
         <div className="relative w-full md:w-96">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
           <input
+            ref={searchBox}
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}

@@ -42,6 +42,7 @@ import {
   getLocalizedAdvancedKickingItem,
 } from '@/data/library/kicking/kickingAdvancedTranslations'
 import { pressable } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 
 interface AdvancedKickingMasterExplorerProps {
   items: LibraryItem[]
@@ -59,6 +60,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
   const [activeKickId, setActiveKickId] = React.useState<string>(items[0]?.id || 'jumping-front-kick')
   const [aerialFilter, setAerialFilter] = React.useState<AerialCategoryFilter>('all')
   const [searchQuery, setSearchQuery] = React.useState('')
+  const searchBox = useEarlySearch(setSearchQuery)
   const [activeTab, setActiveTab] = React.useState<DetailTabType>('overview')
   const [currentStepIndex, setCurrentStepIndex] = React.useState(0)
   const [showPhilosophyGuide, setShowPhilosophyGuide] = React.useState(true)
@@ -230,6 +232,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
         <div className="relative w-full md:w-96">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
           <input
+            ref={searchBox}
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}

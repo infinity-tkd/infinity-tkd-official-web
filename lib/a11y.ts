@@ -27,6 +27,21 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
+ * The control pressed last. Safari does not focus a button when it is clicked: the focus stays on the page or on a box
+ * around the button, so `document.activeElement` alone cannot tell which button opened a dialog.
+ */
+let lastPressed: HTMLElement | null = null
+if (typeof document !== 'undefined') {
+  document.addEventListener(
+    'click',
+    (event) => {
+      lastPressed = event.target instanceof Element ? event.target.closest<HTMLElement>(FOCUSABLE) : null
+    },
+    true
+  )
+}
+
+/**
  * Focus for a modal dialog (the element with role="dialog", given tabIndex={-1}). While `open`, focus moves to
  * its first control (usually the close button), Tab and Shift+Tab stay inside it, and when it closes focus goes
  * back to the element that opened it. `trap: false` (a menu panel) only moves focus in and back out.
@@ -39,7 +54,8 @@ export function useDialogFocus(open: boolean, ref: RefObject<HTMLElement | null>
   useEffect(() => {
     const dialog = ref.current
     if (!open || !dialog) return
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const focused = document.activeElement
+    const opener = lastPressed && focused?.contains(lastPressed) ? lastPressed : focused instanceof HTMLElement ? focused : null
     const controls = () => [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length > 0)
     ;(controls()[0] ?? dialog).focus({ preventScroll: true })
 
@@ -58,6 +74,13 @@ export function useDialogFocus(open: boolean, ref: RefObject<HTMLElement | null>
       } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault()
         first.focus()
+      } else {
+        // Safari's Tab key passes over links and may leave the dialog from any control: go on to the next one instead.
+        const at = items.indexOf(document.activeElement as HTMLElement)
+        const next = items[(at + (event.shiftKey ? -1 : 1) + items.length) % items.length]
+        window.setTimeout(() => {
+          if (dialog.isConnected && !dialog.contains(document.activeElement)) next.focus()
+        })
       }
     }
     if (trap) dialog.addEventListener('keydown', keepInside)

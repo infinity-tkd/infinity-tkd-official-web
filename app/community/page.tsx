@@ -36,6 +36,7 @@ import { SafeGrid } from '@/components/SafeGrid'
 import { SafeImage } from '@/components/SafeImage'
 import { Card3D } from '@/components/ui/Card3D'
 import { pressable, useDialogFocus } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 
 type CommunityTab = 'all' | 'coaches' | 'students' | 'promotions'
 
@@ -64,6 +65,7 @@ export default function CommunityPage() {
 
   // Search and filter states
   const [coachSearch, setCoachSearch] = React.useState('')
+  const coachSearchBox = useEarlySearch(setCoachSearch)
   const [selectedCoachDivision, setSelectedCoachDivision] = React.useState<string>('All')
 
   const [studentSearch, setStudentSearch] = React.useState('')
@@ -240,6 +242,7 @@ export default function CommunityPage() {
               <div className="relative">
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
                 <input
+                  ref={coachSearchBox}
                   type="text"
                   placeholder="Search coach or specialty..."
                   value={coachSearch}

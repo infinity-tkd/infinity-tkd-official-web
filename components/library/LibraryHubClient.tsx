@@ -61,6 +61,7 @@ import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { Card3D } from '@/components/ui/Card3D'
 import { getSafeVideoEmbedUrl } from '@/lib/videoHelper'
 import { pressable, useDialogFocus } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 
 const iconMap: Record<string, React.ElementType> = {
   BookOpen,
@@ -98,6 +99,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
   const [selectedCategory, setSelectedCategory] = React.useState<LibraryCategory | 'all'>('all')
   const [selectedDifficulty, setSelectedDifficulty] = React.useState<DifficultyLevel | 'all'>('all')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
+  const searchBox = useEarlySearch(setSearchQuery)
   const [activeItem, setActiveItem] = React.useState<LibraryItem | null>(null)
   const itemDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(activeItem), itemDialogRef)
@@ -320,6 +322,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
               <div className="relative">
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
                 <input
+                  ref={searchBox}
                   type="text"
                   placeholder={t.library.searchPlaceholder}
                   value={searchQuery}

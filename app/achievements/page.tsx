@@ -36,6 +36,7 @@ import { Avatar } from '@/components/ui/Avatar'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
 import { pressable, useDialogFocus } from '@/lib/a11y'
+import { useEarlySearch } from '@/lib/earlyTyping'
 import { ACHIEVEMENTS_KM, MEDALS_KM } from '@/data/khmer/achievements'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { useMedalName } from '@/lib/useMedalName'
@@ -49,6 +50,7 @@ export default function AchievementsPage() {
   const [selectedCategory, setSelectedCategory] = React.useState<string>('All')
   const [selectedMedalFilter, setSelectedMedalFilter] = React.useState<string>('All')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
+  const searchBox = useEarlySearch(setSearchQuery)
   const [selectedTrophy, setSelectedTrophy] = React.useState<TrophyRecord | null>(null)
   const [selectedCompetitor, setSelectedCompetitor] = React.useState<StudentCompetitor | null>(null)
   const trophyDialogRef = React.useRef<HTMLDivElement>(null)
@@ -339,6 +341,7 @@ export default function AchievementsPage() {
             <div className="relative">
               <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
               <input
+                ref={searchBox}
                 type="text"
                 placeholder={
                   selectedView === 'students'

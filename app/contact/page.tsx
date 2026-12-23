@@ -36,6 +36,7 @@ import { buttonStyles } from '@/components/ui/Button'
 import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
+import { useEarlyForm } from '@/lib/earlyTyping'
 import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 import { dojangBranches } from '@/data/locations'
@@ -111,6 +112,8 @@ const EMPTY_FORM = {
   message: '',
   /** The ready-made message last put in the box; a message that still equals it was not written by the visitor. */
   readyMade: '',
+  /** The link that last chose the subject and branch, so that the same link does not choose again. */
+  readyLink: '',
   hp_security_token: '',
 }
 
@@ -147,9 +150,15 @@ function ContactContent() {
   const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
 
   const [formData, setFormData] = useCarriedForm('contact', EMPTY_FORM)
+  const { formRef, ready } = useEarlyForm(setFormData)
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
-  const [errorMsg, setErrorMsg] = React.useState('')
+  // Which problem, not its words: the words follow the language when it changes. The server explains itself in English;
+  // other visitors get our own sentence in their language.
+  const [problem, setProblem] = React.useState<{ kind: keyof typeof c.errors; server?: string } | null>(null)
+  const errorMsg = problem
+    ? (language === 'en' && problem.server) || fill(c.errors[problem.kind], { telegram: TELEGRAM_HANDLE })
+    : ''
 
   const scrolledToForm = React.useRef(false)
 
@@ -170,14 +179,21 @@ function ContactContent() {
     const resolvedBranch = BRANCH_CHOICES.find((choice) => choice.id === wantedId)?.value
 
     if (!resolvedSubject && !resolvedBranch) return
-    setFormData((prev) => ({
-      ...prev,
-      subject: resolvedSubject ?? prev.subject,
-      branch: resolvedBranch ?? prev.branch,
-      // The ready-made message follows the language, until the visitor changes it.
-      message: prev.message && prev.message !== prev.readyMade ? prev.message : prefill,
-      readyMade: prefill,
-    }))
+    const link = searchParams.toString()
+    setFormData((prev) => {
+      // This runs again when the language changes. The link has had its say then: a subject or branch the visitor chose
+      // since stays. The same goes for one chosen before the page was ready.
+      const chosen = (key: 'subject' | 'branch') => prev.readyLink === link || (!prev.readyLink && prev[key] !== EMPTY_FORM[key])
+      return {
+        ...prev,
+        subject: resolvedSubject && !chosen('subject') ? resolvedSubject : prev.subject,
+        branch: resolvedBranch && !chosen('branch') ? resolvedBranch : prev.branch,
+        // The ready-made message follows the language, until the visitor changes it.
+        message: prev.message && prev.message !== prev.readyMade ? prev.message : prefill,
+        readyMade: prefill,
+        readyLink: link,
+      }
+    })
 
     // Go to the form once. This runs again when the language changes, and the page must not move then.
     if (!scrolledToForm.current) {
@@ -186,12 +202,10 @@ function ContactContent() {
     }
   }, [c, setFormData])
 
-  const couldNotSend = fill(c.errors.failed, { telegram: TELEGRAM_HANDLE })
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (isSubmitting) return
-    setErrorMsg('')
+    setProblem(null)
 
     // 1. Anti-Spam Honeypot Check
     if (!validateHoneypot(formData.hp_security_token)) {
@@ -202,7 +216,7 @@ function ContactContent() {
     // 2. Client-Side Rate Limit / Cooldown Check
     const rateCheck = checkRateLimit('contact_form_submit', 3)
     if (!rateCheck.allowed) {
-      setErrorMsg(c.errors.wait)
+      setProblem({ kind: 'wait' })
       return
     }
 
@@ -213,7 +227,7 @@ function ContactContent() {
       detectMaliciousPayload(formData.email) ||
       detectMaliciousPayload(formData.message, { prose: true })
     ) {
-      setErrorMsg(c.errors.code)
+      setProblem({ kind: 'code' })
       return
     }
 
@@ -226,18 +240,18 @@ function ContactContent() {
     const cleanMessage = sanitizeInput(formData.message, 2000)
 
     if (!cleanName || !cleanReach || !cleanMessage) {
-      setErrorMsg(c.errors.required)
+      setProblem({ kind: 'required' })
       return
     }
 
     if (!isReachable(cleanReach)) {
-      setErrorMsg(c.errors.reach)
+      setProblem({ kind: 'reach' })
       return
     }
 
     // The email is optional; when given, it must be a real address.
     if (formData.email.trim() && !isValidEmail(cleanEmail)) {
-      setErrorMsg(c.errors.email)
+      setProblem({ kind: 'email' })
       return
     }
 
@@ -259,14 +273,13 @@ function ContactContent() {
 
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        // The server explains itself in English; other visitors get our own sentence in their language.
-        setErrorMsg(language === 'en' && data.error ? data.error : couldNotSend)
+        setProblem({ kind: 'failed', server: data.error })
         return
       }
 
       setSubmitted(true)
     } catch {
-      setErrorMsg(couldNotSend)
+      setProblem({ kind: 'failed' })
     } finally {
       setIsSubmitting(false)
     }
@@ -431,7 +444,7 @@ function ContactContent() {
                   {c.sentText}
                 </FormSent>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   {/* Anti-Spam Honeypot Field */}
                   <input
                     type="text"
@@ -467,6 +480,7 @@ function ContactContent() {
                         aria-required="true"
                         aria-invalid={!!errorMsg}
                         placeholder={c.namePlaceholder}
+                        data-field="name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
@@ -488,6 +502,7 @@ function ContactContent() {
                         aria-required="true"
                         aria-invalid={!!errorMsg}
                         placeholder={c.reachPlaceholder}
+                        data-field="reach"
                         value={formData.reach}
                         onChange={(e) => setFormData({ ...formData, reach: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
@@ -505,6 +520,7 @@ function ContactContent() {
                       autoComplete="email"
                       inputMode="email"
                       placeholder="name@example.com"
+                      data-field="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
@@ -519,6 +535,7 @@ function ContactContent() {
                       <div className="relative">
                         <select
                           id="contact-branch"
+                          data-field="branch"
                           value={formData.branch}
                           onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
                           className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
@@ -541,6 +558,7 @@ function ContactContent() {
                       <div className="relative">
                         <select
                           id="contact-subject"
+                          data-field="subject"
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value as SubjectKey })}
                           className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
@@ -567,6 +585,7 @@ function ContactContent() {
                       aria-required="true"
                       aria-invalid={!!errorMsg}
                       placeholder={c.messagePlaceholder}
+                      data-field="message"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 resize-none text-zinc-900 dark:text-white"
@@ -576,8 +595,9 @@ function ContactContent() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-brand-red disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all duration-300 hover:shadow-brand-glow-lg flex items-center justify-center gap-2 touch-press cursor-pointer"
+                      disabled={isSubmitting || !ready}
+                      aria-busy={isSubmitting}
+                      className="w-full py-4 rounded-xl bg-brand-red aria-busy:opacity-60 aria-busy:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all duration-300 hover:shadow-brand-glow-lg flex items-center justify-center gap-2 touch-press cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

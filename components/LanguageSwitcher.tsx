@@ -35,15 +35,17 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
   const buttonRef = React.useRef<HTMLButtonElement>(null)
 
   // Close the dropdown on an outside click or tap, or on Escape (focus goes back to the button). `pointerdown`, not
-  // `mousedown`: a tap on an empty part of the page sends no mouse events on iOS, so the list would stay open.
+  // `mousedown`: a tap on an empty part of the page sends no mouse events on iOS, so the list would stay open. Escape does
+  // not ask where the focus is: in Safari a click on the button leaves it on the page.
   React.useEffect(() => {
+    if (!isOpen) return
     const handleClickOutside = (event: PointerEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false)
       }
     }
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && dropdownRef.current?.contains(document.activeElement)) {
+      if (event.key === 'Escape') {
         setIsOpen(false)
         buttonRef.current?.focus()
       }
@@ -54,7 +56,7 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
       document.removeEventListener('pointerdown', handleClickOutside)
       document.removeEventListener('keydown', handleEscape)
     }
-  }, [])
+  }, [isOpen])
 
   const choose = (code: Language) => {
     const address = addressFor(code, pathname)
