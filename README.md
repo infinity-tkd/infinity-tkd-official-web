@@ -63,7 +63,7 @@ content/                 Content the team edits: blog/*.md and *.json (coaches, 
 context/                 Language + scroll-nav providers
 data/                    Typed modules the pages import (they read content/*.json), plus code-only content (courses, locations, library ...)
   translations/          UI strings: en.ts (source of truth), km.ts, zh.ts, ko.ts
-docs/                    editing-guide.md (for the team), editor-setup.md (one-time setup for the owner), blog-security.md
+docs/                    editing-guide.md (for the team), editor-setup.md (one-time setup for the owner), blog-security.md, audit/ (reports of the audit of December 2026)
 hooks/, lib/             Hooks and server/client utilities (lib/keystatic = editor forms, lib/imageUrl.ts = picture links)
 keystatic.config.tsx     The content editor at /keystatic (Keystatic: local files under `npm run dev`, GitHub on the live site)
 proxy.ts                 Request filtering + security headers (Next.js 16 "proxy", formerly middleware)
