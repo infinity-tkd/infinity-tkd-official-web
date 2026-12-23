@@ -1,6 +1,6 @@
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
-import ReactMarkdown, { defaultUrlTransform, type Components } from 'react-markdown'
+import ReactMarkdown, { defaultUrlTransform, type Components, type ExtraProps } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { headingId } from '@/lib/blogParse'
 import { isInternalHref as isInternal, isSafeHref } from '@/lib/safeHref'
@@ -35,21 +35,45 @@ function onlyPicture(children: React.ReactNode): React.ReactElement<PictureProps
   return items.length === 1 && React.isValidElement<PictureProps>(only) && only.type === contentImage ? only : null
 }
 
-/** A table in a box that scrolls sideways on phones, named for screen readers in the article's language. */
-const tableNamed = (name: string) =>
-  function Table({ children }: { children?: React.ReactNode }) {
-    return (
-      // Focusable so keyboard users can scroll it sideways on phones.
-      <div
-        role="region"
-        aria-label={name}
-        tabIndex={0}
-        className="my-8 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-      >
-        <table className="w-full min-w-[420px] border-collapse text-left text-sm sm:text-base">{children}</table>
-      </div>
-    )
+type HtmlChild = NonNullable<ExtraProps['node']>['children'][number]
+
+const htmlText = (node: HtmlChild): string =>
+  node.type === 'text' ? node.value : node.type === 'element' ? node.children.map(htmlText).join('') : ''
+
+/**
+ * Names every table for screen readers after the heading above it, in the article's language ("Table: Stances"). An
+ * article can have several, and a list of regions that are all called "Table" helps nobody.
+ */
+function nameTables(word: string) {
+  return (tree: { children: (HtmlChild | { type: 'doctype' })[] }) => {
+    const used = new Map<string, number>()
+    let heading = ''
+    for (const node of tree.children) {
+      if (node.type !== 'element') continue
+      if (/^h[2-6]$/.test(node.tagName)) heading = htmlText(node).trim()
+      if (node.tagName !== 'table') continue
+      const name = heading ? `${word}: ${heading}` : word
+      const count = (used.get(name) ?? 0) + 1
+      used.set(name, count)
+      node.properties.ariaLabel = count > 1 ? `${name} (${count})` : name
+    }
   }
+}
+
+/** Two or three columns fit a phone; a table with more scrolls sideways inside its box. */
+function Table({ children, 'aria-label': name }: { children?: React.ReactNode; 'aria-label'?: string }) {
+  return (
+    // Focusable so keyboard users can scroll it sideways on phones.
+    <div
+      role="region"
+      aria-label={name}
+      tabIndex={0}
+      className="my-8 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+    >
+      <table className="w-full border-collapse text-left text-sm sm:text-base [&:has(th:nth-child(4))]:min-w-[480px]">{children}</table>
+    </div>
+  )
+}
 
 // Links in a post are text that people write and paste: only the ones lib/safeHref.ts allows become links.
 // The text is not raw HTML either: react-markdown has no HTML support here, so <script> and onclick="..." in a post are shown as plain text.
@@ -60,7 +84,8 @@ const components: Components = {
       className="scroll-mt-10 mt-12 mb-5 flex items-center gap-3 text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white"
     >
       <span aria-hidden="true" className="block w-1.5 h-6 sm:h-7 rounded-full bg-brand-red shrink-0" />
-      {children}
+      {/* One box for the words: a heading with a word in italics would otherwise fall apart into columns. */}
+      <span className="min-w-0 break-words">{children}</span>
     </h2>
   ),
   h3: ({ children }) => (
@@ -149,13 +174,17 @@ const components: Components = {
     </pre>
   ),
   img: contentImage,
-  table: tableNamed('Table'),
+  table: Table,
   thead: ({ children }) => <thead className="bg-zinc-50 dark:bg-zinc-900">{children}</thead>,
-  th: ({ children }) => (
-    <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">{children}</th>
-  ),
+  // The empty corner above a column of row names is not a header: screen readers would announce a header without a name.
+  th: ({ children }) =>
+    textOf(children).trim() ? (
+      <th className="px-3 sm:px-4 py-3 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">{children}</th>
+    ) : (
+      <td />
+    ),
   td: ({ children }) => (
-    <td className="border-t border-zinc-200 dark:border-zinc-800 px-4 py-3 text-zinc-700 dark:text-zinc-300">
+    <td className="border-t border-zinc-200 dark:border-zinc-800 px-3 sm:px-4 py-3 text-zinc-700 dark:text-zinc-300">
       {children}
     </td>
   ),
@@ -167,11 +196,12 @@ const components: Components = {
  */
 const urlTransform = (url: string) => (/^tel:/i.test(url) ? url : defaultUrlTransform(url))
 
-export function MarkdownContent({ children, tableName }: { children: string; tableName?: string }) {
+export function MarkdownContent({ children, tableName = 'Table' }: { children: string; tableName?: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      components={tableName ? { ...components, table: tableNamed(tableName) } : components}
+      rehypePlugins={[[nameTables, tableName]]}
+      components={components}
       urlTransform={urlTransform}
     >
       {children}

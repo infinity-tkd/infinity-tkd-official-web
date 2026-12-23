@@ -34,7 +34,7 @@ export const posts = collection({
     }),
     date: fields.date({ label: 'Publish date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
     updated: fields.date({ label: 'Last updated (optional)', description: 'Fill in when you change a post that is already published.' }),
-    author: optionalText('Author', { description: 'Leave empty to show "Infinity Taekwondo Coaching Team".' }),
+    author: optionalText('Author', { description: 'Leave empty to show "Infinity Taekwondo". Write a name only when that person wrote the post.' }),
     category: requiredText('Category', {
       description:
         'Use one of the five: Taekwondo Education, Personal Development, Children and Family, Training and Performance, or Brand and Community. Type it exactly like that. Posts with the same category are listed together.',

@@ -1,72 +1,96 @@
 ---
-title: "Poomsae vs. Kyorugi: The Two Sides of Taekwondo"
-description: Patterns or sparring? Understand what each discipline trains, how each is scored in World Taekwondo competition, and where Infinity Taekwondo focuses its training.
-date: 2026-11-03
-updated: 2026-12-10
-author: Infinity Taekwondo Coaching Team
+title: "Poomsae vs Kyorugi: Forms and Sparring Compared"
+description: "Poomsae vs kyorugi: what each trains, how each is scored under the 2026 rules, the gear and the contact, and how to choose between forms and sparring."
+date: 2026-11-06
+updated: 2026-12-23
+author: Infinity Taekwondo
 category: Taekwondo Education
+tags: [poomsae, kyorugi, sparring, competition, rules]
 cover: /photos/olympic-sparring.jpg
 coverAlt: Two fighters in red and blue protectors sparring at the 2008 Olympic Games, with the referee beside them
-tags: [poomsae, kyorugi, sparring, competition]
+related: [first-poomsae-competition, wt-vs-itf-taekwondo, what-is-freestyle-poomsae]
 ---
 
-Ask ten Taekwondo students what they enjoy most and you will hear two very different answers: some love the precision and flow of **poomsae**, others live for the pace and tactics of **kyorugi**. They look different, but they are two halves of the same art.
+Poomsae is a set form that you perform alone, and judges mark how well you do it. Kyorugi is sparring against an opponent, where kicks and punches score points. Both belong to Taekwondo. Poomsae has no contact and suits any age. Kyorugi needs protective gear and a taste for contest, and it is the part you see at the Olympics.
 
-## Poomsae: patterns of precision
+## At a glance
 
-Poomsae are pre-arranged sequences of stances, blocks, strikes and kicks performed against imaginary opponents. They are the "grammar" of Taekwondo — a way of rehearsing technique, balance, rhythm and breath until movements become second nature.
-
-**What it trains:**
-
-- Accurate stances and weight transfer
-- Control, balance and body awareness
-- Focus, memory and calm under pressure
-- The correct application and timing of each technique
-
-### Recognised and freestyle poomsae
-
-In World Taekwondo competition there are two main formats:
-
-- **Recognised poomsae** — the official forms. Colour-belt students practise the eight **Taegeuk** forms, starting with [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang); black belts progress through forms such as [**Koryo**](/library/poomsae/koryo-dan-poomsae), **Keumgang** and beyond.
-- **Freestyle poomsae** — creative routines set to music that combine kicking, acrobatics and choreography within defined rules.
-
-### How recognised poomsae is scored
-
-Competition scoring rewards both accuracy and expression (see [how accuracy deductions work](/library/competition-rules/world-poomsae-scoring-accuracy-deductions)). A performance is judged out of 10.0:
-
-| Component | Maximum | What judges look at |
+| | Poomsae | Kyorugi |
 | --- | --- | --- |
-| Accuracy | 4.0 | Correct stances, techniques and sequence; points are deducted for errors |
-| Presentation | 6.0 | Speed and power, rhythm and tempo, and expression of energy |
+| Opponent | None | One |
+| Length | Up to 90 seconds for a form | Up to three rounds of two minutes |
+| Marks | Out of 10 | Points for each hit |
+| Judged by | Five or seven judges | Sensors and judges |
+| Gear | Uniform | Vest, headgear, guards, gloves, mouthguard |
+| Olympic | No | Yes, since 2000 |
 
-## Kyorugi: sparring with strategy
+## How poomsae is scored
 
-Kyorugi is free sparring between two athletes. It is fast, tactical and physical — and it develops reflexes, timing, distance control and resilience.
+A recognised form has [4 points for accuracy and 6 for presentation](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20%28In%20force%20as%20of%20September%2030%202024%29.pdf). Accuracy goes down by 0.1 for a small mistake and 0.3 for a big one. Presentation covers power, rhythm and energy.
 
-**What it trains:**
+At larger events the athlete performs one form, waits, and performs a second. Forms are drawn by lot, so you must know several well. Our library explains [how accuracy is judged](/library/competition-rules/world-poomsae-scoring-accuracy-deductions).
 
-- Timing and distance management
-- Footwork and fast, accurate kicking
-- Tactical decision-making
-- Composure under pressure
+## How kyorugi is scored
 
-### The competition format
+The rules changed three times in 2026, so check the date on anything you read. These values are from the [edition of 1 November 2026](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09).
 
-In World Taekwondo competition, athletes wear protective equipment, including a trunk protector, head guard and mouthguard. Matches are contested over **three rounds of two minutes** with short rest periods, and points are awarded for valid kicks and punches to legal scoring areas. Modern events use **electronic scoring** so that valid contact is recorded consistently.
+| Technique | Points |
+| --- | --- |
+| Punch to the body | 1 |
+| Kick to the body | 2 |
+| Kick to the head | 3 |
+| Spinning kick to the body | 4 |
+| Spinning kick to the head | 6 |
 
-Where sparring is taught, it is supervised and graded to ability — beginners start with controlled drills long before full-contact work.
+The rulebook says "turning kick" for the last two and means a kick with a turn of the head and shoulders, such as a back kick. A plain roundhouse scores 2 or 3.
 
-## Which one should you choose?
+The spinning head kick was worth 5 until the end of 2025. Older articles, and an older version of this one, are out of date on details like this.
 
-You do not have to choose. The two disciplines complement each other:
+Many events use the best of three rounds, so a fight can be over after two. Sensors in the vest, headgear and socks register kicks. Punches and the bonus for spinning are still decided by people with buttons.
 
-- **Poomsae sharpens the technique** that makes your sparring kicks cleaner and more powerful.
-- **Kyorugi tests that technique** against a moving, resisting partner, which in turn sharpens your poomsae.
+Every penalty gives a point to the other side, or two for stepping out, falling or running away in the last ten seconds of a round. In a best of three match, five penalties in one round lose that round.
 
-Some students lean toward one — that is fine. A strong foundation in both makes you a more complete martial artist, and many athletes discover a passion for the one they expected to like least.
+## What each one trains
 
-## Where Infinity Taekwondo focuses
+Poomsae gives you balance, exact technique and memory. You find out how much you can improve something that already seemed finished. The sport is quiet, and the pressure comes from having nobody to hide behind.
 
-Our programs are built around poomsae: Recognized Poomsae, the Kukkiwon New Poomsae and Freestyle Poomsae, together with demonstration, tricking, hosinsul self-defense and board breaking. Those are the skills our students train, test and compete in.
+Kyorugi trains distance and timing, and staying calm when somebody is trying to kick you. It is also harder on the lungs.
 
-Preview the forms in our [poomsae curriculum library](/library/poomsae), see our [class programs](/academy), follow the [belt journey](/belt-journey) from white belt to 2nd Dan, or [book a free trial class](/contact?subject=Free%20Trial%20Booking) to start on the mat.
+They help each other. A clean kick is a fast kick, and a person who has sparred understands what a block in a form is for.
+
+## Injuries
+
+Neither is free of them. Among 285 elite Korean athletes the foot and ankle were hurt most, and the injury rate was [about five times higher in competition](https://pmc.ncbi.nlm.nih.gov/articles/PMC7399793/) than in practice. Poomsae athletes suffer from repetition: [two in three competitors](https://pubmed.ncbi.nlm.nih.gov/27387495/) in one study reported overuse pain, most often in the knee.
+
+## Which should you choose?
+
+Think about what you enjoy when nobody is watching.
+
+If you like getting one thing exactly right, or you prefer to avoid being hit, begin with poomsae. It is also the easier start after 40, and World Championships have age groups [up to over 65](https://worldtkd.simplycompete.com/files/eventDocuments/058a9ecc-583d-456d-8b65-0970632ecf04.pdf).
+
+If you love tag, chess and arguments, you will probably like sparring. Look for a club with good protective gear, strict referees and no hurry.
+
+You can also change your mind. Jung Ha-eun, who won the Asian Games poomsae title for South Korea in 2026, started Taekwondo at 8 and [chose poomsae only in high school](https://www.koreajoongangdaily.com/sports/koreas-jung-haeun-wins-gold-in-taekwondo-poomsae/12901448).
+
+## What we teach
+
+Infinity teaches the poomsae side: recognised forms, New poomsae and freestyle, with self-defence, breaking and demonstration. We do not run a sparring programme. If sparring is your dream, another club will suit you better.
+
+To see where you would begin, open [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) or [book a free class](/contact?subject=Free%20Trial%20Booking).
+
+{% faq question="Do I need sparring for a black belt?" %}
+Kukkiwon's standard test for 1st Dan includes it. If you train mainly in poomsae, ask your coach well before the test how that part is prepared.
+{% /faq %}
+
+{% faq question="Is poomsae the same as kata?" %}
+They are cousins. Kata belongs to karate, poomsae to Taekwondo, and the first Korean forms were influenced by karate.
+{% /faq %}
+
+## Sources
+
+- [Poomsae competition rules](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20%28In%20force%20as%20of%20September%2030%202024%29.pdf), World Taekwondo, September 2024
+- [Kyorugi competition rules](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09), World Taekwondo, November 2026
+- [Outline of the 2026 World Poomsae Championships](https://worldtkd.simplycompete.com/files/eventDocuments/058a9ecc-583d-456d-8b65-0970632ecf04.pdf), World Taekwondo
+- [Injuries in Korean elite Taekwondo athletes](https://pmc.ncbi.nlm.nih.gov/articles/PMC7399793/), Son and others, 2020
+- [Chronic overuse pain in Taekwondo athletes](https://pubmed.ncbi.nlm.nih.gov/27387495/), Koh, 2017
+- [Jung Ha-eun wins poomsae gold](https://www.koreajoongangdaily.com/sports/koreas-jung-haeun-wins-gold-in-taekwondo-poomsae/12901448), Korea JoongAng Daily, October 2026

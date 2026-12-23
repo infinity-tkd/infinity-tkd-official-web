@@ -144,7 +144,7 @@ the left (on a phone: the details first, then the text).
 | **Short summary** | One or two sentences for the list of posts and Google. Aim for under 160 characters. |
 | **Publish date** | The date shown on the post. |
 | **Last updated** | Fill in when you change a post that is already published. |
-| **Author** | Leave empty to show "Infinity Taekwondo Coaching Team". |
+| **Author** | Leave empty to show "Infinity Taekwondo". Write a name only when that person wrote the post. |
 | **Category** | One of the five: *Taekwondo Education*, *Personal Development*, *Children and Family*, *Training and Performance* or *Brand and Community*. Type it exactly like that. Posts with the same category are listed together. |
 | **Tags** | Short words about the topic (optional). |
 | **Cover picture** | The big picture at the top and on the post's card (optional). Use your own photo first. A photo from the internet must be about Taekwondo and free to use, with its author and licence in the caption, and must never be shown as our own students or dojang. |
@@ -193,8 +193,8 @@ awards and age groups.
 ### Blog posts in Khmer
 
 An article can have a **Khmer version** with a web address of its own, so that someone who searches in Khmer can find
-it. The English article `www.infinitytkd.asia/blog/benefits-of-taekwondo-for-children` has its Khmer version at
-`www.infinitytkd.asia/km/blog/benefits-of-taekwondo-for-children`. It is the same article in a second language, so the
+it. The English article `www.infinitytkd.asia/blog/is-taekwondo-good-for-kids` has its Khmer version at
+`www.infinitytkd.asia/km/blog/is-taekwondo-good-for-kids`. It is the same article in a second language, so the
 date, author, category and cover picture come from the English post: you only write the words.
 
 **Nothing in Khmer goes on the live website until a native Khmer speaker has checked it.** Until the box **Checked by a

@@ -9,8 +9,8 @@ export const KHMER_ARTICLE_TEXT = {
   home: 'ទំព័រដើម',
   blog: 'ប្លុក',
   allArticles: 'អត្ថបទទាំងអស់',
-  /** The author shown for a post by the coaching team. */
-  coachingTeam: 'ក្រុមគ្រូបង្វឹក អុីនហ្វីនីធី តេក្វាន់ដូ',
+  /** The author shown for a post published by the academy itself. */
+  academy: 'អុីនហ្វីនីធី តេក្វាន់ដូ',
   updated: 'ធ្វើបច្ចុប្បន្នភាព៖',
   /** "Read for about 5 minutes": the number goes between the two parts. */
   readingTime: { before: 'អានប្រហែល', after: 'នាទី' },

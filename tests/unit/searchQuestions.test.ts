@@ -13,7 +13,6 @@ import { membership, pricingFaqs } from '@/data/pricing'
 import { readPost, type BlogPost } from '@/lib/blogParse'
 import { answerOf, costAnswer, getAnswerEntry, questionLink, readableIn, relatedLinks } from '@/lib/answers'
 import {
-  COVERED_ELSEWHERE,
   PILLARS,
   QUESTION_IDS,
   QUESTIONS_BY_ID,
@@ -286,11 +285,8 @@ describe('the five content pillars', () => {
     for (const [slug, post] of blogPosts) assert.ok(pillarByCategory(post.category), `${slug}: category "${post.category}" is not one of the five pillars`)
   })
 
-  it('leave out of the post list the topics that one page already answers', () => {
-    for (const covered of COVERED_ELSEWHERE) assert.ok(isRealPage(covered.by), `"${covered.topic}": no page at ${covered.by}`)
-    const homes = new Set(SEARCH_QUESTIONS.map((question) => question.home))
-    for (const covered of COVERED_ELSEWHERE) {
-      assert.ok(homes.has(covered.by) || isRealPage(covered.by), covered.topic)
-    }
+  it('give every page one main keyword', () => {
+    const homes = PILLARS.flatMap((pillar) => pillar.clusters.flatMap((cluster) => cluster.home ?? []))
+    assert.equal(new Set(homes).size, homes.length, 'two keywords send to one page')
   })
 })

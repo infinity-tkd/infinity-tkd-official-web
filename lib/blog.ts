@@ -15,7 +15,7 @@
  *   description      (required) 1-2 sentence summary, used for cards and SEO (aim for <= 160 chars)
  *   date             (required) Publish date, YYYY-MM-DD
  *   updated          (optional) Last-updated date, YYYY-MM-DD
- *   author           (optional) Defaults to "Infinity Taekwondo Coaching Team"
+ *   author           (optional) Defaults to "Infinity Taekwondo"
  *   category         (required) one of the five content pillars in data/searchQuestions.ts, e.g. "Children and Family"
  *   tags             (optional) list of strings
  *   cover            (optional) image URL or /public path

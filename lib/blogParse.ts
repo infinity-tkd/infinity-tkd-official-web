@@ -14,7 +14,7 @@
 import matter from 'gray-matter'
 import { markdocTablesToGfm } from '@/lib/markdocTables'
 
-export const DEFAULT_AUTHOR = 'Infinity Taekwondo Coaching Team'
+export const DEFAULT_AUTHOR = 'Infinity Taekwondo'
 const WORDS_PER_MINUTE = 200
 
 /** The biggest post file we read (300 KB is about 50,000 words). A normal article is a few KB. */

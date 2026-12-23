@@ -1,68 +1,87 @@
 ---
-title: What to Expect at Your First Taekwondo Class
-description: A calm, practical walkthrough of a first class — what to wear, how the session flows, dojang etiquette, and how to help a nervous child (or adult) feel at ease.
-date: 2026-10-12
-updated: 2026-12-10
-author: Infinity Taekwondo Coaching Team
+title: "What to Expect at Your First Taekwondo Class"
+description: "Your first Taekwondo class, minute by minute: what to wear, when to arrive, what you will do, the few manners to know, and how to help a nervous child."
+date: 2026-11-06
+updated: 2026-12-23
+author: Infinity Taekwondo
 category: Children and Family
-tags: [beginners, kids, etiquette, first class]
-featured: true
+tags: [first class, beginners, kids, free trial]
+related: [what-to-bring-to-taekwondo, taekwondo-etiquette, taekwondo-for-shy-kids]
 ---
 
-Before your first Taekwondo class, wear comfortable sportswear, bring water, arrive ten to fifteen minutes early and expect a bow-in, a warm-up, basic techniques and a bow-out. You do not need to be flexible or buy a uniform, and beginners are never expected to keep up with advanced students.
+At your first Taekwondo class you will bow in with the group, warm up, learn a stance, a punch and one or two kicks, try them on a pad and stretch at the end. Wear a T-shirt and sports trousers, bring water and come ten minutes early. You do not need a uniform, any experience or flexible legs.
 
-Walking into a new dojang can feel a little intimidating — new people, new vocabulary, and a room full of students who seem to know exactly what they are doing. The good news: every black belt in the room once stood exactly where you are. This guide explains what a first Taekwondo class usually looks like, so you can arrive relaxed and ready to enjoy it.
+## Before you come
 
-## Before you arrive
+[Book the free class](/contact?subject=Free%20Trial%20Booking) and tell us the student's age. Mention asthma, an old injury or anything else that a coach should know.
 
-You do not need to buy anything special for a trial class. Comfort matters more than gear.
+Eat something small about two hours before. A full stomach and a warm-up do not get along.
 
-- **Wear:** loose, comfortable sportswear (a plain T-shirt and jogging bottoms are ideal). Your instructor will advise on a uniform, called a *dobok*, when you decide to continue.
-- **Bring:** a water bottle and a small towel.
-- **Skip:** jewellery, watches and anything that could catch on a partner. Long hair is best tied back.
-- **Arrive early:** ten to fifteen minutes gives you time to meet the instructor, ask questions and settle in.
+Cut your nails, tie long hair back and leave rings and watches at home. The [packing list](/blog/what-to-bring-to-taekwondo) has everything else, and it is short.
 
-Training is done barefoot on the mat, so shoes stay at the entrance.
+## How the time goes
 
-## How a class is usually structured
+Our classes last 90 to 120 minutes. A typical one runs roughly like this.
 
-Every school has its own rhythm, but most classes follow the same four-part flow:
+| Part | What you do |
+| --- | --- |
+| Arrival | Shoes off, meet the coach, find a place in the back row |
+| First minutes | Line up and bow |
+| Warm-up | Jogging, joints, easy stretching |
+| Basics | [Stances](/library/stances), a punch, a [front kick](/library/kicking-fundamentals/front-kick-ap-chagi) |
+| Pads | The same kick on a target. This is the fun part |
+| By level | Forms for the coloured belts; beginners repeat the basics or start [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) |
+| End | Slow stretching, a few words, a bow |
 
-1. **Bow-in and warm-up.** The class lines up, bows to the flag and the instructor, then warms up with light cardio, joint mobility and stretching.
-2. **Fundamentals.** Basic [stances](/library/stances), blocks, punches and kicks such as the [front kick](/library/kicking-fundamentals/front-kick-ap-chagi) and [roundhouse kick](/library/kicking-fundamentals/roundhouse-kick-dollyo-chagi), practised slowly and repeated until the movement feels natural.
-3. **Skill work.** Depending on the day, this could be *poomsae* (patterns), target-kicking drills, partner work or, for experienced students, tricking and board breaking.
-4. **Cool-down and bow-out.** A short stretch, a few words from the instructor, and a final bow.
+Young children need the same things in shorter pieces, with games in between. The American public health agency CDC says that most five-year-olds can pay attention for [5 to 10 minutes](https://www.cdc.gov/act-early/milestones/5-years.html) at a time, and a good class for them changes its activity about that often.
 
-As a beginner you will be guided through the basics and are never expected to keep up with the advanced students. Working at your own level is part of the culture.
+## What will feel strange
 
-## Dojang etiquette in a nutshell
+You will be barefoot, which feels odd for two minutes.
 
-Taekwondo places real value on respect. A few habits you will pick up quickly:
+The commands are in Korean. *Charyeot* is attention, *gyeongnye* is bow, *geuman* is stop. If you miss one, look left and right and do what the others do. There is a [list of 50 words](/blog/taekwondo-korean-terms) if you like to prepare.
 
-- **Bow when entering and leaving the training area.** It is a simple sign of respect for the space and the people in it.
-- **Address the instructor as "Sabeomnim"** (or as they prefer), and listen when they are speaking.
-- **Be on time and stay for the whole class.** If you must leave early, let the instructor know beforehand.
-- **Help each other.** Partners hold pads, correct stances and cheer each other on.
+People shout when they kick. It helps them breathe out, and after a while you will do it too.
 
-> Nobody expects perfect technique on day one. What the instructor notices is effort, attention and a willingness to try.
+You will mix up left and right. So did the black belt in the front row, on the first day.
 
-## Helping a nervous child
+## Manners in one minute
 
-Many children are shy at first. A few things that help:
+Bow when you step onto the mat and when you leave it. Call the coach *sabeomnim*, or whatever they tell you. Say if you need to go out. That is enough for one day, and our article on [etiquette](/blog/taekwondo-etiquette) explains the reasons.
 
-- Tell them what will happen in simple terms: *"You'll bow, warm up, learn a kick and play a game."*
-- Let them watch for a minute if they want to — there is no pressure to jump in immediately.
-- Keep your own tone relaxed and encouraging. Children take their cues from the adults beside them.
-- Celebrate small wins afterwards: the first kick, the first bow, simply staying for the whole class.
+## Bringing a nervous child
 
-## Beginner questions we hear often
+Tell them three things that will happen and one that will not: "You will bow, kick a pad and meet the coach. Nobody will hit you."
 
-**Do I need to be flexible?** No. Flexibility is *built* through training, not required for it.
+Come early enough to see the room while it is quiet. Children often need to watch before they join. Let them, and do not hurry it.
 
-**Is it safe?** Classes are structured and supervised, and beginners start with controlled technique. Mats, pads and spotting are used for partner drills, tricking and board breaking, which come later. Parents can read more in [is Taekwondo safe for children?](/faq#child-safety)
+Ask the coach where you can wait, and try not to coach from the side. Our rules for looking after children are on the [child protection page](/safeguarding). If there are tears, they are usually over by the pads. If not, go home without a fuss and try again another day. We have a [separate guide for shy children](/blog/taekwondo-for-shy-kids).
 
-**How soon will I see progress?** Most students feel more coordinated and confident within a few weeks of regular practice, and belt progression gives clear milestones to aim for.
+## The day after
 
-## Ready to try it?
+Expect sore legs, mostly the hips and the front of the thighs. It passes in two or three days. A walk helps more than the sofa.
 
-The best way to know whether Taekwondo suits you or your child is to step on the mat. [Book a free trial class](/contact?subject=Free%20Trial%20Booking) and we will get you started. You can also read about our [kids Taekwondo classes](/programs/kids-taekwondo) or our [adult Taekwondo classes](/programs/adult-taekwondo), see the [class programs](/academy), or browse our [class schedule and branches](/locations) to find the most convenient dojang. Our [FAQ](/faq) answers the questions parents ask most.
+Ask your child what they remember. "The boy with the green belt showed me where to stand" tells you more about a school than anything on its website.
+
+## Then what?
+
+You do not have to decide on the same day. Go home, talk about it, and try a second school if you are unsure. Our list of [ten questions to ask](/blog/choose-taekwondo-school-phnom-penh) was written for that.
+
+If you want to join us, new students pay 79 US dollars, which covers registration, a white uniform and the first month. Everything else is on the [pricing page](/pricing), and class times are under [locations](/locations).
+
+{% faq question="Can my child join in the middle of a course?" %}
+Yes. Membership is by the month, and a beginner starts with the basics whenever they join.
+{% /faq %}
+
+{% faq question="Will we be the only beginners?" %}
+Perhaps, but people join at different times of the year. Stand where you can see someone with a coloured belt and copy them.
+{% /faq %}
+
+{% faq question="Is it safe for a first-timer?" %}
+We have no sparring programme, and in a first class your kicks go to pads. Read [what to ask any club about safety](/blog/is-taekwondo-safe-for-kids) for the longer answer.
+{% /faq %}
+
+## Sources
+
+- [Milestones by five years](https://www.cdc.gov/act-early/milestones/5-years.html), CDC, December 2026
+- [Martial arts: advice for parents](https://www.healthychildren.org/English/healthy-living/sports/Pages/Martial-Arts.aspx), American Academy of Pediatrics, May 2025

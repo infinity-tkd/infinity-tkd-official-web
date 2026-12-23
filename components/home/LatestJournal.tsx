@@ -4,6 +4,7 @@ import { PostCard } from '@/components/blog/PostCard'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { BLOG_KM } from '@/data/khmer/blog'
 import { getAllPostMetas } from '@/lib/blog'
+import { newestThenPlan } from '@/lib/blogOrder'
 import { khmerText } from '@/lib/khmerText'
 
 const TEASER_COUNT = 3
@@ -11,7 +12,9 @@ const say = khmerText(BLOG_KM)
 
 /** Homepage teaser for the blog. Server component: reads Markdown at build time, ships no JS. */
 export function LatestJournal() {
-  const posts = getAllPostMetas().slice(0, TEASER_COUNT)
+  // The featured article first, as on the blog page, then the newest.
+  const all = newestThenPlan(getAllPostMetas())
+  const posts = [...all.filter((post) => post.featured), ...all.filter((post) => !post.featured)].slice(0, TEASER_COUNT)
   if (posts.length === 0) return null
 
   return (
