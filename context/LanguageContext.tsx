@@ -13,6 +13,7 @@ import {
 } from '@/data/translations'
 import { getLocalizedField, getLocalizedItem, getLocalizedList } from '@/lib/i18n'
 import { isKhmerAddress } from '@/lib/khmerAddress'
+import { prepareForLanguage, readyForLanguage } from '@/lib/languageArrival'
 
 const STORAGE_KEY = 'infinity_tkd_lang'
 const PRETENDARD_STYLESHEET_ID = 'pretendard-css'
@@ -60,6 +61,23 @@ function ensurePretendardLoaded() {
   document.head.appendChild(link)
 }
 
+/** The Khmer letters are only fetched for Khmer. Asking for them early keeps the page from growing once they arrive. */
+async function loadKhmerLetters(language: Language) {
+  if (language !== 'km') return
+  const family = getComputedStyle(document.documentElement).getPropertyValue('--font-kantumruy').trim()
+  if (family) await document.fonts.load(`16px ${family}`, 'ខ្មែរ')
+}
+
+/** On <html> while the page's words are being changed; app/globals.css keeps <main> unseen meanwhile, then fades it in. */
+const ARRIVING = 'data-language-arriving'
+
+/** Runs `change` once the old words are off the screen, so nobody sees the page jump to the length of the new ones. */
+function changeUnseen(change: () => void) {
+  if (document.hidden) return change() // a tab in the background draws no frames to wait for
+  document.documentElement.setAttribute(ARRIVING, '')
+  requestAnimationFrame(() => requestAnimationFrame(change))
+}
+
 function readSavedLanguage(): Language | null {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
@@ -81,19 +99,34 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     t: firstDictionary,
   })
   const latestRequest = React.useRef(0)
+  const shownLanguage = React.useRef(state.language)
 
   const applyLanguage = React.useCallback(async (lang: Language) => {
     const requestId = ++latestRequest.current
     try {
-      const dictionary = await loadTranslations(lang)
+      const [dictionary] = await Promise.all([loadTranslations(lang), lang === shownLanguage.current ? null : readyForLanguage(lang)])
       if (requestId !== latestRequest.current) return // a newer selection superseded this one
       if (lang === 'ko') ensurePretendardLoaded()
       // <html lang> follows this state (components/HtmlDocument.tsx).
-      setState((current) => (current.language === lang ? current : { language: lang, t: dictionary }))
+      if (lang === shownLanguage.current) return
+      changeUnseen(() => {
+        // Two choices in a row: only the last one is shown.
+        if (requestId === latestRequest.current) setState({ language: lang, t: dictionary })
+        else document.documentElement.removeAttribute(ARRIVING)
+      })
     } catch (err) {
       console.error(`[i18n] Failed to load "${lang}" dictionary; keeping current language.`, err)
     }
   }, [])
+
+  // The new words are in the page: show it again.
+  React.useEffect(() => {
+    shownLanguage.current = state.language
+    const frame = requestAnimationFrame(() => document.documentElement.removeAttribute(ARRIVING))
+    return () => cancelAnimationFrame(frame)
+  }, [state.language])
+
+  React.useEffect(() => prepareForLanguage(loadKhmerLetters), [])
 
   // Restore the visitor's saved language after hydration (the server does not know it).
   React.useEffect(() => {

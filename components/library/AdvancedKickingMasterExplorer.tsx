@@ -251,6 +251,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
             <button
               key={pill.id}
               onClick={() => setAerialFilter(pill.id as AerialCategoryFilter)}
+              aria-pressed={aerialFilter === pill.id}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 aerialFilter === pill.id
                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-black shadow-sm'
@@ -453,6 +454,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                   <button
                     key={k.id}
                     onClick={() => handleSelectKick(k.id)}
+                    aria-pressed={isCurrent}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 transition-all ${
                       isCurrent
                         ? 'bg-zinc-600 text-white shadow-sm'
@@ -487,6 +489,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as DetailTabType)}
+                  aria-pressed={isActive}
                   className={`flex-1 min-w-[150px] py-3 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                     isActive
                       ? 'bg-zinc-600 text-white'
@@ -647,6 +650,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                 <div className="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl">
                   <button
                     onClick={() => setProcessViewMode('card')}
+                    aria-pressed={processViewMode === 'card'}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                       processViewMode === 'card'
                         ? 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 shadow-sm'
@@ -658,6 +662,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                   </button>
                   <button
                     onClick={() => setProcessViewMode('list')}
+                    aria-pressed={processViewMode === 'list'}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                       processViewMode === 'list'
                         ? 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 shadow-sm'
@@ -688,6 +693,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                       <button
                         key={idx}
                         onClick={() => setCurrentStepIndex(idx)}
+                        aria-pressed={currentStepIndex === idx}
                         className={`py-2 px-3 rounded-lg text-xs font-bold transition-all text-center ${
                           currentStepIndex === idx
                             ? 'bg-zinc-900 dark:bg-white text-white dark:text-black shadow-sm'

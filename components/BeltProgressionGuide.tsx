@@ -597,7 +597,7 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
                     </span>
                     <dl className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950">
                       {disciplines.map((track) => (
-                        <div key={track.key} data-card-item className="grid grid-cols-[112px_minmax(0,1fr)] gap-3 px-3.5 py-2.5 text-xs sm:grid-cols-[140px_minmax(0,1fr)]">
+                        <div key={track.key} data-card-item className="grid gap-x-3 gap-y-0.5 px-3.5 py-2.5 text-xs min-[360px]:grid-cols-[112px_minmax(0,1fr)] sm:grid-cols-[140px_minmax(0,1fr)]">
                           <dt className="font-bold text-zinc-900 dark:text-white">
                             {track.label}
                             {track.korean !== track.label && <span className="type-hangul text-zinc-400"> {track.korean}</span>}

@@ -1017,3 +1017,19 @@
 .sidebar-link.active {
   @apply text-zinc-900 dark:text-white border-brand-red font-bold;
 }
+
+/*
+ * The page's words change language (context/LanguageContext.tsx): a returning visitor who reads Khmer, Chinese or Korean,
+ * or someone using the language menu. Khmer runs longer than English, so the page would jump under the reader's eyes.
+ * It goes unseen for that moment and fades in. Opacity, not visibility: a field being typed in keeps its place.
+ */
+html[data-language-arriving] main {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    transition: opacity 180ms ease-out;
+  }
+}

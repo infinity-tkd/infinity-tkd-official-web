@@ -51,7 +51,7 @@ app/                     Routes (App Router)
   api/                   contact, join-team, incubator form endpoints
   sitemap.ts, robots.ts  SEO
 components/
-  ui/                    Design-system primitives (Button, Card, Badge, PageHero, SectionHeader, CtaBanner ...)
+  ui/                    Design-system primitives (Button, PageHero, SectionHeader, SegmentedControl, CtaBanner ...)
   home/                  Homepage sections
   blog/                  PostCard, MarkdownContent, TableOfContents, ShareButtons ...
   library/               Interactive curriculum explorers
@@ -63,7 +63,7 @@ content/                 Content the team edits: blog/*.md and *.json (coaches, 
 context/                 Language + scroll-nav providers
 data/                    Typed modules the pages import (they read content/*.json), plus code-only content (courses, locations, library ...)
   translations/          UI strings: en.ts (source of truth), km.ts, zh.ts, ko.ts
-docs/                    editing-guide.md (for the team), editor-setup.md (one-time setup for the owner), blog-security.md
+docs/                    editing-guide.md (for the team), editor-setup.md (one-time setup for the owner), blog-security.md, audit/ (reports of the audit of December 2026)
 hooks/, lib/             Hooks and server/client utilities (lib/keystatic = editor forms, lib/imageUrl.ts = picture links)
 keystatic.config.tsx     The content editor at /keystatic (Keystatic: local files under `npm run dev`, GitHub on the live site)
 proxy.ts                 Request filtering + security headers (Next.js 16 "proxy", formerly middleware)
@@ -176,11 +176,15 @@ The contact form, coaching application and student-incubator pitch POST to `/api
 ## Performance notes
 
 - Fonts are self-hosted via `next/font`; there are no render-blocking third-party stylesheets.
-- Hero and card imagery uses `next/image` (responsive sizes, WebP/AVIF) via `components/ui/OptimizedImage`.
+- Hero and card imagery uses `next/image` (responsive sizes, AVIF with WebP for older browsers) via `components/ui/OptimizedImage`.
 - Only the English dictionary is in the base bundle; other languages are code-split.
 - Server components pass client components only what they render (`lib/libraryCards.ts` trims curriculum records to card fields).
 - Scroll-driven UI keeps no per-frame React state (`hooks/useScrollNav.ts`).
-- Largest remaining cost: `/library` and technique pages import the full curriculum datasets into the client bundle. See "Known limitations".
+- A Library section gets its lessons from the server page. `/library` gets only their cards (`lib/libraryCards.ts`) and fetches the full lessons when a card is opened.
+- Library explorers have no `loading` box and no `ssr: false`: either one hides the lessons from readers without scripts (`tests/unit/libraryLoading.test.ts`).
+- Links to Library pages fetch the page when someone points at or touches the link, not when it scrolls into view (`components/ui/SiteLink.tsx`).
+- A change of language happens once, out of sight, when the words and letters are ready (`lib/languageArrival.ts`), so the page does not jump.
+- Measurements: `docs/audit/PERFORMANCE_REPORT.md`.
 
 ---
 
@@ -192,8 +196,7 @@ Headers and the Content-Security-Policy are applied by `proxy.ts` (values from `
 
 ## Known limitations / next steps
 
-- **Language is client-side.** Server HTML is always English and language switching doesn't change the URL, so non-English text isn't indexable. Real SEO per language needs locale routes (`/km/...`) or domain-per-language.
-- **Library bundle size.** The curriculum data (several MB of TypeScript, including translations) is imported by client components. Moving the data behind server components or JSON routes would cut `/library` and technique pages substantially.
+- **Chinese and Korean are client-side.** The main pages have Khmer addresses (`/km/...`); every other page is sent in English and changes language in the browser, so its Khmer, Chinese and Korean text isn't indexable.
 - **Rate limiting is per server instance.** Use a shared store (e.g. Upstash Redis) if you need a hard global limit.
 - **Pages other than the shell, home and blog still inline their Tailwind classes.** They already follow the same radii/spacing conventions; migrate them to the `components/ui` primitives page by page.
 

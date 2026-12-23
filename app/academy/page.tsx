@@ -116,6 +116,7 @@ export default function AcademyPage() {
           <div className="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x -mx-4 px-4 sm:mx-0 sm:px-0">
             <button
               onClick={() => setCurrentView('courses')}
+              aria-pressed={currentView === 'courses'}
               className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                 currentView === 'courses'
                   ? 'bg-brand-red text-white'
@@ -127,6 +128,7 @@ export default function AcademyPage() {
 
             <button
               onClick={() => setCurrentView('ages')}
+              aria-pressed={currentView === 'ages'}
               className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                 currentView === 'ages'
                   ? 'bg-brand-red text-white'
@@ -138,6 +140,7 @@ export default function AcademyPage() {
 
             <button
               onClick={() => setCurrentView('belts')}
+              aria-pressed={currentView === 'belts'}
               className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                 currentView === 'belts'
                   ? 'bg-brand-red text-white'
@@ -149,6 +152,7 @@ export default function AcademyPage() {
 
             <button
               onClick={() => setCurrentView('schedule')}
+              aria-pressed={currentView === 'schedule'}
               className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                 currentView === 'schedule'
                   ? 'bg-brand-red text-white'
@@ -173,6 +177,7 @@ export default function AcademyPage() {
                   <button
                     key={tab.id}
                     onClick={() => setSelectedDivision(tab.id)}
+                    aria-pressed={selectedDivision === tab.id}
                     className={`px-3.5 py-2 min-h-[38px] rounded-xl text-[11px] sm:text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                       selectedDivision === tab.id
                         ? 'bg-brand-red text-white'

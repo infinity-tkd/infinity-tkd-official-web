@@ -37,3 +37,37 @@ export function toLibraryCardStub(item: LibraryItem): LibraryItem {
     ...(translations ? { translations } : {}),
   }
 }
+
+/**
+ * What the Library front page needs of a lesson: its card, what the search looks through (keyDetails), and the first lines
+ * of its dialog. The rest of the lesson (steps, drills, terms) is fetched when a card is opened.
+ */
+export function toLibraryHubCard(item: LibraryItem): LibraryItem {
+  const stub = toLibraryCardStub(item)
+  const translations = item.translations
+    ? (Object.fromEntries(
+        Object.entries(item.translations).map(([lang, t]) => [
+          lang,
+          { name: t?.name, koreanName: t?.koreanName, summary: t?.summary, keyDetails: t?.keyDetails },
+        ])
+      ) as LibraryItem['translations'])
+    : undefined
+
+  return {
+    ...stub,
+    keyDetails: item.keyDetails,
+    meaning: item.meaning,
+    totalMovements: item.totalMovements,
+    diagramSymbol: item.diagramSymbol,
+    weightDistribution: item.weightDistribution,
+    strikingSurface: item.strikingSurface,
+    targetArea: item.targetArea,
+    author: item.author,
+    publishDate: item.publishDate,
+    readTime: item.readTime,
+    pdfUrl: item.pdfUrl,
+    sourceUrl: item.sourceUrl,
+    sourceName: item.sourceName,
+    ...(translations ? { translations } : {}),
+  }
+}

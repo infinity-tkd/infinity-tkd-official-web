@@ -72,6 +72,7 @@ export function HistoryChronicleReader() {
               <button
                 key={size}
                 onClick={() => setFontSize(size)}
+                aria-pressed={fontSize === size}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold uppercase transition-colors cursor-pointer ${
                   fontSize === size
                     ? 'bg-brand-red text-white shadow-sm'
@@ -92,6 +93,7 @@ export function HistoryChronicleReader() {
               <button
                 key={item.id}
                 onClick={() => setSelectedLessonIndex(idx)}
+                aria-pressed={isSelected}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-zinc-900 text-white dark:bg-white dark:text-black border-transparent'
@@ -114,6 +116,7 @@ export function HistoryChronicleReader() {
       <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={() => setActiveTab('article')}
+          aria-pressed={activeTab === 'article'}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'article'
               ? 'bg-brand-red text-white'
@@ -125,6 +128,7 @@ export function HistoryChronicleReader() {
 
         <button
           onClick={() => setActiveTab('timetable')}
+          aria-pressed={activeTab === 'timetable'}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'timetable'
               ? 'bg-brand-red text-white'
@@ -136,6 +140,7 @@ export function HistoryChronicleReader() {
 
         <button
           onClick={() => setActiveTab('dobok')}
+          aria-pressed={activeTab === 'dobok'}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'dobok'
               ? 'bg-brand-red text-white'
@@ -147,6 +152,7 @@ export function HistoryChronicleReader() {
 
         <button
           onClick={() => setActiveTab('organizations')}
+          aria-pressed={activeTab === 'organizations'}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'organizations'
               ? 'bg-brand-red text-white'
@@ -158,6 +164,7 @@ export function HistoryChronicleReader() {
 
         <button
           onClick={() => setActiveTab('philosophy')}
+          aria-pressed={activeTab === 'philosophy'}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'philosophy'
               ? 'bg-brand-red text-white'
@@ -169,6 +176,7 @@ export function HistoryChronicleReader() {
 
         <button
           onClick={() => setActiveTab('power')}
+          aria-pressed={activeTab === 'power'}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'power'
               ? 'bg-brand-red text-white'

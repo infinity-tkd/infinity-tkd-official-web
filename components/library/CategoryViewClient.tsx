@@ -3,11 +3,10 @@
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
-import {
-  libraryCategoriesMeta,
-  libraryItems,
-  type LibraryItem,
-} from '@/data/library'
+// Only the list of sections: the lessons come in as a prop. Importing them here would send all of the library (412 KB) to
+// everyone who opens one section of it (tests/unit/libraryLoading.test.ts).
+import { libraryCategoriesMeta } from '@/data/library/categories'
+import type { LibraryItem } from '@/data/library/types'
 import dynamic from 'next/dynamic'
 import { AnswerBox } from '@/components/seo/AnswerBox'
 import type { AnswerEntry } from '@/data/searchQuestions'
@@ -22,66 +21,31 @@ import {
   RuleCard,
 } from '@/components/library/TechniqueDisciplineCards'
 
-function MasterExplorerSkeleton({ title }: { title: Phrase<typeof LIBRARY_KM> }) {
-  const say = useKhmer(LIBRARY_KM)
-  return (
-    <div className="w-full p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 animate-pulse space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-zinc-800" />
-        <div className="h-5 w-48 rounded bg-zinc-800" />
-      </div>
-      <p className="text-xs text-zinc-500">{say(title)}</p>
-      <div className="h-44 w-full rounded-xl bg-zinc-800/40" />
-    </div>
-  )
-}
-
+// Each explorer is its own file, so a visitor downloads one of the six. They have no `loading` box on purpose: with one,
+// React sends the lessons in a hidden part that only a script opens, and a reader without scripts (many search engines and
+// AI assistants) is left with the grey box (tests/unit/libraryLoading.test.ts).
 const CompetitionRulesReader = dynamic(
-  () => import('@/components/library/CompetitionRulesReader').then((mod) => mod.CompetitionRulesReader),
-  {
-    loading: () => <MasterExplorerSkeleton title="Loading the rules..." />,
-    ssr: false,
-  }
+  () => import('@/components/library/CompetitionRulesReader').then((mod) => mod.CompetitionRulesReader)
 )
 
 const HistoryHeritageMaster = dynamic(
-  () => import('@/components/library/HistoryHeritageMaster').then((mod) => mod.HistoryHeritageMaster),
-  {
-    loading: () => <MasterExplorerSkeleton title="Loading the history..." />,
-    ssr: false,
-  }
+  () => import('@/components/library/HistoryHeritageMaster').then((mod) => mod.HistoryHeritageMaster)
 )
 
 const PoomsaeMasterExplorer = dynamic(
-  () => import('@/components/library/PoomsaeMasterExplorer').then((mod) => mod.PoomsaeMasterExplorer),
-  {
-    loading: () => <MasterExplorerSkeleton title="Loading the forms..." />,
-    ssr: false,
-  }
+  () => import('@/components/library/PoomsaeMasterExplorer').then((mod) => mod.PoomsaeMasterExplorer)
 )
 
 const HosinsulMasterExplorer = dynamic(
-  () => import('@/components/library/HosinsulMasterExplorer').then((mod) => mod.HosinsulMasterExplorer),
-  {
-    loading: () => <MasterExplorerSkeleton title="Loading self-defence..." />,
-    ssr: false,
-  }
+  () => import('@/components/library/HosinsulMasterExplorer').then((mod) => mod.HosinsulMasterExplorer)
 )
 
 const KickingMasterExplorer = dynamic(
-  () => import('@/components/library/KickingMasterExplorer').then((mod) => mod.KickingMasterExplorer),
-  {
-    loading: () => <MasterExplorerSkeleton title="Loading the kicks..." />,
-    ssr: false,
-  }
+  () => import('@/components/library/KickingMasterExplorer').then((mod) => mod.KickingMasterExplorer)
 )
 
 const AdvancedKickingMasterExplorer = dynamic(
-  () => import('@/components/library/AdvancedKickingMasterExplorer').then((mod) => mod.AdvancedKickingMasterExplorer),
-  {
-    loading: () => <MasterExplorerSkeleton title="Loading the kicks..." />,
-    ssr: false,
-  }
+  () => import('@/components/library/AdvancedKickingMasterExplorer').then((mod) => mod.AdvancedKickingMasterExplorer)
 )
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { LessonIndex } from '@/components/library/LessonIndex'
@@ -90,7 +54,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { khmerDigits } from '@/components/seo/localized'
 import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
-import { useKhmer, useKhmerWords, type Phrase } from '@/lib/useKhmer'
+import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import {
   BookOpen,
   Zap,
@@ -121,11 +85,13 @@ const iconMap: Record<string, React.ElementType> = {
 
 interface CategoryViewClientProps {
   category: string
+  /** The lessons of this section, picked by the page on the server. */
+  items: LibraryItem[]
   /** The short answer to a question this section is the home of (data/searchQuestions.ts), shown under the title. */
   answer?: AnswerEntry
 }
 
-export function CategoryViewClient({ category, answer }: CategoryViewClientProps) {
+export function CategoryViewClient({ category, items, answer }: CategoryViewClientProps) {
   const { t, language, localize } = useLanguage()
   const say = useKhmer(LIBRARY_KM)
   const word = useKhmerWords(LEVELS_KM)
@@ -140,7 +106,6 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
 
   const categoryMeta = React.useMemo(() => localize(rawCategoryMeta), [rawCategoryMeta, localize])
 
-  const items = libraryItems.filter((i) => i.category === categoryMeta.id)
   const Icon = iconMap[categoryMeta.iconName] || BookOpen
 
   const isCompetitionRulesCategory = categoryMeta.id === 'competition-rules'
@@ -149,7 +114,7 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
   const isHosinsulCategory = categoryMeta.id === 'hosinsul'
   const isKickingFundamentalsCategory = categoryMeta.id === 'kicking-fundamentals'
   const isKickingAdvancedCategory = categoryMeta.id === 'kicking-advanced'
-  // These six open in an interactive explorer that only runs in the browser, so they also get the plain list below.
+  // These six open in an interactive explorer that shows one lesson at a time, so they also get the plain list below.
   const hasExplorer =
     isCompetitionRulesCategory ||
     isHistoryCategory ||
@@ -305,6 +270,7 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
               <div className="flex items-center gap-1.5 p-1 bg-zinc-200 dark:bg-zinc-900 rounded-xl border border-zinc-300 dark:border-zinc-800 self-start sm:self-auto">
                 <button
                   onClick={() => setViewMode('detailed')}
+                  aria-pressed={viewMode === 'detailed'}
                   className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer touch-press ${
                     viewMode === 'detailed'
                       ? 'bg-brand-red text-white'
@@ -316,6 +282,7 @@ export function CategoryViewClient({ category, answer }: CategoryViewClientProps
 
                 <button
                   onClick={() => setViewMode('highlight')}
+                  aria-pressed={viewMode === 'highlight'}
                   className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer touch-press ${
                     viewMode === 'highlight'
                       ? 'bg-brand-red text-white'

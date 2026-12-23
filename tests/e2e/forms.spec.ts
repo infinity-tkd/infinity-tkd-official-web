@@ -96,12 +96,19 @@ for (const form of FORMS) {
       await expect(page.locator(`${form.email}:invalid`)).toHaveCount(1)
     })
 
-    test('a successful send shows the confirmation', async ({ page }) => {
+    test('a successful send shows the confirmation, and it stays', async ({ page }) => {
       const api = await mockApi(page, form.endpoint, (route) => route.fulfill({ json: { success: true, message: 'Sent.' } }))
       await form.fill(page)
+      await page.clock.install()
       await submitButton(page).click()
+      const confirmation = page.locator('main [role="status"]').filter({ hasText: /thank you|we have/i })
+      await expect(confirmation).toBeFocused()
       await expect(submitButton(page)).toBeHidden()
       expect(api.calls).toBe(1)
+      // It used to be replaced by an empty form after 4 or 5 seconds.
+      await page.clock.runFor(60_000)
+      await expect(confirmation).toBeVisible()
+      await expect(submitButton(page)).toBeHidden()
     })
 
     test('a server error is explained and the form stays usable', async ({ page }) => {

@@ -11,6 +11,9 @@ test.describe('without JavaScript', () => {
     test(`${path} shows its heading`, async ({ page }) => {
       await page.goto(path)
       await expect(page.locator('h1')).toBeVisible()
+      // React puts a part with a loading box in a hidden block at the end of the page, and only a script brings it back.
+      // Six Library sections and the eight Taegeuk lessons once sent most of their words that way.
+      await expect(page.locator('div[hidden][id^="S:"]')).toHaveCount(0)
     })
   }
 

@@ -1,5 +1,6 @@
-import { libraryCategoriesMeta } from '@/data/library'
+import { libraryCategoriesMeta, libraryItems } from '@/data/library'
 import { LibraryHubClient } from '@/components/library/LibraryHubClient'
+import { toLibraryHubCard } from '@/lib/libraryCards'
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, jsonLdString } from '@/lib/structuredData'
 
 // Server page: the structured data below is static HTML; the hub itself is interactive.
@@ -27,7 +28,7 @@ export default function LibraryPage() {
       {jsonLd.map((data, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
       ))}
-      <LibraryHubClient />
+      <LibraryHubClient items={libraryItems.map(toLibraryHubCard)} />
     </>
   )
 }

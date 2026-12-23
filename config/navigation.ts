@@ -232,10 +232,9 @@ export function isGroupActive(pathname: string | null, group: NavGroup): boolean
 }
 
 /**
- * `prefetch` value for links in the site chrome (header, bottom bar, footer), which are on every page.
- * Library pages ship the technique dataset (~230 KB compressed), and Next.js would otherwise
- * prefetch it on every page view because a "Library" link is always visible. Library links load
- * on click instead; every other link keeps the default prefetching.
+ * `prefetch` value for a link. Library pages carry their lessons and a big explorer, and Next.js would otherwise fetch
+ * them on every page view because a "Library" link is always visible. Those wait until the visitor means it
+ * (components/ui/SiteLink.tsx); every other link keeps the default prefetching.
  */
 export function prefetchFor(href: string): false | undefined {
   const path = pathOf(href)

@@ -203,6 +203,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
         {/* Tab 1: Curriculum Matrix */}
         <button
           onClick={() => setActiveTab('curriculum')}
+          aria-pressed={activeTab === 'curriculum'}
           className={`flex-1 min-w-[150px] py-3 px-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
             activeTab === 'curriculum'
               ? 'bg-brand-red text-white'
@@ -216,6 +217,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
         {/* Tab 2: Safety & Progression */}
         <button
           onClick={() => setActiveTab('safety')}
+          aria-pressed={activeTab === 'safety'}
           className={`flex-1 min-w-[150px] py-3 px-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
             activeTab === 'safety'
               ? 'bg-brand-red text-white'
@@ -229,6 +231,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
         {/* Tab 3: Detailed Catalog */}
         <button
           onClick={() => setActiveTab('catalog')}
+          aria-pressed={activeTab === 'catalog'}
           className={`flex-1 min-w-[150px] py-3 px-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
             activeTab === 'catalog'
               ? 'bg-brand-red text-white'
@@ -241,6 +244,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
 
         <button
           onClick={() => setActiveTab('principles')}
+          aria-pressed={activeTab === 'principles'}
           className={`flex-1 min-w-[170px] py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 ${
             activeTab === 'principles'
               ? 'bg-brand-red text-white'
@@ -253,6 +257,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
 
         <button
           onClick={() => setActiveTab('hard-vs-soft')}
+          aria-pressed={activeTab === 'hard-vs-soft'}
           className={`flex-1 min-w-[170px] py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 ${
             activeTab === 'hard-vs-soft'
               ? 'bg-brand-red text-white'
@@ -265,6 +270,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
 
         <button
           onClick={() => setActiveTab('vital-points')}
+          aria-pressed={activeTab === 'vital-points'}
           className={`flex-1 min-w-[170px] py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 ${
             activeTab === 'vital-points'
               ? 'bg-brand-red text-white'
@@ -291,6 +297,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                 <button
                   key={belt.id}
                   onClick={() => setSelectedBeltId(belt.id)}
+                  aria-pressed={isSelected}
                   className={`flex-1 min-w-[140px] sm:min-w-[150px] py-3 px-3 rounded-xl text-left transition-all cursor-pointer border ${
                     isSelected
                       ? 'border-brand-red bg-zinc-50 dark:bg-zinc-800/90 shadow-sm ring-1 ring-brand-red/30'
@@ -381,6 +388,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                 <button
                   key={filter.id}
                   onClick={() => setCurriculumCategoryFilter(filter.id)}
+                  aria-pressed={curriculumCategoryFilter === filter.id}
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     curriculumCategoryFilter === filter.id
                       ? 'bg-zinc-900 dark:bg-white text-white dark:text-black shadow-sm'
@@ -558,6 +566,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                   <button
                     key={tier.tier}
                     onClick={() => setSelectedSafetyTier(tier.tier)}
+                    aria-pressed={isSelected}
                     className={`flex-1 min-w-[140px] py-3 px-4 rounded-xl text-left transition-all cursor-pointer border ${
                       isSelected
                         ? 'border-brand-red bg-zinc-50 dark:bg-zinc-800/90 shadow-sm ring-1 ring-brand-red/30'
@@ -839,6 +848,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                 <button
                   key={filter.id}
                   onClick={() => setActiveFilter(filter.id as SubFilterType)}
+                  aria-pressed={activeFilter === filter.id}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     activeFilter === filter.id
                       ? 'bg-zinc-900 dark:bg-white text-white dark:text-black shadow-sm'

@@ -87,6 +87,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
         <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-zinc-100 dark:border-zinc-800">
           <button
             onClick={() => setActiveRuleType('kyorugi')}
+            aria-pressed={activeRuleType === 'kyorugi'}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
               activeRuleType === 'kyorugi'
                 ? 'bg-zinc-900 text-white dark:bg-white dark:text-black'
@@ -98,6 +99,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
 
           <button
             onClick={() => setActiveRuleType('poomsae')}
+            aria-pressed={activeRuleType === 'poomsae'}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
               activeRuleType === 'poomsae'
                 ? 'bg-zinc-900 text-white dark:bg-white dark:text-black'

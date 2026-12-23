@@ -203,6 +203,7 @@ export default function CommunityPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as CommunityTab)}
+                aria-pressed={activeTab === tab.id}
                 className={`px-4 sm:px-5 py-2 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest transition-all duration-300 touch-press cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'bg-brand-red text-white'
@@ -255,6 +256,7 @@ export default function CommunityPage() {
                     <button
                       key={div.id}
                       onClick={() => setSelectedCoachDivision(div.id)}
+                      aria-pressed={selectedCoachDivision === div.id}
                       className={`px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 touch-press cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                         selectedCoachDivision === div.id
                           ? 'bg-brand-red text-white'
@@ -403,6 +405,7 @@ export default function CommunityPage() {
                     <button
                       key={cat.id}
                       onClick={() => setSelectedStudentCategory(cat.id)}
+                      aria-pressed={selectedStudentCategory === cat.id}
                       className={`px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
                         selectedStudentCategory === cat.id
                           ? 'bg-brand-red text-white'

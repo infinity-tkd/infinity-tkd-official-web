@@ -25,6 +25,7 @@ import {
   detectMaliciousPayload,
 } from '@/lib/security'
 import { Card3D } from '@/components/ui/Card3D'
+import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
 import { INCUBATOR_KM } from '@/data/khmer/forms'
@@ -237,19 +238,6 @@ export default function IncubatorPage() {
       }
 
       setSubmitted(true)
-      setTimeout(() => {
-        setSubmitted(false)
-        setFormData({
-          studentName: '',
-          beltRank: 'Blue Belt',
-          phone: '',
-          email: '',
-          track: tracks[0].title,
-          title: '',
-          summary: '',
-          hp_security_token: '',
-        })
-      }, 4000)
     } catch (err) {
       // The server answers in English.
       const inEnglish = err instanceof Error && language !== 'km' ? err.message : ''
@@ -421,14 +409,9 @@ export default function IncubatorPage() {
           </div>
 
           {submitted ? (
-            <div className="p-8 bg-brand-red/10 border border-brand-red/30 rounded-xl text-center space-y-3">
-              <h4 className="text-xl font-bold uppercase tracking-tight text-brand-red">
-                {say('We have your idea')}
-              </h4>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300 font-light">
-                {say('Thank you. We will read it and get in touch by phone or email.')}
-              </p>
-            </div>
+            <FormSent heading="h4" title={say('We have your idea')}>
+              {say('Thank you. We will read it and get in touch by phone or email.')}
+            </FormSent>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Anti-Spam Honeypot Trap */}

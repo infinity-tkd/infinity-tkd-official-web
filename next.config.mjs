@@ -54,8 +54,9 @@ const securityHeaders = [
     value: 'max-age=63072000; includeSubDomains; preload',
   },
   {
+    // Off on purpose: the old filter in old browsers could itself be abused. The Content-Security-Policy does this job.
     key: 'X-XSS-Protection',
-    value: '1; mode=block',
+    value: '0',
   },
   {
     key: 'Cross-Origin-Opener-Policy',
@@ -78,6 +79,8 @@ const nextConfig = {
   // deployment when a build fails.
   typescript: { ignoreBuildErrors: false },
   images: {
+    // The browser gets the first one it can show: AVIF is smaller than WebP at the same look.
+    formats: ['image/avif', 'image/webp'],
     // Qualities that <Image quality={...}> may request. Values not listed here are coerced to 75.
     qualities: [60, 65, 70, 75],
     // Remote images are resized/re-encoded on demand; cache the results for a week.
@@ -100,6 +103,11 @@ const nextConfig = {
         // able to run anything, even if it is an SVG or HTML file committed by hand (later rule wins over the one above).
         source: '/uploads/:path*',
         headers: [{ key: 'Content-Security-Policy', value: UPLOADS_CONTENT_SECURITY_POLICY }],
+      },
+      {
+        // Icons change once in a long while: keep them for a day instead of asking again on every page.
+        source: '/:file(favicon\\.svg|icons/.*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       },
       {
         // The service worker script must never be served from a cache, or a fixed worker could not reach visitors.
