@@ -7,8 +7,8 @@ import { readPost } from '@/lib/blogParse'
 import { readKhmerText } from '@/lib/khmerPostParse'
 import { ROUTES, SITE, setPrefs, trackErrors } from './helpers'
 
-// The Khmer versions of articles (content/blog-km), on the built website. A version that nobody has checked must be
-// nowhere on it; a checked one must be a complete page of its own, paired with the English article. Which of the two
+// The Khmer versions of articles (content/blog-km), on the built website. A version that is not published must be
+// nowhere on it; a published one must be a complete page of its own, paired with the English article. Which of the two
 // is tested follows from the files, so ticking a version is all it takes for the second half to run for it.
 
 const folder = path.join(process.cwd(), 'content', 'blog-km')
@@ -22,7 +22,7 @@ const versions = (existsSync(folder) ? readdirSync(folder) : [])
     if (!khmer.ok || !english.ok) throw new Error(`content/blog-km/${file} or its English post cannot be read`)
     return {
       text: khmer.text,
-      published: khmer.text.checked && !english.draft,
+      published: khmer.text.published && !english.draft,
       unlisted: english.post.unlisted,
       englishPath: `/blog/${slug}`,
       khmerPath: `/km/blog/${slug}`,
@@ -32,12 +32,12 @@ const versions = (existsSync(folder) ? readdirSync(folder) : [])
 const published = versions.filter((version) => version.published)
 const waiting = versions.filter((version) => !version.published)
 
-test('the build has a Khmer page for each checked version, and no other', () => {
+test('the build has a Khmer page for each published version, and no other', () => {
   expect(ROUTES.filter((route) => route.startsWith('/km/blog/'))).toEqual(published.map((version) => version.khmerPath))
 })
 
-test.describe('a Khmer version nobody has checked yet', () => {
-  test.skip(waiting.length === 0, 'every Khmer version has been checked')
+test.describe('a Khmer version that is not published', () => {
+  test.skip(waiting.length === 0, 'every Khmer version is published')
 
   test('is not on the website: no page, no link to it, no line in the sitemap', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text()

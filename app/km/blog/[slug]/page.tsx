@@ -1,7 +1,7 @@
 /**
  * A blog article in Khmer, at an address of its own so a Khmer search can find it. The words come from
  * content/blog-km/<slug>.md; everything that is not words (date, author, cover picture) comes from the English post of
- * the same name. A page exists only for a version that is published (checked by a native Khmer speaker), or, while
+ * the same name. A page exists only for a version that is published, or, while
  * previewing, for a draft that says it is one (lib/khmerPostParse.ts).
  *
  * The article is Khmer in the HTML itself; the menus around it switch to Khmer in the browser (context/LanguageContext.tsx).
@@ -134,7 +134,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           {post.status === 'preview' && (
             <p lang="en" className="mb-6 rounded-2xl border border-brand-red/30 bg-brand-red/5 px-5 py-4 text-sm font-semibold">
-              Draft: a native Khmer speaker has not checked this article yet. It is not on the live website.
+              Draft: this Khmer article is not published yet. It is not on the live website.
             </p>
           )}
 

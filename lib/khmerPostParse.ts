@@ -4,7 +4,7 @@
  * A Khmer version is the same article in another language, not a second article: its file has the English post's file
  * name, and it takes the date, author, category and cover picture from that post. Its own file holds the Khmer words.
  *
- * It is published only when it says `checkedByNativeSpeaker: true`. Anything else, a missing line included, keeps it
+ * It is published only when it says `published: true`. Anything else, a missing line included, keeps it
  * off the live website (see khmerStatus).
  *
  * Pure: no files, so `npm run check:data` and the unit tests run exactly the code the website runs.
@@ -18,7 +18,7 @@ import { markdocTablesToGfm } from '@/lib/markdocTables'
 export const KHMER_FIELDS = [
   'title',
   'description',
-  'checkedByNativeSpeaker',
+  'published',
   'updated',
   'coverAlt',
   'coverCaption',
@@ -30,8 +30,8 @@ export interface KhmerText {
   slug: string
   title: string
   description: string
-  /** A native Khmer speaker has read it: the only thing that puts it on the live website. */
-  checked: boolean
+  /** The academy wants it on the live website: the only thing that puts it there. */
+  published: boolean
   updated?: string
   coverAlt?: string
   coverCaption?: string
@@ -72,7 +72,7 @@ export function readKhmerText(slug: string, raw: string): ReadKhmerResult {
       title,
       description,
       // Only a real true counts: "yes" or "true" typed in quotes by hand must not publish anything by accident.
-      checked: data.checkedByNativeSpeaker === true,
+      published: data.published === true,
       updated: toIsoDate(data.updated) ?? undefined,
       coverAlt: nonEmptyString(data.coverAlt) ?? undefined,
       coverCaption: nonEmptyString(data.coverCaption) ?? undefined,
@@ -86,14 +86,14 @@ export function readKhmerText(slug: string, raw: string): ReadKhmerResult {
 
 /**
  * Whether a Khmer version is shown, and to whom:
- *   live     published: a native speaker has checked it and its English post is published. It is linked, listed in the
+ *   live     published, and so is its English post. It is linked, listed in the
  *            sitemap and open to search engines.
- *   preview  not published, but built so the person checking it can read the page: while developing, and on Vercel's
+ *   preview  not published, but built so that someone can read the page first: while developing, and on Vercel's
  *            preview builds. The page says it is a draft and asks search engines to stay away. Nothing links to it.
- *   hidden   not built at all. This is what the live website does with anything that has not been checked.
+ *   hidden   not built at all. This is what the live website does with anything that is not published.
  */
-export function khmerStatus(checked: boolean, englishDraft: boolean, env: { NODE_ENV?: string; VERCEL_ENV?: string }): KhmerStatus {
-  if (checked && !englishDraft) return 'live'
+export function khmerStatus(published: boolean, englishDraft: boolean, env: { NODE_ENV?: string; VERCEL_ENV?: string }): KhmerStatus {
+  if (published && !englishDraft) return 'live'
   if (env.VERCEL_ENV === 'production') return 'hidden'
   if (env.NODE_ENV === 'development') return 'preview'
   // A preview build leaves English drafts out, so there would be no English article to put beside this one.

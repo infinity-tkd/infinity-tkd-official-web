@@ -35,7 +35,7 @@ function load(): KhmerPost[] {
         console.error(`[blog-km] Skipping "${file}": ${!khmer.ok ? khmer.reason : 'its English post cannot be read'}`)
         continue
       }
-      const status = khmerStatus(khmer.text.checked, english.draft, process.env)
+      const status = khmerStatus(khmer.text.published, english.draft, process.env)
       if (status !== 'hidden') posts.push({ ...khmer.text, status, english: english.post })
     } catch (err) {
       console.error(`[blog-km] Failed to read "${file}":`, err)
