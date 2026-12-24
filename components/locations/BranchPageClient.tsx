@@ -2,20 +2,26 @@
 
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
-import { ArrowRight, Building2, Calendar, Mail, MessageCircle, Navigation, Phone, Send } from 'lucide-react'
+import { ArrowRight, Building2, Calendar, Check, Mail, MessageCircle, Navigation, Phone, Send } from 'lucide-react'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath, type BranchPageId } from '@/data/branchPages'
+import { DOJANG_VISIT, type VisitNote } from '@/data/dojangVisit'
 import { libraryCategoriesMeta } from '@/data/library/categories'
 import { MESSAGING_LINKS } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
+import { sitePhoto } from '@/data/sitePhotos'
+import { fill } from '@/lib/membership'
 import { ClassTime } from '@/components/ui/ClassTime'
+import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { PageHero } from '@/components/ui/PageHero'
+import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { buttonStyles } from '@/components/ui/Button'
 
 /**
- * One dojang's own page: when classes run, where it is and how to book. It states only what the academy has confirmed;
- * facilities, coaches per branch and reviews join it when there is something real to show.
+ * One dojang's own page: when classes run, what to know before a first visit, where it is and how to book. It states
+ * only what the academy has confirmed (data/dojangVisit.ts); entrances, parking, coaches per branch and reviews join it
+ * when there is something real to show.
  */
 const COPY = {
   en: {
@@ -119,15 +125,40 @@ const panelClass = 'rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:
 const textLinkClass =
   'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white'
 
-export function BranchPageClient({ branchId }: { branchId: BranchPageId }) {
+/** Short notes in two columns, each under a thin line. */
+function NoteList({ notes, words }: { notes: VisitNote[]; words: Record<string, string | number> }) {
+  return (
+    <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+      {notes.map((note) => (
+        <div key={note.title} className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
+          <dt className="text-sm font-bold text-zinc-900 dark:text-white">{note.title}</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{fill(note.text, words)}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+interface BranchPageProps {
+  branchId: BranchPageId
+  /** From content/pricing.json, so that this page and the prices never disagree. */
+  classesPerWeek: number
+  /** The article about a first class: its Khmer version on a Khmer address, once that is published. */
+  firstClassHref: string
+}
+
+export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: BranchPageProps) {
   const { t, language, localizeList } = useLanguage()
   const copy = COPY[language]
   const page = copy.pages[branchId]
+  const visit = DOJANG_VISIT[language]
 
   const branches = localizeList(dojangBranches)
   const branch = branches.find((b) => b.id === branchId) ?? branches[0]
   const other = branches.find((b) => b.id !== branchId)
   const sections = localizeList(libraryCategoriesMeta).filter((c) => LESSON_SECTIONS.includes(c.id))
+  const photo = sitePhoto(branch.image)
+  const words = { classes: classesPerWeek, phone: branch.phone }
   const trialHref = `/contact?subject=Free%20Trial%20Class%20Booking&branch=${encodeURIComponent(branch.name)}`
 
   return (
@@ -173,6 +204,56 @@ export function BranchPageClient({ branchId }: { branchId: BranchPageId }) {
                     </li>
                   ))}
                 </ul>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+            {visit.basics.map((fact) => (
+              <li key={fact} className="flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                {fill(fact, words)}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="good-to-know">
+          <h2 id="good-to-know" className={headingClass}>
+            {visit.notesTitle}
+          </h2>
+          {branch.image && photo && (
+            <figure className="mt-6">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-200 sm:aspect-[21/9] dark:bg-zinc-900">
+                <OptimizedImage
+                  src={branch.image}
+                  alt={photo.alt[language]}
+                  fill
+                  sizes="(min-width: 1024px) 960px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption>
+                <PhotoCredit src={branch.image} className="mt-2 text-zinc-500 dark:text-zinc-400" />
+              </figcaption>
+            </figure>
+          )}
+          <NoteList notes={visit.notes[branchId]} words={words} />
+        </section>
+
+        <section aria-labelledby="first-visit">
+          <h2 id="first-visit" className={headingClass}>
+            {visit.firstTitle}
+          </h2>
+          <NoteList notes={visit.first} words={words} />
+          <ul className="mt-4 flex flex-wrap gap-x-6">
+            {[
+              { href: firstClassHref, label: visit.firstClassLink },
+              { href: '/blog/what-to-bring-to-taekwondo', label: visit.packingLink },
+            ].map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={textLinkClass}>
+                  {link.label} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ul>

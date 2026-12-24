@@ -185,9 +185,10 @@ export const config = {
      * Match all request paths except for:
      * - _next/static (static chunks)
      * - _next/image (image optimization files)
+     * - _vercel (Vercel's own files: the visit counter, components/VisitCounter.tsx)
      * - favicon.ico, logo.svg, etc. (static public assets)
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff|woff2)$).*)',
+    '/((?!_next/static|_next/image|_vercel/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff|woff2)$).*)',
   ],
 }
 

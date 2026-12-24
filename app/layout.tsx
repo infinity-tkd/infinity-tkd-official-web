@@ -13,6 +13,7 @@ import { HtmlDocument } from '@/components/HtmlDocument'
 import { ScrollNavProvider } from '@/context/ScrollNavContext'
 import { AutoErrorHandler } from '@/components/AutoErrorHandler'
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister'
+import { VisitCounter } from '@/components/VisitCounter'
 import type { LinkedPages } from '@/config/navigation'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { BackToTop } from '@/components/ui/BackToTop'
@@ -164,6 +165,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <>
                     <AutoErrorHandler />
                     <ServiceWorkerRegister />
+                    {/* Vercel's counter exists only on the live website, not on a preview or someone's computer. */}
+                    <VisitCounter counting={process.env.VERCEL_ENV === 'production'} />
                     <ScrollProgressBar />
                     <Navbar linked={linked} />
                   </>
