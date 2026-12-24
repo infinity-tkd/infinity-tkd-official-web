@@ -78,6 +78,38 @@ test.describe('moving between the languages', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
+  test('the language menu never uses the Khmer address of the page before', async ({ page }) => {
+    // The page changes a moment before its <head> does. On a busy phone the menu can be used in between, so this puts
+    // the previous article's line there by hand.
+    await setPrefs(page)
+    const leftOver = (address: string) =>
+      page.evaluate((href) => {
+        for (const line of document.querySelectorAll('link[rel="alternate"][hreflang="km"]')) line.remove()
+        const line = document.createElement('link')
+        line.rel = 'alternate'
+        line.hreflang = 'km'
+        line.href = href
+        document.head.append(line)
+      }, address)
+    const chooseKhmer = async () => {
+      await languageButton(page).click()
+      await page.locator('header button[lang="km"]').click()
+      await expect(page.locator('html')).toHaveAttribute('lang', 'km')
+    }
+
+    await page.goto('/library')
+    await leftOver('/km/pricing')
+    await chooseKhmer()
+    await page.waitForTimeout(600)
+    await expect(page, 'a page without a Khmer address stays where it is').toHaveURL('/library')
+
+    await page.evaluate(() => localStorage.setItem('infinity_tkd_lang', 'en'))
+    await page.goto('/pricing')
+    await leftOver('/km/about')
+    await chooseKhmer()
+    await expect(page, 'a page with a Khmer address goes to its own').toHaveURL('/km/pricing')
+  })
+
   test('a visitor from a search result reads Khmer at once, whatever language was saved', async ({ page }) => {
     const errors = trackErrors(page)
     await setPrefs(page, { lang: 'en' })
