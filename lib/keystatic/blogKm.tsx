@@ -15,7 +15,7 @@ export const postsKm = collection({
   path: 'content/blog-km/*',
   format: { contentField: 'content' },
   entryLayout: 'content',
-  columns: ['checkedByNativeSpeaker'],
+  columns: ['published'],
   schema: {
     title: fields.slug({
       name: { label: 'Title in Khmer', validation: { isRequired: true } },
@@ -30,10 +30,10 @@ export const postsKm = collection({
         },
       },
     }),
-    checkedByNativeSpeaker: fields.checkbox({
-      label: 'Checked by a native Khmer speaker',
+    published: fields.checkbox({
+      label: 'Published',
       description:
-        'Tick this only after someone whose first language is Khmer has read the whole article. Until it is ticked, the Khmer version is not on the live website.',
+        'Tick this when the article is ready for visitors. It is best to let someone whose first language is Khmer read it first. Until it is ticked, the Khmer version is not on the live website.',
     }),
     description: fields.text({
       label: 'Short summary in Khmer',

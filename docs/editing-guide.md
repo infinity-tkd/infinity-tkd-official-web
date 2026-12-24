@@ -52,7 +52,7 @@ on Vercel and look at **Deployments**: a green dot is live, a red one is a faile
 | Menu | What you change | Where visitors see it |
 | --- | --- | --- |
 | **Writing > Blog posts** | Articles | Blog page, home page, search engines |
-| **Writing > Blog posts in Khmer** | The Khmer version of an article | A Khmer page of its own, once a native speaker has checked it |
+| **Writing > Blog posts in Khmer** | The Khmer version of an article | A Khmer page of its own, once you publish it |
 | **Writing > News** | Short announcements: a grading date, a closure, an event | News page, home page |
 | **People > Coaches and team** | Coach photos and details | Community page |
 | **People > Students** | Student spotlights and recent promotions (short entries) | Community page |
@@ -197,21 +197,20 @@ it. The English article `www.infinitytkd.asia/blog/is-taekwondo-good-for-kids` h
 `www.infinitytkd.asia/km/blog/is-taekwondo-good-for-kids`. It is the same article in a second language, so the
 date, author, category and cover picture come from the English post: you only write the words.
 
-**Nothing in Khmer goes on the live website until a native Khmer speaker has checked it.** Until the box **Checked by a
-native Khmer speaker** is ticked, the Khmer version has no page, no link and no place in Google.
+**A Khmer version is on the live website only when its box Published is ticked.** Until then it has no page, no link and
+no place in Google.
 
-**Four are waiting to be checked.** They were written by an AI and nobody who speaks Khmer has read them yet: *benefits
-of Taekwondo for children*, *discipline and confidence*, *Taekwondo, karate, Kun Khmer and Bokator*, and *what to
-expect at your first class*. The fixed words on those pages (the buttons and the invitation to a free class) were
-written the same way. They are in the file `data/khmerArticle.ts`: show your checker those too, and ask a developer to
-make any change.
+**Four are published** (since December 2026): *Is Taekwondo good for kids*, *how Taekwondo builds discipline*,
+*Taekwondo, Kun Khmer and Bokator*, and *what to expect at your first class*. An AI wrote them from the English
+articles, and no native Khmer speaker is known to have read them. If you see a word that sounds wrong, correct it and
+Save. The fixed words on those pages (the buttons and the invitation to a free class) were written the same way. They
+are in the file `data/khmerArticle.ts`: ask a developer to change those.
 
-**To check one and publish it:**
+**To correct one, or publish a new one:**
 
-1. Open **Writing > Blog posts in Khmer** and click the article. Your checker can read it right there, with the English
-   post open in another tab.
+1. Open **Writing > Blog posts in Khmer** and click the article. Keep the English post open in another tab.
 2. Correct anything that sounds wrong.
-3. When your checker is happy with the whole article, tick **Checked by a native Khmer speaker** and click **Save**.
+3. Tick **Published** and click **Save**. For a new article, let someone whose first language is Khmer read it first.
 4. A few minutes later the Khmer page is live, and the English article shows a link to it.
 
 To take it off the website again, untick the box and Save.
@@ -223,7 +222,7 @@ the post**. Then open **Blog posts in Khmer**, click **Create** and fill in:
 | --- | --- |
 | **Title in Khmer** | The headline. |
 | **Web address of the English post** | Paste what you copied. This is how the website knows which article it is. |
-| **Checked by a native Khmer speaker** | Leave it empty until someone has checked the article. |
+| **Published** | Leave it empty until the article is ready for visitors. |
 | **Short summary in Khmer** | One or two sentences, shown under the title and in Google. Aim for 110 to 160 characters. |
 | **Last updated** | Fill in when you change a Khmer article that is already published. |
 | **Cover picture description** and **caption** | Optional. The picture itself is the English post's. |

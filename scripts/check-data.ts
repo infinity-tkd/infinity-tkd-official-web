@@ -9,8 +9,8 @@
  *   - belts listing a form id that does not exist in the poomsae library
  *   - belt translations missing a field or with a different number of list items (warning only)
  *   - blog posts with missing front matter or a missing cover image
- *   - Khmer versions of posts (content/blog-km) that cannot be read or match no English post, and how many still wait
- *     for a native Khmer speaker to check them (warning only)
+ *   - Khmer versions of posts (content/blog-km) that cannot be read or match no English post, and how many are not
+ *     published yet (warning only)
  *   - UI dictionary keys present in English but missing in km / zh / ko (warning only)
  *
  * Content edited in the content editor (/keystatic) is covered too. Every data module reads its content/*.json
@@ -333,18 +333,18 @@ for (const file of listFiles(path.join(root, 'content', 'blog-km'), '.md')) {
   const { text } = read
   const english = postState.get(slug)
   if (!english) {
-    // A checked one would silently be missing from the website, so that stops the build; an unchecked draft only warns.
+    // A published one would silently be missing from the website, so that stops the build; a draft only warns.
     const message = `${rel(file)}: there is no English post content/blog/${slug}.md. The file name must be the web address of the English post`
-    if (text.checked) error(message)
+    if (text.published) error(message)
     else warn(message)
-  } else if (text.checked && english.draft) {
-    warn(`${rel(file)}: it is ticked as checked, but the English post is a draft, so neither is on the live website`)
+  } else if (text.published && english.draft) {
+    warn(`${rel(file)}: it is ticked as published, but the English post is a draft, so neither is on the live website`)
   }
-  if (!text.checked) khmerWaiting += 1
+  if (!text.published) khmerWaiting += 1
 
-  const tick = front.data.checkedByNativeSpeaker
+  const tick = front.data.published
   if (tick !== undefined && typeof tick !== 'boolean') {
-    warn(`${rel(file)}: "checkedByNativeSpeaker" must be true or false, without quotes. It counts as false, so this Khmer version is not on the live website`)
+    warn(`${rel(file)}: "published" must be true or false, without quotes. It counts as false, so this Khmer version is not on the live website`)
   }
   for (const key of Object.keys(front.data)) {
     if (!KNOWN_KHMER_FIELDS.has(key)) warn(`${rel(file)}: front matter "${key}" is not a field the content editor knows, so it will refuse to open this file`)
@@ -354,7 +354,7 @@ for (const file of listFiles(path.join(root, 'content', 'blog-km'), '.md')) {
   checkTextLinks(file, front.body)
 }
 if (khmerWaiting > 0) {
-  warn(`${khmerWaiting} Khmer article(s) are waiting for a native Khmer speaker to check them, so they are not on the live website (docs/editing-guide.md)`)
+  warn(`${khmerWaiting} Khmer article(s) are not published yet, so they are not on the live website (docs/editing-guide.md)`)
 }
 
 // ---------------------------------------------------------------------------------------------

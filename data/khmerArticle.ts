@@ -2,7 +2,7 @@
  * The words around a Khmer article (app/km/blog/[slug]/page.tsx): buttons, labels and the invitation at the end.
  * The article itself is in content/blog-km.
  *
- * Written by Claude and not yet read by a native Khmer speaker. Whoever checks the first article should read these too.
+ * Written by Claude; no native Khmer speaker is known to have read it.
  */
 export const KHMER_ARTICLE_TEXT = {
   breadcrumb: 'ទីតាំងទំព័រ',

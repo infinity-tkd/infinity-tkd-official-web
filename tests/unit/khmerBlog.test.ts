@@ -1,6 +1,6 @@
 /**
  * The Khmer versions of blog posts (content/blog-km). The rule these tests protect above all: nothing written in Khmer
- * reaches the live website until its file says a native Khmer speaker has checked it. The rest keeps a published one
+ * reaches the live website until its file says it is published. The rest keeps a published one
  * wired up as the SAME article in a second language, not a second answer to the same question.
  * Run with: npm run test:unit
  */
@@ -39,29 +39,29 @@ function read(file: string) {
   return { slug, khmer: khmer.text, english }
 }
 
-describe('the native speaker check', () => {
+describe('the switch that publishes a Khmer version', () => {
   const khmerFile = (extra: string) => `---\ntitle: ចំណងជើង\ndescription: ការពិពណ៌នា\n${extra}---\nអត្ថបទ`
-  const isChecked = (line: string) => {
+  const isPublished = (line: string) => {
     const result = readKhmerText('a-post', khmerFile(line))
     assert.ok(result.ok)
-    return result.text.checked
+    return result.text.published
   }
 
   it('counts only a real true: not the word in quotes, not "yes", not a missing line', () => {
-    assert.equal(isChecked('checkedByNativeSpeaker: true\n'), true)
-    const notChecked = [
+    assert.equal(isPublished('published: true\n'), true)
+    const notPublished = [
       '',
-      'checkedByNativeSpeaker: false\n',
-      'checkedByNativeSpeaker:\n',
-      'checkedByNativeSpeaker: "true"\n',
-      'checkedByNativeSpeaker: yes\n',
-      'checkedByNativeSpeaker: 1\n',
-      'checkedbynativespeaker: true\n',
+      'published: false\n',
+      'published:\n',
+      'published: "true"\n',
+      'published: yes\n',
+      'published: 1\n',
+      'Published: true\n',
     ]
-    for (const line of notChecked) assert.equal(isChecked(line), false, JSON.stringify(line))
+    for (const line of notPublished) assert.equal(isPublished(line), false, JSON.stringify(line))
   })
 
-  it('keeps an unchecked version off the live website', () => {
+  it('keeps an unpublished version off the live website', () => {
     assert.equal(khmerStatus(false, false, LIVE), 'hidden')
     assert.equal(khmerStatus(false, false, LOCAL_BUILD), 'hidden')
     assert.equal(khmerStatus(false, false, {}), 'hidden')
@@ -69,22 +69,22 @@ describe('the native speaker check', () => {
     assert.equal(khmerStatus(false, false, { NODE_ENV: 'development', VERCEL_ENV: 'production' }), 'hidden')
   })
 
-  it('shows an unchecked version only as a preview, so the checker can read the page', () => {
+  it('shows an unpublished version only as a preview, so that someone can read the page first', () => {
     assert.equal(khmerStatus(false, false, DEVELOPING), 'preview')
     assert.equal(khmerStatus(false, false, VERCEL_PREVIEW), 'preview')
   })
 
-  it('publishes a checked version, but never ahead of its English post', () => {
+  it('publishes a ticked version, but never ahead of its English post', () => {
     assert.equal(khmerStatus(true, false, LIVE), 'live')
     assert.equal(khmerStatus(true, false, LOCAL_BUILD), 'live')
     assert.equal(khmerStatus(true, true, LIVE), 'hidden')
     assert.equal(khmerStatus(true, true, VERCEL_PREVIEW), 'hidden')
   })
 
-  it('builds exactly the checked versions for the live website, from the files as they are today', () => {
+  it('builds exactly the published versions for the live website, from the files as they are today', () => {
     const expected = versions
       .map(read)
-      .filter(({ khmer, english }) => khmer.checked && !english.draft)
+      .filter(({ khmer, english }) => khmer.published && !english.draft)
       .map(({ slug }) => slug)
     const before = process.env.VERCEL_ENV
     process.env.VERCEL_ENV = 'production'
