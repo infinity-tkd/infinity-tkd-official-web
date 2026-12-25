@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { Globe, ChevronDown, Check } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { type Language } from '@/data/translations'
-import { isKhmerAddress, withoutKhmerPrefix } from '@/lib/khmerAddress'
+import { hasKhmerPage, isKhmerAddress, khmerPath, withoutKhmerPrefix } from '@/lib/khmerAddress'
 import { carryForms } from '@/lib/useCarriedForm'
 import { cn } from '@/lib/utils'
 
@@ -21,9 +21,11 @@ interface LanguageSwitcherProps {
 function addressFor(language: Language, pathname: string): string | null {
   if (isKhmerAddress(pathname)) return language === 'km' ? null : withoutKhmerPrefix(pathname)
   if (language !== 'km') return null
-  // Only a page with a published Khmer version names one in its <head>.
+  if (hasKhmerPage(pathname)) return khmerPath(pathname)
+  // Only an article with a published Khmer version names it in its <head>. The <head> changes a moment after the page
+  // does, so a line left over from the page before does not count.
   const khmer = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="km"]')
-  return khmer ? new URL(khmer.href).pathname : null
+  return khmer && new URL(khmer.href).pathname === khmerPath(pathname) ? khmerPath(pathname) : null
 }
 
 export function LanguageSwitcher({ variant = 'header', className }: LanguageSwitcherProps) {

@@ -8,7 +8,9 @@ import {
   validateHoneypot,
   detectMaliciousPayload,
 } from '@/lib/security'
+import { heardFrom } from '@/data/heardFrom'
 import { dispatchLead } from '@/lib/notify'
+import { cleanVisitSource } from '@/lib/visitSource'
 import {
   dispatchFailureResponse,
   jsonError,
@@ -52,6 +54,9 @@ export async function POST(request: NextRequest) {
     const cleanBranch = sanitizeInput(str(body.branch) || 'Kouk Khleang Branch (HQ)', 100)
     const cleanSubject = sanitizeInput(str(body.subject) || 'General question', 100)
     const cleanMessage = sanitizeInput(message, 3000)
+    // Both are optional, and only for the academy to see what brings people here.
+    const heard = heardFrom(str(body.heard))
+    const cameFrom = cleanVisitSource(str(body.cameFrom))
 
     // One way to answer is enough: a phone number or Telegram name, or an email address.
     if (!cleanName || !cleanMessage || (!cleanReach && !cleanEmail)) {
@@ -73,6 +78,8 @@ export async function POST(request: NextRequest) {
         { label: 'Email', value: cleanEmail || 'Not given' },
         { label: 'Branch', value: cleanBranch },
         { label: 'Subject', value: cleanSubject },
+        ...(heard ? [{ label: 'Heard about us from', value: heard }] : []),
+        ...(cameFrom ? [{ label: 'Came to the website from', value: cameFrom }] : []),
       ],
       body: cleanMessage,
     })

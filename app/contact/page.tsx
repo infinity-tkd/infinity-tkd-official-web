@@ -41,7 +41,9 @@ import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
+import { HEARD_FROM, HEARD_QUESTION } from '@/data/heardFrom'
 import { fill } from '@/lib/membership'
+import { rememberedVisitSource } from '@/lib/visitSource'
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -110,6 +112,8 @@ const EMPTY_FORM = {
   branch: DEFAULT_BRANCH,
   subject: 'general' as SubjectKey,
   message: '',
+  /** How the visitor heard about the academy: a value from data/heardFrom.ts, or nothing. */
+  heard: '',
   /** The ready-made message last put in the box; a message that still equals it was not written by the visitor. */
   readyMade: '',
   /** The link that last chose the subject and branch, so that the same link does not choose again. */
@@ -267,6 +271,9 @@ function ContactContent() {
           branch: cleanBranch,
           subject: cleanSubject,
           message: cleanMessage,
+          heard: formData.heard,
+          // Which advertisement or website this visit started from (lib/visitSource.ts); the privacy page says so.
+          cameFrom: rememberedVisitSource(),
           hp_security_token: formData.hp_security_token,
         }),
       })
@@ -590,6 +597,29 @@ function ContactContent() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 resize-none text-zinc-900 dark:text-white"
                     />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-heard" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                      {HEARD_QUESTION[language].label}
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="contact-heard"
+                        data-field="heard"
+                        value={formData.heard}
+                        onChange={(e) => setFormData({ ...formData, heard: e.target.value })}
+                        className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
+                      >
+                        <option value="">{HEARD_QUESTION[language].none}</option>
+                        {HEARD_FROM.map((answer) => (
+                          <option key={answer.value} value={answer.value}>
+                            {answer.label[language]}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
+                    </div>
                   </div>
 
                   <div className="pt-2">

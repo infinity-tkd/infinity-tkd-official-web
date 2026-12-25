@@ -121,8 +121,14 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        This website has no advertising and no tracking cookies. It only remembers your language and the light or dark
-        setting, on your own device.
+        This website has no advertising and no tracking cookies. It remembers your language and the light or dark setting,
+        on your own device.
+      </p>
+      <p>
+        We count visits with Vercel Web Analytics. It tells us which page was opened, which website the visitor came from,
+        the country and city, and the kind of phone or computer. It uses no cookies and does not tell us who you are. When
+        you send us a message with the contact form, we also see which website or advertisement brought you here, for example
+        Facebook.
       </p>
 
       <h2 id="usage">2. What we use it for</h2>

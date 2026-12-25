@@ -3,8 +3,11 @@ import { notFound } from 'next/navigation'
 import { BranchPageClient } from '@/components/locations/BranchPageClient'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { BRANCH_PAGES, type BranchPageId } from '@/data/branchPages'
-import { hasKhmerPage } from '@/lib/khmerAddress'
+import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
+import { membership } from '@/data/pricing'
+import { englishArticlePath, hasKhmerPage, khmerArticlePath } from '@/lib/khmerAddress'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
+import { getKhmerPosts } from '@/lib/khmerPosts'
 
 /** The branch pages (/locations/olympic-stadium, ...) in Khmer. Any other address is a 404. */
 export const dynamicParams = false
@@ -27,10 +30,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function KhmerBranchPage({ params }: Props) {
   const found = findBranch((await params).branch)
   if (!found) notFound()
+  const inKhmer = getKhmerPosts().some((post) => post.slug === FIRST_CLASS_ARTICLE)
   return (
     <>
       <JsonLd data={[khmerBreadcrumb(found.path)]} />
-      <BranchPageClient branchId={found.id} />
+      <BranchPageClient
+        branchId={found.id}
+        classesPerWeek={membership.classesPerWeek}
+        firstClassHref={inKhmer ? khmerArticlePath(FIRST_CLASS_ARTICLE) : englishArticlePath(FIRST_CLASS_ARTICLE)}
+      />
     </>
   )
 }
