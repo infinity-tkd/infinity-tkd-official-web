@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { NextRequest } from 'next/server.js'
 import { POST } from '@/app/api/contact/route'
 import { HEARD_FROM, heardFrom } from '@/data/heardFrom'
-import { countedVisit } from '@/lib/countedVisit'
+import { counterAddress, countedVisit } from '@/lib/countedVisit'
 import { MAX_VISIT_SOURCE_LENGTH, cleanVisitSource, visitSourceOf } from '@/lib/visitSource'
 
 const HOME = 'https://www.infinitytkd.asia/'
@@ -65,6 +65,25 @@ describe('what the visit counter sends', () => {
     for (const path of ['keystatic', 'keystatic/branch/main', 'api/contact']) assert.equal(countedVisit({ url: HOME + path }), null, path)
     assert.ok(countedVisit({ url: `${HOME}km/blog/taekwondo-discipline` }))
     assert.equal(countedVisit({ url: '' }), null)
+  })
+})
+
+describe('where the visit counter is', () => {
+  const usual = { src: '/_vercel/insights/script.js', endpoints: {} }
+
+  it('is at the address Vercel gives this project', () => {
+    const config = JSON.stringify({ analytics: { scriptSrc: '/3f9a1c/script.js', viewEndpoint: '/3f9a1c/view', eventEndpoint: '3f9a1c/event' } })
+    assert.deepEqual(counterAddress(config), { src: '/3f9a1c/script.js', endpoints: { viewEndpoint: '/3f9a1c/view', eventEndpoint: '/3f9a1c/event' } })
+  })
+
+  it('is at the usual place when Vercel gives none, or nonsense', () => {
+    for (const config of [undefined, '', '{}', 'null', 'not json', '{"analytics":null}', '{"analytics":{"scriptSrc":5}}']) assert.deepEqual(counterAddress(config), usual, String(config))
+  })
+
+  it('is never on another website', () => {
+    for (const scriptSrc of ['https://other.example/a.js', '//other.example/a.js', 'javascript:alert(1)', '/\\other.example/a.js']) {
+      assert.deepEqual(counterAddress(JSON.stringify({ analytics: { scriptSrc, viewEndpoint: scriptSrc } })), usual, scriptSrc)
+    }
   })
 })
 

@@ -19,3 +19,29 @@ export function countedVisit(visit: CountedVisit): CountedVisit | null {
   if (/^\/(keystatic|api)(\/|$)/.test(url.pathname)) return null
   return { ...visit, url: `${url.origin}${url.pathname}` }
 }
+
+/**
+ * Where Vercel serves the counter for this website. While it builds the site, Vercel can hand over addresses of the
+ * project's own, as JSON; without them the counter is at its usual place. Its own package (@vercel/analytics) does the
+ * same. Only addresses on this website are used.
+ */
+export function counterAddress(config: string | undefined): { src: string; endpoints: Record<string, string> } {
+  const endpoints: Record<string, string> = {}
+  let src = '/_vercel/insights/script.js'
+  try {
+    const given: Record<string, unknown> = JSON.parse(config || '{}')?.analytics ?? {}
+    const own = (name: string) => {
+      const value = given[name]
+      if (typeof value !== 'string' || !/^\/?[\w-][\w./-]*$/.test(value)) return undefined
+      return value.startsWith('/') ? value : `/${value}`
+    }
+    src = own('scriptSrc') ?? src
+    for (const name of ['viewEndpoint', 'eventEndpoint', 'sessionEndpoint', 'endpoint']) {
+      const address = own(name)
+      if (address) endpoints[name] = address
+    }
+  } catch {
+    // Not JSON: the usual place.
+  }
+  return { src, endpoints }
+}
