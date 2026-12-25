@@ -169,7 +169,7 @@ Posts automatically appear on `/blog`, in their category archive, on the homepag
 
 ## Forms and delivery
 
-The contact form, coaching application and student-incubator pitch POST to `/api/contact`, `/api/join-team` and `/api/incubator`. Each request is origin-checked, rate-limited (5 per minute per IP, per instance), honeypot-protected, sanitised, then delivered by `lib/notify.ts` to Telegram or a webhook. **Configure at least one channel in production** (see `.env.example`); otherwise visitors are shown a message to contact the academy by WhatsApp/phone.
+The contact form, coaching application and student-incubator pitch POST to `/api/contact`, `/api/join-team` and `/api/incubator`. Each request is origin-checked, rate-limited (5 per minute per IP, per instance), honeypot-protected, sanitised, then delivered by `lib/notify.ts` to Telegram or a webhook. **Configure at least one channel in production** (steps in `docs/form-messages.md`, names in `.env.example`); otherwise visitors are shown a message to contact the academy by WhatsApp/phone.
 
 A page shows its fields before its scripts are ready, so a new search box uses `useEarlySearch` and a new form `useEarlyForm` (`lib/earlyTyping.ts`). Each field of a form names its key with `data-field`, not `name`. Without this, words typed in the first moment are lost.
 
