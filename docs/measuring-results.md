@@ -13,9 +13,13 @@ this to visitors. If you add another tool later, change that page first.
 
 ## 1. Switch on the visit counter (once)
 
-1. Sign in to Vercel and open the website's project.
-2. Open **Analytics** and click **Enable**. Stay on the free plan.
-3. The counter starts with the next version of the website that is published after this.
+1. Sign in to Vercel and open the project **infinity-tkd-official-web**.
+2. Open **Analytics** and click **Enable**. Stay on the free plan. **Speed Insights** is something else: it measures how
+   fast pages load and does not count visits.
+3. Publish a new version of the website, because Vercel adds the counter only to versions published after the switch. Either
+   merge any change, or open **Deployments**, find the newest one marked **Production**, click the three dots and choose
+   **Redeploy**.
+4. Open the website, wait a minute, and look at **Analytics** again. Your own visit should be there.
 
 Until it is switched on, the website works as always and nothing is counted. The code is in
 `components/VisitCounter.tsx`; it runs only on the live website.
