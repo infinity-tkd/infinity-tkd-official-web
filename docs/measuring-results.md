@@ -4,9 +4,9 @@ How to see what brings people to the website and to the dojang. Three things wor
 
 | What | What it tells you | Cost |
 | --- | --- | --- |
-| **Vercel Web Analytics** | How many people visit, which pages they open, which websites they come from, which country | Free up to 50,000 page views and events a month, and it shows the last month |
+| **Vercel Web Analytics** | How many people visit, which pages they open, which websites they come from, which country | On our Pro plan: 3 US cents for every 1,000 page views, counted against the plan's monthly credit. It keeps 12 months |
 | **Google Search Console** | What people type into Google before they see the website, and where it stands in the results | Free |
-| **The contact form** | "How did you hear about us?", and which advertisement or website brought the person who wrote | Free |
+| **The contact form** ([needs a Telegram bot](form-messages.md)) | "How did you hear about us?", and which advertisement or website brought the person who wrote | Free |
 
 None of them uses cookies or tells you who a visitor is. The [privacy page](https://www.infinitytkd.asia/privacy) explains
 this to visitors. If you add another tool later, change that page first.
@@ -14,7 +14,8 @@ this to visitors. If you add another tool later, change that page first.
 ## 1. Switch on the visit counter (once)
 
 1. Sign in to Vercel and open the project **infinity-tkd-official-web**.
-2. Open **Analytics** and click **Enable**. Stay on the free plan. **Speed Insights** is something else: it measures how
+2. Open **Analytics** and click **Enable**. The extra called **Web Analytics Plus**
+   (10 US dollars a month) is not needed. **Speed Insights** is something else: it measures how
    fast pages load and does not count visits.
 3. Publish a new version of the website, because Vercel adds the counter only to versions published after the switch. Either
    merge any change, or open **Deployments**, find the newest one marked **Production**, click the three dots and choose
