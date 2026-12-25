@@ -123,6 +123,31 @@ test.describe('with a finger', () => {
       await expect(page, 'the second tap follows the link').toHaveURL(/\/academy$/)
     })
 
+    test('a tap made while the page is still getting ready opens the menu and leaves it open', async ({ page }) => {
+      await setPrefs(page)
+      // Next writes to the history while React puts the finished page in place, and the header's start-up code runs a
+      // moment later. A tap in between used to open the menu and lose it again.
+      await page.addInitScript(() => {
+        const write = history.replaceState
+        history.replaceState = function (...args) {
+          history.replaceState = write
+          queueMicrotask(() => {
+            const link = document.querySelector<HTMLElement>('nav[aria-label="Primary"] a[href="/academy"]')
+            link?.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }))
+            link?.click()
+            document.documentElement.dataset.tapped = String(Boolean(link))
+          })
+          return write.apply(this, args)
+        }
+      })
+      await page.goto('/')
+      await expect(page.locator('html')).toHaveAttribute('data-tapped', 'true')
+      await page.waitForTimeout(500)
+      const academy = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Academy', exact: true })
+      await expect(academy).toHaveAttribute('aria-expanded', 'true')
+      await expect(page).toHaveURL(/\/$/)
+    })
+
     test('the language list closes when the page is tapped', async ({ page }) => {
       await setPrefs(page)
       await page.goto('/')

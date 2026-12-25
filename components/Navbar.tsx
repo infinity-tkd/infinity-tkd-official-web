@@ -104,8 +104,12 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
   }, [clearTimer])
   React.useEffect(() => clearTimer, [clearTimer])
 
-  // Close every menu on navigation.
+  // Close every menu on navigation. Not when the page itself becomes ready: on a slow tablet a tap made just before that
+  // has already opened a menu.
+  const shownPath = React.useRef(pathname)
   React.useEffect(() => {
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
     setOpenMenu(null)
     setIsMobileMenuOpen(false)
   }, [pathname, setIsMobileMenuOpen])
