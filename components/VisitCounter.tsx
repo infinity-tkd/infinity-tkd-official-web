@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { countedVisit, type CountedVisit } from '@/lib/countedVisit'
+import { counterAddress, countedVisit, type CountedVisit } from '@/lib/countedVisit'
 import { rememberVisitSource } from '@/lib/visitSource'
 
 type VisitQueue = (...args: unknown[]) => void
@@ -28,7 +28,10 @@ export function VisitCounter({ counting }: { counting: boolean }) {
     page.va('beforeSend', (visit: CountedVisit) => countedVisit(visit))
 
     const script = document.createElement('script')
-    script.src = '/_vercel/insights/script.js'
+    // Written out in full, because the build replaces it with the value.
+    const { src, endpoints } = counterAddress(process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG)
+    script.src = src
+    Object.assign(script.dataset, endpoints)
     script.defer = true
     document.head.appendChild(script)
   }, [counting])
