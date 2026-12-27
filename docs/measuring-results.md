@@ -17,6 +17,9 @@ this to visitors. If you add another tool later, change that page first.
 2. Open **Analytics** and click **Enable**. The extra called **Web Analytics Plus**
    (10 US dollars a month) is not needed. **Speed Insights** is something else: it measures how
    fast pages load and does not count visits.
+
+   When it is on, the page shows **Get Started** with three steps. The first two are already done in the website's code, so
+   install nothing and do not click **Implement with Vercel Agent**: that would add a second counter.
 3. Publish a new version of the website, because Vercel adds the counter only to versions published after the switch. Either
    merge any change, or open **Deployments**, find the newest one marked **Production**, click the three dots and choose
    **Redeploy**.
