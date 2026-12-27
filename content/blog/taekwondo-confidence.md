@@ -63,7 +63,7 @@ Do not compare. A sister who got her yellow belt faster is no use to anyone here
 
 Taekwondo gives a child evidence that they can learn hard things. It does not promise a child who puts their hand up at school or makes friends easily, and some confident kickers stay quiet everywhere else. If your child's worries are getting in the way of school, sleep or eating, talk to a doctor. If other children are the cause, start with the school; our article on [bullying](/blog/taekwondo-and-bullying) lists the steps.
 
-For children who find a new room difficult, start with our guide for [shy beginners](/blog/taekwondo-for-shy-kids). For the rest, the [first class](/contact?subject=Free%20Trial%20Booking) usually holds at least one small win.
+For children who find a new room difficult, start with our guide for [shy beginners](/blog/taekwondo-for-shy-kids). For the rest, the [first class](/free-class) usually holds at least one small win.
 
 ## Sources
 

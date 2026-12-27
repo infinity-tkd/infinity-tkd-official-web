@@ -287,7 +287,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             eyebrow={say('Train with us')}
             title={say('Ready to step on the mat?')}
             description={say('Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team.')}
-            href="/contact?subject=Free%20Trial%20Booking"
+            href="/free-class"
             label={say('Book a free trial')}
           />
         </div>

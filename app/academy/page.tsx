@@ -169,8 +169,8 @@ export default function AcademyPage() {
 
       {/* VIEW 1: COURSES & CURRICULA */}
       {currentView === 'courses' && (
-        <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 animate-fade-in">
-          <div className="container mx-auto max-w-7xl">
+        <section className="py-12 sm:py-16 animate-fade-in">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Division Filters & Search Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-10 sm:mb-12">
               {/* Filter Sub-pills */}
@@ -299,8 +299,8 @@ export default function AcademyPage() {
 
       {/* VIEW 2: ALL AGES & CLASS FORMATS */}
       {currentView === 'ages' && (
-        <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 animate-fade-in">
-          <div className="container mx-auto max-w-7xl">
+        <section className="py-12 sm:py-16 animate-fade-in">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <AgeDivisionsAndFormats />
           </div>
         </section>
@@ -308,8 +308,8 @@ export default function AcademyPage() {
 
       {/* VIEW 3: BELT PROGRESSION ROADMAP */}
       {currentView === 'belts' && (
-        <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 animate-fade-in">
-          <div className="container mx-auto max-w-7xl">
+        <section className="py-12 sm:py-16 animate-fade-in">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <BeltProgressionGuide />
           </div>
         </section>
@@ -317,8 +317,8 @@ export default function AcademyPage() {
 
       {/* VIEW 4: CLASS SCHEDULE */}
       {currentView === 'schedule' && (
-        <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 animate-fade-in">
-          <div className="container mx-auto max-w-7xl">
+        <section className="py-12 sm:py-16 animate-fade-in">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <ClassScheduleTable />
           </div>
         </section>

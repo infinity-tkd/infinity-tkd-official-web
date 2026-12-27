@@ -17,7 +17,6 @@ import {
   ArrowRight,
   Sparkles,
   Loader2,
-  AlertCircle,
   MessageCircle,
 } from 'lucide-react'
 import {
@@ -33,12 +32,13 @@ import {
 } from '@/lib/security'
 import { Card3D } from '@/components/ui/Card3D'
 import { buttonStyles } from '@/components/ui/Button'
+import { FormProblem } from '@/components/ui/FormProblem'
 import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
 import { useEarlyForm } from '@/lib/earlyTyping'
 import { siteSettings } from '@/config/siteSettings'
-import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
+import { FREE_TRIAL_HREF, MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
 import { HEARD_FROM, HEARD_QUESTION } from '@/data/heardFrom'
@@ -217,14 +217,7 @@ function ContactContent() {
       return
     }
 
-    // 2. Client-Side Rate Limit / Cooldown Check
-    const rateCheck = checkRateLimit('contact_form_submit', 3)
-    if (!rateCheck.allowed) {
-      setProblem({ kind: 'wait' })
-      return
-    }
-
-    // 3. Proactive Malicious Payload Detection
+    // 2. Proactive Malicious Payload Detection
     if (
       detectMaliciousPayload(formData.name) ||
       detectMaliciousPayload(formData.reach) ||
@@ -235,7 +228,7 @@ function ContactContent() {
       return
     }
 
-    // 4. Strict Input Sanitization
+    // 3. Strict Input Sanitization
     const cleanName = sanitizeInput(formData.name, 100)
     const cleanReach = sanitizeReach(formData.reach)
     const cleanEmail = sanitizeEmail(formData.email)
@@ -259,6 +252,12 @@ function ContactContent() {
       return
     }
 
+    // 4. Pause between two messages. Last, so that a mistake put right quickly is not told to wait.
+    if (!checkRateLimit('contact_form_submit', 3).allowed) {
+      setProblem({ kind: 'wait' })
+      return
+    }
+
     setIsSubmitting(true)
     try {
       const res = await fetch('/api/contact', {
@@ -272,6 +271,7 @@ function ContactContent() {
           subject: cleanSubject,
           message: cleanMessage,
           heard: formData.heard,
+          language,
           // Which advertisement or website this visit started from (lib/visitSource.ts); the privacy page says so.
           cameFrom: rememberedVisitSource(),
           hp_security_token: formData.hp_security_token,
@@ -311,38 +311,241 @@ function ContactContent() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12">
-          {/* LEFT COLUMN: Info & 2 Branches */}
-          <div className="md:col-span-5 space-y-5 sm:space-y-6">
-            {/* Quick Messaging Conversion Card */}
-            <div className="p-5 rounded-2xl border border-zinc-200 bg-zinc-50 space-y-3 dark:border-zinc-800 dark:bg-zinc-900/40">
-              <div className="flex items-center gap-2 text-zinc-900 dark:text-white text-xs font-black uppercase tracking-wider">
-                <MessageCircle className="h-4 w-4 text-brand-red" aria-hidden="true" />
-                {c.quickTitle}
-              </div>
-              <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                {c.quickText}
-              </p>
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <a
-                  href={MESSAGING_LINKS.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonStyles({ variant: 'outline', className: 'w-full' })}
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
-                </a>
-                <a
-                  href={MESSAGING_LINKS.telegram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonStyles({ variant: 'outline', className: 'w-full' })}
-                >
-                  <Send className="w-4 h-4" aria-hidden="true" /> Telegram
-                </a>
-              </div>
+        {/* The two quick ways: book a free class, or chat. */}
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mb-10">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div>
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white">{c.trialTitle}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{c.trialText}</p>
             </div>
+            <Link href={FREE_TRIAL_HREF} className={buttonStyles({ variant: 'primary', className: 'w-full' })}>
+              {t.hero.ctaTrial} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div>
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white">{c.quickTitle}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{c.quickText}</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a href={MESSAGING_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: 'outline', className: 'w-full px-3' })}>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
+              </a>
+              <a href={MESSAGING_LINKS.telegram} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: 'outline', className: 'w-full px-3' })}>
+                <Send className="h-4 w-4" aria-hidden="true" /> Telegram
+              </a>
+            </div>
+          </div>
+        </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12">
+          {/* The form comes first, so nobody on a phone has to scroll past the addresses to write. */}
+          <div className="md:col-span-7" id="contact-form">
+            <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 md:p-10 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-black/50 h-full">
+              <div className="mb-6 sm:mb-8">
+                <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
+                  {t.contact.sendMessageTitle}
+                </h2>
+                <p className="text-[13px] sm:text-sm text-zinc-500 mt-1">
+                  {t.contact.sendMessageSubtitle}
+                </p>
+              </div>
+
+              {submitted ? (
+                <FormSent heading="h3" title={c.sentTitle}>
+                  {c.sentText}
+                </FormSent>
+              ) : (
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                  {/* Anti-Spam Honeypot Field */}
+                  <input
+                    type="text"
+                    name="hp_security_token"
+                    value={formData.hp_security_token}
+                    onChange={(e) => setFormData({ ...formData, hp_security_token: e.target.value })}
+                    className="hidden text-base lg:text-sm"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-name" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
+                        {t.contact.fullName} *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        aria-required="true"
+                        aria-invalid={!!errorMsg}
+                        placeholder={c.namePlaceholder}
+                        data-field="name"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-reach" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
+                        {c.reach} *
+                      </label>
+                      {/* Plain text, not type="tel": a Telegram name has letters, and "tel" opens a number pad. */}
+                      <input
+                        id="contact-reach"
+                        type="text"
+                        required
+                        maxLength={MAX_REACH_LENGTH}
+                        autoComplete="tel"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        aria-required="true"
+                        aria-invalid={!!errorMsg}
+                        placeholder={c.reachPlaceholder}
+                        data-field="reach"
+                        value={formData.reach}
+                        onChange={(e) => setFormData({ ...formData, reach: e.target.value })}
+                        className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-email" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
+                      {t.contact.emailAddress}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      autoComplete="email"
+                      inputMode="email"
+                      placeholder="name@example.com"
+                      data-field="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-branch" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
+                        {t.contact.preferredBranch}
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="contact-branch"
+                          data-field="branch"
+                          value={formData.branch}
+                          onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
+                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
+                        >
+                          {BRANCH_CHOICES.map((choice) => (
+                            <option key={choice.id} value={choice.value}>
+                              {(branches.find((branch) => branch.id === choice.id)?.name ?? choice.value).split(' (')[0]}
+                            </option>
+                          ))}
+                          <option value={EITHER_BRANCH}>{c.eitherBranch}</option>
+                        </select>
+                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-subject" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
+                        {t.contact.subject}
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="contact-subject"
+                          data-field="subject"
+                          value={formData.subject}
+                          onChange={(e) => setFormData({ ...formData, subject: e.target.value as SubjectKey })}
+                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
+                        >
+                          {SUBJECTS.map(({ key }) => (
+                            <option key={key} value={key}>
+                              {c.subjects[key]}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-message" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
+                      {t.contact.message} *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={5}
+                      required
+                      aria-required="true"
+                      aria-invalid={!!errorMsg}
+                      placeholder={c.messagePlaceholder}
+                      data-field="message"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 resize-none text-zinc-900 dark:text-white"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="contact-heard" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
+                      {HEARD_QUESTION[language].label}
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="contact-heard"
+                        data-field="heard"
+                        value={formData.heard}
+                        onChange={(e) => setFormData({ ...formData, heard: e.target.value })}
+                        className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
+                      >
+                        <option value="">{HEARD_QUESTION[language].none}</option>
+                        {HEARD_FROM.map((answer) => (
+                          <option key={answer.value} value={answer.value}>
+                            {answer.label[language]}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  <div className="pt-2">
+                    <FormProblem
+                      text={errorMsg}
+                      chatText={problem?.kind === 'failed' ? [formData.message, formData.name].map((part) => part.trim()).filter(Boolean).join('\n') : undefined}
+                    />
+                    <button
+                      type="submit"
+                      disabled={isSubmitting || !ready}
+                      aria-busy={isSubmitting}
+                      className="w-full py-4 rounded-xl bg-brand-red aria-busy:opacity-60 aria-busy:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all duration-300 hover:shadow-brand-glow-lg flex items-center justify-center gap-2 touch-press cursor-pointer"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" /> {c.sending}
+                        </>
+                      ) : (
+                        <>
+                          {t.contact.sendBtn} <Send className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+
+          {/* The two branches and our social media */}
+          <div className="md:col-span-5 space-y-5 sm:space-y-6">
             {/* One card per branch, headquarters first */}
             {branches.map((branch) => (
               <Card3D key={branch.id} max={4} depth={3} className="w-full">
@@ -351,8 +554,8 @@ function ContactContent() {
                     <span
                       className={
                         branch.isHeadquarters
-                          ? 'text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-brand-red text-white'
-                          : 'text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
+                          ? 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-red text-white'
+                          : 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                       }
                     >
                       {branch.isHeadquarters ? t.common.headquarters : t.common.branch02}
@@ -385,7 +588,7 @@ function ContactContent() {
                     </p>
                     <p className="flex items-center gap-2">
                       <Mail className="w-3.5 h-3.5 text-brand-red shrink-0" aria-hidden="true" />
-                      <a href={`mailto:${branch.email}`} className="inline-flex min-h-[32px] items-center break-all hover:text-brand-red">
+                      <a href={`mailto:${branch.email}`} className="inline-flex min-h-[32px] items-center break-all hover:text-brand-red coarse:min-h-[44px]">
                         {branch.email}
                       </a>
                     </p>
@@ -432,217 +635,6 @@ function ContactContent() {
                 </div>
               </div>
             </Card3D>
-          </div>
-
-          {/* RIGHT COLUMN: Form (14px radius) */}
-          <div className="md:col-span-7" id="contact-form">
-            <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 md:p-10 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-black/50 h-full">
-              <div className="mb-6 sm:mb-8">
-                <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                  {t.contact.sendMessageTitle}
-                </h2>
-                <p className="text-[13px] sm:text-sm text-zinc-500 mt-1">
-                  {t.contact.sendMessageSubtitle}
-                </p>
-              </div>
-
-              {submitted ? (
-                <FormSent heading="h3" title={c.sentTitle}>
-                  {c.sentText}
-                </FormSent>
-              ) : (
-                <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                  {/* Anti-Spam Honeypot Field */}
-                  <input
-                    type="text"
-                    name="hp_security_token"
-                    value={formData.hp_security_token}
-                    onChange={(e) => setFormData({ ...formData, hp_security_token: e.target.value })}
-                    className="hidden text-base lg:text-sm"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    aria-hidden="true"
-                  />
-
-                  {errorMsg && (
-                    <div
-                      role="alert"
-                      className="p-3.5 bg-brand-red/10 border border-brand-red/30 rounded-xl text-xs text-brand-red font-bold flex items-center gap-2"
-                    >
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{errorMsg}</span>
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-name" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                        {t.contact.fullName} *
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        aria-required="true"
-                        aria-invalid={!!errorMsg}
-                        placeholder={c.namePlaceholder}
-                        data-field="name"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-reach" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                        {c.reach} *
-                      </label>
-                      {/* Plain text, not type="tel": a Telegram name has letters, and "tel" opens a number pad. */}
-                      <input
-                        id="contact-reach"
-                        type="text"
-                        required
-                        maxLength={MAX_REACH_LENGTH}
-                        autoComplete="tel"
-                        autoCapitalize="none"
-                        spellCheck={false}
-                        aria-required="true"
-                        aria-invalid={!!errorMsg}
-                        placeholder={c.reachPlaceholder}
-                        data-field="reach"
-                        value={formData.reach}
-                        onChange={(e) => setFormData({ ...formData, reach: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-email" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                      {t.contact.emailAddress}
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      autoComplete="email"
-                      inputMode="email"
-                      placeholder="name@example.com"
-                      data-field="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 text-zinc-900 dark:text-white"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-branch" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                        {t.contact.preferredBranch}
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="contact-branch"
-                          data-field="branch"
-                          value={formData.branch}
-                          onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
-                        >
-                          {BRANCH_CHOICES.map((choice) => (
-                            <option key={choice.id} value={choice.value}>
-                              {(branches.find((branch) => branch.id === choice.id)?.name ?? choice.value).split(' (')[0]}
-                            </option>
-                          ))}
-                          <option value={EITHER_BRANCH}>{c.eitherBranch}</option>
-                        </select>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-subject" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                        {t.contact.subject}
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="contact-subject"
-                          data-field="subject"
-                          value={formData.subject}
-                          onChange={(e) => setFormData({ ...formData, subject: e.target.value as SubjectKey })}
-                          className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
-                        >
-                          {SUBJECTS.map(({ key }) => (
-                            <option key={key} value={key}>
-                              {c.subjects[key]}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                      {t.contact.message} *
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={5}
-                      required
-                      aria-required="true"
-                      aria-invalid={!!errorMsg}
-                      placeholder={c.messagePlaceholder}
-                      data-field="message"
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600 resize-none text-zinc-900 dark:text-white"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-heard" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
-                      {HEARD_QUESTION[language].label}
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="contact-heard"
-                        data-field="heard"
-                        value={formData.heard}
-                        onChange={(e) => setFormData({ ...formData, heard: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
-                      >
-                        <option value="">{HEARD_QUESTION[language].none}</option>
-                        {HEARD_FROM.map((answer) => (
-                          <option key={answer.value} value={answer.value}>
-                            {answer.label[language]}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting || !ready}
-                      aria-busy={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-brand-red aria-busy:opacity-60 aria-busy:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest hover:bg-zinc-900 transition-all duration-300 hover:shadow-brand-glow-lg flex items-center justify-center gap-2 touch-press cursor-pointer"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" /> {c.sending}
-                        </>
-                      ) : (
-                        <>
-                          {t.contact.sendBtn} <Send className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
           </div>
         </div>
       </div>

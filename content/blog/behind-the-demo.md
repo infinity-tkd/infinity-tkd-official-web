@@ -76,7 +76,7 @@ World Taekwondo holds championships in demonstration and breaking. In Chuncheon 
 
 Demonstration is part of what we teach, next to [breaking](/blog/board-breaking-kyukpa) and [freestyle](/blog/what-is-freestyle-poomsae). White belts break one board, brown belts two and red belts three. We photograph or film a child only when a parent has agreed, as our [safeguarding page](/safeguarding) says.
 
-Would your school or event like to see it? [Write to us](/collaborations). If you would rather be the one in the air, [start with a class](/contact?subject=Free%20Trial%20Booking).
+Would your school or event like to see it? [Write to us](/collaborations). If you would rather be the one in the air, [start with a class](/free-class).
 
 ## Sources
 

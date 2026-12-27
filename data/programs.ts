@@ -10,6 +10,7 @@
  * The Khmer text is written for review: a native reader should check it. Chinese and Korean visitors read the English.
  */
 import type { Localized, QuestionId } from '@/data/searchQuestions'
+import type { StudentAgeId } from '@/lib/freeClass'
 
 export const PROGRAM_IDS = ['kids-taekwondo', 'adult-taekwondo'] as const
 export type ProgramId = (typeof PROGRAM_IDS)[number]
@@ -47,7 +48,8 @@ export interface Program {
   answerId?: QuestionId
   /** Questions answered on other pages, shown as links so nothing is written twice. */
   questions: QuestionId[]
-  cta: { title: Localized; text: Localized; subject: string }
+  /** `age`: chosen beforehand on the booking form; left out where the page covers more than one age group. */
+  cta: { title: Localized; text: Localized; age?: StudentAgeId }
 }
 
 export const PROGRAMS: Record<ProgramId, Program> = {
@@ -106,7 +108,6 @@ export const PROGRAMS: Record<ProgramId, Program> = {
         en: "Tell us your child's age and which day suits you, and we will confirm a trial class.",
         km: 'ប្រាប់យើងពីអាយុកូនរបស់អ្នក និងថ្ងៃដែលងាយស្រួល យើងនឹងបញ្ជាក់ថ្នាក់សាកល្បងជូន។',
       },
-      subject: 'Free Trial Class Booking',
     },
   },
 
@@ -163,7 +164,7 @@ export const PROGRAMS: Record<ProgramId, Program> = {
         en: 'Tell us which dojang and day suit you, and we will confirm your trial class.',
         km: 'ប្រាប់យើងថាដូជាំង (Dojang) និងថ្ងៃណាងាយស្រួលសម្រាប់អ្នក យើងនឹងបញ្ជាក់ថ្នាក់សាកល្បងជូន។',
       },
-      subject: 'Free Trial Class Booking',
+      age: '18-plus',
     },
   },
 }

@@ -5,8 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Training and Performance
 tags: [kicks, flexibility, strength, drills]
-cover: /photos/spinning-kick.jpg
-coverAlt: A Taekwondo athlete in the middle of a spinning kick
+cover: /photos/stadium-high-kick.jpg
+coverAlt: A black belt kicks straight up during a jump, in front of the National Olympic Stadium at sunset
 related: [taekwondo-stretching-routine, preventing-taekwondo-injuries, taekwondo-workout-at-home]
 ---
 

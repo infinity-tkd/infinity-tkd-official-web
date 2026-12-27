@@ -4,8 +4,8 @@ description: "A 20-minute Taekwondo workout at home with no equipment: warm-up, 
 date: 2026-12-23
 author: Infinity Taekwondo
 category: Training and Performance
-cover: /photos/side-kick-at-sunset.jpg
-coverAlt: Someone in sports shoes practises a jumping side kick on a beach at sunset
+cover: /photos/two-black-belts-guard.jpg
+coverAlt: Two black belts in white uniforms face each other with their fists raised, in front of a running track
 tags: [workout, home, fitness, beginners]
 related: [taekwondo-stretching-routine, practice-poomsae-at-home, taekwondo-for-fitness]
 ---
@@ -71,7 +71,7 @@ After three or four weeks, change one thing at a time. Hold the last kick of eac
 
 Do not add a fourth or fifth day at once. Two classes and two home sessions a week is plenty for a beginner.
 
-If you prefer to work on technique in quiet, use the same 20 minutes for [poomsae at home](/blog/practice-poomsae-at-home). To see what a full class adds, [try one for free](/contact?subject=Free%20Trial%20Booking).
+If you prefer to work on technique in quiet, use the same 20 minutes for [poomsae at home](/blog/practice-poomsae-at-home). To see what a full class adds, [try one for free](/free-class).
 
 ## Sources
 

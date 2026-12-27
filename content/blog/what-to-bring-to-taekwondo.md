@@ -61,7 +61,7 @@ A plain T-shirt and loose trousers or shorts they can lift a knee in. No uniform
 It is better left with you or in the bag, switched to silent. If you want a photo, ask the coach first, because other people's children are in the picture too.
 {% /faq %}
 
-Let your child pack. With a list on the fridge, many seven-year-olds can do it alone after a few weeks. When the bag is ready, [book the first class](/contact?subject=Free%20Trial%20Booking).
+Let your child pack. With a list on the fridge, many seven-year-olds can do it alone after a few weeks. When the bag is ready, [book the first class](/free-class).
 
 ## Sources
 

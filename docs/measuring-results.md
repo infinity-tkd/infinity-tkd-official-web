@@ -62,7 +62,7 @@ Give each campaign a name you will recognise, such as `Kids January`.
 | Google Maps, Olympic | `https://www.infinitytkd.asia/locations/olympic-stadium?utm_source=gbp` |
 | TikTok profile | `https://www.infinitytkd.asia/?utm_source=tiktok` |
 | Instagram profile | `https://www.infinitytkd.asia/?utm_source=instagram` |
-| A printed QR code | `https://www.infinitytkd.asia/contact?subject=Free%20Trial%20Booking&utm_source=qr&utm_campaign=flyer` |
+| A printed QR code | `https://www.infinitytkd.asia/free-class?utm_source=qr&utm_campaign=flyer` |
 
 Never put a person's name or phone number in a tag.
 

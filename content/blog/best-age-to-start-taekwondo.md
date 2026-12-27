@@ -64,7 +64,7 @@ Children under 15 earn a junior black belt called [Poom](/blog/poom-vs-dan), and
 No. The training changes a little, and we explain how in our guide for [adult beginners](/blog/starting-taekwondo-as-an-adult).
 {% /faq %}
 
-If you are still unsure, [bring them once](/contact?subject=Free%20Trial%20Booking). The first class costs nothing, and the coach can tell you whether to start now or wait.
+If you are still unsure, [bring them once](/free-class). The first class costs nothing, and the coach can tell you whether to start now or wait.
 
 ## Sources
 

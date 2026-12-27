@@ -115,7 +115,10 @@ test.describe('a subject and branch chosen by hand', () => {
     await setPrefs(page)
     await page.goto('/contact?subject=Private%20Lessons')
     await expect(subject(page)).toHaveValue('private')
-    await page.locator('header a[href*="subject=Free%20Trial"]').first().click()
+    // The browser's own "back" to an earlier contact link is such a move.
+    await page.goto('/contact?subject=Free%20Trial%20Booking')
     await expect(subject(page)).toHaveValue('trial')
+    await page.goBack()
+    await expect(subject(page)).toHaveValue('private')
   })
 })

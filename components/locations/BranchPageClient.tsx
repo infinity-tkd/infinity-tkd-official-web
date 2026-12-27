@@ -11,6 +11,7 @@ import { MESSAGING_LINKS } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { sitePhoto } from '@/data/sitePhotos'
 import { fill } from '@/lib/membership'
+import { freeClassHref } from '@/lib/freeClass'
 import { ClassTime } from '@/components/ui/ClassTime'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { PageHero } from '@/components/ui/PageHero'
@@ -157,9 +158,9 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: B
   const branch = branches.find((b) => b.id === branchId) ?? branches[0]
   const other = branches.find((b) => b.id !== branchId)
   const sections = localizeList(libraryCategoriesMeta).filter((c) => LESSON_SECTIONS.includes(c.id))
-  const photo = sitePhoto(branch.image)
+  const photo = sitePhoto(branch.pageImage)
   const words = { classes: classesPerWeek, phone: branch.phone }
-  const trialHref = `/contact?subject=Free%20Trial%20Class%20Booking&branch=${encodeURIComponent(branch.name)}`
+  const trialHref = freeClassHref({ branch: branch.id })
 
   return (
     <div className="pb-20 sm:pb-28">
@@ -221,20 +222,22 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: B
           <h2 id="good-to-know" className={headingClass}>
             {visit.notesTitle}
           </h2>
-          {branch.image && photo && (
+          {branch.pageImage && photo && (
             <figure className="mt-6">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-200 sm:aspect-[21/9] dark:bg-zinc-900">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-200 dark:bg-zinc-900">
                 <OptimizedImage
-                  src={branch.image}
+                  src={branch.pageImage}
                   alt={photo.alt[language]}
                   fill
                   sizes="(min-width: 1024px) 960px, 100vw"
                   className="object-cover"
                 />
               </div>
-              <figcaption>
-                <PhotoCredit src={branch.image} className="mt-2 text-zinc-500 dark:text-zinc-400" />
-              </figcaption>
+              {photo.credit && (
+                <figcaption>
+                  <PhotoCredit src={branch.pageImage} className="mt-2 text-zinc-500 dark:text-zinc-400" />
+                </figcaption>
+              )}
             </figure>
           )}
           <NoteList notes={visit.notes[branchId]} words={words} />

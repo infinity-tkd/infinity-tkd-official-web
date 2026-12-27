@@ -11,7 +11,7 @@ const saved = contentObject('pricing')
 const price = (key: 'registration' | 'monthly') => ({ regular: saved[key].regularPrice, offer: saved[key].offerPrice })
 const prices = membershipPrices({ ...saved, registration: price('registration'), monthly: price('monthly') } as Membership)
 const start = dollars(prices.registration.now)
-const FREE_TRIAL = '/contact?subject=Free%20Trial%20Booking'
+const FREE_TRIAL = '/free-class'
 
 for (const [size, viewport] of Object.entries({ 'a small phone': { width: 375, height: 667 }, 'a phone': { width: 390, height: 844 }, 'a laptop': { width: 1280, height: 720 } })) {
   test(`the first screen shows the slogan, the free class and the price on ${size}`, async ({ page }) => {

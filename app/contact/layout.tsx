@@ -1,12 +1,12 @@
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'Book a Free Taekwondo Trial Class',
-  titleCandidates: ['Book a Free Taekwondo Trial Class | Phnom Penh'],
+  title: 'Contact Infinity Taekwondo',
+  titleCandidates: ['Contact Infinity Taekwondo | Phnom Penh, Cambodia'],
   description:
-    'Contact Infinity Taekwondo in Phnom Penh: book a free Taekwondo trial class, ask about prices, or visit our Sen Sok headquarters and Olympic Stadium dojang.',
+    'Phone, WhatsApp, Telegram, email and addresses of Infinity Taekwondo in Phnom Penh: the Sen Sok headquarters and the Olympic Stadium dojang.',
   path: '/contact',
-  keywords: ['Taekwondo trial class', 'free Taekwondo class Phnom Penh', 'contact Infinity Taekwondo', 'Taekwondo registration'],
+  keywords: ['contact Infinity Taekwondo', 'Infinity Taekwondo phone number', 'Taekwondo registration Phnom Penh'],
 })
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

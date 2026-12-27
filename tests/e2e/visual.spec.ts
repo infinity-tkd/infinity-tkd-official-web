@@ -8,7 +8,7 @@ import { scrollThrough, setPrefs } from './helpers'
  *   npm run test:visual:update    on the code before your change
  *   npm run test:visual           on the code after it; a failure shows the expected, actual and diff images
  */
-const PAGES = ['/', '/about', '/academy', '/library', '/library/poomsae/taegeuk-1-il-jang', '/pricing', '/locations', '/contact']
+const PAGES = ['/', '/about', '/academy', '/library', '/library/poomsae/taegeuk-1-il-jang', '/pricing', '/locations', '/contact', '/free-class']
 const VIEWPORTS = [
   { name: 'phone', width: 390, height: 844 },
   { name: 'tablet', width: 820, height: 1180 },

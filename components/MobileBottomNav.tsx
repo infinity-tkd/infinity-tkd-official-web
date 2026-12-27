@@ -36,7 +36,7 @@ export function MobileBottomNav() {
   const isAcademy = ['/academy', '/programs', '/belt-journey', '/incubator'].some((href) => isPathActive(pathname, href))
   const isPrices = isPathActive(pathname, '/pricing')
   const isLocations = isPathActive(pathname, '/locations')
-  const isTrial = isPathActive(pathname, '/contact')
+  const isTrial = isPathActive(pathname, FREE_TRIAL_HREF)
 
   const navItems = [
     {

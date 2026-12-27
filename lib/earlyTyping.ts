@@ -22,6 +22,8 @@ type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 
 /** Does the field show something else than the page was sent with? */
 function isChanged(field: Field) {
+  // A radio button's words never change: the question is whether this one is chosen now and was not when the page was sent.
+  if (field instanceof HTMLInputElement && field.type === 'radio') return field.checked && !field.defaultChecked
   if (!(field instanceof HTMLSelectElement)) return field.value !== field.defaultValue
   const sent = [...field.options].find((option) => option.defaultSelected) ?? field.options[0]
   return field.value !== sent?.value

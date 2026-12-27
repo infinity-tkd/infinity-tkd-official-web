@@ -30,8 +30,10 @@ export interface DojangBranch {
   mapEmbedUrl: string
   scheduleGroups: ScheduleGroup[]
   features: string[]
-  /** A real photo of this branch. */
+  /** A real photo of this branch, for cards: its name is written over the lower left, so nobody's face may be there. */
   image?: string
+  /** A real photo for the branch's own page, where nothing is written over it. */
+  pageImage?: string
   translations?: {
     km?: Partial<Omit<DojangBranch, 'id' | 'isHeadquarters' | 'translations'>>
     zh?: Partial<Omit<DojangBranch, 'id' | 'isHeadquarters' | 'translations'>>
@@ -54,6 +56,8 @@ export const dojangBranches: DojangBranch[] = [
     name: 'Kouk Khleang Branch',
     tagline: 'Our headquarters, with classes from Tuesday to Sunday',
     isHeadquarters: true,
+    image: '/photos/kick-towards-a-held-board.jpg',
+    pageImage: '/photos/kouk-khleang-board-kick.jpg',
     address: {
       street: 'Kouk Khleang, Sen Sok',
       district: 'Khan Sen Sok',
@@ -275,7 +279,8 @@ export const dojangBranches: DojangBranch[] = [
     name: 'Olympic Branch',
     tagline: 'Weekend classes at the National Olympic Stadium',
     isHeadquarters: false,
-    image: '/photos/olympic-stadium-seats.jpg',
+    image: '/photos/stadium-flying-side-kick.jpg',
+    pageImage: '/photos/stadium-two-black-belts.jpg',
     address: {
       street: 'National Olympic Stadium Complex, Charles de Gaulle Blvd',
       district: 'Khan 7 Makara',

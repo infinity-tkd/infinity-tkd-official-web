@@ -13,7 +13,6 @@ import {
   GraduationCap,
   Users,
   Loader2,
-  AlertCircle,
 } from 'lucide-react'
 import {
   sanitizeInput,
@@ -25,6 +24,7 @@ import {
   detectMaliciousPayload,
 } from '@/lib/security'
 import { Card3D } from '@/components/ui/Card3D'
+import { FormProblem } from '@/components/ui/FormProblem'
 import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
@@ -126,13 +126,6 @@ export default function JoinTeamPage() {
       return
     }
 
-    // 2. Client-Side Rate Limit / Cooldown Check
-    const rateCheck = checkRateLimit('career_form_submit', 3)
-    if (!rateCheck.allowed) {
-      setProblem({ ours: 'Please wait a moment before submitting another application.' })
-      return
-    }
-
     if (
       detectMaliciousPayload(formData.name) ||
       detectMaliciousPayload(formData.email) ||
@@ -142,7 +135,7 @@ export default function JoinTeamPage() {
       return
     }
 
-    // 3. Strict Input Sanitization
+    // 2. Strict Input Sanitization
     const cleanName = sanitizeInput(formData.name, 100)
     const cleanPhone = sanitizePhone(formData.phone)
     const cleanEmail = sanitizeEmail(formData.email)
@@ -156,6 +149,12 @@ export default function JoinTeamPage() {
 
     if (!isValidEmail(cleanEmail)) {
       setProblem({ ours: 'Please enter a valid email address.' })
+      return
+    }
+
+    // Pause between two messages. Last, so that a mistake put right quickly is not told to wait.
+    if (!checkRateLimit('career_form_submit', 3).allowed) {
+      setProblem({ ours: 'Please wait a moment before submitting another application.' })
       return
     }
 
@@ -341,18 +340,8 @@ export default function JoinTeamPage() {
                     aria-hidden="true"
                   />
 
-                  {errorMsg && (
-                    <div
-                      role="alert"
-                      className="p-3.5 bg-brand-red/10 border border-brand-red/30 rounded-xl text-xs text-brand-red font-bold flex items-center gap-2"
-                    >
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{errorMsg}</span>
-                    </div>
-                  )}
-
                   <div className="space-y-1.5">
-                    <label htmlFor="join-name" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                    <label htmlFor="join-name" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                       {t.joinTeam.fullName} *
                     </label>
                     <input
@@ -372,7 +361,7 @@ export default function JoinTeamPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label htmlFor="join-phone" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                      <label htmlFor="join-phone" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                         {t.joinTeam.phoneWhatsapp} *
                       </label>
                       <input
@@ -392,7 +381,7 @@ export default function JoinTeamPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="join-email" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                      <label htmlFor="join-email" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                         {t.joinTeam.emailAddress} *
                       </label>
                       <input
@@ -413,7 +402,7 @@ export default function JoinTeamPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="join-dan" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                    <label htmlFor="join-dan" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                       {t.joinTeam.danRank}
                     </label>
                     <input
@@ -428,7 +417,7 @@ export default function JoinTeamPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="join-why" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                    <label htmlFor="join-why" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                       {t.joinTeam.teachingBackground} *
                     </label>
                     <textarea
@@ -445,6 +434,7 @@ export default function JoinTeamPage() {
                     />
                   </div>
 
+                  <FormProblem text={errorMsg} />
                   <button
                     type="submit"
                     disabled={isSubmitting || !ready}

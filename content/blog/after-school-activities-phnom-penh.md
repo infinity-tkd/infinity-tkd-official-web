@@ -58,7 +58,7 @@ Second, if you travel by motorbike, your child needs a helmet that fits. UNICEF 
 
 Third, ask what the club does in extreme heat. In the 2024 heatwave, when Phnom Penh reached about 40°C, the ministry [shortened the school day](https://cambodianess.com/index.php/article/classes-cut-short-in-scorching-heat). A good answer mentions water breaks, fans and lighter sessions.
 
-Then try one class. Most children know within an hour whether they want to go back. Ours is [free the first time](/contact?subject=Free%20Trial%20Booking), and if your child prefers climbing, you have lost nothing.
+Then try one class. Most children know within an hour whether they want to go back. Ours is [free the first time](/free-class), and if your child prefers climbing, you have lost nothing.
 
 ## Sources
 

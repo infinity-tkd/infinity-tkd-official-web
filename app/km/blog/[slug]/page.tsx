@@ -235,7 +235,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
             eyebrow={TEXT.invitation.eyebrow}
             title={TEXT.invitation.title}
             description={TEXT.invitation.description}
-            href="/contact?subject=Free%20Trial%20Booking"
+            href="/free-class"
             label={TEXT.invitation.button}
           />
         </div>

@@ -70,7 +70,7 @@ You keep your rank. Expect a few weeks of review before you feel ready for the n
 It helps your body, and you may learn some kicks faster. The Taekwondo forms are different, so you still begin with the first one.
 {% /faq %}
 
-If you have not started yet, [come for a free class](/contact?subject=Free%20Trial%20Booking) and ask the coach what pace would be realistic for you.
+If you have not started yet, [come for a free class](/free-class) and ask the coach what pace would be realistic for you.
 
 ## Sources
 

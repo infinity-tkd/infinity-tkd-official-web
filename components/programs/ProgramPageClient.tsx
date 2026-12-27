@@ -10,6 +10,7 @@ import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { prefetchFor } from '@/config/navigation'
+import { freeClassHref } from '@/lib/freeClass'
 import { useLanguage } from '@/context/LanguageContext'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
@@ -67,7 +68,7 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks }:
 
   const groups = km ? localizeList(divisions) : divisions
   const branches = km ? localizeList(dojangBranches) : dojangBranches
-  const trialHref = `/contact?subject=${encodeURIComponent(program.cta.subject)}`
+  const trialHref = freeClassHref({ age: program.cta.age })
 
   return (
     <div lang={contentLang} className="pb-20 sm:pb-28">

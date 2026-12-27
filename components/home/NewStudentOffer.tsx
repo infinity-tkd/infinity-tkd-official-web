@@ -20,7 +20,7 @@ export function NewStudentOffer({ prices }: { prices: MembershipPrices }) {
   const words = { registration: dollars(registration.now), monthly: dollars(monthly.now), classes: classesPerWeek }
 
   return (
-    <section aria-labelledby="new-student-offer" className="bg-white pt-16 sm:pt-20 dark:bg-black">
+    <section aria-labelledby="new-student-offer" className="bg-white py-16 sm:py-20 dark:bg-black">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="dark grid grid-cols-1 gap-y-6 rounded-2xl bg-zinc-900 p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-16 lg:gap-y-4 lg:p-12">
           <h2 id="new-student-offer" className="self-end text-3xl font-black uppercase leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">

@@ -85,7 +85,7 @@ After a holiday, go back a step. In a study of [17 children who trick](https://c
 
 Here tricking starts at green belt. By then you need three things: a roundhouse kick, a tornado kick and a cartwheel. If you come to us only for the flips, the first months will be a disappointment, because white and yellow belts work on their basics.
 
-Ask a coach after class, or [start with a free trial](/contact?subject=Free%20Trial%20Booking) if you are new.
+Ask a coach after class, or [start with a free trial](/free-class) if you are new.
 
 ## Sources
 

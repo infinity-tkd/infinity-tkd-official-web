@@ -354,10 +354,10 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     pillar: 'C',
     answer: {
-      en: 'Message us through the contact page, WhatsApp or Telegram and tell us which dojang is closer to you. We will confirm a class time, and your first session is free with no commitment to join.',
-      km: 'សូមផ្ញើសារមកយើងតាមទំព័រទំនាក់ទំនង WhatsApp ឬ Telegram ហើយប្រាប់យើងថាដូជាំង (Dojang) មួយណាជិតអ្នក។ យើងនឹងបញ្ជាក់ម៉ោងសិក្សា ហើយវគ្គដំបូងរបស់អ្នកមិនគិតថ្លៃ ដោយមិនចាំបាច់ចុះឈ្មោះបន្តទេ។',
+      en: 'Fill in the short form on the free class page, or message us on WhatsApp or Telegram. Tell us the age of the student, which dojang is closer to you and which day suits you. We will confirm the time, and your first class is free with no commitment to join.',
+      km: 'សូមបំពេញទម្រង់ខ្លីនៅទំព័រថ្នាក់ឥតគិតថ្លៃ ឬផ្ញើសារមកយើងតាម WhatsApp ឬ Telegram។ ប្រាប់យើងពីអាយុសិស្ស ដូជាំង (Dojang) មួយណាជិតអ្នក និងថ្ងៃណាងាយស្រួលសម្រាប់អ្នក។ យើងនឹងបញ្ជាក់ម៉ោង ហើយថ្នាក់ដំបូងរបស់អ្នកមិនគិតថ្លៃ ដោយមិនតម្រូវឱ្យចូលរៀនបន្តទេ។',
     },
-    more: [{ href: '/contact?subject=Free%20Trial%20Booking', label: { en: 'Book a free trial class', km: 'ចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ' } }],
+    more: [{ href: '/free-class', label: { en: 'Book a free trial class', km: 'ចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ' } }],
     related: ['beginners-first-class', 'class-cost', 'learn-in-phnom-penh'],
     updated: CHECKED,
   },
@@ -458,7 +458,7 @@ export const PILLARS: Pillar[] = [
     linksInto: [
       { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
       { href: '/faq', label: 'Parent questions, answered' },
-      { href: '/contact?subject=Free%20Trial%20Booking', label: 'Book a free trial class' },
+      { href: '/free-class', label: 'Book a free trial class' },
     ],
   },
   {

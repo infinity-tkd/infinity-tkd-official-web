@@ -75,7 +75,7 @@ Yes, once the basics of one are settled. Beginners who start two together often 
 The rules and techniques are very close. Cambodia and Thailand each regard the sport as their own, and they disagree about the history and the name.
 {% /faq %}
 
-If you would like to feel the Taekwondo side, look at our [kids' programme](/programs/kids-taekwondo) or join a [free first class](/contact?subject=Free%20Trial%20Booking).
+If you would like to feel the Taekwondo side, look at our [kids' programme](/programs/kids-taekwondo) or join a [free first class](/free-class).
 
 ## Sources
 

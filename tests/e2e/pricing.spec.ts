@@ -71,7 +71,7 @@ test.describe('the membership page', () => {
     for (const link of await register.all()) await expect(link).toHaveAttribute('href', new RegExp(`^${REGISTER}/?$`))
     await expect(page.getByRole('link', { name: 'Already a student? Sign in' })).toHaveAttribute('href', new RegExp(`^${PORTAL}/?$`))
     for (const link of await page.locator('main').getByRole('link', { name: 'Try a free class first' }).all()) {
-      await expect(link).toHaveAttribute('href', '/contact?subject=Free%20Trial%20Booking')
+      await expect(link).toHaveAttribute('href', '/free-class')
     }
   })
 

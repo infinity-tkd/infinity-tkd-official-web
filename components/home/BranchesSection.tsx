@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
-import { ArrowRight, Building2, Calendar, Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react'
+import { ArrowRight, Building2, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { PhotoCredit } from '@/components/ui/PhotoCredit'
@@ -14,6 +14,7 @@ import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
 import type { AnswerEntry } from '@/data/searchQuestions'
 import { useLanguage } from '@/context/LanguageContext'
+import { classTimesByDays, freeClassHref, nameDays } from '@/lib/freeClass'
 
 interface BranchesSectionProps {
   /** "Where can I learn Taekwondo in Phnom Penh?", answered above the branches (app/page.tsx). */
@@ -38,7 +39,7 @@ export function BranchesSection({ answer }: BranchesSectionProps) {
 
         {answer && <AnswerBox entry={answer} as="h3" className="mx-auto mb-12 max-w-3xl sm:mb-16" />}
 
-        <SafeGrid className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <SafeGrid className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {branches.map((branch) => (
             <article
               key={branch.id}
@@ -51,7 +52,7 @@ export function BranchesSection({ answer }: BranchesSectionProps) {
                     plateLines={[branch.isHeadquarters ? '본관' : '올림픽']}
                     alt={branch.name}
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-[60%_25%]"
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                   <PhotoCredit src={branch.image} className="absolute right-3 top-3 z-10 rounded-md bg-black/70 px-2 py-1 text-[11px] text-zinc-200" />
@@ -73,63 +74,50 @@ export function BranchesSection({ answer }: BranchesSectionProps) {
                 {/* Body */}
                 <div className="flex flex-1 flex-col justify-between space-y-4 p-5 sm:p-6">
                   <div>
-                    <div className="mb-4">
-                      <span className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {t.locations.operatingHours}
-                      </span>
-                      <div className="space-y-2">
-                        {branch.scheduleGroups.map((group) => (
-                          <div
-                            key={group.label}
-                            className="rounded-xl border border-zinc-200/80 bg-white p-3 text-xs dark:border-zinc-800 dark:bg-zinc-950"
-                          >
-                            <div className="mb-1.5 flex items-center justify-between gap-2">
-                              <span className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white sm:text-xs">
-                                <Calendar className="h-3 w-3 shrink-0 text-zinc-400" aria-hidden="true" />
-                                {group.label}
-                              </span>
-                              <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                                {group.badge}
-                              </span>
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                              {group.slots.map((slot) => (
-                                <span
-                                  key={slot}
-                                  className="rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 sm:text-[11px]"
-                                >
+                    <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                      <Clock className="h-4 w-4 text-zinc-400" aria-hidden="true" /> {t.locations.operatingHours}
+                    </h4>
+                    {/* Days with the same times are put together: Tuesday to Friday, then the weekend. */}
+                    <dl className="space-y-4">
+                      {classTimesByDays(branch.id).map(({ days, slots }) => (
+                        <div key={days[0]}>
+                          <dt className="text-[15px] font-semibold text-zinc-900 dark:text-white">{nameDays(days, t.schedule.days, t.schedule)}</dt>
+                          <dd className="mt-1">
+                            <ul className="space-y-0.5 text-[15px] tabular-nums leading-relaxed text-zinc-700 dark:text-zinc-300">
+                              {slots.map((slot) => (
+                                <li key={slot}>
                                   <ClassTime slot={slot} />
-                                </span>
+                                </li>
                               ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                            </ul>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/60 pt-3 text-xs text-zinc-600 dark:border-zinc-800/60 dark:text-zinc-400">
-                      <span className="flex items-center gap-1 font-semibold text-zinc-800 dark:text-zinc-200">
-                        <Phone className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" /> {branch.phone}
-                      </span>
-                      <span className="flex items-center gap-1 truncate text-xs text-zinc-500">
-                        <Mail className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" /> {branch.email}
-                      </span>
+                    <div className="mt-4 flex flex-wrap gap-x-6 border-t border-zinc-200 pt-2 text-sm dark:border-zinc-800">
+                      <a href={`tel:${branch.phone.replace(/\s+/g, '')}`} className="inline-flex min-h-[44px] items-center gap-2 font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white">
+                        <Phone className="h-4 w-4 text-zinc-400" aria-hidden="true" /> {branch.phone}
+                      </a>
+                      <a href={`mailto:${branch.email}`} className="inline-flex min-h-[44px] items-center gap-2 break-all text-zinc-600 transition-colors hover:text-brand-red dark:text-zinc-400">
+                        <Mail className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" /> {branch.email}
+                      </a>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 pt-4">
+                  <div className="grid grid-cols-1 gap-2.5 pt-4 min-[22em]:grid-cols-2">
                     <Link
                       href={branchPagePath(branch.id)}
                       aria-label={`${t.common.viewDetails}: ${branch.name}`}
-                      className={buttonStyles({ variant: 'outline', size: 'md', className: 'px-3 text-xs' })}
+                      className={buttonStyles({ variant: 'outline', size: 'md', className: 'px-2 text-xs tracking-wide lg:px-3 lg:tracking-widest' })}
                     >
-                      <Navigation className="h-3 w-3" aria-hidden="true" /> {t.common.viewDetails}
+                      {t.common.viewDetails}
                     </Link>
                     <Link
-                      href={`/contact?subject=Free%20Trial%20Class%20Booking&branch=${encodeURIComponent(branch.name)}`}
-                      className={buttonStyles({ variant: 'primary', size: 'md', className: 'px-3 text-xs' })}
+                      href={freeClassHref({ branch: branch.id })}
+                      className={buttonStyles({ variant: 'primary', size: 'md', className: 'px-2 text-xs tracking-wide lg:px-3 lg:tracking-widest' })}
                     >
-                      {t.nav.bookTrial} <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      {t.nav.bookTrial} <ArrowRight className="hidden h-3 w-3 lg:block" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

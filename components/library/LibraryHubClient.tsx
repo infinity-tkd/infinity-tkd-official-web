@@ -229,7 +229,9 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
         <section className="mb-12 sm:mb-16">
           <div className="flex items-center justify-between gap-4 mb-4">
             <div>
-              <span className="type-kicker mb-1 block text-brand-red">{t.library.disciplinesBadge}</span>
+              <span className="type-kicker mb-1 block text-brand-red">
+                {t.library.disciplinesBadge.replace('{n}', language === 'km' ? khmerDigits(localizedCategories.length) : String(localizedCategories.length))}
+              </span>
               <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
                 {t.library.disciplinesTitle}
               </h2>

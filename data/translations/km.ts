@@ -148,7 +148,7 @@ export const km: Translations = {
     heroTitle2: 'បច្ចេកទេស',
     heroSubtitle:
       'ស្វែងរក Poomsae ការទាត់ ការទប់ ជំហរ ឬច្បាប់ណាមួយដែលយើងបង្រៀន ជាមួយជំហាននីមួយៗ កំហុសដែលកើតមានញឹកញាប់ និងឈ្មោះជាភាសាកូរ៉េ។',
-    disciplinesBadge: 'មុខវិជ្ជា ៦',
+    disciplinesBadge: 'មុខវិជ្ជា {n}',
     disciplinesTitle: 'ជ្រើសរើសមុខវិជ្ជា',
     encyclopediaTitle1: 'បច្ចេកទេស',
     encyclopediaTitle2: 'ទាំងអស់',
@@ -268,6 +268,8 @@ export const km: Translations = {
     pairsTitle: 'ជ្រើសរើសពីរថ្ងៃរបស់អ្នក',
     pairsText: 'សមាជិកភាពគឺរៀន {classes} ដងក្នុងមួយសប្តាហ៍។ កាលវិភាគរបស់យើងចែកជាគូថ្ងៃ ដូច្នេះសូមជ្រើសរើសគូថ្ងៃដែលងាយស្រួលសម្រាប់អ្នក។',
     kidsClass: 'ថ្នាក់កុមារ',
+    to: ' ដល់ ',
+    and: ' និង ',
     days: {
       Monday: 'ចន្ទ',
       Tuesday: 'អង្គារ',
@@ -512,6 +514,8 @@ export const km: Translations = {
     reachPlaceholder: '012 345 678 ឬ @yourname',
     messagePlaceholder: 'ឧទាហរណ៍៖ កូនខ្ញុំអាយុ ៧ ឆ្នាំ មិនធ្លាប់រៀនតេក្វាន់ដូ។ តើគួរសាកល្បងថ្នាក់ណា?',
     eitherBranch: 'សាខាណាក៏បាន',
+    trialTitle: 'ចង់សាកល្បងថ្នាក់មួយទេ?',
+    trialText: 'ទម្រង់កក់ខ្លីសួរតែថាអ្នកណា កន្លែងណា និងថ្ងៃណា។ ថ្នាក់ដំបូងមិនគិតថ្លៃទេ។',
     quickTitle: 'ផ្ញើសារមកយើងឥឡូវនេះ',
     quickText: 'វិធីលឿនបំផុតដើម្បីទទួលបានចម្លើយ៖',
     channelsTitle: 'បណ្តាញសង្គមរបស់យើង',

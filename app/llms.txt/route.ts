@@ -9,6 +9,7 @@ import { siteSettings } from '@/config/siteSettings'
 export const dynamic = 'force-static'
 
 const MAIN_PAGES: [path: string, about: string][] = [
+  ['/free-class', 'Book a free first class: who it is for, which dojang, which day and time'],
   ['/about/facts', 'Fact sheet: founders, dojangs, class hours and what is taught'],
   ['/pricing', 'Current membership prices'],
   ['/programs/kids-taekwondo', 'Classes for children and teenagers'],

@@ -83,7 +83,7 @@ export const historyItems: LibraryItem[] = [
         links: [
           { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
           { href: '/programs/adult-taekwondo', label: 'Taekwondo for adults and beginners' },
-          { href: '/contact?subject=Free%20Trial%20Booking', label: 'Book a free trial class' },
+          { href: '/free-class', label: 'Book a free trial class' },
         ],
       },
       {
@@ -168,7 +168,7 @@ export const historyItems: LibraryItem[] = [
             links: [
               { href: '/programs/kids-taekwondo', label: 'ថ្នាក់តេក្វាន់ដូសម្រាប់កុមារ' },
               { href: '/programs/adult-taekwondo', label: 'តេក្វាន់ដូសម្រាប់មនុស្សពេញវ័យ និងអ្នកចាប់ផ្តើម' },
-              { href: '/contact?subject=Free%20Trial%20Booking', label: 'ចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ' },
+              { href: '/free-class', label: 'ចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ' },
             ],
           },
           {

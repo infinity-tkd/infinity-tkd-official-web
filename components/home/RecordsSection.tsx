@@ -8,6 +8,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { tournamentAchievements } from '@/data/achievements'
 import { useLanguage } from '@/context/LanguageContext'
 import { useMedalName } from '@/lib/useMedalName'
+import { cn } from '@/lib/utils'
 
 const FEATURED_COUNT = 3
 
@@ -34,7 +35,7 @@ export function RecordsSection() {
           </Link>
         </div>
 
-        <SafeGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3" isolateItems>
+        <SafeGrid className={cn('grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6', records.length > 2 && 'lg:grid-cols-3')} isolateItems>
           {records.map((record) => (
             <article
               key={record.id}
@@ -54,7 +55,7 @@ export function RecordsSection() {
 
               <div className="flex items-center gap-1.5 border-t border-zinc-200 pt-3 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
-                <span className="truncate">{record.athleteOrTeam}</span>
+                <span>{record.athleteOrTeam}</span>
               </div>
             </article>
           ))}

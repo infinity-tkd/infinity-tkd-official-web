@@ -4,7 +4,6 @@ import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
 import {
   Activity,
-  AlertCircle,
   CalendarDays,
   CheckCircle2,
   Heart,
@@ -25,6 +24,7 @@ import {
   detectMaliciousPayload,
 } from '@/lib/security'
 import { Card3D } from '@/components/ui/Card3D'
+import { FormProblem } from '@/components/ui/FormProblem'
 import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
@@ -185,12 +185,6 @@ export default function IncubatorPage() {
       return
     }
 
-    const rateCheck = checkRateLimit('incubator_pitch_submit', 3)
-    if (!rateCheck.allowed) {
-      setProblem({ ours: 'Please wait a moment before sending another idea.' })
-      return
-    }
-
     if (
       detectMaliciousPayload(formData.studentName) ||
       detectMaliciousPayload(formData.email) ||
@@ -216,6 +210,12 @@ export default function IncubatorPage() {
 
     if (!isValidEmail(cleanEmail)) {
       setProblem({ ours: 'Please enter a valid email address.' })
+      return
+    }
+
+    // Pause between two messages. Last, so that a mistake put right quickly is not told to wait.
+    if (!checkRateLimit('incubator_pitch_submit', 3).allowed) {
+      setProblem({ ours: 'Please wait a moment before sending another idea.' })
       return
     }
 
@@ -431,19 +431,9 @@ export default function IncubatorPage() {
                 aria-hidden="true"
               />
 
-              {errorMsg && (
-                <div
-                  role="alert"
-                  className="p-3.5 bg-brand-red/10 border border-brand-red/30 rounded-xl text-xs text-brand-red font-bold flex items-center gap-2"
-                >
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="incubator-name" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                  <label htmlFor="incubator-name" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                     {t.incubator.studentName} *
                   </label>
                   <input
@@ -462,7 +452,7 @@ export default function IncubatorPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="incubator-belt" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                  <label htmlFor="incubator-belt" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                     {t.incubator.beltRank} *
                   </label>
                   <input
@@ -482,7 +472,7 @@ export default function IncubatorPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="incubator-phone" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                  <label htmlFor="incubator-phone" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                     {say('WhatsApp / Phone')} *
                   </label>
                   <input
@@ -502,7 +492,7 @@ export default function IncubatorPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="incubator-email" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                  <label htmlFor="incubator-email" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                     {say('Email Address')} *
                   </label>
                   <input
@@ -523,7 +513,7 @@ export default function IncubatorPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="incubator-track" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                <label htmlFor="incubator-track" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                   {t.incubator.projectTrack} *
                 </label>
                 <select
@@ -542,7 +532,7 @@ export default function IncubatorPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="incubator-summary" className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 ml-1">
+                <label htmlFor="incubator-summary" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
                   {t.incubator.conceptSummary} *
                 </label>
                 <textarea
@@ -559,6 +549,7 @@ export default function IncubatorPage() {
                 />
               </div>
 
+              <FormProblem text={errorMsg} />
               <button
                 type="submit"
                 disabled={isSubmitting || !ready}

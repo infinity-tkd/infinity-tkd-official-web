@@ -50,7 +50,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
-import { prefetchFor } from '@/config/navigation'
+import { FREE_TRIAL_HREF, prefetchFor } from '@/config/navigation'
 import type { AnswerEntry, QuestionLink } from '@/data/searchQuestions'
 import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
 import { khmerDigits } from '@/components/seo/localized'
@@ -682,7 +682,7 @@ export function TechniqueDetailClient({
             )}
 
             {item.blogContent && item.blogContent.length > 0 ? (
-              <div lang={bodyLang} className="space-y-4 text-zinc-700 dark:text-zinc-300 font-light leading-relaxed text-sm sm:text-base">
+              <div lang={bodyLang} className="max-w-[44rem] space-y-4 text-zinc-700 dark:text-zinc-300 font-light leading-relaxed text-sm sm:text-base">
                 {item.blogContent.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
@@ -699,7 +699,7 @@ export function TechniqueDetailClient({
                       <h2 id={headingId} className="mb-3 text-lg font-bold leading-snug text-zinc-900 sm:text-xl dark:text-white">
                         {section.heading}
                       </h2>
-                      <div className="space-y-3 text-sm font-light leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
+                      <div className="max-w-[44rem] space-y-3 text-sm font-light leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
                         {section.paragraphs.map((paragraph, i) => (
                           <p key={i}>{paragraph}</p>
                         ))}
@@ -1013,7 +1013,7 @@ export function TechniqueDetailClient({
                       <span className="text-[11px] text-zinc-400 block truncate">
                         {rel.koreanName}
                       </span>
-                      <strong className="text-xs font-bold text-zinc-900 dark:text-white truncate block group-hover:text-brand-red transition-colors">
+                      <strong className="text-xs font-bold text-zinc-900 dark:text-white line-clamp-2 leading-snug group-hover:text-brand-red transition-colors">
                         {rel.name}
                       </strong>
                     </div>
@@ -1025,13 +1025,13 @@ export function TechniqueDetailClient({
         )}
 
         {/* Lead Gen Banner (14px radius) */}
-        <div className="dark p-8 sm:p-12 rounded-2xl bg-zinc-900 text-white border border-brand-red/40 relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="dark p-6 sm:p-12 rounded-2xl bg-zinc-900 text-white border border-brand-red/40 relative overflow-hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
           <div className="space-y-2 max-w-lg">
             <span className="text-xs font-bold uppercase tracking-widest text-brand-red block">
               {t.library.inPersonMastery}
             </span>
             <h3 className="text-2xl font-black uppercase">
-              {t.library.readyToExplore} {item.name}?
+              {t.library.readyToExplore} {item.name.replace(/\?$/, '')}?
             </h3>
             <p className="text-[13px] sm:text-sm text-zinc-400 leading-relaxed">
               {t.library.leadGenDesc}
@@ -1039,8 +1039,8 @@ export function TechniqueDetailClient({
           </div>
 
           <Link
-            href={`/contact?subject=Trial%20Booking%20for%20${encodeURIComponent(item.name)}`}
-            className="px-8 py-4 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all whitespace-nowrap"
+            href={FREE_TRIAL_HREF}
+            className="px-4 sm:px-8 py-4 rounded-xl bg-brand-red text-white text-center text-xs font-bold uppercase tracking-wider sm:tracking-widest hover:bg-white hover:text-black transition-all sm:whitespace-nowrap"
           >
             {t.library.claimFreeTrial}
           </Link>
