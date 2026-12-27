@@ -357,7 +357,7 @@ export default function AchievementsPage() {
                 <button
                   onClick={() => setSearchQuery('')}
                   aria-label={say('Clear search input')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-2 min-w-[36px] min-h-[36px] coarse:min-w-[44px] coarse:min-h-[44px] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -470,7 +470,7 @@ export default function AchievementsPage() {
                                     />
                                   ))}
                                 </div>
-                                <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate">
+                                <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 min-w-0 break-words">
                                   {record.studentCompetitors[0].name}
                                   {record.studentCompetitors.length > 1 &&
                                     ` +${record.studentCompetitors.length - 1} more`}
@@ -488,7 +488,7 @@ export default function AchievementsPage() {
                         <div className="pt-4 border-t border-zinc-200/60 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                           <div className="flex items-center gap-1.5 font-bold text-zinc-800 dark:text-zinc-200 min-w-0">
                             <ShieldCheck className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                            <span className="truncate">{record.athleteOrTeam}</span>
+                            <span className="min-w-0 break-words">{record.athleteOrTeam}</span>
                           </div>
 
                           <div className="flex items-center justify-between sm:justify-end gap-2 text-zinc-400">
@@ -582,7 +582,7 @@ export default function AchievementsPage() {
                             <span className="text-[11px] font-bold uppercase tracking-widest text-brand-red block">
                               {student.division}
                             </span>
-                            <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate">
+                            <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200 min-w-0 break-words">
                               {student.tournamentName} ({student.year})
                             </p>
                           </div>
@@ -652,7 +652,7 @@ export default function AchievementsPage() {
 
           {/* Modal Container */}
           <div
-            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92vh] sm:max-h-[90vh] flex flex-col z-10 animate-fade-in-up"
+            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92dvh] sm:max-h-[90dvh] flex flex-col z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Close Button */}
@@ -665,7 +665,7 @@ export default function AchievementsPage() {
             </button>
 
             {/* Modal Header Banner */}
-            <div className="dark relative p-6 sm:p-8 bg-zinc-900 text-white overflow-hidden border-b border-zinc-800">
+            <div className="dark relative shrink-0 p-6 sm:p-8 short:px-6 short:py-4 bg-zinc-900 text-white overflow-hidden border-b border-zinc-800">
 
               <div className="relative z-10 pr-8">
                 <div className="flex flex-wrap items-center gap-2.5 mb-3">
@@ -836,7 +836,7 @@ export default function AchievementsPage() {
               {selectedTrophy.verifiedBy && (
                 <div className="p-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 flex items-center justify-between gap-2">
                   <span className="font-medium">{say('Sanctioning Body:')}</span>
-                  <span className="font-bold text-zinc-900 dark:text-white truncate">
+                  <span className="font-bold text-zinc-900 dark:text-white min-w-0 break-words">
                     {selectedTrophy.verifiedBy}
                   </span>
                 </div>
@@ -849,7 +849,7 @@ export default function AchievementsPage() {
                 </span>
                 <Link
                   href={`/contact?subject=Inquiry%20regarding%20${encodeURIComponent(selectedTrophy.tournament)}`}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all text-center flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all text-center flex items-center justify-center gap-2"
                 >
                   {say('Join Competition Team')} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -873,7 +873,7 @@ export default function AchievementsPage() {
           <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
 
           <div
-            className="relative w-full max-w-lg bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92vh] sm:max-h-[90vh] flex flex-col z-10 animate-fade-in-up"
+            className="relative w-full max-w-lg bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92dvh] sm:max-h-[90dvh] flex flex-col z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}

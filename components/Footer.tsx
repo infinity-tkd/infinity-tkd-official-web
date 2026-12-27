@@ -5,6 +5,7 @@ import Link from '@/components/ui/SiteLink'
 import { Facebook, Instagram, Linkedin, MessageCircle, Rss, Send, Youtube } from 'lucide-react'
 import { InfinityLogo } from './InfinityLogo'
 import { siteSettings } from '@/config/siteSettings'
+import { ACADEMY_APPS } from '@/config/academyApps'
 import { getFooterColumns, MESSAGING_LINKS, prefetchFor, type LinkedPages } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { SITE_KM } from '@/data/khmer/site'
@@ -116,6 +117,14 @@ export function Footer({ linked }: { linked: LinkedPages }) {
                     </Link>
                   </li>
                 ))}
+                {/* The student app, last in the academy's own column. */}
+                {index === 0 && (
+                  <li>
+                    <a href={ACADEMY_APPS.studentPortal} className="block py-1.5 transition-colors hover:text-brand-red dark:hover:text-white coarse:py-3.5">
+                      {t.pricing.portalSignIn}
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           ))}

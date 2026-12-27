@@ -291,7 +291,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
                     <Link
                       href={`/library/${cat.id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex min-h-[32px] items-center gap-1 text-brand-red transition-opacity hover:opacity-80"
+                      className="inline-flex min-h-[32px] coarse:min-h-[44px] items-center gap-1 text-brand-red transition-opacity hover:opacity-80"
                     >
                       {say('Open hub')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
@@ -381,7 +381,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
                   setSelectedCategory('all')
                   setSelectedDifficulty('all')
                 }}
-                className="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex min-h-[44px] items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> {say('Reset Filters')}
               </button>
@@ -408,11 +408,11 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
           <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
 
           <div
-            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92vh] flex flex-col z-10 animate-fade-in-up"
+            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92dvh] flex flex-col z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Media Frame */}
-            <div className="relative h-56 sm:h-64 w-full overflow-hidden shrink-0">
+            <div className="relative h-56 sm:h-64 short:h-28 w-full overflow-hidden shrink-0">
               <PhotoOrPlate src={modalItem.image} plateName={modalItem.plate ?? modalItem.koreanName} alt={modalItem.name} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
 
@@ -428,11 +428,11 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
               </div>
 
               {/* Title & Korean Subtitle */}
-              <div className="absolute bottom-4 left-4 right-4 z-20">
+              <div className="absolute bottom-4 left-4 right-4 z-20 short:right-20">
                 <span className="text-xs text-brand-red font-bold block mb-0.5">
                   {modalItem.koreanName} &bull; {modalItem.beltLevel}
                 </span>
-                <h3 id="library-modal-title" className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-white tracking-tight leading-tight">
+                <h3 id="library-modal-title" className="text-xl sm:text-2xl md:text-3xl short:text-xl font-black uppercase text-white tracking-tight leading-tight">
                   {modalItem.name}
                 </h3>
               </div>
@@ -739,7 +739,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
                     <span className="text-[11px] text-zinc-400 font-bold uppercase block">
                       {t.library.officialCitation}
                     </span>
-                    <span className="font-medium text-zinc-900 dark:text-white truncate block">
+                    <span className="font-medium text-zinc-900 dark:text-white min-w-0 break-words block">
                       {modalItem.sourceName || modalItem.sourceUrl}
                     </span>
                   </div>
@@ -747,7 +747,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
                     href={modalItem.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-brand-red hover:text-white transition-colors shrink-0 inline-flex items-center gap-1 font-bold"
+                    className="px-3 py-1.5 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-brand-red hover:text-white transition-colors shrink-0 inline-flex items-center gap-1 font-bold coarse:min-h-[44px]"
                   >
                     {t.library.visitSource} <ExternalLink className="w-3 h-3" />
                   </a>
@@ -759,7 +759,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
                 <span className="text-[11px] text-zinc-400">ID: {modalItem.id}</span>
                 <Link
                   href={`/library/${modalItem.category}/${modalItem.slug}`}
-                  className="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center gap-1.5 coarse:min-h-[44px]"
                 >
                   {t.library.dedicatedPage} <ArrowRight className="w-3 h-3" />
                 </Link>

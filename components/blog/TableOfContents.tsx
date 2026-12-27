@@ -22,7 +22,7 @@ function HeadingList({ headings }: { headings: BlogHeading[] }) {
           <a
             href={`#${heading.id}`}
             className={cn(
-              'block border-l-2 border-transparent py-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:border-brand-red hover:text-brand-red transition-colors',
+              'block border-l-2 border-transparent py-1.5 coarse:py-3 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:border-brand-red hover:text-brand-red transition-colors',
               heading.level === 3 ? 'pl-6 text-[13px]' : 'pl-3'
             )}
           >

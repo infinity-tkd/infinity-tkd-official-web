@@ -142,18 +142,18 @@ export function TechniqueDetailClient({
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
         {/* Navigation Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400 mb-6 flex-wrap">
-          <Link href="/library" className="inline-flex min-h-[32px] items-center hover:text-brand-red transition-colors">
+          <Link href="/library" className="inline-flex min-h-[32px] coarse:min-h-[44px] items-center hover:text-brand-red transition-colors">
             {t.library.heroTitle1} {t.library.heroTitle2}
           </Link>
           <span>/</span>
           <Link
             href={`/library/${item.category}`}
-            className="inline-flex min-h-[32px] items-center hover:text-brand-red transition-colors text-brand-red"
+            className="inline-flex min-h-[32px] coarse:min-h-[44px] items-center hover:text-brand-red transition-colors text-brand-red"
           >
             {sectionTitle || item.category}
           </Link>
           <span>/</span>
-          <span className="text-zinc-900 dark:text-white truncate">{item.name}</span>
+          <span className="text-zinc-900 dark:text-white min-w-0 break-words">{item.name}</span>
         </div>
 
         {/* Hero Banner (14px radius) */}
@@ -162,7 +162,8 @@ export function TechniqueDetailClient({
           {isPoomsae && item.diagramSymbol && (
             <div
               aria-hidden="true"
-              data-glyph={item.diagramSymbol}
+              // Only the symbol: its explanation in brackets was cut off behind the title.
+              data-glyph={item.diagramSymbol.split(' (')[0]}
               className="absolute -right-4 -top-6 text-9xl font-black text-zinc-100 dark:text-zinc-800/30 select-none pointer-events-none font-serif opacity-40 before:content-[attr(data-glyph)]"
             />
           )}
@@ -178,39 +179,29 @@ export function TechniqueDetailClient({
                   roman={item.danMastery.beltStripeRoman}
                 />
               )}
-              <span className="text-zinc-400" aria-hidden="true">&bull;</span>
               <span className="text-[11px] text-zinc-500">{word(item.difficulty)}</span>
               {item.danMastery && (
-                <>
-                  <span className="text-zinc-400" aria-hidden="true">&bull;</span>
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border border-zinc-500/20">
-                    {t.library.characteristicOfMaster} {item.danMastery.masterCharacteristic}
-                  </span>
-                </>
+                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border border-zinc-500/20">
+                  {t.library.characteristicOfMaster} {item.danMastery.masterCharacteristic}
+                </span>
               )}
               {item.taegeukPhilosophy && (
-                <>
-                  <span className="text-zinc-400" aria-hidden="true">&bull;</span>
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-brand-red/10 text-brand-red border border-brand-red/20 flex items-center gap-1">
-                    <span className="font-serif">{item.taegeukPhilosophy.trigramSymbol}</span>
-                    <span>
-                      {item.taegeukPhilosophy.trigramName} &bull;{' '}
-                      {item.taegeukPhilosophy.naturalElement.split('(')[0].trim()}
-                    </span>
+                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-brand-red/10 text-brand-red border border-brand-red/20 flex items-center gap-1">
+                  <span className="font-serif">{item.taegeukPhilosophy.trigramSymbol}</span>
+                  <span>
+                    {item.taegeukPhilosophy.trigramName} &bull;{' '}
+                    {item.taegeukPhilosophy.naturalElement.split('(')[0].trim()}
                   </span>
-                </>
+                </span>
               )}
               {item.newPoomsaeSpec && (
-                <>
-                  <span className="text-zinc-400" aria-hidden="true">&bull;</span>
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border border-zinc-500/20 flex items-center gap-1">
-                    <span>{language === 'km' ? `ទម្រង់ទី ${khmerDigits(item.newPoomsaeSpec.formNumber)}` : `Form #${item.newPoomsaeSpec.formNumber}`}</span>
-                    <span aria-hidden="true">&bull;</span>
-                    <span>{item.newPoomsaeSpec.targetAge.split('(')[0].trim()}</span>
-                    <span aria-hidden="true">&bull;</span>
-                    <span>{item.newPoomsaeSpec.officialDuration}</span>
-                  </span>
-                </>
+                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border border-zinc-500/20 flex items-center gap-1">
+                  <span>{language === 'km' ? `ទម្រង់ទី ${khmerDigits(item.newPoomsaeSpec.formNumber)}` : `Form #${item.newPoomsaeSpec.formNumber}`}</span>
+                  <span aria-hidden="true">&bull;</span>
+                  <span>{item.newPoomsaeSpec.targetAge.split('(')[0].trim()}</span>
+                  <span aria-hidden="true">&bull;</span>
+                  <span>{item.newPoomsaeSpec.officialDuration}</span>
+                </span>
               )}
             </div>
 
@@ -1010,7 +1001,7 @@ export function TechniqueDetailClient({
                       className="w-12 h-12 rounded-lg object-cover grayscale group-hover:grayscale-0 transition-all shrink-0"
                     />
                     <div className="min-w-0">
-                      <span className="text-[11px] text-zinc-400 block truncate">
+                      <span className="text-[11px] text-zinc-400 block min-w-0 break-words">
                         {rel.koreanName}
                       </span>
                       <strong className="text-xs font-bold text-zinc-900 dark:text-white line-clamp-2 leading-snug group-hover:text-brand-red transition-colors">

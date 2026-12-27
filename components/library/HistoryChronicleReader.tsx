@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { createPortal } from 'react-dom'
 import {
   BookOpen,
   Calendar,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react'
 import { historyItems } from '@/data/library/history/history'
 import { useLanguage } from '@/context/LanguageContext'
+import { useDialog } from '@/lib/a11y'
 import { HistoryTimetable } from './HistoryTimetable'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 
@@ -36,6 +38,8 @@ export function HistoryChronicleReader() {
   const [selectedLessonIndex, setSelectedLessonIndex] = React.useState(0)
   const [fontSize, setFontSize] = React.useState<'sm' | 'base' | 'lg'>('base')
   const [activeReadingModal, setActiveReadingModal] = React.useState<any | null>(null)
+  const readingDialogRef = React.useRef<HTMLDivElement>(null)
+  useDialog(Boolean(activeReadingModal), readingDialogRef, () => setActiveReadingModal(null))
   const [activeTab, setActiveTab] = React.useState<
     'article' | 'timetable' | 'dobok' | 'organizations' | 'philosophy' | 'power'
   >('article')
@@ -232,7 +236,7 @@ export function HistoryChronicleReader() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] text-zinc-400 uppercase">Primary Source</span>
-                <span className="text-zinc-600 dark:text-zinc-400 text-xs truncate max-w-[200px]">
+                <span className="text-zinc-600 dark:text-zinc-400 text-xs min-w-0 break-words max-w-[200px]">
                   {activeLesson.sourceName || 'Kukkiwon Archives'}
                 </span>
               </div>
@@ -705,27 +709,34 @@ export function HistoryChronicleReader() {
       {/* -------------------------------------------------------------------- */}
       {/* SCHOLARLY READING MODAL */}
       {/* -------------------------------------------------------------------- */}
-      {activeReadingModal && (
+      {/* At the end of the page: inside the faded-in box around this section, the cards below it covered the window. */}
+      {activeReadingModal && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in"
           onClick={() => setActiveReadingModal(null)}
+          ref={readingDialogRef}
+          role="dialog"
+          aria-modal="true"
+          tabIndex={-1}
+          aria-labelledby="history-reading-title"
         >
           <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
 
           <div
-            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[90vh] flex flex-col z-10 animate-fade-in-up"
+            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[90dvh] flex flex-col z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900/60">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-brand-red" />
-                <h4 className="text-sm font-black uppercase text-zinc-900 dark:text-white">
+                <h4 id="history-reading-title" className="text-sm font-black uppercase text-zinc-900 dark:text-white">
                   {activeReadingModal.name}
                 </h4>
               </div>
               <button
                 onClick={() => setActiveReadingModal(null)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                aria-label="Close"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -756,7 +767,8 @@ export function HistoryChronicleReader() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )

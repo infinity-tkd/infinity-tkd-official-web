@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { createPortal } from 'react-dom'
 import {
   FileText,
   Download,
@@ -24,6 +25,7 @@ import {
 import { competitionRulesItems } from '@/data/library/rules/competitionRules'
 import { ruleDocumentFileName, ruleDocuments } from '@/data/library/rules/ruleDocuments'
 import { useLanguage } from '@/context/LanguageContext'
+import { useDialog } from '@/lib/a11y'
 
 interface CompetitionRulesViewerProps {
   onSelectRule?: (ruleId: string) => void
@@ -33,6 +35,9 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
   const { language } = useLanguage()
   const [activeRuleType, setActiveRuleType] = React.useState<'kyorugi' | 'poomsae'>('kyorugi')
   const [isPdfModalOpen, setIsPdfModalOpen] = React.useState(false)
+  const pdfDialogRef = React.useRef<HTMLDivElement>(null)
+  const pdfFrameRef = React.useRef<HTMLIFrameElement>(null)
+  useDialog(isPdfModalOpen, pdfDialogRef, () => setIsPdfModalOpen(false))
   const [pdfZoom, setPdfZoom] = React.useState(100)
   const [activeRuleModal, setActiveRuleModal] = React.useState<any | null>(null)
 
@@ -234,15 +239,21 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
       {/* -------------------------------------------------------------------- */}
       {/* PDF VIEWER MODAL (Full Online Read, Download, Zoom & Print) */}
       {/* -------------------------------------------------------------------- */}
-      {isPdfModalOpen && currentPdf.file && (
+      {/* At the end of the page, see HistoryChronicleReader. */}
+      {isPdfModalOpen && currentPdf.file && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in"
           onClick={() => setIsPdfModalOpen(false)}
+          ref={pdfDialogRef}
+          role="dialog"
+          aria-modal="true"
+          tabIndex={-1}
+          aria-labelledby="rules-viewer-title"
         >
           <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
 
           <div
-            className="dark relative w-full max-w-5xl bg-zinc-900 text-white shadow-2xl rounded-2xl border border-zinc-800 overflow-hidden h-[92vh] flex flex-col z-10 animate-fade-in-up"
+            className="dark relative w-full max-w-5xl bg-zinc-900 text-white shadow-2xl rounded-2xl border border-zinc-800 overflow-hidden h-[92dvh] flex flex-col z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* PDF Viewer Control Bar */}
@@ -250,7 +261,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
               <div className="flex items-center gap-2 min-w-0">
                 <FileText className="w-4 h-4 text-brand-red shrink-0" />
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold truncate max-w-xs sm:max-w-md">
+                  <h4 id="rules-viewer-title" className="text-xs sm:text-sm font-bold min-w-0 break-words max-w-xs sm:max-w-md">
                     {currentPdf.title}
                   </h4>
                   <span className="text-[11px] text-zinc-400 block">
@@ -263,16 +274,18 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={() => setPdfZoom((z) => Math.max(50, z - 15))}
-                  className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
+                  className="coarse:min-h-[44px] coarse:min-w-[44px] inline-flex items-center justify-center p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
                   title="Zoom Out"
+                  aria-label="Zoom out"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                 </button>
                 <span className="text-xs px-2 text-zinc-400">{pdfZoom}%</span>
                 <button
                   onClick={() => setPdfZoom((z) => Math.min(200, z + 15))}
-                  className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
+                  className="coarse:min-h-[44px] coarse:min-w-[44px] inline-flex items-center justify-center p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
                   title="Zoom In"
+                  aria-label="Zoom in"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
                 </button>
@@ -282,22 +295,31 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
                 <a
                   href={currentPdf.file}
                   download={ruleDocumentFileName(currentPdf)}
-                  className="px-3 py-1.5 rounded-lg bg-brand-red text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm"
+                  className="px-3 py-1.5 rounded-lg bg-brand-red text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm coarse:min-h-[44px]"
                 >
                   <Download className="w-3.5 h-3.5" /> Download
                 </a>
 
                 <button
-                  onClick={() => window.print()}
-                  className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
+                  onClick={() => {
+                    // The document, not the page behind this window; a browser that cannot print the frame opens the file.
+                    try {
+                      pdfFrameRef.current?.contentWindow?.focus()
+                      pdfFrameRef.current?.contentWindow?.print()
+                    } catch {
+                      window.open(currentPdf.file, '_blank', 'noopener')
+                    }
+                  }}
+                  className="coarse:min-h-[44px] coarse:min-w-[44px] inline-flex items-center justify-center p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
                   title="Print"
+                  aria-label="Print"
                 >
                   <Printer className="w-3.5 h-3.5" />
                 </button>
 
                 <button
                   onClick={() => setIsPdfModalOpen(false)}
-                  className="dark p-2 rounded-lg bg-zinc-900 hover:bg-red-600 text-white text-xs transition-colors ml-1"
+                  className="dark flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-zinc-900 hover:bg-red-600 text-white text-xs transition-colors sm:ml-1"
                   aria-label="Close"
                 >
                   <X className="w-4 h-4" />
@@ -313,6 +335,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
               >
                 {/* Iframe with fallback placeholder */}
                 <iframe
+                  ref={pdfFrameRef}
                   src={`${currentPdf.file}#toolbar=0&navpanes=0`}
                   title={currentPdf.title}
                   className="w-full h-full border-0 min-h-[500px]"
@@ -320,7 +343,8 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )

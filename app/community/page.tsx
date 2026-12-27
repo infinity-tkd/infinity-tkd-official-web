@@ -546,7 +546,7 @@ export default function CommunityPage() {
           <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
 
           <div
-            className="relative w-full max-w-4xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92vh] sm:max-h-[90vh] flex flex-col md:flex-row z-10 animate-fade-in-up"
+            className="relative w-full max-w-4xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92dvh] sm:max-h-[90dvh] flex flex-col md:flex-row z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -619,7 +619,7 @@ export default function CommunityPage() {
                       className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                      <span className="truncate">{spec}</span>
+                      <span className="min-w-0 break-words">{spec}</span>
                     </div>
                   ))}
                 </div>

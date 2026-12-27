@@ -532,7 +532,7 @@ export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }:
   }
 
   const controlClass =
-    'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-200 transition-colors hover:border-brand-red hover:text-white disabled:opacity-40 disabled:hover:border-zinc-800'
+    'inline-flex h-10 w-10 coarse:h-11 coarse:w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-200 transition-colors hover:border-brand-red hover:text-white disabled:opacity-40 disabled:hover:border-zinc-800'
 
   return (
     <section
@@ -858,7 +858,7 @@ export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }:
                     disabled={mode === 'practice'}
                     aria-current={active ? 'step' : undefined}
                     className={cn(
-                      'flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors disabled:cursor-default',
+                      'flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors disabled:cursor-default coarse:min-h-[44px]',
                       active ? 'bg-brand-red/15 text-white' : 'text-zinc-400 enabled:hover:bg-zinc-900 enabled:hover:text-zinc-200'
                     )}
                   >

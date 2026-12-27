@@ -205,7 +205,7 @@ export function HistoryHeritageMaster() {
                 </span>
               </div>
 
-              <div className="mt-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-700/60 text-[11px] text-zinc-500 truncate">
+              <div className="mt-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-700/60 text-[11px] text-zinc-500 min-w-0 break-words">
                 {pillar.subtitle}
               </div>
             </button>
@@ -345,7 +345,7 @@ export function HistoryHeritageMaster() {
                         <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: item.tagColor }} />
                         {item.era}
                       </span>
-                      <span className="text-xs block opacity-80 truncate">
+                      <span className="text-xs block opacity-80 min-w-0 break-words">
                         {item.koreanTitle.split('(')[0]}
                       </span>
                     </div>
@@ -371,7 +371,7 @@ export function HistoryHeritageMaster() {
                     </p>
 
                     <div className="pt-2 flex items-center justify-between text-xs border-t border-zinc-100 dark:border-zinc-800">
-                      <span className="text-xs text-zinc-500 truncate max-w-[320px]">
+                      <span className="text-xs text-zinc-500 min-w-0 break-words max-w-[320px]">
                         {ht.colFigures}: {item.keyFigures}
                       </span>
                       <span className="text-brand-red font-bold text-xs inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
@@ -412,10 +412,10 @@ export function HistoryHeritageMaster() {
                         <td className="p-3 font-bold text-zinc-900 dark:text-white max-w-xs">
                           {item.title}
                         </td>
-                        <td className="p-3 text-zinc-500 max-w-xs truncate">
+                        <td className="p-3 text-zinc-500 max-w-xs min-w-0 break-words">
                           {item.koreanTitle}
                         </td>
-                        <td className="p-3 text-zinc-500 max-w-xs truncate">
+                        <td className="p-3 text-zinc-500 max-w-xs min-w-0 break-words">
                           {item.keyFigures}
                         </td>
                         <td className="p-3 text-right whitespace-nowrap">
@@ -903,7 +903,7 @@ export function HistoryHeritageMaster() {
                 </div>
 
                 <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                  <span className="text-zinc-400 text-[11px] truncate max-w-[190px]">
+                  <span className="text-zinc-400 text-[11px] min-w-0 break-words max-w-[190px]">
                     {ht.kwanLocation}: {kwan.location.split('(')[0]}
                   </span>
                   <span className="text-brand-red font-bold text-xs inline-flex items-center gap-1">
@@ -1179,7 +1179,7 @@ export function HistoryHeritageMaster() {
           aria-labelledby="milestone-modal-title"
         >
           <div
-            className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[90vh] bg-white dark:bg-zinc-900 rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-y-auto flex flex-col justify-between"
+            className="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[90dvh] bg-white dark:bg-zinc-900 rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-y-auto flex flex-col justify-between"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sticky top-0 z-20 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md p-4 sm:p-6 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
@@ -1243,7 +1243,7 @@ export function HistoryHeritageMaster() {
             <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex justify-end">
               <button
                 onClick={() => setSelectedMilestone(null)}
-                className="px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-black text-xs font-bold uppercase cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-black text-xs font-bold uppercase cursor-pointer coarse:min-h-[44px]"
               >
                 {ht.btnClose}
               </button>
@@ -1266,7 +1266,7 @@ export function HistoryHeritageMaster() {
           aria-labelledby="kwan-modal-title"
         >
           <div
-            className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[90vh] bg-white dark:bg-zinc-900 rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-y-auto flex flex-col justify-between"
+            className="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[90dvh] bg-white dark:bg-zinc-900 rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-y-auto flex flex-col justify-between"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sticky top-0 z-20 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md p-4 sm:p-6 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
@@ -1327,7 +1327,7 @@ export function HistoryHeritageMaster() {
             <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex justify-end">
               <button
                 onClick={() => setSelectedKwan(null)}
-                className="px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-black text-xs font-bold uppercase cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-black text-xs font-bold uppercase cursor-pointer coarse:min-h-[44px]"
               >
                 {ht.btnClose}
               </button>

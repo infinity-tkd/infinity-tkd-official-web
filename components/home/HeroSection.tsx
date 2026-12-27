@@ -49,7 +49,7 @@ export function HeroSection({ prices }: { prices: MembershipPrices }) {
               type="button"
               data-motion={motion}
               onClick={toggleMotion}
-              className="hero-motion-toggle absolute -right-14 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-zinc-500 dark:hover:text-white"
+              className="hero-motion-toggle absolute -right-14 max-[18em]:-right-11 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-zinc-500 dark:hover:text-white"
             >
               <span className="hm-when-running inline-flex">
                 <Pause className="h-4 w-4" aria-hidden="true" />

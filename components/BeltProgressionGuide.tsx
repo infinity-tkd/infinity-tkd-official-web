@@ -58,7 +58,7 @@ function FormLinks({
           key={form.id}
           href={form.href}
           data-card-chip={chipAttr || undefined}
-          className="group inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800 transition-colors hover:border-brand-red hover:text-brand-red dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+          className="group inline-flex coarse:min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800 transition-colors hover:border-brand-red hover:text-brand-red dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
         >
           {form.name}
           {form.hasWalkthrough && (
@@ -474,7 +474,7 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
                       onClick={() => selectBelt(index)}
                       // Named by its visible text (belt and rank), so speech users can say what they see.
                       aria-pressed={isSelected}
-                      className={`group relative p-3 rounded-xl border transition-[border-color,background-color,box-shadow] duration-300 flex flex-col items-center text-center cursor-pointer min-h-[82px] min-w-[125px] sm:min-w-0 shrink-0 sm:shrink justify-center snap-center ${
+                      className={`group relative p-3 rounded-xl border transition-[border-color,background-color,box-shadow] duration-300 flex flex-col items-center text-center cursor-pointer min-h-[82px] min-w-[125px] sm:min-w-0 shrink-0 sm:shrink justify-start snap-center ${
                         isSelected
                           ? 'border-transparent bg-zinc-50 dark:bg-zinc-900 shadow-sm ring-1 ring-brand-red/30'
                           : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 hover:border-zinc-400 dark:hover:border-zinc-700'
@@ -494,7 +494,7 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
                       <span className="text-xs font-black uppercase tracking-tight text-zinc-900 dark:text-white leading-tight">
                         {belt.shortName}
                       </span>
-                      <span className="text-[11px] text-zinc-400 font-medium truncate max-w-full">{belt.rankTitle}</span>
+                      <span className="text-[11px] text-zinc-400 font-medium min-w-0 break-words max-w-full">{belt.rankTitle}</span>
                     </button>
                   )
                 })}

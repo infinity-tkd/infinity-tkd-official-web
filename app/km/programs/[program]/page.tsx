@@ -3,10 +3,12 @@ import { notFound } from 'next/navigation'
 import { ProgramPageClient } from '@/components/programs/ProgramPageClient'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { studentAgeDivisions } from '@/data/ageDivisions'
+import { membership } from '@/data/pricing'
 import { PROGRAMS, PROGRAM_IDS, programPath, type ProgramId } from '@/data/programs'
 import { getAnswerEntry, questionLink } from '@/lib/answers'
 import { hasKhmerPage } from '@/lib/khmerAddress'
 import { khmerBreadcrumb, khmerFaq, khmerMetadata } from '@/lib/khmerPages'
+import { membershipPrices } from '@/lib/membership'
 
 /** The program pages (/programs/kids-taekwondo, ...) in Khmer. Any other address is a 404. */
 export const dynamicParams = false
@@ -43,6 +45,7 @@ export default async function KhmerProgramPage({ params }: Props) {
         divisions={studentAgeDivisions.filter((division) => program.divisionIds.includes(division.id))}
         answer={answer}
         questionLinks={program.questions.map(questionLink)}
+        prices={membershipPrices(membership)}
       />
     </>
   )

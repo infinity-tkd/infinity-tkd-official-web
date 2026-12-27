@@ -581,7 +581,7 @@ function ContactContent() {
                       <Phone className="w-3.5 h-3.5 text-brand-red shrink-0" aria-hidden="true" />
                       <a
                         href={`tel:${branch.phone.replace(/\s+/g, '')}`}
-                        className="inline-flex min-h-[32px] items-center hover:text-brand-red font-semibold"
+                        className="inline-flex min-h-[32px] items-center hover:text-brand-red font-semibold coarse:min-h-[44px]"
                       >
                         {branch.phone}
                       </a>
@@ -603,7 +603,7 @@ function ContactContent() {
                 <h2 className="text-xs font-bold uppercase tracking-widest text-brand-red mb-4">
                   {c.channelsTitle}
                 </h2>
-                <div className="flex flex-wrap gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-3 gap-2 min-[24.375em]:grid-cols-6 sm:flex sm:flex-wrap sm:gap-3">
                   {socials.map((social) => {
                     const Icon = social.icon
                     return (
@@ -627,7 +627,7 @@ function ContactContent() {
                     target="_blank"
                     rel="noopener noreferrer"
                     // Telegram blue, deepened where it carries small text: 4.9:1 on the tint, 5.5:1 under white.
-                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#229ED9]/10 text-[#1A6FA0] dark:text-[#229ED9] hover:bg-[#1A6FA0] hover:text-white dark:hover:text-white transition-all text-xs font-bold uppercase tracking-wider touch-press"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#229ED9]/10 text-[#1A6FA0] dark:text-[#229ED9] hover:bg-[#1A6FA0] hover:text-white dark:hover:text-white transition-all text-xs font-bold uppercase tracking-wider touch-press"
                   >
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
                     {c.telegramCta}

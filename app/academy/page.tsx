@@ -338,20 +338,21 @@ export default function AcademyPage() {
           <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
 
           <div
-            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92vh] sm:max-h-[90vh] flex flex-col z-10 animate-fade-in-up"
+            className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 shadow-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-h-[92dvh] sm:max-h-[90dvh] flex flex-col z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Mobile Sheet Drag Indicator Bar */}
             <div className="sm:hidden w-12 h-1.5 bg-zinc-400/60 dark:bg-zinc-600 rounded-full mx-auto my-2 shrink-0 z-30" />
 
             {/* Modal Header */}
-            <div className="relative h-56 sm:h-72 w-full overflow-hidden shrink-0 bg-zinc-900">
+            {/* On a phone held sideways the title alone stays, so the text below has room. */}
+            <div className="relative h-56 sm:h-72 short:h-24 w-full overflow-hidden shrink-0 bg-zinc-900">
               <PhotoOrPlate
                 src={activeCourse.image}
                 plateName={activeCourse.plate}
                 alt={activeCourse.title}
                 sizes="(min-width: 768px) 768px, 100vw"
-                className="w-full h-full object-cover object-[50%_12%]"
+                className="w-full h-full object-cover object-[50%_12%] short:hidden"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
 
@@ -363,8 +364,8 @@ export default function AcademyPage() {
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="absolute bottom-6 left-6 right-6 z-20">
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest inline-block mb-2 bg-brand-red text-white">
+              <div className="absolute bottom-6 left-6 right-6 z-20 short:bottom-4 short:right-20">
+                <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest inline-block mb-2 bg-brand-red text-white short:hidden">
                   {activeCourse.badge}
                 </span>
                 <p className="text-xs text-zinc-300 font-bold uppercase tracking-wider">
@@ -372,7 +373,7 @@ export default function AcademyPage() {
                 </p>
                 <h3
                   id="course-modal-title"
-                  className="text-2xl sm:text-3xl font-black uppercase text-white tracking-tight leading-tight mt-1 break-words"
+                  className="text-2xl sm:text-3xl short:text-xl font-black uppercase text-white tracking-tight leading-tight mt-1 break-words"
                 >
                   {activeCourse.title}
                 </h3>

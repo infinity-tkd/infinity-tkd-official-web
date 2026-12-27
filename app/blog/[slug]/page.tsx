@@ -146,17 +146,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            <Link href="/" className="inline-flex min-h-[32px] items-center transition-colors hover:text-zinc-900 dark:hover:text-white">
+            <Link href="/" className="inline-flex min-h-[32px] coarse:min-h-[44px] coarse:min-w-[44px] items-center transition-colors hover:text-zinc-900 dark:hover:text-white">
               {say('Home')}
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
-            <Link href="/blog" className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center transition-colors hover:text-zinc-900 dark:hover:text-white">
+            <Link href="/blog" className="inline-flex min-h-[32px] coarse:min-h-[44px] min-w-[32px] coarse:min-w-[44px] items-center justify-center transition-colors hover:text-zinc-900 dark:hover:text-white">
               {say('Blog')}
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
             <Link
               href={`/blog/category/${post.categorySlug}`}
-              className="inline-flex min-h-[32px] items-center transition-colors hover:text-zinc-900 dark:hover:text-white"
+              className="inline-flex min-h-[32px] coarse:min-h-[44px] coarse:min-w-[44px] items-center transition-colors hover:text-zinc-900 dark:hover:text-white"
             >
               {khmerWords(BLOG_KM)(post.category)}
             </Link>

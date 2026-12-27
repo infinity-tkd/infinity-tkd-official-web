@@ -799,7 +799,7 @@ export default function AboutPage() {
                             >
                               {m.year}
                             </span>
-                            <span className="w-full truncate text-xs font-semibold text-zinc-500">{m.era}</span>
+                            <span className="w-full min-w-0 break-words text-xs font-semibold text-zinc-500">{m.era}</span>
                           </button>
                         )
                       })}
@@ -1053,7 +1053,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
 
           <div
-            className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-zinc-200 bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-2xl md:flex-row dark:border-zinc-800 dark:bg-zinc-950"
+            className="relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-zinc-200 bg-white shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl md:flex-row dark:border-zinc-800 dark:bg-zinc-950"
             onClick={(e) => e.stopPropagation()}
           >
             <button

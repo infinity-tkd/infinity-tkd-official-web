@@ -207,7 +207,7 @@ export function LegalLayout({
               </p>
               <a
                 href="mailto:infinity.tkd.kh@gmail.com?subject=Policy%20question"
-                className="block truncate py-1.5 text-xs font-bold text-brand-red hover:underline coarse:py-3.5"
+                className="block min-w-0 break-words py-1.5 text-xs font-bold text-brand-red hover:underline coarse:py-3.5"
               >
                 infinity.tkd.kh@gmail.com
               </a>

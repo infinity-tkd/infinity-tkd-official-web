@@ -83,12 +83,12 @@ export function MobileBottomNav() {
         isNavVisible ? 'translate-y-0' : 'translate-y-full'
       )}
     >
-      <div className="mx-auto grid h-14 max-w-lg grid-cols-5 items-center px-1">
+      <div className="mx-auto grid h-[var(--tabbar-h)] max-w-lg grid-cols-5 items-center px-1 short:max-w-2xl">
         {navItems.map((item) => {
           const Icon = item.icon
           // 10px under 340px wide (a Galaxy Fold's cover display): "Academy" and "Locations" no longer end in "...".
           const labelClass = cn(
-            'mt-1 max-w-full truncate px-1 text-[11px] font-semibold leading-none transition-colors max-[21.25em]:px-0 max-[21.25em]:text-[10px]',
+            'mt-1 max-w-full truncate px-1 short:mt-0 text-[11px] font-semibold leading-none transition-colors max-[21.25em]:px-0 max-[21.25em]:text-[10px]',
             // Deeper than the brand red on white: 11px text needs the stronger contrast.
             item.isActive ? 'text-brand-700 dark:text-brand-red' : 'text-zinc-500 dark:text-zinc-400'
           )
@@ -98,7 +98,7 @@ export function MobileBottomNav() {
               key={item.href}
               href={item.href}
               aria-current={item.isActive ? 'page' : undefined}
-              className="group flex min-h-[44px] cursor-pointer flex-col items-center justify-center touch-press"
+              className="group flex min-h-[44px] cursor-pointer flex-col items-center justify-center touch-press short:flex-row short:gap-1"
             >
               {/* Every icon sits in the same 28px box, so all five labels share one baseline. */}
               {item.isSpecial ? (

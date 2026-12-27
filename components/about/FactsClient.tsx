@@ -115,7 +115,8 @@ const COPY = {
   },
 }
 
-const linkClass = 'font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:text-brand-red dark:text-white dark:decoration-zinc-700'
+// The padding makes each one easier to hit with a finger without moving the lines of text apart.
+const linkClass = 'coarse:py-3.5 font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:text-brand-red dark:text-white dark:decoration-zinc-700'
 
 function Fact({ term, children }: { term: string; children: React.ReactNode }) {
   return (

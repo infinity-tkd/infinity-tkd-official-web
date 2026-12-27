@@ -124,7 +124,7 @@ const NEW_POOMSAE_DIVISIONS = [
 /** Small neutral tag used on the pattern cards. */
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="max-w-full truncate rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+    <span className="max-w-full min-w-0 break-words rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
       {children}
     </span>
   )
@@ -295,23 +295,25 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
 
   const currentSeriesInfo = seriesConfig[activeSeries]
 
-  // Modal navigation
-  const currentModalIndex = React.useMemo(() => {
-    if (!selectedPoomsae) return -1
-    return filteredItems.findIndex((i) => i.id === selectedPoomsae.id)
-  }, [selectedPoomsae, filteredItems])
+  // Modal navigation: through the forms listed on the page, or, for a form opened from elsewhere (a Dan card), through
+  // the forms of its own series.
+  const modalItems = React.useMemo(() => {
+    if (!selectedPoomsae || filteredItems.some((i) => i.id === selectedPoomsae.id)) return filteredItems
+    return items.filter((i) => i.poomsaeSeries === selectedPoomsae.poomsaeSeries)
+  }, [selectedPoomsae, filteredItems, items])
+  const currentModalIndex = selectedPoomsae ? modalItems.findIndex((i) => i.id === selectedPoomsae.id) : -1
 
   const handleNextPoomsae = React.useCallback(() => {
-    if (currentModalIndex >= 0 && currentModalIndex < filteredItems.length - 1) {
-      setSelectedPoomsae(filteredItems[currentModalIndex + 1])
+    if (currentModalIndex >= 0 && currentModalIndex < modalItems.length - 1) {
+      setSelectedPoomsae(modalItems[currentModalIndex + 1])
     }
-  }, [currentModalIndex, filteredItems])
+  }, [currentModalIndex, modalItems])
 
   const handlePrevPoomsae = React.useCallback(() => {
     if (currentModalIndex > 0) {
-      setSelectedPoomsae(filteredItems[currentModalIndex - 1])
+      setSelectedPoomsae(modalItems[currentModalIndex - 1])
     }
-  }, [currentModalIndex, filteredItems])
+  }, [currentModalIndex, modalItems])
 
   // Combined Black Belt Dan Mastery cards (consolidates floor patterns & technical dossiers with zero duplicates)
   const combinedYudanjaCards = React.useMemo(() => {
@@ -489,7 +491,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-1.5 top-1/2 min-h-[36px] -translate-y-1/2 cursor-pointer rounded-lg px-2.5 text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                  className="absolute right-1.5 top-1/2 min-h-[36px] coarse:min-h-[44px] -translate-y-1/2 cursor-pointer rounded-lg px-2.5 text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
                 >
                   Clear
                 </button>
@@ -644,10 +646,10 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                           </span>
                         )}
                         <span className="min-w-0">
-                          <span className="block truncate text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                          <span className="block min-w-0 break-words text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                             {item.trigramHanja || item.diagramSymbol}
                           </span>
-                          <span className="block truncate text-xs font-semibold text-zinc-700 dark:text-zinc-300">{item.romanized}</span>
+                          <span className="block min-w-0 break-words text-xs font-semibold text-zinc-700 dark:text-zinc-300">{item.romanized}</span>
                         </span>
                       </span>
                       <span className="shrink-0 text-right text-xs text-zinc-500">
@@ -703,7 +705,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
 
                     <span className="mt-auto block w-full pt-5">
                       <span className="flex items-center justify-between gap-3 border-t border-zinc-200 pt-4 text-xs dark:border-zinc-800">
-                        <span className="truncate text-zinc-500">{item.targetAgeDivision || item.beltLevel}</span>
+                        <span className="min-w-0 break-words text-zinc-500">{item.targetAgeDivision || item.beltLevel}</span>
                         <span className="inline-flex shrink-0 items-center gap-1 font-bold uppercase tracking-wider text-brand-red">
                           {pt.inspectBtn}
                           <ChevronRight
@@ -765,7 +767,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                             e.stopPropagation()
                             setSelectedPoomsae(item)
                           }}
-                          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-red hover:underline"
+                          className="inline-flex min-h-[36px] coarse:min-h-[44px] cursor-pointer items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-red hover:underline"
                         >
                           {pt.inspectBtn} <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -803,8 +805,8 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                             {item.diagramSymbol?.split(' ')[0] || item.trigramSymbol?.split(' ')[0]}
                           </span>
                           <span className="min-w-0">
-                            <span className="block truncate text-sm font-black uppercase text-zinc-900 dark:text-white">{item.name}</span>
-                            <span className="block truncate text-xs text-zinc-500">
+                            <span className="block min-w-0 break-words text-sm font-black uppercase text-zinc-900 dark:text-white">{item.name}</span>
+                            <span className="block min-w-0 break-words text-xs text-zinc-500">
                               Line: {item.poomsaeLineShape || item.diagramSymbol}
                             </span>
                           </span>
@@ -1254,7 +1256,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                       <span className="text-lg block font-serif leading-none mb-1">
                         {formItem?.trigramSymbol?.split(' ')[0] || '☰'}
                       </span>
-                      <strong className="text-xs block font-bold truncate">
+                      <strong className="text-xs block font-bold min-w-0 break-words">
                         Taegeuk {num}
                       </strong>
                       <span className={`text-[11px] block ${isSelected ? 'text-white/80' : 'text-zinc-400'}`}>
@@ -1290,7 +1292,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
 
                   <button
                     onClick={() => setSelectedPoomsae(decoratePoomsaeItem(activeWangItem, language))}
-                    className="px-3.5 py-1.5 rounded-lg bg-brand-red text-white text-xs font-bold hover:bg-brand-red/90 transition-colors cursor-pointer self-start sm:self-auto shadow-sm"
+                    className="px-3.5 py-1.5 rounded-lg bg-brand-red text-white text-xs font-bold hover:bg-brand-red/90 transition-colors cursor-pointer coarse:min-h-[44px] self-start sm:self-auto shadow-sm"
                   >
                     {pt.inspectFullDossierBtn}
                   </button>
@@ -1619,7 +1621,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                         <div className="grid grid-cols-2 gap-2 pt-1 border-t border-zinc-200 dark:border-zinc-800">
                           <div className="p-2 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                             <span className="text-[11px] uppercase text-zinc-400 block">1967 Palgwe</span>
-                            <strong className="text-xs text-zinc-900 dark:text-white block truncate">
+                            <strong className="text-xs text-zinc-900 dark:text-white block min-w-0 break-words">
                               {item.name}
                             </strong>
                             <span className="text-sm font-black font-serif text-zinc-500 block">
@@ -1628,7 +1630,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                           </div>
                           <div className="p-2 rounded bg-white dark:bg-zinc-900 border border-brand-red/20">
                             <span className="text-[11px] uppercase text-brand-red block">1971 Taegeuk</span>
-                            <strong className="text-xs text-brand-red block truncate">
+                            <strong className="text-xs text-brand-red block min-w-0 break-words">
                               {item.taegeukCounterpart}
                             </strong>
                             <span className="text-sm font-black font-serif text-brand-red block">
@@ -1879,7 +1881,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                             const found = items.find((i) => i.id === `taegeuk-${pair.yangForm.number}`)
                             if (found) setSelectedPoomsae(decoratePoomsaeItem(found, language))
                           }}
-                          className="w-full mt-1 py-1 rounded bg-brand-red/10 hover:bg-brand-red text-brand-red hover:text-white text-[11px] font-bold transition-colors cursor-pointer"
+                          className="w-full mt-1 py-1 rounded bg-brand-red/10 hover:bg-brand-red text-brand-red hover:text-white text-[11px] font-bold transition-colors cursor-pointer coarse:min-h-[44px]"
                         >
                           {pt.inspectPairBtn} #{pair.yangForm.number}
                         </button>
@@ -1910,7 +1912,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                             const found = items.find((i) => i.id === `taegeuk-${pair.yinForm.number}`)
                             if (found) setSelectedPoomsae(decoratePoomsaeItem(found, language))
                           }}
-                          className="w-full mt-1 py-1 rounded bg-zinc-500/10 hover:bg-zinc-600 text-zinc-600 hover:text-white text-[11px] font-bold transition-colors cursor-pointer"
+                          className="w-full mt-1 py-1 rounded bg-zinc-500/10 hover:bg-zinc-600 text-zinc-600 hover:text-white text-[11px] font-bold transition-colors cursor-pointer coarse:min-h-[44px]"
                         >
                           {pt.inspectPairBtn} #{pair.yinForm.number}
                         </button>
@@ -2146,7 +2148,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                                   const found = items.find((i) => i.id === targetId)
                                   if (found) setSelectedPoomsae(decoratePoomsaeItem(found, language))
                                 }}
-                                className="px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white hover:border-brand-red hover:text-brand-red dark:hover:border-brand-red dark:hover:text-brand-red font-bold text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white hover:border-brand-red hover:text-brand-red dark:hover:border-brand-red dark:hover:text-brand-red font-bold text-[11px] uppercase tracking-wider transition-colors cursor-pointer coarse:min-h-[44px]"
                               >
                                 {pt.inspectFullDossierBtn}
                               </button>
@@ -2249,7 +2251,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                           const found = items.find((i) => i.id === fp.targetId)
                           if (found) setSelectedPoomsae(decoratePoomsaeItem(found, language))
                         }}
-                        className="text-xs font-bold text-zinc-500 hover:text-zinc-600 inline-flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white inline-flex items-center gap-1 cursor-pointer coarse:min-h-[44px]"
                       >
                         {pt.inspectPairBtn} <ChevronRight className="w-3.5 h-3.5" />
                       </button>
@@ -2324,16 +2326,16 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                   {selectedPoomsae.diagramSymbol?.split(' ')[0] || selectedPoomsae.trigramSymbol?.split(' ')[0] || '品'}
                 </span>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="text-[11px] font-bold uppercase text-brand-red truncate">
+                  <div className="flex flex-wrap items-center gap-x-1.5 sm:gap-x-2">
+                    <span className="text-[11px] font-bold uppercase text-brand-red min-w-0 break-words">
                       {seriesConfig[selectedPoomsae.poomsaeSeries || 'taegeuk'].title}
                     </span>
-                    <span className="text-zinc-300 dark:text-zinc-700 shrink-0">&bull;</span>
-                    <span className="text-[11px] text-zinc-400 truncate">
+                    <span className="text-zinc-300 dark:text-zinc-700 shrink-0 max-sm:hidden">&bull;</span>
+                    <span className="text-[11px] text-zinc-500 min-w-0 break-words">
                       {selectedPoomsae.beltLevel}
                     </span>
                   </div>
-                  <h3 id="poomsae-modal-title" className="text-base sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white truncate">
+                  <h3 id="poomsae-modal-title" className="text-base sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white min-w-0 break-words">
                     {selectedPoomsae.name}
                   </h3>
                 </div>
@@ -2346,18 +2348,18 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                     onClick={handlePrevPoomsae}
                     disabled={currentModalIndex <= 0}
                     title="Previous Form"
-                    className="p-1.5 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer text-zinc-600 dark:text-zinc-300"
+                    className="flex items-center justify-center p-1.5 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer text-zinc-600 dark:text-zinc-300 coarse:min-h-[44px] coarse:min-w-[44px]"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <span className="text-[11px] text-zinc-500 px-1">
-                    {currentModalIndex + 1}/{filteredItems.length}
+                    {currentModalIndex + 1}/{modalItems.length}
                   </span>
                   <button
                     onClick={handleNextPoomsae}
-                    disabled={currentModalIndex >= filteredItems.length - 1}
+                    disabled={currentModalIndex >= modalItems.length - 1}
                     title="Next Form"
-                    className="p-1.5 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer text-zinc-600 dark:text-zinc-300"
+                    className="flex items-center justify-center p-1.5 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer text-zinc-600 dark:text-zinc-300 coarse:min-h-[44px] coarse:min-w-[44px]"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -2365,7 +2367,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
 
                 <Link
                   href={`/library/poomsae/${selectedPoomsae.slug}`}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs text-zinc-700 dark:text-zinc-200 transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg coarse:min-h-[44px] bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs text-zinc-700 dark:text-zinc-200 transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5" /> {pt.fullPageBtn}
                 </Link>
@@ -2393,7 +2395,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
 
                 <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
                   <span className="text-[11px] text-zinc-400 uppercase block">{pt.hanjaElementLabel}</span>
-                  <strong className="text-zinc-900 dark:text-white text-xs block mt-0.5 truncate">
+                  <strong className="text-zinc-900 dark:text-white text-xs block mt-0.5 min-w-0 break-words">
                     {selectedPoomsae.trigramHanja || selectedPoomsae.yinyangElement || 'Martial Form'}
                   </strong>
                 </div>
@@ -2430,7 +2432,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                     </div>
                     <button
                       onClick={() => setSelectedPoomsae(decoratePoomsaeItem(counterpart, language))}
-                      className="px-3 py-1.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-black font-bold text-xs hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-colors cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-black font-bold text-xs hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-colors cursor-pointer shrink-0 coarse:min-h-[44px]"
                     >
                       {pt.switchToOppositeBtn}
                     </button>
@@ -2774,7 +2776,7 @@ function PoomsaeMasterExplorerInner({ items }: PoomsaeMasterExplorerProps) {
                         <span className="text-xl font-black font-serif text-zinc-600 dark:text-zinc-400">
                           {selectedPoomsae.danMastery.symbol}
                         </span>
-                        <strong className="text-zinc-800 dark:text-zinc-200 text-xs truncate">
+                        <strong className="text-zinc-800 dark:text-zinc-200 text-xs min-w-0 break-words">
                           {selectedPoomsae.danMastery.meaningOfSymbol}
                         </strong>
                       </div>

@@ -84,7 +84,7 @@ function DisciplineCard({ item, onSelect, accent, children, meta }: ShellProps) 
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
         <div className="absolute inset-x-3.5 bottom-3 text-white sm:inset-x-4">
-          <span className={cn('type-hangul block truncate', a.hangul)}>{item.koreanName}</span>
+          <span className={cn('type-hangul block min-w-0 break-words', a.hangul)}>{item.koreanName}</span>
           <h3 className="text-[15px] font-black uppercase leading-tight tracking-tight">
             <button
               type="button"
@@ -105,12 +105,12 @@ function DisciplineCard({ item, onSelect, accent, children, meta }: ShellProps) 
       <div className="flex flex-1 flex-col gap-3 p-3.5 sm:p-4">{children}</div>
 
       <div className="flex items-center justify-between gap-3 border-t border-zinc-100 px-3.5 py-2.5 dark:border-zinc-800 sm:px-4">
-        <span className="type-meta truncate">{meta}</span>
+        <span className="type-meta min-w-0 break-words [text-wrap:balance]">{meta}</span>
         <Link
           href={`/library/${item.category}/${item.slug}`}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            'inline-flex min-h-[32px] shrink-0 items-center gap-1 text-xs font-semibold transition-opacity hover:opacity-80',
+            'inline-flex min-h-[32px] shrink-0 items-center gap-1 text-xs font-semibold transition-opacity hover:opacity-80 coarse:-my-1.5 coarse:min-h-[44px] coarse:min-w-[44px] coarse:justify-end',
             a.link
           )}
         >

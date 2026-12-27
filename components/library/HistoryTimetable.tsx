@@ -119,9 +119,9 @@ export function HistoryTimetable() {
                   {/* The era colour marks a dot; the label stays white on the photo's dark overlay. */}
                   <span className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold">
                     <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: item.tagColor }} />
-                    <span className="truncate">{item.era}</span>
+                    <span className="min-w-0 break-words">{item.era}</span>
                   </span>
-                  <span className="text-xs block opacity-80 truncate">
+                  <span className="text-xs block opacity-80 min-w-0 break-words">
                     {item.koreanTitle.split('(')[0]}
                   </span>
                 </div>
@@ -135,7 +135,7 @@ export function HistoryTimetable() {
                   </span>
                   <div className="flex items-center gap-1.5 text-xs text-zinc-500">
                     <User className="w-3.5 h-3.5 text-zinc-400" />
-                    <span className="truncate max-w-[240px]">{item.keyFigures}</span>
+                    <span className="min-w-0 break-words max-w-[240px]">{item.keyFigures}</span>
                   </div>
                 </div>
 

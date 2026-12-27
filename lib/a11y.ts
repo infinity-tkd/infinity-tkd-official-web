@@ -1,4 +1,4 @@
-import { useEffect, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from 'react'
+import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from 'react'
 
 /**
  * Props that make a non-button element (typically a card that opens a dialog) behave like a
@@ -89,4 +89,29 @@ export function useDialogFocus(open: boolean, ref: RefObject<HTMLElement | null>
       if (opener?.isConnected) opener.focus({ preventScroll: true })
     }
   }, [open, ref, trap])
+}
+
+/**
+ * Everything a modal dialog needs: the focus rules above, Escape closes it, and the page behind it does not scroll.
+ *
+ *   useDialog(isOpen, dialogRef, () => setIsOpen(false))
+ */
+export function useDialog(open: boolean, ref: RefObject<HTMLElement | null>, onClose: () => void) {
+  useDialogFocus(open, ref)
+  const close = useRef(onClose)
+  useEffect(() => {
+    close.current = onClose
+  })
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close.current()
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
 }

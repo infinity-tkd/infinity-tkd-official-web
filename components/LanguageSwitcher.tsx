@@ -129,6 +129,13 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
         ref={buttonRef}
         type="button"
         onClick={() => setIsOpen(!isOpen)}
+        // Down opens the list on the language in use; from there the arrow keys go on (hooks/useArrowKeys.ts).
+        onKeyDown={(event) => {
+          if (event.key !== 'ArrowDown') return
+          event.preventDefault()
+          setIsOpen(true)
+          requestAnimationFrame(() => dropdownRef.current?.querySelector<HTMLElement>('button[aria-pressed="true"]')?.focus())
+        }}
         className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 hover:border-zinc-400 hover:bg-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 transition-colors duration-300 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer touch-press"
         aria-expanded={isOpen}
         // The name starts with the visible language name (WCAG 2.5.3), then says what the button does.

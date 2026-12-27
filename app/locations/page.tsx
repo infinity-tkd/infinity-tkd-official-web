@@ -22,7 +22,7 @@ const labelClass =
 const contactBoxClass = 'rounded-xl border border-zinc-200 p-4 dark:border-zinc-800'
 const contactTermClass = 'mb-1 block text-[11px] font-bold uppercase text-zinc-500'
 const contactLinkClass =
-  'inline-flex min-h-[32px] max-w-full items-center text-sm font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white'
+  'inline-flex min-h-[32px] coarse:min-h-[44px] max-w-full items-center text-sm font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white'
 
 export default function LocationsPage() {
   const { t, localizeList } = useLanguage()
@@ -193,7 +193,7 @@ export default function LocationsPage() {
                     <div className={contactBoxClass}>
                       <dt className={contactTermClass}>{say('Admissions Email')}</dt>
                       <dd className="min-w-0">
-                        <a href={`mailto:${activeBranch.email}`} className={cn(contactLinkClass, 'block truncate leading-8')}>
+                        <a href={`mailto:${activeBranch.email}`} className={cn(contactLinkClass, 'block min-w-0 break-words leading-8')}>
                           {activeBranch.email}
                         </a>
                       </dd>
@@ -237,7 +237,7 @@ export default function LocationsPage() {
                   <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-3 dark:border-zinc-800 dark:bg-zinc-900/60">
                     <span className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                       <MapPin className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
-                      <span className="truncate">
+                      <span className="min-w-0 break-words">
                         {say('Map')}: {activeBranch.name}
                       </span>
                     </span>

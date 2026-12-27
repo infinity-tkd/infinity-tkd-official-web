@@ -2,7 +2,8 @@
 
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
-import { ArrowRight, Building2, Clock, GraduationCap, MapPin } from 'lucide-react'
+import { ArrowRight, Clock, GraduationCap, MapPin } from 'lucide-react'
+import { ClassTime } from '@/components/ui/ClassTime'
 import { PageHero } from '@/components/ui/PageHero'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { buttonStyles } from '@/components/ui/Button'
@@ -10,7 +11,8 @@ import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { prefetchFor } from '@/config/navigation'
-import { freeClassHref } from '@/lib/freeClass'
+import { classTimesByDays, freeClassHref, nameDays } from '@/lib/freeClass'
+import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 import { useLanguage } from '@/context/LanguageContext'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
@@ -27,6 +29,9 @@ const UI = {
     whereIntro: 'Classes run at two dojangs in Phnom Penh. Each dojang page has its address, map and timetable.',
     bookTrial: 'Book a free trial',
     minutes: 'Class length',
+    startFor: 'Start for {registration}',
+    viewDojang: 'View Details',
+    prices: 'See prices',
   },
   km: {
     groups: 'ក្រុមអាយុ',
@@ -35,6 +40,9 @@ const UI = {
     whereIntro: 'មានថ្នាក់នៅដូជាំង (Dojang) ពីរនៅភ្នំពេញ។ ទំព័រដូជាំងនីមួយៗមានអាសយដ្ឋាន ផែនទី និងកាលវិភាគ។',
     bookTrial: 'ចុះឈ្មោះរៀនសាកល្បង',
     minutes: 'រយៈពេលថ្នាក់',
+    startFor: 'ចាប់ផ្តើមត្រឹម {registration}',
+    viewDojang: 'មើលព័ត៌មានលម្អិត',
+    prices: 'មើលតម្លៃ',
   },
 }
 
@@ -51,15 +59,17 @@ interface ProgramPageClientProps {
   answer?: AnswerEntry
   /** The questions a visitor may ask next, each linked to the page that answers it. */
   questionLinks: QuestionLink[]
+  /** For the button to the prices (content/pricing.json). */
+  prices: MembershipPrices
 }
 
 /**
  * One program page (kids, adults). The page says who the classes are for and what is taught, shows the age groups from
- * the academy's own data, and links to the pages that hold the details: prices, times, safety, what the first class is
- * like. It repeats none of them. Khmer is written; Chinese and Korean visitors read the English, marked as English.
+ * the academy's own data, when each dojang has classes for them, what it costs to start, and links to the pages that hold
+ * the rest: every price, safety, what the first class is like. Khmer is written; Chinese and Korean visitors read the English, marked as English.
  */
-export function ProgramPageClient({ program, divisions, answer, questionLinks }: ProgramPageClientProps) {
-  const { language, localizeList } = useLanguage()
+export function ProgramPageClient({ program, divisions, answer, questionLinks, prices }: ProgramPageClientProps) {
+  const { t, language, localizeList } = useLanguage()
   const km = language === 'km'
   const ui = km ? UI.km : UI.en
   const say = (value: Localized) => (km && value.km ? value.km : value.en)
@@ -82,6 +92,9 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks }:
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <Link href={trialHref} className={buttonStyles({ variant: 'primary', size: 'lg' })}>
             {ui.bookTrial} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link href="/pricing" className={buttonStyles({ variant: 'outline', size: 'lg' })}>
+            {prices.offerOpen ? fill(ui.startFor, { registration: dollars(prices.registration.now) }) : ui.prices}
           </Link>
         </div>
       </PageHero>
@@ -128,6 +141,43 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks }:
           </p>
         </section>
 
+        <section aria-labelledby="where-to-train">
+          <h2 id="where-to-train" className={headingClass}>
+            {ui.where}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{ui.whereIntro}</p>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {branches.map((branch) => (
+              <li key={branch.id} className={`${panelClass} flex flex-col`}>
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">{branch.name}</h3>
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {branch.address.district}, {branch.address.city}
+                </p>
+                {/* The same timetable as everywhere else, in the visitor's own language even where the page is in English. */}
+                <dl lang={contentLang && language} className="mb-3 mt-4 space-y-3 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
+                  {classTimesByDays(branch.id, program.cta.age).map(({ days, slots }) => (
+                    <div key={days[0]}>
+                      <dt className="font-semibold text-zinc-900 dark:text-white">{nameDays(days, t.schedule.days, t.schedule)}</dt>
+                      <dd className="mt-1">
+                        <ul className="space-y-0.5 tabular-nums leading-relaxed text-zinc-700 dark:text-zinc-300">
+                          {slots.map((slot) => (
+                            <li key={slot}>
+                              <ClassTime slot={slot} />
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link href={branchPagePath(branch.id)} aria-label={`${ui.viewDojang}: ${branch.name}`} className={`${textLinkClass} mt-auto`}>
+                  {ui.viewDojang} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {program.sections.map((section) => (
           <section key={section.id} aria-labelledby={section.id}>
             <h2 id={section.id} className={headingClass}>
@@ -151,33 +201,6 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks }:
             )}
           </section>
         ))}
-
-        <section aria-labelledby="where-to-train">
-          <h2 id="where-to-train" className={headingClass}>
-            {ui.where}
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{ui.whereIntro}</p>
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {branches.map((branch) => (
-              <li key={branch.id}>
-                <Link
-                  href={branchPagePath(branch.id)}
-                  className={`${panelClass} group flex h-full items-start justify-between gap-3 transition-colors touch-press hover:border-zinc-400 dark:hover:border-zinc-600`}
-                >
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1.5 text-sm font-bold text-zinc-900 dark:text-white">
-                      <Building2 className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" /> {branch.name}
-                    </span>
-                    <span className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
-                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {branch.address.district}, {branch.address.city}
-                    </span>
-                  </span>
-                  <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-brand-red" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <QuestionLinks links={questionLinks} />
 

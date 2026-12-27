@@ -50,6 +50,8 @@ describe('the days and times on offer', () => {
       classTimesByDays(HQ).map(({ days }) => nameDays(days, NAMES, WORDS)),
       ['Tue to Fri', 'Sat and Sun']
     )
+    // For an adult the same days, without the children's classes (the program pages show these).
+    assert.ok(classTimesByDays(HQ, '18-plus').every(({ slots }) => slots.length > 0 && slots.every((slot) => !KIDS_CLASS_TIMES.includes(slot))))
     assert.equal(nameDays(['Monday'], NAMES, WORDS), 'Mon')
     assert.equal(nameDays(['Monday', 'Wednesday', 'Friday'], NAMES, WORDS), 'Mon, Wed, Fri')
     assert.equal(nameDays([], NAMES, WORDS), '')

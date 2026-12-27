@@ -144,7 +144,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
-              'relative z-10 flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors duration-300',
+              'relative z-10 flex min-h-[40px] coarse:min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors duration-300',
               wrap ? 'min-w-0 flex-wrap justify-center whitespace-normal text-center leading-tight' : 'shrink-0 whitespace-nowrap',
               isSelected ? activeTextClassName : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white',
               // Until the highlight is measured, the chosen option carries the fill itself.

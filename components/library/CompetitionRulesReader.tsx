@@ -38,6 +38,7 @@ import {
 } from '@/data/library/rules/competitionRulesDetailedTranslations'
 import { ruleDocumentFileName, ruleDocuments } from '@/data/library/rules/ruleDocuments'
 import { useLanguage } from '@/context/LanguageContext'
+import { useDialog } from '@/lib/a11y'
 import { FreestylePoomsaeScoreSimulator } from '@/components/library/FreestylePoomsaeScoreSimulator'
 import {
   Zap,
@@ -119,6 +120,8 @@ export function CompetitionRulesReader() {
 
   const [activeFreestyleSkillId, setActiveFreestyleSkillId] = React.useState<string>('fs-skill-01')
   const [isPdfModalOpen, setIsPdfModalOpen] = React.useState<boolean>(false)
+  const pdfDialogRef = React.useRef<HTMLDivElement>(null)
+  useDialog(isPdfModalOpen, pdfDialogRef, () => setIsPdfModalOpen(false))
   const [pdfZoom, setPdfZoom] = React.useState<number>(100)
 
   const activeSkill = freestyleTechnicalSkills.find((s) => s.id === activeFreestyleSkillId) || freestyleTechnicalSkills[0]
@@ -1580,7 +1583,7 @@ export function CompetitionRulesReader() {
                         className="p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 hover:border-brand-red/50 text-left transition-all cursor-pointer space-y-0.5"
                       >
                         <span className="text-brand-red font-bold block">{hba.deduction}</span>
-                        <span className="text-zinc-600 dark:text-zinc-400 text-[11px] block leading-tight truncate">
+                        <span className="text-zinc-600 dark:text-zinc-400 text-[11px] block leading-tight min-w-0 break-words">
                           {hba.action}
                         </span>
                       </button>
@@ -3312,11 +3315,16 @@ export function CompetitionRulesReader() {
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 animate-fade-in"
           onClick={() => setIsPdfModalOpen(false)}
+          ref={pdfDialogRef}
+          role="dialog"
+          aria-modal="true"
+          tabIndex={-1}
+          aria-labelledby="rules-pdf-title"
         >
           <div className="absolute inset-0 bg-black/85 backdrop-blur-2xl" />
 
           <div
-            className="relative w-full max-w-5xl bg-white dark:bg-zinc-950 shadow-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden h-[90vh] flex flex-col z-10 animate-fade-in-up"
+            className="relative w-full max-w-5xl bg-white dark:bg-zinc-950 shadow-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden h-[90dvh] flex flex-col z-10 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 bg-zinc-50 dark:bg-zinc-900/80 shrink-0">
@@ -3325,7 +3333,7 @@ export function CompetitionRulesReader() {
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-black uppercase text-zinc-900 dark:text-white line-clamp-1">
+                  <h4 id="rules-pdf-title" className="text-xs sm:text-sm font-black uppercase text-zinc-900 dark:text-white line-clamp-2">
                     {currentPdf.title}
                   </h4>
                   <span className="text-[11px] text-zinc-400">
@@ -3337,7 +3345,7 @@ export function CompetitionRulesReader() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setPdfZoom((prev) => Math.max(70, prev - 15))}
-                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 cursor-pointer"
+                  className="coarse:min-h-[44px] coarse:min-w-[44px] inline-flex items-center justify-center p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 cursor-pointer"
                   aria-label={ruleT.pdfModal.zoomOut}
                   title={ruleT.pdfModal.zoomOut}
                 >
@@ -3346,7 +3354,7 @@ export function CompetitionRulesReader() {
                 <span className="text-xs font-bold px-1.5">{pdfZoom}%</span>
                 <button
                   onClick={() => setPdfZoom((prev) => Math.min(160, prev + 15))}
-                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 cursor-pointer"
+                  className="coarse:min-h-[44px] coarse:min-w-[44px] inline-flex items-center justify-center p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 cursor-pointer"
                   aria-label={ruleT.pdfModal.zoomIn}
                   title={ruleT.pdfModal.zoomIn}
                 >
@@ -3356,14 +3364,14 @@ export function CompetitionRulesReader() {
                 <a
                   href={currentPdf.file}
                   download={ruleDocumentFileName(currentPdf)}
-                  className="px-3 py-1.5 rounded-lg bg-brand-red text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm"
+                  className="px-3 py-1.5 rounded-lg bg-brand-red text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm coarse:min-h-[44px]"
                 >
                   <Download className="w-3.5 h-3.5" /> {ruleT.pdfModal.download}
                 </a>
 
                 <button
                   onClick={() => setIsPdfModalOpen(false)}
-                  className="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer ml-2"
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer sm:ml-2"
                   aria-label={ruleT.pdfModal.close}
                   title={ruleT.pdfModal.close}
                 >
