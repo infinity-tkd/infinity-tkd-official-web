@@ -294,7 +294,7 @@ test.describe('with a mouse and the keyboard', () => {
     const hidden: string[] = []
     for (let step = 0; step < 60; step++) {
       await page.keyboard.press('Shift+Tab')
-      const state = await page.evaluate(() => {
+      const look = () => page.evaluate(() => {
         const element = document.activeElement
         // The skip link is meant to appear over the header (it is fixed), like the header's own controls.
         if (!element || element === document.body || element.closest('header') || getComputedStyle(element).position === 'fixed') return null
@@ -308,6 +308,12 @@ test.describe('with a mouse and the keyboard', () => {
           label: (element.getAttribute('aria-label') || element.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24),
         }
       })
+      let state = await look()
+      // Safari glides to it, so give the page a moment to arrive.
+      for (let wait = 0; wait < 8 && state && state.shown < state.needed; wait++) {
+        await page.waitForTimeout(100)
+        state = await look()
+      }
       // Browsers differ in how far they scroll to a big element (the pricing table's scroll area): Firefox leaves it
       // where it is when part of it shows. A small element must be fully clear of the header.
       if (state && state.shown < state.needed) hidden.push(`${state.label} at ${state.top}px`)

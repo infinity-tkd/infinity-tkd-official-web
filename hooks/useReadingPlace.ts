@@ -91,8 +91,8 @@ export function useReadingPlace() {
       next = setTimeout(() => bringBack(1), waits[0])
     }
 
-    // On a slow phone the visitor may have scrolled before this script started.
-    rememberSoon()
+    // On a slow phone the visitor may have scrolled before this script started, and may turn it any moment.
+    remember()
     window.addEventListener('scroll', rememberSoon, { passive: true })
     document.addEventListener('focusin', rememberSoon)
     upright.addEventListener('change', onTurn)

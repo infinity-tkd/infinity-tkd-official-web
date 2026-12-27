@@ -69,7 +69,11 @@ test.describe('the membership page', () => {
     const register = page.locator('main').getByRole('link', { name: `Register for ${start}` })
     expect(await register.count()).toBeGreaterThanOrEqual(3)
     for (const link of await register.all()) await expect(link).toHaveAttribute('href', new RegExp(`^${REGISTER}/?$`))
-    await expect(page.getByRole('link', { name: 'Already a student? Sign in' })).toHaveAttribute('href', new RegExp(`^${PORTAL}/?$`))
+    // On the page itself and in the footer.
+    await expect(page.locator('main').getByRole('link', { name: 'Already a student? Sign in' })).toHaveCount(1)
+    for (const link of await page.getByRole('link', { name: 'Already a student? Sign in' }).all()) {
+      await expect(link).toHaveAttribute('href', new RegExp(`^${PORTAL}/?$`))
+    }
     for (const link of await page.locator('main').getByRole('link', { name: 'Try a free class first' }).all()) {
       await expect(link).toHaveAttribute('href', '/free-class')
     }

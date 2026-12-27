@@ -14,6 +14,8 @@ const TABLET_SIDEWAYS = { width: 1180, height: 820 }
 /** Scrolls to a heading, gives the page a moment to notice, turns the screen and says whether the text is still in view. */
 async function turnWhileReading(page: Page, words: string, sideways: { width: number; height: number }) {
   const text = page.getByRole('heading', { name: words })
+  // Nobody has read a third of a page before its script has started, but a busy computer can.
+  await page.waitForFunction(() => Object.keys(document.querySelector('header') ?? {}).some((key) => key.startsWith('__react')))
   await text.evaluate((element) => {
     window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.36, behavior: 'instant' })
   })
@@ -184,7 +186,8 @@ test.describe('keyboard', () => {
   })
 })
 
-test('with a mouse, a row that goes on sideways has a bar to drag', async ({ page }) => {
+test('with a mouse, a row that goes on sideways has a bar to drag', async ({ page, browserName }) => {
+  test.skip(browserName === 'firefox', 'the test build of Firefox hides every scrollbar, on any page')
   await page.setViewportSize({ width: 600, height: 800 })
   await page.goto('/library/poomsae')
   const row = page.locator('main .scrollbar-hide').first()
@@ -237,12 +240,14 @@ test.describe('windows that open over the page', () => {
       test(`${path}: covers the page, fits a finger, turns with the phone, closes with Escape`, async ({ page }) => {
         await page.goto(path)
         const main = page.locator('main')
-        for (const step of steps) await main.getByRole('button', { name: step }).first().click()
         const button = main.locator('button, [role="button"]').filter({ hasText: opener }).last()
-        await button.scrollIntoViewIfNeeded()
-        await button.click()
         const dialog = page.locator(DIALOG)
-        await expect(dialog).toBeVisible()
+        // Again if the page's script had not started yet.
+        await expect(async () => {
+          for (const step of steps) await main.getByRole('button', { name: step }).first().click({ timeout: 2000 })
+          await button.click({ timeout: 2000 })
+          await expect(dialog).toBeVisible({ timeout: 1000 })
+        }).toPass({ timeout: 20_000 })
 
         for (const size of [PHONE, PHONE_SIDEWAYS]) {
           await page.setViewportSize(size)
@@ -275,9 +280,12 @@ test.describe('windows that open over the page', () => {
 
   test('a form opened from a Dan card leads on to the next form of its series', async ({ page }) => {
     await page.goto('/library/poomsae')
-    await page.locator('main button').filter({ hasText: /black belt forms/i }).first().click()
-    await page.locator('main button').filter({ hasText: 'See the details' }).first().click()
     const dialog = page.locator(DIALOG)
+    await expect(async () => {
+      await page.locator('main button').filter({ hasText: /black belt forms/i }).first().click({ timeout: 2000 })
+      await page.locator('main button').filter({ hasText: 'See the details' }).first().click({ timeout: 2000 })
+      await expect(dialog).toBeVisible({ timeout: 1000 })
+    }).toPass({ timeout: 20_000 })
     await expect(dialog.getByText(/^[1-9]\d*\/\d+$/)).toBeVisible()
     const title = await dialog.locator('#poomsae-modal-title').innerText()
     await dialog.getByRole('button', { name: 'Next Form' }).click()
