@@ -57,6 +57,10 @@ To switch it on, do this once in Vercel:
 3. Publish a new version of the website.
 
 To see it at once, open **Settings**, then **Cron Jobs**, and press **Run** beside `/api/weekly-check`.
+The report arrives in the group within a minute. If the list of runs shows an error instead:
+
+- `401`: the value has fewer than 16 characters, or no new version was published after it was added.
+- `502`: the report was made but Telegram did not take it. Follow "If messages stop" below.
 
 ## When a free class booking arrives
 
