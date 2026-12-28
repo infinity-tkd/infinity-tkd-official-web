@@ -52,8 +52,9 @@ messages of parents do not arrive either.** Then follow "If messages stop" below
 To switch it on, do this once in Vercel:
 
 1. Open the project **infinity-tkd-official-web**, then **Environment Variables**.
-2. Add `CRON_SECRET` for **Production**. The value is any long random text of letters and numbers, 16 or more. Nobody has to
-   remember it. It only stops strangers from starting the report.
+2. Add `CRON_SECRET` for **Production**. You make up the value yourself: about 30 random letters and numbers, never fewer than
+   16, without spaces or quotes. On a Windows computer, `[guid]::NewGuid().ToString('N')` in PowerShell makes one; copy its
+   answer. It is not the bot's token. Nobody has to remember it. It only stops strangers from starting the report.
 3. Publish a new version of the website.
 
 To see it at once, open **Settings**, then **Cron Jobs**, and press **Run** beside `/api/weekly-check`.
