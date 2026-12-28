@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
+import { PageHelpers } from '@/components/PageHelpers'
 import { isEditorPath } from '@/lib/editorPath'
 
 /**
@@ -19,6 +20,7 @@ export function SiteChrome({ before, after, children }: { before: ReactNode; aft
         {children}
       </main>
       {after}
+      <PageHelpers />
     </>
   )
 }

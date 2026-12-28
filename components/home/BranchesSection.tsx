@@ -64,7 +64,7 @@ export function BranchesSection({ answer }: BranchesSectionProps) {
                     <h3 className="text-xl font-black uppercase leading-tight tracking-tight text-white sm:text-2xl">
                       {branch.name}
                     </h3>
-                    <p className="mt-1 flex items-center gap-1 truncate text-[13px] text-zinc-300">
+                    <p className="mt-1 flex items-center gap-1 min-w-0 break-words text-[13px] text-zinc-300">
                       <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       {branch.address.district}, {branch.address.city}
                     </p>

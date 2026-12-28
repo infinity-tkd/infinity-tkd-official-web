@@ -12,11 +12,13 @@ import { SITE_KM } from '@/data/khmer/site'
 import { khmerDigits } from '@/components/seo/localized'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
+import { ACADEMY_APPS } from '@/config/academyApps'
 import { FREE_TRIAL_HREF, getNavGroups, isGroupActive, prefetchFor, type LinkedPages, type NavGroup } from '@/config/navigation'
 // The small categories module, not the '@/data/library' barrel (which assembles the full technique list).
 import { libraryCategoriesMeta } from '@/data/library/categories'
 import { cn } from '@/lib/utils'
 import { useDialogFocus } from '@/lib/a11y'
+import { neighbour } from '@/lib/arrowFocus'
 
 const categoryIcons: Record<string, React.ElementType> = { BookOpen, Zap, Flame, Shield, Layers, Sparkles }
 
@@ -186,6 +188,39 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
   const drawerRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(isMobileMenuOpen, drawerRef, { trap: false })
 
+  // Arrow keys in the desktop menus: left and right between the titles, down into the open panel, and to the nearest link
+  // inside it. The children of the menu bar are the titles in the order of navGroups.
+  const onMenuKeys = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (!event.key.startsWith('Arrow') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const from = document.activeElement as HTMLElement
+    const boxes = [...event.currentTarget.children] as HTMLElement[]
+    const index = boxes.findIndex((box) => box.contains(from))
+    if (index < 0) return
+    const titles = boxes.map((box) => (box.matches('a') ? box : box.querySelector<HTMLElement>('a')))
+    const linksIn = (box: HTMLElement) => [...box.querySelectorAll<HTMLElement>('a')].filter((link) => link !== titles[index])
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+    const nextTitle = step ? titles[(index + step + titles.length) % titles.length] : null
+
+    let target: HTMLElement | null | undefined
+    if (from === titles[index]) {
+      const group = navGroups[index]
+      if (step) target = nextTitle
+      else if (event.key === 'ArrowDown' && group.kind !== 'link') {
+        event.preventDefault()
+        openGroup(group.id)
+        requestAnimationFrame(() => linksIn(boxes[index])[0]?.focus())
+        return
+      }
+    } else {
+      target = neighbour(linksIn(boxes[index]), from, event.key) ?? (event.key === 'ArrowUp' ? titles[index] : nextTitle)
+      // At the last link the page must not start to scroll under the open menu.
+      event.preventDefault()
+    }
+    if (!target) return
+    event.preventDefault()
+    target.focus()
+  }
+
   const closeMobile = () => setIsMobileMenuOpen(false)
 
   const renderCategoryGrid = (variant: 'desktop' | 'mobile') =>
@@ -205,9 +240,9 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
               <div className="shrink-0 rounded-lg bg-zinc-100 p-1.5 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               </div>
-              <span className="type-hangul truncate text-zinc-500">{cat.koreanTitle.split('(')[0]}</span>
+              <span className="type-hangul min-w-0 break-words text-zinc-500">{cat.koreanTitle.split('(')[0]}</span>
             </div>
-            <h5 className="truncate text-[11px] font-bold uppercase leading-tight text-zinc-900 dark:text-white transition-colors group-hover/item:text-brand-red">
+            <h5 className="min-w-0 break-words text-[11px] font-bold uppercase leading-tight text-zinc-900 dark:text-white transition-colors group-hover/item:text-brand-red">
               {cat.title}
             </h5>
           </Link>
@@ -220,12 +255,12 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
           href={`/library/${cat.id}`}
           prefetch={false}
           onClick={closeMobile}
-          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-2.5"
+          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-zinc-200 bg-white p-2.5 last:odd:col-span-full dark:border-zinc-800 dark:bg-zinc-950"
         >
           <div className="shrink-0 rounded-md bg-zinc-100 p-1 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           </div>
-          <span className="truncate text-[11px] font-bold uppercase text-zinc-900 dark:text-white">{cat.title}</span>
+          <span className="min-w-0 text-[11px] font-bold uppercase leading-snug text-zinc-900 dark:text-white">{cat.title}</span>
         </Link>
       )
     })
@@ -244,8 +279,8 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
     >
       {/* Side padding steps down on the very narrowest screens (a Galaxy Fold's cover display is 280px wide). */}
       <div className="container relative mx-auto max-w-7xl px-3 min-[21.25em]:px-4 sm:px-6 lg:px-8">
-        {/* 64px bar at every breakpoint: slimmer and calmer than the old 80px desktop header. */}
-        <div className="flex h-16 items-center justify-between">
+        {/* 64px bar at every breakpoint, 48px on a phone held sideways (globals.css). */}
+        <div className="flex h-[var(--header-h)] items-center justify-between">
           {/* Logo: the link is 44px tall for a finger, the picture inside stays the same size. */}
           <Link
             href="/"
@@ -260,7 +295,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
 
           {/* Desktop navigation */}
           {/* Tighter titles from 1024px: Khmer titles are long and used to touch the logo and the language button. */}
-          <nav ref={navRef} aria-label={say('Primary')} className="hidden items-center gap-4 lg:flex min-[68.75em]:gap-6 xl:gap-8">
+          <nav ref={navRef} aria-label={say('Primary')} onKeyDown={onMenuKeys} className="hidden items-center gap-4 lg:flex min-[68.75em]:gap-6 xl:gap-8">
             {navGroups.map((group) => {
               const isOpen = openMenu === group.id
               const active = isGroupActive(pathname, group)
@@ -485,7 +520,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
           ref={drawerRef}
           id="mobile-menu"
           tabIndex={-1}
-          className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top,0px))] z-50 h-[calc(100dvh-4rem-env(safe-area-inset-top,0px))] animate-fade-in overflow-y-auto border-t border-zinc-200 dark:border-zinc-900 bg-white dark:bg-black pb-28 pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] touch-scroll lg:hidden"
+          className="fixed inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top,0px))] z-50 h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top,0px))] animate-fade-in overflow-y-auto border-t border-zinc-200 dark:border-zinc-900 bg-white dark:bg-black pb-28 pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] touch-scroll lg:hidden"
         >
           <nav aria-label={say('Mobile')} className="container mx-auto space-y-6 px-4 py-6">
             <div className="divide-y divide-zinc-100 dark:divide-zinc-900">
@@ -541,7 +576,7 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
                   {say('View all')} →
                 </Link>
               </div>
-              <div className="grid grid-cols-2 gap-2">{renderCategoryGrid('mobile')}</div>
+              <div className="grid grid-cols-1 gap-2 min-[22em]:grid-cols-2">{renderCategoryGrid('mobile')}</div>
             </div>
 
             <Link
@@ -551,6 +586,14 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
             >
               {t.nav.bookTrial} <ArrowRight className="h-4 w-4" />
             </Link>
+
+            {/* For those who already train here: the way to their own app was only on the prices page. */}
+            <a
+              href={ACADEMY_APPS.studentPortal}
+              className="flex min-h-[44px] items-center justify-center text-sm font-semibold text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-brand-red dark:text-zinc-400 dark:decoration-zinc-700"
+            >
+              {t.pricing.portalSignIn}
+            </a>
           </nav>
         </div>
       )}

@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: KhmerBlogPostPageProps): Prom
   }
 }
 
-const crumbClass = 'inline-flex min-h-[32px] min-w-[32px] items-center justify-center transition-colors hover:text-zinc-900 dark:hover:text-white'
+const crumbClass = 'inline-flex min-h-[32px] coarse:min-h-[44px] min-w-[32px] coarse:min-w-[44px] items-center justify-center transition-colors hover:text-zinc-900 dark:hover:text-white'
 
 export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPageProps) {
   const { slug } = await params

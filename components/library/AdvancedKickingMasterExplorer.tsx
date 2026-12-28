@@ -326,7 +326,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                     : 'border-zinc-100 dark:border-zinc-800 text-zinc-400'
                 }`}
               >
-                <span className="truncate">{word(kick.beltLevel)}</span>
+                <span className="min-w-0 break-words">{word(kick.beltLevel)}</span>
                 <ChevronRight className="w-3.5 h-3.5 opacity-60 flex-shrink-0" />
               </div>
             </div>
@@ -369,7 +369,9 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
               <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
                 <button
                   onClick={() => handleSelectKick(prevKick.id)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all flex items-center gap-1.5 coarse:min-h-[44px] coarse:min-w-[44px] justify-center"
+                  // On a phone only the arrow shows, so the words are said here.
+                  aria-label={`${t.prevKick}: ${prevKick.name}`}
                   title={prevKick.name}
                 >
                   <ChevronLeft className="w-4 h-4 text-zinc-500" />
@@ -382,7 +384,9 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
 
                 <button
                   onClick={() => handleSelectKick(nextKick.id)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all flex items-center gap-1.5 coarse:min-h-[44px] coarse:min-w-[44px] justify-center"
+                  // On a phone only the arrow shows, so the words are said here.
+                  aria-label={`${t.nextKick}: ${nextKick.name}`}
                   title={nextKick.name}
                 >
                   <span className="hidden sm:inline">{t.nextKick}</span>
@@ -741,7 +745,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                         <button
                           disabled={currentStepIndex === 0}
                           onClick={() => setCurrentStepIndex((prev) => Math.max(0, prev - 1))}
-                          className="px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5"
+                          className="px-4 py-2 rounded-lg coarse:min-h-[44px] text-xs font-bold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5"
                         >
                           <ChevronLeft className="w-3.5 h-3.5" />
                           <span>{t.prevStep}</span>
@@ -753,7 +757,7 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
                               Math.min(activeKick.trainingProcess!.length - 1, prev + 1)
                             )
                           }
-                          className="px-4 py-2 rounded-lg text-xs font-bold bg-zinc-600 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-700 shadow-sm transition-colors flex items-center gap-1.5"
+                          className="px-4 py-2 rounded-lg coarse:min-h-[44px] text-xs font-bold bg-zinc-600 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-700 shadow-sm transition-colors flex items-center gap-1.5"
                         >
                           <span>{t.nextStep}</span>
                           <ChevronRight className="w-3.5 h-3.5" />

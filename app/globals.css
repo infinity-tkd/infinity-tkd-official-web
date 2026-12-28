@@ -52,7 +52,18 @@
      Navbar sets data-header="hidden"); the bar then slides up to the top edge instead of leaving a strip of page above
      it. From 1024px the header never hides. */
   :root {
-    --sticky-top: calc(4rem + env(safe-area-inset-top, 0px));
+    /* The heights of the two bars. Everything that stands next to them is measured from here. */
+    --header-h: 4rem;
+    --tabbar-h: 3.5rem;
+    --sticky-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  }
+  /* A phone held sideways is only 320 to 430px high: slimmer bars leave more of it for reading. Both keep 44px for the
+     finger. */
+  @media (orientation: landscape) and (max-height: 31.25em) {
+    :root {
+      --header-h: 3rem;
+      --tabbar-h: 2.75rem;
+    }
   }
   @media not all and (min-width: 64em) {
     :root[data-header='hidden'] {
@@ -60,7 +71,7 @@
     }
     /* The tab bar covers the bottom of the window on phones and tablets: scrolled-into-view links stop above it. */
     html {
-      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+      scroll-padding-bottom: calc(var(--tabbar-h) + 1rem + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -71,7 +82,7 @@
     /* The fixed header covers the top 65px of the window. Anything the browser scrolls into view (a link reached with
        Shift+Tab, a jump from a contents list, scrollIntoView in the page's scripts) now stops below it, not behind it.
        Sections that want more room, such as the ones under a sticky bar, add their own scroll-margin on top of this. */
-    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+    scroll-padding-top: calc(var(--header-h) + 0.5rem + env(safe-area-inset-top, 0px));
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -836,6 +847,12 @@
   word-break: break-word;
 }
 
+/* A dialog covers the whole screen, also when its parent spaces its children out (space-y-* gave one a margin, and the
+   page showed above the dark cover). */
+[role='dialog'][aria-modal='true'] {
+  margin: 0 !important;
+}
+
 /* A phone held sideways: dialogs keep their cards clear of the notch and the rounded corners. The attribute
    selectors outrank the dialogs' own padding utilities (p-0 sm:p-6). */
 @media (orientation: landscape) and (max-height: 500px) {
@@ -854,6 +871,20 @@
   textarea:not([data-zoom-ok]) {
     font-size: max(16px, 1em);
   }
+  /* Filters, belts, days, forms: every button in a group of choices is tall enough for a finger. With a mouse they
+     keep their own, smaller height. */
+  main button[aria-pressed],
+  main input[type='range'] {
+    min-height: 44px;
+  }
+  main button[aria-pressed] {
+    min-width: 44px;
+  }
+}
+
+/* An email address has no spaces: with large letters on a small phone it breaks instead of widening the page. */
+main a[href^='mailto:'] {
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -926,6 +957,12 @@
   top: var(--sticky-top);
   transition: top 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* On a phone held sideways a third bar would leave less than half of the screen: there it scrolls away with the page. */
+@media (orientation: landscape) and (max-height: 31.25em) {
+  .sticky-under-header {
+    position: static;
+  }
+}
 
 .touch-press {
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -980,6 +1017,18 @@
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+/* A finger swipes such a row, a mouse cannot: there a slim bar shows that it goes on, and can be dragged. It only appears
+   when the row does not fit. */
+@media (hover: hover) and (pointer: fine) {
+  .scrollbar-hide {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(161 161 170 / 0.7) transparent;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+  }
 }
 
 /* Legal Layout Typography */

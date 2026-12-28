@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ProgramPageClient } from '@/components/programs/ProgramPageClient'
 import { studentAgeDivisions } from '@/data/ageDivisions'
+import { membership } from '@/data/pricing'
 import { PROGRAMS, PROGRAM_IDS, programPath, type ProgramId } from '@/data/programs'
 import { getAnswerEntry, questionLink } from '@/lib/answers'
+import { membershipPrices } from '@/lib/membership'
 import { pageMetadata } from '@/lib/seo'
 import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildFaqJsonLd, jsonLdString } from '@/lib/structuredData'
 
@@ -58,6 +60,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ progra
         divisions={divisions}
         answer={answer}
         questionLinks={program.questions.map(questionLink)}
+        prices={membershipPrices(membership)}
       />
     </>
   )

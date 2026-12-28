@@ -132,12 +132,12 @@ export function LegalLayout({
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-zinc-900 dark:text-white leading-tight">
                 {title}
               </h1>
-              <div className="flex items-center gap-2 text-zinc-500 text-xs mt-2">
+              <div className="flex flex-wrap items-center gap-2 text-zinc-500 text-xs mt-2">
                 <span>{say('Last updated:')}</span>
                 <span className="font-bold text-zinc-800 dark:text-zinc-200 px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
                   {lastUpdated}
                 </span>
-                <span>•</span>
+                <span className="max-sm:hidden">•</span>
                 <span>{say('Phnom Penh, Cambodia')}</span>
               </div>
               {hasKhmerPage(englishPath) &&
@@ -207,7 +207,7 @@ export function LegalLayout({
               </p>
               <a
                 href="mailto:infinity.tkd.kh@gmail.com?subject=Policy%20question"
-                className="block truncate py-1.5 text-xs font-bold text-brand-red hover:underline coarse:py-3.5"
+                className="block min-w-0 break-words py-1.5 text-xs font-bold text-brand-red hover:underline coarse:py-3.5"
               >
                 infinity.tkd.kh@gmail.com
               </a>

@@ -4,7 +4,7 @@
  *
  * What is written here is only what the site already says elsewhere. The ages come from the age groups in
  * content/ageDivisions.json (edited in the content editor), so they are never typed again in this file. Prices, times
- * and addresses live on /pricing and on each dojang's own page, and are linked, not repeated. A question a visitor
+ * and addresses are never typed here either: the template shows them from content/pricing.json and data/locations.ts. A question a visitor
  * asks is answered once, on the page named in data/searchQuestions.ts, and linked from here.
  *
  * The Khmer text is written for review: a native reader should check it. Chinese and Korean visitors read the English.

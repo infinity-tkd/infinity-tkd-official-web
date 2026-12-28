@@ -71,7 +71,7 @@ export function AnswerBox({ entry, as: Heading = 'h2', pageTitle, className }: A
       )}
       <p
         lang={langAttribute(answer.lang, inheritedLanguage)}
-        className={cn('text-base leading-relaxed text-zinc-700 dark:text-zinc-300', titleIsTheQuestion ? 'mt-2' : 'mt-3')}
+        className={cn('max-w-2xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300', titleIsTheQuestion ? 'mt-2' : 'mt-3')}
       >
         {answer.text}
       </p>

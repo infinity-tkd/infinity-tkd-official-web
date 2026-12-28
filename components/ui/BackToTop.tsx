@@ -18,6 +18,7 @@ export function BackToTop() {
   const say = useKhmer(SITE_KM)
   const [isVisible, setIsVisible] = React.useState(false)
   const ringRef = React.useRef<SVGCircleElement>(null)
+  const buttonRef = React.useRef<HTMLButtonElement>(null)
 
   React.useEffect(() => {
     let ticking = false
@@ -27,7 +28,15 @@ export function BackToTop() {
       const scrollY = window.scrollY
       const scrollable = document.documentElement.scrollHeight - window.innerHeight
       const progress = scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0
-      setIsVisible(scrollY > 400) // React bails out when the value is unchanged
+      // Never on top of a form: on a phone it covered the end of the send button.
+      const own = buttonRef.current?.getBoundingClientRect()
+      const overForm =
+        own !== undefined &&
+        [...document.querySelectorAll('main form')].some((form) => {
+          const box = form.getBoundingClientRect()
+          return box.top < own.bottom && box.bottom > own.top && box.right > own.left && box.left < own.right
+        })
+      setIsVisible(scrollY > 400 && !overForm) // React bails out when the value is unchanged
       if (ringRef.current) ringRef.current.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress))
     }
 
@@ -44,12 +53,13 @@ export function BackToTop() {
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label={say('Back to top of page')}
       tabIndex={isVisible ? 0 : -1}
       className={cn(
-        'group fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] right-[calc(1rem+env(safe-area-inset-right,0px))] z-40 flex h-11 w-11 items-center justify-center rounded-full',
+        'group fixed bottom-[calc(var(--tabbar-h)+1.5rem+env(safe-area-inset-bottom,0px))] right-[calc(1rem+env(safe-area-inset-right,0px))] z-40 flex h-11 w-11 items-center justify-center rounded-full',
         'border border-zinc-200 bg-white/85 shadow-lg backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/85',
         'transition-[opacity,transform] duration-300 ease-out-expo touch-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red',
         'lg:bottom-8 lg:right-[calc(2rem+env(safe-area-inset-right,0px))]',

@@ -148,6 +148,9 @@ const config: Config = {
     plugin(({ addVariant }) => {
       addVariant('coarse', '@media (pointer: coarse)')
       addVariant('fine', '@media (pointer: fine)')
+      // A phone held sideways: very little height, so the bars get slimmer. The same rule is in globals.css (--header-h).
+      // `html &` makes it win over sm: and md:, which a sideways phone matches too and which come later in the file.
+      addVariant('short', '@media (orientation: landscape) and (max-height: 31.25em) { html & }')
     }),
   ],
 }

@@ -150,10 +150,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         </head>
         <body className="min-h-screen flex flex-col font-sans selection:bg-brand-red selection:text-white">
-          {/* Skip to Main Content Link (WCAG 2.4.1 Bypass Blocks) */}
+          {/* Skip to Main Content Link (WCAG 2.4.1 Bypass Blocks). One layer above the header, which used to cover it. */}
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-[calc(1rem+env(safe-area-inset-top,0px))] focus:left-[calc(1rem+env(safe-area-inset-left,0px))] focus:z-50 focus:px-4 focus:py-2.5 focus:bg-brand-red focus:text-white focus:font-bold focus:rounded-xl focus:shadow-xl focus:outline-none"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-[calc(1rem+env(safe-area-inset-top,0px))] focus:left-[calc(1rem+env(safe-area-inset-left,0px))] focus:z-[60] focus:px-4 focus:py-2.5 focus:bg-brand-red focus:text-white focus:font-bold focus:rounded-xl focus:shadow-xl focus:outline-none"
           >
             {khmerText(SITE_KM)('Skip to main content')}
           </a>

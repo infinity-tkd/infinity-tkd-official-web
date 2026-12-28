@@ -104,11 +104,14 @@ export function choiceFromLink(params: URLSearchParams): ClassChoice {
   return validChoice({ age, branch: branchId, day, time })
 }
 
-/** A dojang's timetable with the days that share the same times put together: Tuesday to Friday, then the weekend. */
-export function classTimesByDays(branchId: string): { days: DayOfWeek[]; slots: string[] }[] {
+/**
+ * A dojang's timetable with the days that share the same times put together: Tuesday to Friday, then the weekend. For
+ * adults (`age` '18-plus') without the classes that are for children only.
+ */
+export function classTimesByDays(branchId: string, age = ''): { days: DayOfWeek[]; slots: string[] }[] {
   const groups: { days: DayOfWeek[]; slots: string[] }[] = []
   for (const day of classDays(branchId)) {
-    const slots = classSlots(branchId, day)
+    const slots = classSlots(branchId, day, age)
     const last = groups.at(-1)
     if (last && last.slots.join() === slots.join()) last.days.push(day)
     else groups.push({ days: [day], slots })

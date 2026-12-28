@@ -312,11 +312,11 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                       className="w-3 h-3 rounded-full border border-black/20 shrink-0"
                       style={{ backgroundColor: belt.beltColor }}
                     />
-                    <span className="text-[11px] font-bold uppercase tracking-tight truncate text-zinc-900 dark:text-white">
+                    <span className="text-[11px] font-bold uppercase tracking-tight min-w-0 break-words text-zinc-900 dark:text-white">
                       {belt.rank.split(' (')[0]}
                     </span>
                   </div>
-                  <span className="text-[11px] text-zinc-400 block truncate">
+                  <span className="text-[11px] text-zinc-400 block min-w-0 break-words">
                     {belt.geup} &bull; {belt.koreanRank.split(' (')[0]}
                   </span>
                 </button>
@@ -911,7 +911,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                     {item.targetArea && (
                       <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
                         <Target className="w-3.5 h-3.5 text-brand-red flex-shrink-0" />
-                        <span className="truncate">{item.targetArea}</span>
+                        <span className="min-w-0 break-words">{item.targetArea}</span>
                       </div>
                     )}
                     <div className="flex items-center justify-between pt-1">
@@ -1433,7 +1433,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="w-full max-w-4xl max-h-[90dvh] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Modal Header */}
             <div className="p-6 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900/90">
@@ -1503,7 +1503,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                     </span>
                     <button
                       onClick={() => setStepMode(stepMode === 'interactive' ? 'list' : 'interactive')}
-                      className="text-xs font-bold text-zinc-500 hover:text-brand-red transition-colors"
+                      className="text-xs font-bold text-zinc-500 hover:text-brand-red transition-colors coarse:min-h-[44px]"
                     >
                       {stepMode === 'interactive' ? 'Show All Steps' : 'Interactive Stepper'}
                     </button>
@@ -1540,7 +1540,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                         <button
                           disabled={currentStepIndex === 0}
                           onClick={() => setCurrentStepIndex((prev) => Math.max(0, prev - 1))}
-                          className="px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                          className="px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-100 dark:hover:bg-zinc-800 coarse:min-h-[44px]"
                         >
                           Previous
                         </button>
@@ -1554,7 +1554,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                               Math.min(activeTechnique.steps.length - 1, prev + 1)
                             )
                           }
-                          className="px-4 py-2 rounded-lg text-xs font-bold bg-brand-red text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-brand-red/90 shadow-sm"
+                          className="px-4 py-2 rounded-lg text-xs font-bold bg-brand-red text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-brand-red/90 shadow-sm coarse:min-h-[44px]"
                         >
                           Next Step
                         </button>

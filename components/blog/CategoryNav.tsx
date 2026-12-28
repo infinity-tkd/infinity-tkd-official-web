@@ -6,7 +6,7 @@ import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
 import type { BlogCategory } from '@/lib/blog'
 
-const pillBase = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300'
+const pillBase = 'inline-flex items-center coarse:min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300'
 const pillActive = 'bg-brand-red text-white shadow-brand-glow'
 const pillInactive =
   'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:border-brand-red hover:text-brand-red'

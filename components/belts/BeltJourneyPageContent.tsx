@@ -69,7 +69,7 @@ export function BeltJourneyPageContent({ forms, answers = [] }: BeltJourneyPageC
                     <h3 className="mt-1 text-base font-black uppercase tracking-tight">{discipline.label}</h3>
                     <p className="type-body-sm mt-2 text-zinc-600 dark:text-zinc-400">{discipline.description}</p>
                     {discipline.href && (
-                      <Link href={discipline.href} className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-brand-red hover:underline">
+                      <Link href={discipline.href} className="mt-auto inline-flex items-center gap-1 pt-4 coarse:min-h-[44px] text-xs font-semibold text-brand-red hover:underline">
                         {copy.openInLibrary} <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                       </Link>
                     )}

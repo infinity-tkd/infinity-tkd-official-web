@@ -269,22 +269,22 @@ export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorSc
             {say('Go to')}
           </span>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs">
-            <Link href="/about" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
+            <Link href="/about" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] coarse:min-h-[44px] inline-flex items-center touch-press">
               {say('About us')}
             </Link>
-            <Link href="/academy" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
+            <Link href="/academy" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] coarse:min-h-[44px] inline-flex items-center touch-press">
               {say('Courses and belts')}
             </Link>
-            <Link href="/achievements" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
+            <Link href="/achievements" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] coarse:min-h-[44px] inline-flex items-center touch-press">
               {say('Medals and results')}
             </Link>
-            <Link href="/locations" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
+            <Link href="/locations" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] coarse:min-h-[44px] inline-flex items-center touch-press">
               {say('Branches')}
             </Link>
-            <Link href="/pricing" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
+            <Link href="/pricing" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] coarse:min-h-[44px] inline-flex items-center touch-press">
               {say('Memberships')}
             </Link>
-            <Link href="/contact" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] inline-flex items-center touch-press">
+            <Link href="/contact" className="px-3.5 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:text-brand-red transition-colors min-h-[40px] coarse:min-h-[44px] inline-flex items-center touch-press">
               {say('Contact us')}
             </Link>
           </div>

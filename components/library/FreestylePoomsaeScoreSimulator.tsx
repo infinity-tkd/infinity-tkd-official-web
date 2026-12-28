@@ -663,7 +663,7 @@ export function FreestylePoomsaeScoreSimulator() {
                                 : 'bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700 hover:text-zinc-900 dark:hover:text-white'
                             }`}
                           >
-                            <span className="truncate">{tier.label}</span>
+                            <span className="min-w-0 break-words">{tier.label}</span>
                             {current.difficultyBonus === tier.val && (
                               <CheckCircle2 className="w-3.5 h-3.5 shrink-0 ml-1" />
                             )}

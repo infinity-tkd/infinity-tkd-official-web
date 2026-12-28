@@ -85,7 +85,8 @@ export async function expectDialogFocusFlow(page: Page, opener: Locator) {
   expect(await inside(), 'focus moves into the dialog').toBe(true)
   for (let step = 1; step <= 30; step++) {
     await page.keyboard.press('Tab')
-    expect(await inside(), `focus stays inside after Tab ${step}`).toBe(true)
+    // Safari's Tab key can leave from any control; useDialogFocus brings it back at once, a moment after the key.
+    await expect.poll(inside, { message: `focus stays inside after Tab ${step}`, timeout: 500, intervals: [0, 20, 50, 100] }).toBe(true)
   }
   await page.keyboard.press('Shift+Tab')
   expect(await inside(), 'focus stays inside after Shift+Tab').toBe(true)
