@@ -463,7 +463,7 @@ describe('optimizedImageUrl and imageAttempts', () => {
   it('builds the address Next\'s optimizer expects', () => {
     assert.equal(
       optimizedImageUrl('https://i.imgur.com/AbCdE12.jpg', 640),
-      `${OPTIMIZER_PATH}?url=https%3A%2F%2Fi.imgur.com%2FAbCdE12.jpg&w=640&q=75`
+      `${OPTIMIZER_PATH}?url=https%3A%2F%2Fi.imgur.com%2FAbCdE12.jpg&w=640&q=${OPTIMIZER_QUALITY}`
     )
     // The address inside url= must survive a round trip, query string and all.
     const original = `${DRIVE_THUMBNAIL}&resourcekey=0-AbC`

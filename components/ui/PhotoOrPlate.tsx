@@ -6,7 +6,7 @@ import { SafeImage, type SafeImageProps } from '@/components/SafeImage'
 import { HangulPlate } from '@/components/ui/HangulPlate'
 import { useLanguage } from '@/context/LanguageContext'
 import { sitePhoto } from '@/data/sitePhotos'
-import { describeImage } from '@/lib/imageUrl'
+import { describeImage, OPTIMIZER_QUALITY } from '@/lib/imageUrl'
 import { cn } from '@/lib/utils'
 
 interface PhotoOrPlateProps extends Omit<SafeImageProps, 'fallbackSrc' | 'onExhausted'> {
@@ -35,6 +35,7 @@ export function PhotoOrPlate({ src, plateName, plateLines, plateTone, className,
         width={photo.width}
         height={photo.height}
         sizes={props.sizes ?? '(min-width: 1024px) 50vw, 100vw'}
+        quality={OPTIMIZER_QUALITY}
         priority={props.priority}
         onError={() => setFailed(src)}
         className={className}

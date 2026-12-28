@@ -964,7 +964,7 @@ export default function AboutPage() {
 
       <div className="container mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6 lg:px-8">
         <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-[16/9]">
-          <PhotoOrPlate src="/photos/three-black-belts.jpg" alt={sitePhoto('/photos/three-black-belts.jpg')?.alt[language] ?? ''} sizes="(min-width: 1152px) 1088px, 100vw" className="h-full w-full object-cover object-[50%_20%]" />
+          <PhotoOrPlate src="/photos/three-black-belts.jpg" alt={sitePhoto('/photos/three-black-belts.jpg')?.alt[language] ?? ''} sizes="(min-width: 1152px) 1088px, (min-width: 640px) 100vw, 133vw" className="h-full w-full object-cover object-[50%_20%]" />
         </div>
       </div>
 

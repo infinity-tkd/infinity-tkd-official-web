@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import Image, { type ImageProps } from 'next/image'
-import { describeImage, imageAttempts, PHOTO_FALLBACK } from '@/lib/imageUrl'
+import { describeImage, imageAttempts, OPTIMIZER_QUALITY, PHOTO_FALLBACK } from '@/lib/imageUrl'
 
 type OptimizedImageProps = Omit<ImageProps, 'src'> & {
   src: string
@@ -35,9 +35,11 @@ function attemptsFor(src: string): Attempt[] {
 /**
  * next/image with an automatic fallback. Next resizes and re-encodes (AVIF/WebP) remote images to
  * the rendered size, instead of shipping a 2000px+ original into a 300px card.
- * Always pass `sizes` for `fill` images so the browser picks the right candidate.
+ * Always pass `sizes` for `fill` images so the browser picks the right candidate. With `object-cover` that is the width the
+ * photo is DRAWN at, not the width of its frame: a wide photo in a tall frame is drawn wider than the frame, and with the
+ * frame's width the browser fetches a file that is too small and stretches it. tests/e2e/photos.spec.ts checks this.
  */
-export function OptimizedImage({ src, fallbackSrc = PHOTO_FALLBACK, alt, unoptimized, referrerPolicy, ...props }: OptimizedImageProps) {
+export function OptimizedImage({ src, fallbackSrc = PHOTO_FALLBACK, alt, unoptimized, referrerPolicy, quality = OPTIMIZER_QUALITY, ...props }: OptimizedImageProps) {
   const attempts = React.useMemo(() => attemptsFor(src), [src])
   const [attempt, setAttempt] = React.useState(0)
 
@@ -53,6 +55,7 @@ export function OptimizedImage({ src, fallbackSrc = PHOTO_FALLBACK, alt, unoptim
       {...props}
       src={current.address}
       alt={alt}
+      quality={quality}
       unoptimized={unoptimized ?? (current.direct ? true : undefined)}
       referrerPolicy={current.direct ? 'no-referrer' : referrerPolicy}
       onError={() => {
