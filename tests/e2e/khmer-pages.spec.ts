@@ -84,12 +84,13 @@ test.describe('moving between the languages', () => {
     await setPrefs(page)
     const leftOver = (address: string) =>
       page.evaluate((href) => {
-        for (const line of document.querySelectorAll('link[rel="alternate"][hreflang="km"]')) line.remove()
-        const line = document.createElement('link')
+        // A page's own line is changed, never removed: React still holds it and stops with an error when it is gone.
+        const own = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="km"]')
+        const line = own ?? document.createElement('link')
         line.rel = 'alternate'
         line.hreflang = 'km'
         line.href = href
-        document.head.append(line)
+        if (!own) document.head.append(line)
       }, address)
     const chooseKhmer = async () => {
       await languageButton(page).click()
