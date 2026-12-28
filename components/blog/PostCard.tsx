@@ -45,7 +45,6 @@ function CoverImage({ post, priority, sizes }: { post: BlogPostMeta; priority?: 
       fill
       sizes={sizes}
       priority={priority}
-      quality={70}
       className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03] motion-reduce:transition-none"
     />
   )

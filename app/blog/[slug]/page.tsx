@@ -207,7 +207,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   fill
                   priority
                   sizes="(min-width: 1024px) 1024px, 100vw"
-                  quality={75}
                   className="object-cover"
                 />
               </div>

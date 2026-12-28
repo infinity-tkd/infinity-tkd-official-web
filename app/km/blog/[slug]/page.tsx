@@ -184,7 +184,6 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
                   fill
                   priority
                   sizes="(min-width: 1024px) 1024px, 100vw"
-                  quality={75}
                   className="object-cover"
                 />
               </div>

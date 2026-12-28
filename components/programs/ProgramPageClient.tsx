@@ -104,7 +104,7 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks, p
 
         {program.photo && (
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-[16/9]">
-            <PhotoOrPlate src={program.photo} alt="" sizes="(min-width: 1024px) 960px, 100vw" className="h-full w-full object-cover" />
+            <PhotoOrPlate src={program.photo} alt="" sizes="(min-width: 1024px) 960px, (min-width: 640px) 100vw, 133vw" className="h-full w-full object-cover" />
           </div>
         )}
 

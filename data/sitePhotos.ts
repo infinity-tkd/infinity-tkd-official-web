@@ -133,8 +133,8 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
   },
   // The first screen of the home page: the owner's choice of 2026-12-28.
   '/photos/high-kick-at-sunset.jpg': {
-    width: 1920,
-    height: 1371,
+    width: 2560,
+    height: 1829,
     alt: {
       en: 'A black belt kicks straight up during a jump, in front of the National Olympic Stadium at sunset',
       km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់លោតទាត់ត្រង់ទៅលើ នៅពីមុខពហុកីឡដ្ឋានជាតិអូឡាំពិក ពេលថ្ងៃលិច',

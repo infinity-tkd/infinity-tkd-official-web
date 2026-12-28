@@ -50,8 +50,8 @@ test.describe('SafeImage shows the links editors paste', () => {
   test('a Google Drive share link goes through the image optimizer, without a referrer, in a box that does not jump', () => {
     const markup = html({ src: `https://drive.google.com/file/d/${DRIVE_ID}/view?usp=sharing` })
     const thumbnail = `https://drive.google.com/thumbnail?id=${DRIVE_ID}&sz=w1600`
-    expect(attribute(markup, 'src')).toBe(`/_next/image?url=${encodeURIComponent(thumbnail)}&w=828&q=75`)
-    expect(attribute(markup, 'srcset')).toContain(`/_next/image?url=${encodeURIComponent(thumbnail)}&w=256&q=75 256w`)
+    expect(attribute(markup, 'src')).toBe(`/_next/image?url=${encodeURIComponent(thumbnail)}&w=828&q=85`)
+    expect(attribute(markup, 'srcset')).toContain(`/_next/image?url=${encodeURIComponent(thumbnail)}&w=256&q=85 256w`)
     expect(attribute(markup, 'referrerpolicy')).toBe('no-referrer')
     expect(attribute(markup, 'style')).toContain('aspect-ratio:auto 4 / 3')
     expect(attribute(markup, 'loading')).toBe('lazy')

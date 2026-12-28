@@ -118,7 +118,10 @@ export function HeroSection({ prices }: { prices: MembershipPrices }) {
               alt={photo?.alt[language] ?? ''}
               fill
               priority
-              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
+              // From 1024px the frame is upright and at most 72vh or 670px high; the photo fills that height, so it is drawn
+              // 1.4 times as wide as the frame is high.
+              sizes="(min-width: 1024px) min(101vh, 940px), 100vw"
+              quality={90}
               className="object-cover object-[50%_13%] lg:object-[62%_50%]"
             />
           </div>

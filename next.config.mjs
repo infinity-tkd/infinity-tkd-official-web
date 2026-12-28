@@ -82,7 +82,7 @@ const nextConfig = {
     // The browser gets the first one it can show: AVIF is smaller than WebP at the same look.
     formats: ['image/avif', 'image/webp'],
     // Qualities that <Image quality={...}> may request. Values not listed here are coerced to 75.
-    qualities: [60, 65, 70, 75],
+    qualities: [60, 65, 70, 75, 85, 90],
     // Remote images are resized/re-encoded on demand; cache the results for a week.
     minimumCacheTTL: 60 * 60 * 24 * 7,
     // The hosts Vercel's image optimizer may fetch from. One list, shared with lib/imageUrl.ts, with NO wildcard

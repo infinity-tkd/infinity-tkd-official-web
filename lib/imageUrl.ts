@@ -67,8 +67,11 @@ export const PHOTO_FALLBACK = '/photo-fallback.svg'
  */
 export const OPTIMIZER_WIDTHS = [256, 384, 640, 750, 828, 1080, 1200, 1920] as const
 
-/** The one quality every optimized picture uses; it must be listed in `images.qualities` in next.config.mjs. */
-export const OPTIMIZER_QUALITY = 75
+/**
+ * The quality of every optimized picture; it must be listed in `images.qualities` in next.config.mjs. At 75 the folds of a
+ * white uniform and the writing on a belt were already smoothed away (seen on 2026-12-28).
+ */
+export const OPTIMIZER_QUALITY = 85
 
 /** `/_next/image?url=...&w=...&q=...`: a resized, cached copy of the picture, fetched once by the server. */
 export function optimizedImageUrl(url: string, width: number, quality: number = OPTIMIZER_QUALITY): string {
