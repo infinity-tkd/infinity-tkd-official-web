@@ -24,6 +24,7 @@ const PAGES = [
   '/locations/olympic-stadium',
   '/about/facts',
   '/contact',
+  '/free-class',
   '/collaborations',
   '/community',
   '/achievements',

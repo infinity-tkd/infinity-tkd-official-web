@@ -91,7 +91,7 @@ test.describe('/community: with nobody to show yet', () => {
     await page.goto('/community')
     await expect(page.getByRole('heading', { level: 2, name: 'Profiles coming soon' })).toBeVisible()
     await expect(page.locator('main').getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about')
-    await expect(page.locator('main').getByRole('link', { name: /Book Free Trial/i })).toHaveAttribute('href', /\/contact\?subject=Free%20Trial/)
+    await expect(page.locator('main').getByRole('link', { name: /Book Free Trial/i })).toHaveAttribute('href', '/free-class')
 
     // Nothing to filter or switch between, and no person's picture of any kind.
     await expect(page.getByLabel(/Search (coaches|students)/)).toHaveCount(0)

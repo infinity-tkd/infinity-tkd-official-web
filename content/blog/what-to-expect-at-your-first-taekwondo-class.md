@@ -13,7 +13,7 @@ At your first Taekwondo class you will bow in with the group, warm up, learn a s
 
 ## Before you come
 
-[Book the free class](/contact?subject=Free%20Trial%20Booking) and tell us the student's age. Mention asthma, an old injury or anything else that a coach should know.
+[Book the free class](/free-class) and tell us the student's age. Mention asthma, an old injury or anything else that a coach should know.
 
 Eat something small about two hours before. A full stomach and a warm-up do not get along.
 

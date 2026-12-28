@@ -63,7 +63,7 @@ The NHS describes [social anxiety](https://www.nhs.uk/mental-health/conditions/s
 
 If a child who used to be cheerful goes quiet quite suddenly, ask how things are at school. We have written separately about [bullying](/blog/taekwondo-and-bullying) and where to get help in Cambodia.
 
-You are welcome to come just to look. Tell us [on the contact page](/contact?subject=Free%20Trial%20Booking) that you would like a quiet first visit.
+You are welcome to come just to look. Write [in the booking form](/free-class) that you would like a quiet first visit.
 
 ## Sources
 

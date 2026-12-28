@@ -15,7 +15,7 @@ export function SiteChrome({ before, after, children }: { before: ReactNode; aft
   return (
     <>
       {before}
-      <main id="main-content" className="flex-grow min-h-screen pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
+      <main id="main-content" className="flex-grow min-h-screen">
         {children}
       </main>
       {after}

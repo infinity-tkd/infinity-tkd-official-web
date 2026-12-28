@@ -19,6 +19,7 @@ const PAGES = [
   '/locations',
   '/locations/kouk-khleang-sen-sok',
   '/contact',
+  '/free-class',
   '/community',
   '/achievements',
   '/news',

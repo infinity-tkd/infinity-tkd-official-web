@@ -117,7 +117,8 @@ export default function PrivacyPage() {
           <strong>Payments:</strong> what was paid, when, and for which membership.
         </li>
         <li>
-          <strong>Messages:</strong> what you write in a form on this website. It is sent to our team and used to answer you.
+          <strong>Messages:</strong> what you write in a form on this website. It is sent to our
+          team's private group on Telegram and used to answer you.
         </li>
       </ul>
       <p>
@@ -127,7 +128,7 @@ export default function PrivacyPage() {
       <p>
         We count visits with Vercel Web Analytics. It tells us which page was opened, which website the visitor came from,
         the country and city, and the kind of phone or computer. It uses no cookies and does not tell us who you are. When
-        you send us a message with the contact form, we also see which website or advertisement brought you here, for example
+        you send us a message or book a free class with a form on this website, we also see which website or advertisement brought you here, for example
         Facebook.
       </p>
 

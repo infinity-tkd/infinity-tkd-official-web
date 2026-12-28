@@ -9,6 +9,7 @@ import { PATHFINDER_KM } from '@/data/khmer/home'
 import { khmerDigits } from '@/components/seo/localized'
 import { useKhmer, type Phrase } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
+import { freeClassHref } from '@/lib/freeClass'
 
 type Text = Phrase<typeof PATHFINDER_KM>
 
@@ -336,7 +337,8 @@ export function ProgramPathfinder() {
 
           <div className="flex flex-col gap-3 pt-2 sm:flex-row">
             <Link
-              href={`/contact?subject=${encodeURIComponent(`Free Trial Booking: ${rec.title}`)}`}
+              // Ages 4 to 11 are two age groups on the booking form, so a child's is left for the parent to choose.
+              href={freeClassHref({ age: ageGroup === 'teens' ? '12-17' : ageGroup === 'adults' ? '18-plus' : undefined })}
               className={buttonStyles({ variant: 'primary', size: 'lg', className: 'flex-1' })}
             >
               {t.pathfinder.claimTrial} <ArrowRight className="h-4 w-4" aria-hidden="true" />

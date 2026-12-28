@@ -74,7 +74,7 @@ With us, two years or more. At many schools it is about three or more. Our artic
 Yes. Start without jumps, and tell the coach if your knees or ankles hurt, so that the exercise can be changed.
 {% /faq %}
 
-From Tuesday to Friday, the classes at Kouk Khleang that are not for children start at 9:00, 1:00 and 6:00. At the weekend there are five a day, and one each morning at the [Olympic Stadium](/locations/olympic-stadium). Details and prices are on the [adult programme page](/programs/adult-taekwondo). You are welcome to [try one class free](/contact?subject=Free%20Trial%20Booking) before deciding.
+From Tuesday to Friday, the classes at Kouk Khleang that are not for children start at 9:00, 1:00 and 6:00. At the weekend there are five a day, and one each morning at the [Olympic Stadium](/locations/olympic-stadium). Details and prices are on the [adult programme page](/programs/adult-taekwondo). You are welcome to [try one class free](/free-class) before deciding.
 
 ## Sources
 

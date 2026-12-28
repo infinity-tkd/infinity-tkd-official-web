@@ -5,8 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Taekwondo Education
 tags: [board breaking, kyukpa, physics, safety]
-cover: /photos/kukkiwon-team-board-break.jpg
-coverAlt: A member of the Kukkiwon demonstration team breaks a board that two teammates hold
+cover: /photos/kouk-khleang-board-kick.jpg
+coverAlt: In the Kouk Khleang dojang, one black belt holds a board and the other kicks it upside down in the air
 related: [behind-the-demo, inside-grading-day, is-taekwondo-safe-for-kids]
 seoTitle: "Taekwondo Board Breaking (Kyukpa): How It Works"
 ---

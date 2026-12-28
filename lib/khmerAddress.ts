@@ -19,6 +19,7 @@ export const KHMER_PAGES = [
   '/collaborations',
   '/contact',
   '/faq',
+  '/free-class',
   '/incubator',
   '/join-team',
   '/locations',

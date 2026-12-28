@@ -5,8 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Training and Performance
 tags: [poomsae, competition, scoring, nerves]
-cover: /photos/poomsae-side-by-side.jpg
-coverAlt: Two athletes perform poomsae side by side at a tournament in South Korea
+cover: /photos/two-side-kicks-together.jpg
+coverAlt: Two black belts do the same high side kick at the same moment, on the top row of a stadium
 related: [practice-poomsae-at-home, what-is-freestyle-poomsae, poomsae-vs-kyorugi]
 seoTitle: "Poomsae Competition Tips for Your First Event"
 ---

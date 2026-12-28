@@ -378,7 +378,7 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
   return (
     <div
       ref={rootRef}
-      className="w-full bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-8 md:p-10 shadow-2xl overflow-hidden relative transition-colors duration-500"
+      className="relative w-full transition-colors duration-500 sm:overflow-hidden sm:rounded-2xl sm:border sm:border-zinc-200 sm:bg-white sm:p-8 sm:shadow-sm md:p-10 sm:dark:border-zinc-800 sm:dark:bg-zinc-950"
     >
 
       {/* Header (the title block is hidden when the page already has its own hero) */}
@@ -407,7 +407,7 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
         )}
 
         {/* View switcher & belt navigation */}
-        <div data-guide-intro className="flex flex-wrap items-center gap-2.5 self-end md:self-auto">
+        <div data-guide-intro className="flex w-full flex-wrap items-center justify-between gap-2 self-end sm:w-auto sm:justify-end sm:gap-2.5 md:self-auto">
           <div className="inline-flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
             {(
               [
@@ -420,11 +420,11 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
                 type="button"
                 onClick={() => setViewMode(mode)}
                 aria-pressed={viewMode === mode}
-                className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 flex items-center gap-1 cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1.5 coarse:min-h-[40px] rounded-lg text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 flex items-center gap-1 cursor-pointer ${
                   viewMode === mode ? 'bg-brand-red text-white' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
-                <Icon className="w-3 h-3" /> {label}
+                <Icon className="hidden h-3 w-3 sm:block" aria-hidden="true" /> {label}
               </button>
             ))}
           </div>
@@ -515,7 +515,7 @@ export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro =
               onPointerCancel={() => {
                 swipeStart.current = null
               }}
-              className="bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 sm:p-8 lg:p-10 relative overflow-hidden touch-pan-y"
+              className="bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 sm:p-8 lg:p-10 relative overflow-hidden touch-pan-y"
               style={accentInk}
             >
               {/* Korean colour word, oversized and faint */}

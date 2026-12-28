@@ -149,7 +149,7 @@ export const en = {
     heroTitle2: 'Library',
     heroSubtitle:
       'Look up any poomsae, kick, block, stance or rule we teach, with the steps, the common mistakes and the Korean name.',
-    disciplinesBadge: '6 disciplines',
+    disciplinesBadge: '{n} disciplines',
     disciplinesTitle: 'Choose a discipline',
     encyclopediaTitle1: 'All',
     encyclopediaTitle2: 'techniques',
@@ -270,6 +270,8 @@ export const en = {
     pairsTitle: 'Pick your two days',
     pairsText: 'A membership is {classes} classes a week. The timetable runs in pairs of days, so choose the pair that suits you.',
     kidsClass: 'Kids class',
+    to: ' to ',
+    and: ' and ',
     days: {
       Monday: 'Monday',
       Tuesday: 'Tuesday',
@@ -516,6 +518,8 @@ export const en = {
     reachPlaceholder: '012 345 678 or @yourname',
     messagePlaceholder: 'For example: my child is 7 and has never trained. Which class should we try?',
     eitherBranch: 'Either branch',
+    trialTitle: 'Want to try a class?',
+    trialText: 'The short booking form asks who, where and which day. The first class is free.',
     quickTitle: 'Message us now',
     quickText: 'The fastest way to get an answer:',
     channelsTitle: 'Our social media',

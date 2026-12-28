@@ -28,8 +28,8 @@ import { withoutKhmerPrefix } from '@/lib/khmerAddress'
 
 type Label = (t: Translations) => string
 
-/** Every "free trial" button: the contact form, already set to a free trial (app/contact/page.tsx reads `subject`). */
-export const FREE_TRIAL_HREF = '/contact?subject=Free%20Trial%20Booking'
+/** Every "free trial" button: the booking page (app/free-class). freeClassHref() in lib/freeClass.ts adds a dojang, day or age. */
+export const FREE_TRIAL_HREF = '/free-class'
 
 export interface NavItem {
   href: string
@@ -314,6 +314,11 @@ export const MESSAGING_LINKS = {
     'https://wa.me/85512220124?text=Hello%20Infinity%20Taekwondo%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20free%20trial%20class.',
   telegram: 'https://t.me/infinity_taekwondo',
 } as const
+
+/** Opens a chat with the academy in which `text` is already written. The visitor reads it and presses send. */
+export function chatLink(app: keyof typeof MESSAGING_LINKS, text: string): string {
+  return `${MESSAGING_LINKS[app].split('?')[0]}?text=${encodeURIComponent(text)}`
+}
 
 /** The Telegram username behind MESSAGING_LINKS.telegram, for text such as "message us on Telegram @...". */
 export const TELEGRAM_HANDLE = '@infinity_taekwondo'

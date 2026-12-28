@@ -8,6 +8,7 @@ import {
   detectMaliciousPayload,
 } from '@/lib/security'
 import { dispatchLead } from '@/lib/notify'
+import { answerButtons, messageAnswer, reachForStaff } from '@/lib/staffAnswer'
 import {
   dispatchFailureResponse,
   jsonError,
@@ -17,6 +18,9 @@ import {
   rejectIfRateLimited,
   str,
 } from '@/lib/formApi'
+
+/** Room for a second and third try when Telegram is slow (lib/telegram.ts). */
+export const maxDuration = 30
 
 export async function POST(request: NextRequest) {
   try {
@@ -59,16 +63,19 @@ export async function POST(request: NextRequest) {
 
     const result = await dispatchLead({
       source: 'join-team',
-      title: 'New Infinity Taekwondo coaching application',
+      title: 'New coaching application',
+      icon: '🤝',
+      tag: 'coach',
       fields: [
         { label: 'Position', value: cleanJob },
         { label: 'Name', value: cleanName },
-        { label: 'Phone', value: cleanPhone },
+        { label: 'Phone', value: reachForStaff(cleanPhone) },
         { label: 'Email', value: cleanEmail },
         { label: 'Dan Rank', value: cleanDan },
         { label: 'Experience', value: cleanExp || 'Not provided' },
       ],
       body: cleanWhyJoin,
+      buttons: answerButtons(cleanPhone, messageAnswer('en', cleanName)),
     })
     if (!result.ok) return dispatchFailureResponse(result)
 

@@ -31,7 +31,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: 'Book a free trial',
         short_name: 'Free trial',
-        url: '/contact?subject=Free%20Trial%20Booking',
+        url: '/free-class',
         icons: [icon('/icons/icon-192.png', '192x192')],
       },
       { name: 'Class locations', short_name: 'Locations', url: '/locations', icons: [icon('/icons/icon-192.png', '192x192')] },

@@ -57,7 +57,7 @@ No. Each of you learns the form for your own belt. You can still warm up, stretc
 Yes, if both are old enough for the class you choose. Ask the coach which time suits a four-year-old and a ten-year-old at once, because the youngest tire first.
 {% /faq %}
 
-The first class is free, for parents as well. [Tell us who is coming](/contact?subject=Free%20Trial%20Booking).
+The first class is free, for parents as well. [Tell us who is coming](/free-class).
 
 ## Sources
 

@@ -85,7 +85,7 @@ function DisciplineCard({ item, onSelect, accent, children, meta }: ShellProps) 
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
         <div className="absolute inset-x-3.5 bottom-3 text-white sm:inset-x-4">
           <span className={cn('type-hangul block truncate', a.hangul)}>{item.koreanName}</span>
-          <h3 className="truncate text-[15px] font-black uppercase leading-tight tracking-tight">
+          <h3 className="text-[15px] font-black uppercase leading-tight tracking-tight">
             <button
               type="button"
               onClick={(e) => {
@@ -94,9 +94,9 @@ function DisciplineCard({ item, onSelect, accent, children, meta }: ShellProps) 
               }}
               aria-label={language === 'km' ? `មើលរហ័ស៖ ${item.name}` : `Quick view: ${item.name}`}
               // Buttons don't inherit text-transform (Tailwind preflight resets it), so restate it.
-              className="max-w-full min-h-[28px] truncate text-left uppercase focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+              className="flex min-h-[28px] max-w-full items-center text-left uppercase focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             >
-              {item.name}
+              <span className="line-clamp-2">{item.name}</span>
             </button>
           </h3>
         </div>
@@ -130,7 +130,7 @@ function Summary({ children }: { children?: React.ReactNode }) {
 function Fact({ label, value }: { label: string; value?: string }) {
   if (!value) return null
   return (
-    <p className="type-body-sm truncate">
+    <p className="type-body-sm line-clamp-2">
       <span className="text-zinc-500 dark:text-zinc-500">{label} </span>
       <span className="font-medium text-zinc-800 dark:text-zinc-200">{value}</span>
     </p>

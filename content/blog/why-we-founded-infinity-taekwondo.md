@@ -53,7 +53,7 @@ Our slogan is "A little courage. Infinite possibilities." For a beginner, the co
 
 We are a young school, with two places to train, a [timetable](/locations), a [public price list](/pricing) and a free first class. We do not have decades of alumni.
 
-If you would like to see it for yourself, [come and try a class](/contact?subject=Free%20Trial%20Booking).
+If you would like to see it for yourself, [come and try a class](/free-class).
 
 ## Sources
 

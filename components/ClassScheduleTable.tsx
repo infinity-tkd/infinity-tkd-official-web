@@ -11,7 +11,11 @@ import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { TIMETABLE_KM } from '@/data/khmer/academy'
 import { useKhmerWords } from '@/lib/useKhmer'
-import type { DayOfWeek } from '@/data/locations'
+import { dojangBranches, type DayOfWeek } from '@/data/locations'
+import { freeClassHref, startOfClass } from '@/lib/freeClass'
+
+/** The timetable names the dojang in the "room" of a class. */
+const branchIdOf = (room: string) => dojangBranches.find((branch) => room.startsWith(branch.name))?.id
 
 export function ClassScheduleTable() {
   const { t } = useLanguage()
@@ -157,7 +161,8 @@ export function ClassScheduleTable() {
                       {word(slot.belt)}
                     </span>
                     <Link
-                      href={FREE_TRIAL_HREF}
+                      // This very class, already chosen on the booking form.
+                      href={freeClassHref({ branch: branchIdOf(slot.room), day: slot.day, start: startOfClass(slot.time) })}
                       className="text-[11px] font-bold text-zinc-500 hover:text-brand-red uppercase tracking-wider flex items-center gap-1 transition-colors touch-press"
                     >
                       {t.schedule.joinClass} <ArrowRight className="w-3 h-3" />

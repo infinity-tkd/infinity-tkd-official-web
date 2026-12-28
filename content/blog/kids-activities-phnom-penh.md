@@ -66,7 +66,7 @@ That is four active days without a single ban. WHO's target for ages 5 to 17 is 
 
 A class helps with the hardest part, which is turning up. The time is fixed, a coach is waiting, and other children notice when yours is missing. Taekwondo adds a next goal that is always close, such as one more line of a [poomsae](/library/poomsae/taegeuk-1-il-jang) or the next belt.
 
-It does have a price and a drive attached. If money or distance makes that hard, two regular evenings at a playground do a great deal as well. You can see [what we charge](/pricing) and [where we are](/locations) before you decide, and the first class is [free to try](/contact?subject=Free%20Trial%20Booking).
+It does have a price and a drive attached. If money or distance makes that hard, two regular evenings at a playground do a great deal as well. You can see [what we charge](/pricing) and [where we are](/locations) before you decide, and the first class is [free to try](/free-class).
 
 For lessons in other subjects and sports, with ages and areas, see our list of [after-school activities in Phnom Penh](/blog/after-school-activities-phnom-penh).
 

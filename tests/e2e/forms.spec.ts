@@ -123,6 +123,17 @@ for (const form of FORMS) {
       await expect(page.locator(form.kept[0])).toHaveValue(form.kept[1])
     })
 
+    test('what went wrong is said right above the button, in view', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 760 })
+      await mockApi(page, form.endpoint, (route) => route.fulfill({ status: 502, json: { error: 'Delivery failed.' } }))
+      await form.fill(page)
+      await submitButton(page).click()
+      await expect(formAlert(page)).toBeInViewport()
+      const [alert, button] = await Promise.all([formAlert(page).boundingBox(), submitButton(page).boundingBox()])
+      expect(alert!.y + alert!.height).toBeLessThanOrEqual(button!.y)
+      expect(button!.y - alert!.y - alert!.height).toBeLessThan(120)
+    })
+
     test('a network failure is explained and the form stays usable', async ({ page }) => {
       await mockApi(page, form.endpoint, (route) => route.abort('failed'))
       await form.fill(page)
@@ -250,8 +261,24 @@ test.describe('contact form: how we reach the visitor', () => {
     // Only for that one move: the next visit to the page starts empty.
     await page.locator('footer a[href="/faq"]').first().click()
     await expect(page).toHaveURL('/faq')
-    await page.locator('header').getByRole('link', { name: 'Book Free Trial' }).click()
+    await page.goBack()
+    await expect(page).toHaveURL('/contact?subject=Free%20Trial%20Booking')
     await expect(message).toHaveValue(/book a free trial class/)
     await expect(page.locator('#contact-name')).toHaveValue('')
   })
+})
+
+test('a message that cannot be sent can go by WhatsApp or Telegram, already typed', async ({ page }) => {
+  const contact = FORMS[0]
+  await setPrefs(page)
+  await page.goto(contact.path)
+  await mockApi(page, contact.endpoint, (route) => route.fulfill({ status: 502, json: { error: 'Delivery failed.' } }))
+  await contact.fill(page)
+  await expect(page.locator('main form a[href*="wa.me"]')).toHaveCount(0)
+  await submitButton(page).click()
+  for (const host of ['wa.me', 't.me']) {
+    const link = page.locator(`main form a[href*="${host}"]`)
+    await expect(link).toBeVisible()
+    expect(new URL((await link.getAttribute('href'))!).searchParams.get('text')).toBe('Hello, I would like to book a free trial class.\nTest Student')
+  }
 })

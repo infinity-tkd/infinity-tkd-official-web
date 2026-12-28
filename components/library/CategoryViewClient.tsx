@@ -51,6 +51,7 @@ import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { LessonIndex } from '@/components/library/LessonIndex'
 import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
+import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { khmerDigits } from '@/components/seo/localized'
 import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
@@ -502,7 +503,7 @@ export function CategoryViewClient({ category, items, answer }: CategoryViewClie
                               </Link>
 
                               <Link
-                                href={`/contact?subject=Trial%20Booking%20for%20${encodeURIComponent(item.name)}`}
+                                href={FREE_TRIAL_HREF}
                                 className="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-zinc-900 transition-colors inline-flex items-center gap-1 touch-press"
                               >
                                 {t.library.bookTrialClass} <ArrowRight className="w-3 h-3" />

@@ -110,6 +110,119 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       ko: '흰 도복을 입은 유단자 네 명, 그중 두 명이 낮은 자세로 마주 선 모습',
     },
   },
+  // The owner's photos of 2026-12-28. The owner confirmed both places and that everyone in them may be shown.
+  '/photos/stadium-flying-side-kick.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A black belt in a flying side kick above the National Olympic Stadium in Phnom Penh at sunset',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់លោតទាត់ពីលើពហុកីឡដ្ឋានជាតិអូឡាំពិក ភ្នំពេញ ពេលថ្ងៃលិច',
+      zh: '日落时分，一名黑带在金边国家奥林匹克体育场上空腾空侧踢',
+      ko: '해 질 무렵 프놈펜 국립 올림픽 경기장 위로 뛰어 옆차기를 하는 유단자',
+    },
+  },
+  '/photos/stadium-two-black-belts.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'Two black belts at the National Olympic Stadium in Phnom Penh: one kicks high, the other turns upside down in the air',
+      km: 'ខ្សែក្រវាត់ខ្មៅពីរនាក់នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក ភ្នំពេញ៖ ម្នាក់ទាត់ខ្ពស់ ម្នាក់ទៀតបង្វិលខ្លួនលើអាកាស',
+      zh: '金边国家奥林匹克体育场的两名黑带：一人高踢，另一人在空中倒转',
+      ko: '프놈펜 국립 올림픽 경기장의 유단자 두 명, 한 명은 높이 차고 한 명은 공중에서 거꾸로 돈다',
+    },
+  },
+  // The first screen of the home page: the owner's choice of 2026-12-28.
+  '/photos/high-kick-at-sunset.jpg': {
+    width: 1920,
+    height: 1371,
+    alt: {
+      en: 'A black belt kicks straight up during a jump, in front of the National Olympic Stadium at sunset',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់លោតទាត់ត្រង់ទៅលើ នៅពីមុខពហុកីឡដ្ឋានជាតិអូឡាំពិក ពេលថ្ងៃលិច',
+      zh: '日落时分，一名黑带在国家奥林匹克体育场前跳起，向正上方踢腿',
+      ko: '해 질 무렵 국립 올림픽 경기장을 배경으로 뛰어올라 위로 곧게 차는 유단자',
+    },
+  },
+  '/photos/stadium-high-kick.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A black belt kicks straight up during a jump, in front of the National Olympic Stadium at sunset',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់លោតទាត់ត្រង់ទៅលើ នៅពីមុខពហុកីឡដ្ឋានជាតិអូឡាំពិក ពេលថ្ងៃលិច',
+      zh: '日落时分，一名黑带在国家奥林匹克体育场前跳起，向正上方踢腿',
+      ko: '해 질 무렵 국립 올림픽 경기장을 배경으로 뛰어올라 위로 곧게 차는 유단자',
+    },
+  },
+  '/photos/stadium-turn-at-sunset.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A Taekwondo student turns in the air above the National Olympic Stadium in Phnom Penh at sunset',
+      km: 'សិស្សតេក្វាន់ដូម្នាក់បង្វិលខ្លួនលើអាកាស ពីលើពហុកីឡដ្ឋានជាតិអូឡាំពិក ភ្នំពេញ ពេលថ្ងៃលិច',
+      zh: '日落时分，一名跆拳道学员在金边国家奥林匹克体育场上空转体',
+      ko: '해 질 무렵 프놈펜 국립 올림픽 경기장 위에서 몸을 돌리는 태권도 수련생',
+    },
+  },
+  '/photos/kouk-khleang-board-kick.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'In the Kouk Khleang dojang, one black belt holds a board and the other kicks it upside down in the air',
+      km: 'នៅដូជាំងគោកឃ្លាង ខ្សែក្រវាត់ខ្មៅម្នាក់កាន់ក្តារ ហើយម្នាក់ទៀតទាត់ក្តារទាំងខ្លួនបញ្ច្រាសលើអាកាស',
+      zh: '在 Kouk Khleang 道馆，一名黑带手持木板，另一人在空中倒身踢板',
+      ko: '코욱 클레앙 도장에서 한 유단자가 송판을 들고, 다른 유단자가 공중에서 거꾸로 송판을 찬다',
+    },
+  },
+  '/photos/two-black-belts-guard.jpg': {
+    width: 1920,
+    height: 1371,
+    alt: {
+      en: 'Two black belts in white uniforms face each other with their fists raised, in front of a running track in the sun',
+      km: 'ខ្សែក្រវាត់ខ្មៅពីរនាក់ក្នុងឯកសណ្ឋានស ឈរទល់មុខគ្នាលើកដៃការពារ នៅមុខទីលានរត់ ក្រោមពន្លឺថ្ងៃ',
+      zh: '阳光下，两名身穿白色道服的黑带在跑道前面对面举拳站立',
+      ko: '햇살이 비치는 육상 트랙 앞에서 흰 도복을 입은 유단자 두 명이 주먹을 들고 마주 선 모습',
+    },
+  },
+  '/photos/black-belt-at-the-top-of-the-stairs.jpg': {
+    width: 1280,
+    height: 1434,
+    alt: {
+      en: 'A long staircase under a blue sky, and at the top a black belt with one leg kicked straight up',
+      km: 'ជណ្តើរវែងមួយក្រោមមេឃពណ៌ខៀវ ហើយនៅខាងលើមានខ្សែក្រវាត់ខ្មៅម្នាក់ទាត់ជើងត្រង់ទៅលើ',
+      zh: '蓝天下长长的台阶，最上面有一名黑带正把一条腿笔直踢起',
+      ko: '파란 하늘 아래 긴 계단, 그 맨 위에서 한쪽 다리를 곧게 차올린 유단자',
+    },
+  },
+  '/photos/three-black-belts.jpg': {
+    width: 1920,
+    height: 1083,
+    alt: {
+      en: 'Three black belts with their arms crossed, standing among the seats of a stadium',
+      km: 'ខ្សែក្រវាត់ខ្មៅបីនាក់ឈរឱបដៃ នៅកណ្តាលកៅអីពហុកីឡដ្ឋាន',
+      zh: '三名黑带双臂交叉，站在体育场的座位之间',
+      ko: '경기장 좌석 사이에 팔짱을 끼고 선 유단자 세 명',
+    },
+  },
+  '/photos/two-side-kicks-together.jpg': {
+    width: 1920,
+    height: 1083,
+    alt: {
+      en: 'Two black belts do the same high side kick at the same moment, on the top row of a stadium',
+      km: 'ខ្សែក្រវាត់ខ្មៅពីរនាក់ទាត់ចំហៀងខ្ពស់ដូចគ្នា ក្នុងពេលតែមួយ នៅជួរខាងលើនៃពហុកីឡដ្ឋាន',
+      zh: '两名黑带在体育场最高一排同时做出相同的高位侧踢',
+      ko: '경기장 맨 윗줄에서 유단자 두 명이 동시에 똑같은 높은 옆차기를 하는 모습',
+    },
+  },
+  // Not a photo: a 3D picture made for /free-class (Blender, 2026-12-28). Its description says so.
+  '/photos/white-belt-infinity.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A 3D picture of a white belt laid on a dark mat in the shape of the Infinity logo',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់ស ដាក់លើកម្រាលពណ៌ខ្មៅ ជារាងឡូហ្គោ Infinity',
+      zh: '三维图：深色垫子上的一条白带，摆成 Infinity 标志的形状',
+      ko: '어두운 매트 위에 인피니티 로고 모양으로 놓인 흰띠의 3D 이미지',
+    },
+  },
   '/photos/punch.jpg': {
     width: 1920,
     height: 1080,
@@ -128,22 +241,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       km: 'ការទាត់ខ្ពស់ក្រោមពន្លឺតែមួយ ជើងលើកស្ទើរតែត្រង់ទៅលើ',
       zh: '单束灯光下的高踢，腿几乎笔直向上',
       ko: '한 줄기 조명 아래 다리를 거의 수직으로 올린 높은 차기',
-    },
-  },
-  '/photos/olympic-stadium-seats.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'The curved stands of the National Olympic Stadium in Phnom Penh',
-      km: 'កន្លែងអង្គុយរាងកោងនៃពហុកីឡដ្ឋានជាតិអូឡាំពិក ភ្នំពេញ',
-      zh: '金边国家奥林匹克体育场的弧形看台',
-      ko: '프놈펜 국립 올림픽 스타디움의 곡선형 관중석',
-    },
-    credit: {
-      author: 'I G',
-      licence: 'CC BY 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Seats_in_Phnom_Penh_Olympic_Stadium_(14562683674).jpg',
     },
   },
   '/photos/olympic-sparring.jpg': {
@@ -179,22 +276,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
     },
   },
   // For the blog articles (2026-12-23).
-  '/photos/side-kick-at-sunset.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'Someone in sports shoes practises a jumping side kick on a beach at sunset',
-      km: 'មនុស្សម្នាក់ពាក់ស្បែកជើងកីឡា ហាត់លោតទាត់ចំហៀងនៅលើឆ្នេរពេលថ្ងៃលិច',
-      zh: '日落时分，一人穿着运动鞋在海滩上练习腾空侧踢',
-      ko: '해 질 녘 해변에서 운동화를 신고 뛰어 옆차기를 연습하는 사람',
-    },
-    credit: {
-      author: 'Benjamin Bellamy',
-      licence: 'CC BY-SA 4.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Taekwondo_Jumping_Side_Kick_at_Sunset,_Houlgate_Beach_-_02.jpg',
-    },
-  },
   '/photos/kukkiwon-entrance.jpg': {
     width: 1600,
     height: 900,
@@ -291,22 +372,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       source: 'https://commons.wikimedia.org/wiki/File:Joggers_or_Runners_at_Phnom_Penh_Olympic_Stadium_(14377712848).jpg',
     },
   },
-  '/photos/poomsae-side-by-side.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'Two athletes, one with a black belt and one with a red belt, perform poomsae side by side at a tournament in South Korea',
-      km: 'អ្នកប្រកួតពីរនាក់ ម្នាក់ខ្សែក្រវាត់ខ្មៅ ម្នាក់ខ្សែក្រវាត់ក្រហម សម្តែង Poomsae ទន្ទឹមគ្នាក្នុងការប្រកួតមួយនៅប្រទេសកូរ៉េខាងត្បូង',
-      zh: '韩国一场比赛中，一名黑带和一名红带选手并排演练品势',
-      ko: '한국의 한 대회에서 검은 띠와 빨간 띠 선수가 나란히 품새를 하는 모습',
-    },
-    credit: {
-      author: 'U.S. Air Force photo/Senior Airman Giang Nguyen',
-      licence: 'Public domain',
-      licenceUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
-      source: 'https://commons.wikimedia.org/wiki/File:Poomsae.jpg',
-    },
-  },
   '/photos/kukkiwon-team-in-line.jpg': {
     width: 1920,
     height: 1080,
@@ -337,22 +402,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       licence: 'CC BY-SA 2.0',
       licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
       source: 'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Taekwondo_Namsan_12_(7628125294).jpg',
-    },
-  },
-  '/photos/kukkiwon-team-board-break.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'A member of the Kukkiwon demonstration team breaks a board that two teammates hold',
-      km: 'សមាជិកក្រុមសម្តែងរបស់ Kukkiwon ម្នាក់ទាត់បំបែកក្តារដែលមិត្តរួមក្រុមពីរនាក់កាន់',
-      zh: '国技院示范团一名成员踢破两名队友手持的木板',
-      ko: '국기원 시범단원이 두 동료가 든 송판을 격파하는 모습',
-    },
-    credit: {
-      author: 'Korea.net / Korean Culture and Information Service (Jeon Han)',
-      licence: 'CC BY-SA 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Taekwondo_Namsan_07_(7628127668).jpg',
     },
   },
   '/photos/kukkiwon-team-stage.jpg': {

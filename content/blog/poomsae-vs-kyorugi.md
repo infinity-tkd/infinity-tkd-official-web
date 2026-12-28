@@ -76,7 +76,7 @@ You can also change your mind. Jung Ha-eun, who won the Asian Games poomsae titl
 
 Infinity teaches the poomsae side: recognised forms, New poomsae and freestyle, with self-defence, breaking and demonstration. We do not run a sparring programme. If sparring is your dream, another club will suit you better.
 
-To see where you would begin, open [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) or [book a free class](/contact?subject=Free%20Trial%20Booking).
+To see where you would begin, open [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) or [book a free class](/free-class).
 
 {% faq question="Do I need sparring for a black belt?" %}
 Kukkiwon's standard test for 1st Dan includes it. If you train mainly in poomsae, ask your coach well before the test how that part is prepared.

@@ -5,8 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Brand and Community
 tags: [dojang, sen sok, olympic stadium, phnom penh, timetable]
-cover: /photos/olympic-stadium-seats.jpg
-coverAlt: The curved stands of the National Olympic Stadium in Phnom Penh
+cover: /photos/stadium-turn-at-sunset.jpg
+coverAlt: A Taekwondo student turns in the air above the National Olympic Stadium in Phnom Penh at sunset
 related: [what-to-expect-at-your-first-taekwondo-class, choose-taekwondo-school-phnom-penh, what-to-bring-to-taekwondo]
 ---
 
@@ -53,7 +53,7 @@ Kouk Khleang has weekday classes for children only, which many small children fi
 Your first class is free. Tell us which branch you would like to see, and ask us if you want a look at the other one too.
 {% /faq %}
 
-Still unsure? Send us your area, your child's age and the hours you are free through the [contact page](/contact?subject=Free%20Trial%20Booking), and we will suggest a class. If you have not trained before, [what to expect at your first class](/blog/what-to-expect-at-your-first-taekwondo-class) tells you how a class goes.
+Still unsure? Send us your area, your child's age and the hours you are free through the [booking form](/free-class), and we will suggest a class. If you have not trained before, [what to expect at your first class](/blog/what-to-expect-at-your-first-taekwondo-class) tells you how a class goes.
 
 ## Sources
 

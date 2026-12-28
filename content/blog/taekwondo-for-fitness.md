@@ -72,7 +72,7 @@ No. Tell the coach on the first day, work at your own speed and rest when you ne
 They do different things. The gym is better for strength. Taekwondo gives you balance, flexibility and a reason to come back on a rainy evening.
 {% /faq %}
 
-Our [adult programme](/programs/adult-taekwondo) has groups for 18 to 49 and for 50 and over. The [first class costs nothing](/contact?subject=Free%20Trial%20Booking).
+Our [adult programme](/programs/adult-taekwondo) has groups for 18 to 49 and for 50 and over. The [first class costs nothing](/free-class).
 
 ## Sources
 

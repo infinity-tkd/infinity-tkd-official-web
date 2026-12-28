@@ -43,6 +43,7 @@ import { beltProgression } from '@/data/belts'
 import { cn } from '@/lib/utils'
 import { ABOUT_KM } from '@/data/khmer/about'
 import { PLACES_KM } from '@/data/khmer/collaborations'
+import { sitePhoto } from '@/data/sitePhotos'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 
 type AboutTab = 'story' | 'mind' | 'quad' | 'values' | 'tenets' | 'journey' | 'faculty'
@@ -963,7 +964,7 @@ export default function AboutPage() {
 
       <div className="container mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6 lg:px-8">
         <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-[16/9]">
-          <PhotoOrPlate src="/photos/upside-down-kick.jpg" alt="" sizes="(min-width: 1152px) 1088px, 100vw" className="h-full w-full object-cover object-[55%_50%]" />
+          <PhotoOrPlate src="/photos/three-black-belts.jpg" alt={sitePhoto('/photos/three-black-belts.jpg')?.alt[language] ?? ''} sizes="(min-width: 1152px) 1088px, 100vw" className="h-full w-full object-cover object-[50%_20%]" />
         </div>
       </div>
 
@@ -999,10 +1000,10 @@ export default function AboutPage() {
                 className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-zinc-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
               >
                 <PartnerLogo partner={partner} size={48} />
-                <h3 className="mt-4 line-clamp-1 text-sm font-black uppercase tracking-tight text-zinc-900 dark:text-white">
+                <h3 className="mt-4 text-sm font-black leading-snug lg:min-h-[2.75em] uppercase tracking-tight text-zinc-900 dark:text-white">
                   {language === 'en' ? partner.name : partner.translations[language].name}
                 </h3>
-                <p className="mt-0.5 truncate text-xs text-zinc-500">{language === 'en' ? partner.kind : partner.translations[language].kind}</p>
+                <p className="mt-0.5 text-xs text-zinc-500">{language === 'en' ? partner.kind : partner.translations[language].kind}</p>
                 <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                   {language === 'en' ? partner.summary : partner.translations[language].summary}
                 </p>

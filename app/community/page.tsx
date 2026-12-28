@@ -182,7 +182,7 @@ export default function CommunityPage() {
                 {t.nav.about}
               </Link>
               <Link
-                href="/contact?subject=Free%20Trial%20Class%20Booking"
+                href="/free-class"
                 className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand-red px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-700"
               >
                 {t.nav.bookTrial} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

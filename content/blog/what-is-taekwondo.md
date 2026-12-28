@@ -68,7 +68,7 @@ There are two large families. Most Olympic-style clubs follow Kukkiwon and World
 
 ## How to begin
 
-Try one class before you buy anything. A normal T-shirt and loose trousers are enough. In Phnom Penh you can [book a free first class](/contact?subject=Free%20Trial%20Booking) with us at Kouk Khleang or the Olympic Stadium. Children can start from age 4, and there is no upper limit for adults.
+Try one class before you buy anything. A normal T-shirt and loose trousers are enough. In Phnom Penh you can [book a free first class](/free-class) with us at Kouk Khleang or the Olympic Stadium. Children can start from age 4, and there is no upper limit for adults.
 
 ## Sources
 

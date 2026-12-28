@@ -9,7 +9,11 @@ import {
   detectMaliciousPayload,
 } from '@/lib/security'
 import { heardFrom } from '@/data/heardFrom'
+import { isLanguage } from '@/data/translations'
+import { LANGUAGE_FOR_STAFF } from '@/data/staffReplies'
+import { NO_NOTE, STUDENT_AGES, validChoice, whenForStaff } from '@/lib/freeClass'
 import { dispatchLead } from '@/lib/notify'
+import { answerButtons, bookingAnswer, messageAnswer, reachForStaff } from '@/lib/staffAnswer'
 import { cleanVisitSource } from '@/lib/visitSource'
 import {
   dispatchFailureResponse,
@@ -20,6 +24,9 @@ import {
   rejectIfRateLimited,
   str,
 } from '@/lib/formApi'
+
+/** Room for a second and third try when Telegram is slow (lib/telegram.ts). */
+export const maxDuration = 30
 
 export async function POST(request: NextRequest) {
   try {
@@ -58,6 +65,13 @@ export async function POST(request: NextRequest) {
     const heard = heardFrom(str(body.heard))
     const cameFrom = cleanVisitSource(str(body.cameFrom))
 
+    // A free class booking (/free-class) also says who it is for and when; anything the timetable does not have is dropped.
+    const choice = validChoice({ age: str(body.student), branch: str(body.branchId), day: str(body.day), time: str(body.time) })
+    const student = STUDENT_AGES.find((option) => option.id === choice.age)?.value
+
+    // The language of the page the message was written on, so that the staff answer in the same one.
+    const language = isLanguage(body.language) ? body.language : 'en'
+
     // One way to answer is enough: a phone number or Telegram name, or an email address.
     if (!cleanName || !cleanMessage || (!cleanReach && !cleanEmail)) {
       return jsonError('Please give your name, a phone number or Telegram name, and a message.', 400)
@@ -71,17 +85,23 @@ export async function POST(request: NextRequest) {
 
     const result = await dispatchLead({
       source: 'contact',
-      title: 'New Infinity Taekwondo website message',
+      title: student ? 'New free class booking' : `New website message: ${cleanSubject}`,
+      icon: student ? '🥋' : '💬',
+      tag: student ? 'booking' : 'message',
       fields: [
         { label: 'Name', value: cleanName },
-        { label: 'Phone or Telegram', value: cleanReach || 'Not given' },
-        { label: 'Email', value: cleanEmail || 'Not given' },
-        { label: 'Branch', value: cleanBranch },
-        { label: 'Subject', value: cleanSubject },
+        ...(student ? [{ label: 'Student', value: student }] : []),
+        { label: 'Dojang', value: cleanBranch },
+        ...(student ? [{ label: 'Day and time', value: whenForStaff(choice) }] : []),
+        ...(cleanReach ? [{ label: 'Phone or Telegram', value: reachForStaff(cleanReach) }] : []),
+        ...(cleanEmail ? [{ label: 'Email', value: cleanEmail }] : []),
+        { label: 'Language', value: LANGUAGE_FOR_STAFF[language] },
         ...(heard ? [{ label: 'Heard about us from', value: heard }] : []),
         ...(cameFrom ? [{ label: 'Came to the website from', value: cameFrom }] : []),
       ],
-      body: cleanMessage,
+      // A booking without a note says nothing that is not already above.
+      body: student && cleanMessage === NO_NOTE ? undefined : cleanMessage,
+      buttons: answerButtons(cleanReach, student ? bookingAnswer(language, cleanName, choice) : messageAnswer(language, cleanName)),
     })
     if (!result.ok) return dispatchFailureResponse(result)
 

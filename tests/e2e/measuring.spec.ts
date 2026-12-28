@@ -22,14 +22,23 @@ async function sendContactForm(page: Page) {
 test.describe('where a message came from', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test('an advertisement is remembered from the first page to the contact form', async ({ page }) => {
+  test('an advertisement is remembered from the first page to the booking form', async ({ page }) => {
     const errors = trackErrors(page)
     await setPrefs(page)
     await page.goto('/pricing?utm_source=ig&utm_medium=paid&utm_campaign=kids_january&fbclid=PersonalClick123')
-    await page.locator('main a[href^="/contact"]').first().click()
-    await expect(page).toHaveURL(/\/contact/)
-    await page.locator('#contact-heard').selectOption('Friend or family')
-    const sent = await sendContactForm(page)
+    await page.locator('main a[href="/free-class"]').first().click()
+    await expect(page).toHaveURL(/\/free-class/)
+    let sent: Record<string, unknown> = {}
+    await page.route('**/api/contact', async (route) => {
+      sent = route.request().postDataJSON()
+      await route.fulfill({ json: { success: true } })
+    })
+    await page.locator('form [data-field="age"][value="7-11"]').check()
+    await page.locator('#free-class-name').fill('Test Student')
+    await page.locator('#free-class-reach').fill('012 345 678')
+    await page.locator('#free-class-heard').selectOption('Friend or family')
+    await page.locator('form button[type="submit"]').click()
+    await expect.poll(() => sent.name).toBe('Test Student')
     expect(sent.cameFrom).toBe('Instagram, paid, kids january')
     expect(sent.heard).toBe('Friend or family')
     expect(JSON.stringify(sent)).not.toContain('PersonalClick123')
@@ -93,11 +102,17 @@ test.describe('the dojang pages before a first visit', () => {
     }
   }
 
-  test('the Olympic Stadium photo names its photographer', async ({ page }) => {
+  test('each dojang page shows our own photo of that place', async ({ page }) => {
     await setPrefs(page)
-    await page.goto('/locations/olympic-stadium')
-    const figure = page.locator('main figure')
-    await expect(figure.getByRole('img')).toHaveAttribute('alt', /National Olympic Stadium/)
-    await expect(figure.locator('figcaption')).toContainText('CC BY 2.0')
+    for (const [path, place] of [
+      ['/locations/olympic-stadium', /National Olympic Stadium/],
+      ['/locations/kouk-khleang-sen-sok', /Kouk Khleang/],
+    ] as const) {
+      await page.goto(path)
+      const figure = page.locator('main figure')
+      await expect(figure.getByRole('img')).toHaveAttribute('alt', place)
+      // Our own photos need no licence line.
+      await expect(figure.locator('figcaption')).toHaveCount(0)
+    }
   })
 })

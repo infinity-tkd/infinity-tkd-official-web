@@ -64,7 +64,7 @@ export function SectionHeader({
       <h2
         id={id}
         className={cn(
-          'font-black uppercase tracking-tight',
+          'text-balance font-black uppercase tracking-tight',
           md ? 'text-2xl leading-[1.08] sm:text-4xl md:text-5xl' : 'text-3xl leading-[1.02] sm:text-5xl md:text-6xl',
           dark ? 'text-white' : 'text-zinc-900 dark:text-white'
         )}
@@ -80,7 +80,7 @@ export function SectionHeader({
       {description && (
         <p
           className={cn(
-            'mt-3 font-light leading-relaxed sm:mt-4',
+            'mt-3 text-balance font-light leading-relaxed sm:mt-4',
             md ? 'text-sm sm:text-base' : 'text-sm sm:text-base md:text-lg',
             dark ? 'text-zinc-400' : 'text-zinc-600 dark:text-zinc-400'
           )}
