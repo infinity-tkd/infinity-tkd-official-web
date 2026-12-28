@@ -436,7 +436,7 @@ export const en = {
     step3Title: 'Keep training',
     step3Text: 'From month two, pay {monthly} a month, or pay ahead and get free months.',
     ageNote:
-      'We take students from age 4. The online form is for ages 6 and over. For a child of 4 or 5, book a free class first and register with the coaches.',
+      'We take students from age 4, and every age can register online.',
     agesLink: 'See age groups and class types',
     faqTitle1: 'Frequently Asked',
     faqTitle2: 'Questions',

@@ -419,7 +419,7 @@ export const ko: Translations = {
     step2TextRegular: '등록비는 한 번만 냅니다.',
     step3Title: '계속 수련',
     step3Text: '두 번째 달부터 월 {monthly}, 또는 미리 결제하고 무료 개월을 받으세요.',
-    ageNote: '만 4세부터 수련할 수 있습니다. 온라인 양식은 만 6세 이상용입니다. 4~5세 자녀는 먼저 무료 체험을 예약하고 코치와 함께 등록해 주세요.',
+    ageNote: '만 4세부터 수련할 수 있으며, 모든 연령이 온라인으로 등록할 수 있습니다.',
     agesLink: '연령별 반과 수업 종류 보기',
     faqTitle1: '자주 묻는 질문',
     faqTitle2: '(FAQ)',
