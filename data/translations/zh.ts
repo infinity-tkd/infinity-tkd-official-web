@@ -418,7 +418,7 @@ export const zh: Translations = {
     step2TextRegular: '报名费只需支付一次。',
     step3Title: '持续训练',
     step3Text: '从第二个月起每月 {monthly}，或预付学费获赠免费月份。',
-    ageNote: '我们招收 4 岁及以上学员。在线表格适用于 6 岁及以上。4 至 5 岁的孩子，请先预约免费试课，再由教练协助报名。',
+    ageNote: '我们招收 4 岁及以上学员，各年龄段都可以在线报名。',
     agesLink: '查看年龄组和课程类型',
     faqTitle1: '常见问题',
     faqTitle2: '解答',
