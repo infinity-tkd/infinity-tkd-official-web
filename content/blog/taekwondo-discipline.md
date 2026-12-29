@@ -20,42 +20,42 @@ When parents say they want a strict coach, some of them mean order, and others r
 
 That memory is common here. In a 2013 national survey, [77% of young Cambodians](https://www.cgdev.org/sites/default/files/EAP_KHM.pdf) between 13 and 24 said a teacher had physically punished them, although schools are not allowed to. We understand why a loud coach can look like a serious one. Our own [safeguarding rules](/safeguarding) say the opposite: coaches do not insult or humiliate students and never use pain as a punishment.
 
-## What the evidence says about shouting
-
-Coaches who explain, offer choices and listen have athletes who are more motivated and less distressed. That pattern held across [131 groups and almost 39,000 athletes](https://doi.org/10.1080/1750984x.2022.2031252), in cultures that put the group first and in those that put the individual first. Those figures show a link and cannot prove a cause.
-
-One large experiment goes a step further. Researchers trained some PE teachers in this style and left others as they were, choosing by lot, in [80 classes with 2,227 students](https://pubmed.ncbi.nlm.nih.gov/36634307/). Over the school year the trained teachers' classes became more helpful to each other and less antisocial.
-
-At home it looks similar. In a study of 976 American families, harsh words from parents at age 13 were followed by [more behaviour problems](https://doi.org/10.1111/cdev.12143) a year later, even when the parents were otherwise warm. It ran the other way as well: children who misbehaved were shouted at more. The American Academy of Pediatrics puts it plainly: yelling and shaming [do not work](https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx) and can hurt.
-
 ## Where discipline comes from in a class
 
 Start with [the bow](/blog/taekwondo-etiquette). Shoes in a line, a bow at the edge of the mat, everyone in rows by belt. The first two minutes are identical every time, so nobody has to be told. A [review of 170 studies](https://doi.org/10.1111/jftr.12549) links steady daily routines with better self-control and learning in children.
 
-Then comes a question. In a well-known school trial, each Taekwondo lesson began with students asking themselves [where they were, what they were doing and what they should be doing](https://pmc.ncbi.nlm.nih.gov/articles/PMC3159917/). It takes ten seconds. Parents can use it before homework.
+A question can come next. In a well-known school trial, each Taekwondo lesson began with students asking themselves [where they were, what they were doing and what they should be doing](https://pmc.ncbi.nlm.nih.gov/articles/PMC3159917/). Parents can use the same three questions before homework.
 
 Counting helps too. One student counts to ten in Korean and the whole class kicks on the number. If you are early, everyone hears it. The group corrects you without a word from the coach.
 
-And there are jobs. Somebody collects the pads, and somebody ties a small child's belt. Duties like these grow with rank, which we describe in our article on [leadership in the dojang](/blog/leadership-in-the-dojang).
+Small jobs do the rest. Somebody collects the pads, and somebody ties a small child's belt. Duties like these grow with rank, which we describe in our article on [leadership in the dojang](/blog/leadership-in-the-dojang).
 
 ## When a child breaks a rule
 
-It happens in every class. A useful order is: come close, say the name quietly, say what to do instead, move on. "Dara, feet together, eyes here." If it goes on, the child sits out for a minute and comes back in without a lecture.
+It happens in every class. A useful order is: come close, say the child's name quietly, say what to do instead, move on. "Feet together, eyes here" is enough. If it goes on, the child sits out for a minute and comes back in without a lecture.
 
-Push-ups as punishment are common in martial arts, and they are a poor idea. The Academy's report on youth sport warns that [exercise as punishment](https://pubmed.ncbi.nlm.nih.gov/31110166/) can be dangerous. It also teaches a child that exercise is something bad that happens to you.
+Push-ups as punishment are common in martial arts, and they are a poor idea. The American Academy of Pediatrics warns in its report on youth sport that [exercise as punishment](https://pubmed.ncbi.nlm.nih.gov/31110166/) can be dangerous. It also teaches a child that exercise is something bad that happens to you.
+
+## Why calm works better than shouting
+
+Coaches who explain, offer choices and listen have athletes who are more motivated and less distressed. That pattern held across [131 groups and almost 39,000 athletes](https://doi.org/10.1080/1750984x.2022.2031252), in cultures that put the group first and in those that put the individual first. Those figures show a link and cannot prove a cause.
+
+Researchers have also tested it. They trained some PE teachers in this style and left others as they were, choosing by lot, in [80 classes with 2,227 students](https://pubmed.ncbi.nlm.nih.gov/36634307/). Over the school year the trained teachers' classes became more helpful to each other and less antisocial.
+
+At home it looks similar. In a study of 976 American families, harsh words from parents at age 13 were followed by [more behaviour problems](https://doi.org/10.1111/cdev.12143) a year later, even when the parents were otherwise warm. It ran the other way as well: children who misbehaved were shouted at more. The Academy's advice to parents is plain: yelling and shaming [do not work](https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx) and can hurt.
 
 ## What to look for when you visit
 
 Watch the coach when something goes wrong, because anyone is pleasant when it goes right. Does the voice rise? Do children look at the coach or at the floor? After a correction, does the coach go back later to tell the child it is better now?
 
-Listen for names, too. A coach who says "good, Sreyneang, your back foot stayed down" is teaching. One who shouts "again!" forty times is counting.
+Listen for names, too. A coach who calls a child by name and adds "good, your back foot stayed down" is teaching. One who shouts "again!" forty times is counting.
 
 ## Bringing it home
 
-Discipline learned on the mat does not travel home alone. Pick one routine and make it as fixed as the bow. The uniform goes in the wash basket right after class, say, or ten minutes of practice happens before dinner on Mondays. Give a reason for it once, let your child choose the time, and then keep to it yourself.
+Discipline learned on the mat needs help to reach the kitchen. Pick one routine and make it as fixed as the bow. The uniform goes in the wash basket right after class, say, or ten minutes of practice happens before dinner on Mondays. Give a reason for it once, let your child choose the time, and then keep to it yourself.
 
 {% faq question="How long until I see a change?" %}
-We cannot give an honest number. In two school trials of about three months the changes teachers noticed were modest, and a large American survey found none at all; our article on [focus at school](/blog/taekwondo-focus-school) sets them side by side. Look first for small signs, such as a bag packed without a reminder.
+Think in months. In two school trials of about three months the changes teachers noticed were modest, and a large American survey found none at all. Our article on [focus at school](/blog/taekwondo-focus-school) sets them side by side. Look first for small signs, such as a bag packed without a reminder.
 {% /faq %}
 
 {% faq question="Is Taekwondo good for a very active child?" %}

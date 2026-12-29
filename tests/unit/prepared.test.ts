@@ -22,8 +22,14 @@ describe('parts that wait for the academy', () => {
     }
   })
 
-  it('every coach has a photo, a role, a rank and a story', () => {
-    for (const coach of coachFaculty) for (const field of ['image', 'role', 'danRank', 'bio'] as const) assert.ok(coach[field].trim(), `${coach.name}: ${field}`)
+  it('every coach has a photo and a role, and nothing left half filled in', () => {
+    for (const coach of coachFaculty) {
+      for (const field of ['image', 'role'] as const) assert.ok(coach[field].trim(), `${coach.name}: ${field}`)
+      // A rank or a story that is known is known in every language.
+      for (const field of ['danRank', 'bio'] as const) {
+        for (const lang of ['km', 'zh', 'ko'] as const) assert.equal(Boolean(coach.translations?.[lang]?.[field]), Boolean(coach[field]), `${coach.name}: ${field} ${lang}`)
+      }
+    }
   })
 
   it('each dojang has a review address, which leads to Google or to its own page', () => {

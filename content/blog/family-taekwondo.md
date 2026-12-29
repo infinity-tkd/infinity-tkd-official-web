@@ -21,23 +21,23 @@ In North Carolina, a teacher called Laura Campbell [began in January 2021](https
 
 Families even compete. When World Taekwondo held its first online open poomsae championships in December 2020, it had [divisions for two and three generations](http://www.worldtaekwondo.org/news/NS/view?nid=137779). A family from Iran [won the pair and the three-generation team](http://www.worldtaekwondo.org/news/NS/view?nid=137798).
 
-We looked for a published story of a Cambodian parent and child who train together and did not find one. If that is your family, we would like to hear from you.
+We would like to add a Cambodian family to this list. If that is yours, write to us.
 
 ## What a parent gets out of it
 
 You learn what your child is talking about. When a nine-year-old says the turn in Taegeuk 3 is hard, a parent who has tried it can answer.
 
-You also become a beginner in front of your child. Children rarely see an adult they admire forget the next move, laugh and start again. We think that is worth a good deal, although nobody can put a number on it.
+You also become a beginner in front of your child. Children rarely see an adult they admire forget the next move, laugh and start again, and we think that is worth a good deal.
 
-And you get an hour and a half or more of exercise that you do not have to organise separately. If you have not trained for years, read our advice on [starting as an adult](/blog/starting-taekwondo-as-an-adult) first, above all the part about knees and backs.
+You also get an hour and a half or more of exercise that you do not have to organise separately. Our article on [Taekwondo for fitness](/blog/taekwondo-for-fitness) says what that does for an adult body. If you have not trained for years, read our advice on [starting as an adult](/blog/starting-taekwondo-as-an-adult) first, above all the part about knees and backs.
 
-Do not join only to set an example, though. Across 115 studies, [how active parents were](https://pmc.ncbi.nlm.nih.gov/articles/PMC4363182/) had only a weak link with how active their children were. Encouraging them, driving them there and doing things together had a stronger one. A parent who prefers to cheer is doing plenty.
+Setting an example is a weak reason to join. Across 115 studies, [how active parents were](https://pmc.ncbi.nlm.nih.gov/articles/PMC4363182/) had only a weak link with how active their children were. Encouraging them, driving them there and doing things together had a stronger one. A parent who prefers to cheer is doing plenty, and what the class does for the child is [much the same](/blog/is-taekwondo-good-for-kids).
 
 ## What to watch for
 
-Do not coach your own child during class. It is the most common mistake parents make, and it is hard to resist. The child then has two teachers who disagree. Save your remarks for the ride home, and make most of them questions.
+Do not coach your own child during class. It is hard to resist, and the child then has two teachers who disagree. Save your remarks for the ride home, and make most of them questions.
 
-Expect different speeds. Children often pick up sequences quickly and forget them just as quickly; adults are slower and steadier. A child may pass you. Decide beforehand that this will be funny.
+Expect different speeds. Children often pick up sequences quickly and forget them just as quickly, while adults are slower and steadier. A child may pass you. Decide beforehand that this will be funny.
 
 Do not hold each other back. If your daughter is ready for the next [belt test](/blog/parent-guide-belt-test) and you are not, she should go.
 
@@ -45,9 +45,9 @@ Watch the weight difference in partner drills. Hold pads for each other by all m
 
 ## How it works at Infinity
 
-We do not have a separate family class at the moment. Each person joins with their own [membership](/pricing).
+We do not have a separate family class at the moment. Each person joins with their own [membership](/pricing), and there is no family discount.
 
-The simplest way for a parent and child to train at the same hour is a class that is open to all ages. At Kouk Khleang, the 7:00 and 3:30 classes from Tuesday to Friday are for children only, so choose one of the others, such as 6:00 in the evening, or come at the weekend. The [Olympic Stadium class](/locations/olympic-stadium) on Saturday and Sunday mornings is open to all ages too.
+The simplest way for a parent and child to train at the same hour is one of the classes for all ages. At Kouk Khleang, the 7:00 and 3:30 classes from Tuesday to Friday are for children only, so choose one of the others, such as 6:00 in the evening, or come at the weekend. The [Olympic Stadium class](/locations/olympic-stadium) on Saturday and Sunday mornings is open to all ages too.
 
 Tell us beforehand that you are coming as a family, and how old everyone is, so the coach can plan the groups. Children can start [from age 4](/faq#start-age). At the other end, our Golden Masters group for 50 and over trains without jumps.
 

@@ -15,11 +15,9 @@ A bow in Taekwondo is a greeting and a promise. It thanks the people who train w
 
 ## How low?
 
-It depends on whose rules you follow, which is a relief to anyone who worries about doing it wrong.
+In a normal class, stand straight with your heels together and your hands at your sides. Bend from the waist, pause for a moment, come up. Nobody measures the angle.
 
-World Taekwondo's [competition rules](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09) ask fighters to bend more than 30 degrees at the waist and more than 45 at the head. The ITF, the other big federation, [asks for 15 degrees](https://itftkd.sport/wp-content/uploads/2020/03/ITF-OFFICIAL-PROTOCOL.pdf) and tells students to keep their eyes on the other person.
-
-In a normal class nobody carries a protractor. Stand straight, heels together, hands at your sides. Bend from the waist, pause for a moment, come up.
+At competitions somebody has written it down. World Taekwondo's [competition rules](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09) ask fighters to bend more than 30 degrees at the waist and more than 45 at the head. The ITF, the other big federation, [asks for 15 degrees](https://itftkd.sport/wp-content/uploads/2020/03/ITF-OFFICIAL-PROTOCOL.pdf) and tells students to keep their eyes on the other person.
 
 ## It is ordinary in Korea
 
@@ -48,7 +46,7 @@ The ITF has these in writing, and most schools of either family do the same.
 - Turn away from the coach to straighten your jacket or tie your belt.
 - Leave other people's belts alone.
 
-You will hear that a belt must never be washed, because the dirt shows your effort. We looked for a rule from either federation and found none. Air it after class, and ask your coach before you wash it.
+You will hear that a belt must never be washed, because the dirt shows your effort. That is a custom of some schools. Air the belt after class, and ask your coach before you put it in a washing machine. If the knot is what troubles you, here is [how to tie it](/blog/how-to-tie-a-taekwondo-belt).
 
 ## Rules that come from safety
 
@@ -58,9 +56,9 @@ Stopping at once when the coach calls *geuman* (stop) matters more than any bow.
 
 ## Schools differ
 
-Three university clubs publish their rules, and they do not match. [Chicago](https://taekwondo.uchicago.edu/etiquette.html) bows to the mat and to teammates. [Oxford](https://users.ox.ac.uk/~outkd/Rules_and_Etiquette.html) asks people not to show the soles of their feet. At [Stanford](https://web.stanford.edu/group/Taekwondo/Rules) a late student waits at the edge for permission to join.
+Do not be surprised if the customs change when you change clubs. Among the university clubs that publish theirs, [Chicago](https://taekwondo.uchicago.edu/etiquette.html) bows to the mat and to teammates. [Oxford](https://users.ox.ac.uk/~outkd/Rules_and_Etiquette.html) asks people not to show the soles of their feet. At [Stanford](https://web.stanford.edu/group/Taekwondo/Rules) a late student waits at the edge for permission to join.
 
-So when you visit another school, stand at the back for a minute and copy the second row.
+When you visit another school, stand at the back for the first minutes and copy the row in front of you.
 
 ## When respect goes one way
 
@@ -70,17 +68,17 @@ Infinity has written rules for its coaches too, on our [safeguarding page](/safe
 
 ## At home
 
-Children enjoy the ritual, so use it. A small bow before a kicking game means that both players agree to be careful. One after it means that nobody stays angry. Several of the [five tenets](/blog/taekwondo-tenets-for-kids) can be practised this way before dinner.
+Children enjoy the ritual, so use it. A small bow before a kicking game means that both players agree to be careful. One after it means that nobody stays angry. Several of the [five tenets](/blog/taekwondo-tenets-for-kids) can be practised this way before dinner. For grown-ups who want the thinking behind them, there is [Taekwondo as a way of life](/blog/taekwondo-way-of-life).
 
 {% faq question="What happens if I forget to bow?" %}
-Nothing. Somebody will smile, and you will remember the next time.
+Nothing. Bow when you notice, and carry on.
 {% /faq %}
 
 {% faq question="Should parents bow too?" %}
 You do not have to. When you bring or collect your child, keep your shoes off the mat and your phone on silent.
 {% /faq %}
 
-First class coming up? Read [what to expect](/blog/what-to-expect-at-your-first-taekwondo-class).
+If your first class is coming up, read [what to expect](/blog/what-to-expect-at-your-first-taekwondo-class), and [what Taekwondo is](/blog/what-is-taekwondo) if all of it is new.
 
 ## Sources
 

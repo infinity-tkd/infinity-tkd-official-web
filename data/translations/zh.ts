@@ -297,7 +297,7 @@ export const zh: Translations = {
     emptyTitle: '资料即将上线',
     emptyText: '我们正在整理教练与学员的介绍。在此期间，欢迎阅读“关于我们”，或预约免费试课与团队见面。',
     tabAll: '全员专区',
-    tabCoaches: '大师与教练',
+    tabCoaches: '教练',
     tabStudents: '学员风采榜',
     tabPromotions: '腰带晋级荣誉榜',
     recentGraduates: '最新晋级学员',

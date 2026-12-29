@@ -34,6 +34,7 @@ import { athleteSpotlights, recentPromotions } from '@/data/students'
 import { useLanguage } from '@/context/LanguageContext'
 import { SafeGrid } from '@/components/SafeGrid'
 import { SafeImage } from '@/components/SafeImage'
+import { TeamCards } from '@/components/team/TeamCards'
 import { Card3D } from '@/components/ui/Card3D'
 import { pressable, useDialogFocus } from '@/lib/a11y'
 import { useEarlySearch } from '@/lib/earlyTyping'
@@ -46,6 +47,10 @@ const HAS_COACHES = coachFaculty.length > 0
 const HAS_STUDENTS = athleteSpotlights.length > 0
 const HAS_PROMOTIONS = recentPromotions.length > 0
 const PART_COUNT = [HAS_COACHES, HAS_STUDENTS, HAS_PROMOTIONS].filter(Boolean).length
+/** While only the coaches are on the page it is called "Coaches", like its link in the menu (config/navigation.ts). */
+const ONLY_COACHES = HAS_COACHES && PART_COUNT === 1
+/** A small team whose cards say everything there is: no search box, and no window that would only repeat the card. */
+const PLAIN_TEAM = coachFaculty.length <= 6 && coachFaculty.every((coach) => !coach.philosophy && coach.specialties.length + coach.certifications.length === 0)
 
 export default function CommunityPage() {
   const { t, localizeList } = useLanguage()
@@ -116,7 +121,7 @@ export default function CommunityPage() {
         !q ||
         c.name.toLowerCase().includes(q) ||
         c.role.toLowerCase().includes(q) ||
-        c.bio.toLowerCase().includes(q) ||
+        c.bio?.toLowerCase().includes(q) ||
         c.specialties.some((s) => s.toLowerCase().includes(q))
       return matchesDivision && matchesSearch
     })
@@ -158,11 +163,17 @@ export default function CommunityPage() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight mb-4 sm:mb-6 leading-none text-zinc-900 dark:text-white break-words">
-            {t.community.heroTitle1} <span className="text-brand-red">{t.community.heroTitle2}</span>
+            {ONLY_COACHES ? (
+              t.community.tabCoaches
+            ) : (
+              <>
+                {t.community.heroTitle1} <span className="text-brand-red">{t.community.heroTitle2}</span>
+              </>
+            )}
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto font-light leading-relaxed px-2">
-            {t.community.heroSubtitle}
+            {ONLY_COACHES ? t.about.facultySubtitle : t.community.heroSubtitle}
           </p>
         </div>
       </section>
@@ -219,8 +230,30 @@ export default function CommunityPage() {
         </section>
       )}
 
-      {/* SECTION 1: MASTERS & COACHES */}
-      {HAS_COACHES && (activeTab === 'all' || activeTab === 'coaches') && (
+      {/* SECTION 1: COACHES */}
+      {HAS_COACHES && PLAIN_TEAM && (activeTab === 'all' || activeTab === 'coaches') && (
+        <section aria-labelledby="coaches" className="container mx-auto mb-16 max-w-3xl px-4 sm:mb-24 sm:px-6 lg:px-8">
+          <h2 id="coaches" className={ONLY_COACHES ? 'sr-only' : 'mb-8 text-2xl font-black uppercase tracking-tight sm:text-3xl'}>
+            {t.community.tabCoaches}
+          </h2>
+          <TeamCards team={coachFaculty} />
+          <div className="mt-10 flex flex-col items-stretch gap-3 border-t border-zinc-200 pt-8 sm:flex-row sm:items-center dark:border-zinc-800">
+            <Link
+              href="/free-class"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand-red px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-700"
+            >
+              {t.nav.bookTrial} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-zinc-300 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-700 transition-colors hover:border-brand-red hover:text-brand-red dark:border-zinc-700 dark:text-zinc-300"
+            >
+              {t.nav.about}
+            </Link>
+          </div>
+        </section>
+      )}
+      {HAS_COACHES && !PLAIN_TEAM && (activeTab === 'all' || activeTab === 'coaches') && (
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 max-w-7xl animate-fade-in">
           {/* Header & Controls Bar */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-4 border-b border-zinc-200 dark:border-zinc-800">
@@ -309,7 +342,7 @@ export default function CommunityPage() {
                             {coach.name}
                           </h3>
                           <p className="text-xs text-zinc-300 font-medium">
-                            {coach.role} • {coach.danRank}
+                            {[coach.role, coach.danRank].filter(Boolean).join(' • ')}
                           </p>
                         </div>
                       </div>
@@ -567,9 +600,11 @@ export default function CommunityPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent md:hidden" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest bg-brand-red text-white">
-                  {selectedCoach.danRank}
-                </span>
+                {selectedCoach.danRank && (
+                  <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest bg-brand-red text-white">
+                    {selectedCoach.danRank}
+                  </span>
+                )}
                 <h3 id="coach-modal-title" className="text-2xl font-black uppercase tracking-tight mt-2">
                   {selectedCoach.name}
                 </h3>
@@ -600,7 +635,7 @@ export default function CommunityPage() {
               )}
 
               {/* Biography */}
-              <div>
+              <div hidden={!selectedCoach.bio}>
                 <h5 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">
                   Story
                 </h5>

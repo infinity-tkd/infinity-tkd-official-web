@@ -40,27 +40,27 @@ Children who want a Khmer martial art have a good reason to look for one. UNESCO
 
 ## What martial arts do well, and what they do not
 
-The World Health Organization advises [at least 60 minutes of activity a day](https://www.who.int/initiatives/behealthy/physical-activity) for ages 5 to 17, with muscle and bone strengthening on three days of the week. Few teenagers here reached that when it was last measured nationally: in a [2013 survey of Cambodian students](https://cdn.who.int/media/docs/default-source/ncds/ncd-surveillance/data-reporting/cambodia/gshs/2013_cambodia_gshs_fact_sheet.pdf), 9.8% of those aged 13 to 17 were active for an hour on five or more days a week. The figure is old, and we have not found a newer one.
+The World Health Organization advises [at least 60 minutes of activity a day](https://www.who.int/initiatives/behealthy/physical-activity) for ages 5 to 17, with muscle and bone strengthening on three days of the week. In a [2013 survey of Cambodian students](https://cdn.who.int/media/docs/default-source/ncds/ncd-surveillance/data-reporting/cambodia/gshs/2013_cambodia_gshs_fact_sheet.pdf), only 9.8% of those aged 13 to 17 were active for an hour on five or more days a week.
 
-A martial arts class covers part of that hour. It also suits children who dislike being picked last for a team, since nobody sits on the bench and each student works on their own next step. The belts give them something to aim at. There is no season either, so a child can keep going from January to December.
+A martial arts class covers part of that hour. It also suits children who dislike being picked last for a team, since nobody sits on the bench and each student works on their own next step, with [a belt](/blog/taekwondo-belt-system-explained) at the end of it. There is no season either, so a child can keep going from January to December. What studies say about the rest, from fitness to behaviour, is in [Is Taekwondo good for kids?](/blog/is-taekwondo-good-for-kids)
 
 It will not do everything. A Taekwondo class does not teach your child to swim, which matters in a country with this much water, and it is not a team game in the way football is. If your child already trains five times a week in another sport, a music lesson or a free afternoon may be the better choice.
 
 ## How our class times fit around school
 
-Our Kouk Khleang dojang has two weekday classes for children only, Tuesday to Friday: 7:00 to 8:30 and 3:30 to 5:00. The first suits a child who studies in the afternoon. The second suits a child who studies in the morning and has eaten, rested and done some homework.
+Our Kouk Khleang dojang has two weekday classes for children only, Tuesday to Friday: 7:00 to 8:30 and 3:30 to 5:00. The first suits a child who has school in the afternoon. The second is for the morning shift, once your child has had lunch and a rest and the homework is under way.
 
 Children can also come at the weekend, at Kouk Khleang or at the [National Olympic Stadium](/locations/olympic-stadium), where class is on Saturday and Sunday from 9:00 to 11:00. The full timetable is on the [locations page](/locations). Two classes a week is our standard for every age, which leaves most afternoons free.
 
 ## Three checks before you choose
 
-First, drive the route at the hour you would really use. Traffic surveys on three main roads found the [average speed in the morning peak falling from 23 in 2001 to 14 in 2022](https://asiantransportobservatory.org/documents/332/Phnom_Penh_state_of_play.pdf), which we read as kilometres an hour. A club that is ten minutes away on Sunday can take far longer on Tuesday, and a long drive is hard to keep up every week.
+First, drive the route at the hour you would really use. On three main roads the [average speed in the morning peak](https://asiantransportobservatory.org/documents/332/Phnom_Penh_state_of_play.pdf) fell by almost 40% between 2001 and 2022. A club that is ten minutes away on Sunday can take far longer on Tuesday, and a long drive is hard to keep up every week.
 
 Second, if you travel by motorbike, your child needs a helmet that fits. UNICEF says a good one can cut serious head injuries by [up to 70%](https://www.unicef.org/cambodia/urgent-need-child-road-safety).
 
 Third, ask what the club does in extreme heat. In the 2024 heatwave, when Phnom Penh reached about 40°C, the ministry [shortened the school day](https://cambodianess.com/index.php/article/classes-cut-short-in-scorching-heat). A good answer mentions water breaks, fans and lighter sessions.
 
-Then try one class. Most children know within an hour whether they want to go back. Ours is [free the first time](/free-class), and if your child prefers climbing, you have lost nothing.
+Then try one class. Ours is [free the first time](/free-class), and if your child prefers climbing, you have lost nothing. If you are comparing Taekwondo schools with each other, take our [ten questions](/blog/choose-taekwondo-school-phnom-penh) along.
 
 ## Sources
 

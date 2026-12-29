@@ -90,6 +90,20 @@ describe('each page that can be empty follows its own rule', () => {
   })
 })
 
+describe('while the page shows only coaches', () => {
+  const linked = { community: true, onlyCoaches: true, news: false }
+
+  it('is linked as "Coaches" in the menu and the footer, with no word about students', () => {
+    const group = getNavGroups(linked).find((entry) => entry.id === 'community')
+    assert.ok(group)
+    const item = group.items.find((entry) => entry.href === '/community')
+    const link = getFooterColumns(linked).flatMap((column) => column.links).find((entry) => entry.href === '/community')
+    assert.ok(item && link)
+    assert.deepEqual([group.label(en), item.label(en), link.label(en)], ['Coaches', 'Coaches', 'Coaches'])
+    assert.doesNotMatch(item.description ?? '', /student/i)
+  })
+})
+
 describe('prices in the menu', () => {
   it('are a title of their own, right after Academy, and not hidden inside another menu', () => {
     const index = NAV_GROUPS.findIndex((group) => group.id === 'pricing')

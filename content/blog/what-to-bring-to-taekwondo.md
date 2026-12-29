@@ -18,7 +18,7 @@ For a normal Taekwondo class, pack a full water bottle, a small towel, flip-flop
 - Water bottle, filled, with your child's name on it
 - Small towel that nobody else uses
 - Flip-flops or sandals, because training is barefoot and the floor outside the mat is not clean
-- Uniform (dobok) and belt, folded, or sports clothes
+- Uniform (dobok) and belt, folded, or sports clothes. Here is [how to tie the belt](/blog/how-to-tie-a-taekwondo-belt)
 - Dry T-shirt for the way home
 - Hair ties without metal
 - Any medicine your child may need, such as an inhaler, and a word with the coach about it
@@ -33,7 +33,7 @@ Take off rings, bracelets, watches and hanging earrings. Competition rules are a
 
 ## Water and food
 
-For children of 9 to 12 doing hard exercise, the American Academy of Pediatrics suggests [roughly 90 to 240 ml every 20 minutes](https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Choose-Water-for-Healthy-Hydration.aspx), as well as a drink before and after. Plain water is right for most classes. In a two-hour class, or when it is very hot, a child who sweats a lot may need more than water, and our guide to [training in hot weather](/blog/training-in-hot-weather) goes into that.
+For children of 9 to 12 doing hard exercise, the American Academy of Pediatrics suggests [100 to 250 ml every 20 minutes](https://doi.org/10.1542/peds.2011-1664), as well as a drink before and after. Its [page for parents](https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Choose-Water-for-Healthy-Hydration.aspx) says 3 to 8 ounces, which is the same amount. Plain water is right for most classes. In a two-hour class, or when it is very hot, a child who sweats a lot may need more than water, and our guide to [training in hot weather](/blog/training-in-hot-weather) goes into that.
 
 A child who has just eaten a big plate of rice will not enjoy jumping. A full meal is best [three to four hours before sport](https://www.nemours.org/kidshealth/parents/articles/feed-child-athlete.html). If class starts sooner than that, give something small such as a banana or bread.
 
@@ -70,6 +70,7 @@ Let your child pack. With a list on the fridge, many seven-year-olds can do it a
 - [How to trim your nails](https://www.aad.org/public/everyday-care/nail-care-secrets/basics/how-to-trim-nails), American Academy of Dermatology
 - [Nail care for children](https://www.aad.org/public/everyday-care/nail-care-secrets/basics/nail-care), American Academy of Dermatology, 2023
 - [Equipment and hygiene standards](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt7d76acf6ac4a5543/695fb74773606bb1cdc2be7c/USATKD_Equipment_and_Hygiene_Standards.pdf), USA Taekwondo, January 2026
+- [Climatic heat stress and exercising children](https://doi.org/10.1542/peds.2011-1664), American Academy of Pediatrics, 2011, reaffirmed 2019
 - [Choose water for healthy hydration](https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Choose-Water-for-Healthy-Hydration.aspx), American Academy of Pediatrics, 2024
 - [Feeding your child athlete](https://www.nemours.org/kidshealth/parents/articles/feed-child-athlete.html), Nemours KidsHealth, 2026
 - [Athlete's foot](https://www.nhs.uk/conditions/athletes-foot/), NHS, 2024

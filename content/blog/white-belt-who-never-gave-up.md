@@ -1,6 +1,6 @@
 ---
-title: "A Black Belt Is a White Belt Who Never Gave Up: Student Stories"
-description: "Perseverance in Taekwondo through real Cambodian athletes: a 38-4 defeat before SEA Games gold, a title at the fourth try, a comeback after a long break."
+title: "A Black Belt Is a White Belt Who Never Gave Up: Four Athletes"
+description: "Four Cambodian Taekwondo athletes who lost, waited or stopped, and went back: a 38-4 defeat before gold, a title at the fourth try, a comeback after a long break."
 date: 2026-12-23
 author: Infinity Taekwondo
 category: Personal Development
@@ -8,7 +8,7 @@ tags: [perseverance, cambodia, athletes, sea games]
 cover: /photos/white-belt-and-black-belt.jpg
 coverAlt: "A 3D picture of a rolled white belt in front, and a black belt further back"
 related: [taekwondo-in-cambodia, failing-a-belt-test, how-long-to-get-black-belt]
-seoTitle: "Taekwondo Perseverance: Four True Stories"
+seoTitle: "Taekwondo Perseverance: Four Cambodian Athletes Who Came Back"
 ---
 
 "A black belt is a white belt who never gave up" is a common saying in martial arts gyms. It leaves out how giving up feels when it is a real option. Here are four Cambodian athletes who lost, waited or stopped, and then went back to training. All of it comes from published reports.
@@ -21,11 +21,11 @@ Va Mithona took up Olympic-style Taekwondo in 2015 and joined the national team 
 
 One year later, in Hanoi in May 2022, he beat Vietnam's fighter 36 to 18 in the semi-final and went on to win the 74 kg title. No Cambodian man had won a SEA Games gold in this kind of Taekwondo before. Asked how, he said that he had failed many times and had learned from the losses.
 
-The story does not end with a trophy. In Phnom Penh in 2023 he lost the title and took [bronze](https://en.wikipedia.org/wiki/Taekwondo_at_the_2023_SEA_Games). In 2026 he was picked again, for the [Asian Games in Japan](https://en.wikipedia.org/wiki/Cambodia_at_the_2026_Asian_Games).
+He did not keep the title. In Phnom Penh in 2023 he took [bronze](https://en.wikipedia.org/wiki/Taekwondo_at_the_2023_SEA_Games). In 2026 he was picked again, for the [Asian Games in Japan](https://en.wikipedia.org/wiki/Cambodia_at_the_2026_Asian_Games).
 
 ## Casandre Nicole Tubbs: the fourth try
 
-Some careers go up a stair at a time, and sometimes down one.
+Casandre Nicole Tubbs is a Cambodian-American from Texas who fights for Cambodia. These are the results.
 
 | SEA Games | Medal |
 | --- | --- |
@@ -34,9 +34,9 @@ Some careers go up a stair at a time, and sometimes down one.
 | [2021, held in 2022](https://en.wikipedia.org/wiki/Taekwondo_at_the_2021_SEA_Games) | Bronze |
 | [2023](https://cambodianess.com/article/taekwondo-bags-17-sea-games-medals) | Gold |
 
-Tubbs is a Cambodian-American from Texas who fights for Cambodia. Look at the third line. After silver, most people expect gold next. It was bronze instead, and the gold came a year later, in Phnom Penh, in the 67 kg class. She was 24.
+Look at the third line. After silver, most people expect gold next. It was bronze instead, and the gold came a year later, in Phnom Penh, in the 67 kg class. Tubbs was 24.
 
-Belts can go like that too, quickly through green and then slowly at blue.
+Belts can go like that too. A student flies through green and then spends half a year at blue, wondering what happened.
 
 ## Sorn Seavmey: back after a long break
 
@@ -54,9 +54,9 @@ It came [in April](https://www.infobae.com/aroundtherings/articles/2021/07/12/ca
 
 ## What to take to your next class
 
-We are careful with stories like these. For each person who came back there are others who trained as hard and did not win, and stopping is sometimes right, above all when a body is injured or a child is unhappy.
+For each person who came back there are others who trained as hard and did not win, and stopping is sometimes right, above all when a body is injured or a child is unhappy. We have written about that side as well, in [when your child wants to quit](/blog/when-your-child-wants-to-quit).
 
-Still, there is something ordinary in all four that a white belt can copy. They went on training when the result they wanted had not come. If your last [belt test went badly](/blog/failing-a-belt-test), start with that.
+The part a white belt can copy is quite ordinary. All four went on training when the result they wanted had not come. In your case that may mean going to class on the Thursday after a [belt test went badly](/blog/failing-a-belt-test), and asking the coach which one thing to fix first.
 
 If you are wondering how long the road is, we have written down [what the rules and other schools say](/blog/how-long-to-get-black-belt). More about these athletes, and the ones before them, is in our short [history of Taekwondo in Cambodia](/blog/taekwondo-in-cambodia).
 

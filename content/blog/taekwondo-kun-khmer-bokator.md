@@ -37,7 +37,7 @@ Bokator is wider still. The [file Cambodia sent to UNESCO](https://ich.unesco.or
 
 ## Where they come from
 
-Taekwondo is the youngest of the three. It took shape in Seoul after 1945, in schools whose founders [had learned karate](https://accesson.kr/kj/assets/pdf/8355/journal-54-2-150.pdf), and grew its own style in the 1960s.
+[Taekwondo](/blog/what-is-taekwondo) is the youngest of the three. It took shape in Seoul after 1945, in schools whose founders [had learned karate](https://accesson.kr/kj/assets/pdf/8355/journal-54-2-150.pdf), and grew its own style in the 1960s.
 
 Kun Khmer, also called pradal serey, was banned under the Khmer Rouge, and many of its boxers were killed. It came back strongly: a report in 2014 counted [close to 100 gyms](https://www.aljazeera.com/gallery/2014/2/14/in-pictures-the-khmer-warrior-artists). Its name made headlines before the 2023 SEA Games. Cambodia called the event Kun Khmer in place of Muay Thai, and [Thailand said it would stay away](https://e.vnexpress.net/news/sports/thailand-cambodia-brawl-over-kickboxing-event-name-at-sea-games-4563313.html). Both countries see the sport as part of their own tradition.
 
@@ -47,7 +47,7 @@ The modern revival is easier to date. San Kim Sean came home from the United Sta
 
 ## What a class feels like
 
-A Taekwondo class begins in rows, with a bow. You kick in lines, kick pads, and learn a form by heart. The belt tells you what to work on next.
+A Taekwondo class begins in rows, with a bow. You practise kicks in lines and on pads and learn a form by heart, and your [belt](/blog/taekwondo-belt-system-explained) tells you what to work on next.
 
 Kun Khmer training is usually built round skipping, bag work, pad rounds and clinching. It is hard on the lungs from the first day, and belts are not a normal part of it.
 
@@ -61,7 +61,7 @@ Choose Bokator if you want Khmer culture along with movement and weapons. The 20
 
 Taekwondo suits you if you like kicking, precise movement and clear steps, or if you want a rank that schools in other countries recognise.
 
-We teach Taekwondo, so weigh our opinion accordingly. Kun Khmer and Bokator belong to this country, and learning one art takes nothing away from another.
+We teach Taekwondo, so read our opinion with that in mind. Kun Khmer and Bokator belong to this country, and learning one art takes nothing away from another. The [ten questions for a Taekwondo school](/blog/choose-taekwondo-school-phnom-penh) about coaches, safety and cost work just as well at a boxing gym.
 
 {% faq question="Which one is best for self-defence?" %}
 It depends on the teacher and on how often you train. Kun Khmer usually means the most contact, Bokator covers the widest range of techniques, and Taekwondo spends the most time on kicks. Whichever you choose, also practise noticing trouble early and leaving.

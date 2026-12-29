@@ -11,10 +11,11 @@ export interface CoachProfile {
   name: string
   koreanName?: string
   role: string
-  danRank: string
+  /** As on the certificate. Left out until it is known. */
+  danRank?: string
   division: 'The Dojang' | 'Taekwondo Science' | 'Executive'
   experience?: string
-  bio: string
+  bio?: string
   image: string
   specialties: string[]
   certifications: string[]
@@ -42,10 +43,10 @@ export const coachFaculty: CoachProfile[] = file('content/coaches.json', raw)
       name: coach.get('name').get('name').text(),
       koreanName: coach.get('koreanName').optionalText(),
       role: coach.get('role').text(),
-      danRank: coach.get('danRank').text(),
+      danRank: coach.get('danRank').optionalText(),
       division: coach.get('division').oneOf(COACH_DIVISIONS),
       experience: coach.get('experience').optionalText(),
-      bio: coach.get('bio').text(),
+      bio: coach.get('bio').optionalText(),
       image: coach.get('image').text(),
       specialties: coach.get('specialties').textList(),
       certifications: coach.get('certifications').textList(),

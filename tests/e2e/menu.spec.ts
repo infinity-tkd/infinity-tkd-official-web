@@ -7,6 +7,8 @@ import { contentList, setPrefs, trackErrors } from './helpers'
  * "Profiles coming soon". These tests follow the content: they hold now, and after the first profile is published.
  */
 const linked = contentList('coaches', 'coaches').length + contentList('students', 'spotlights').length > 0
+/** With coaches but no student yet, the links say "Coaches". */
+const NAME = contentList('students', 'spotlights').length > 0 ? 'Coaches & Students' : 'Coaches'
 
 const DESKTOP = { width: 1280, height: 800 }
 const PHONE = { width: 390, height: 844 }
@@ -20,7 +22,7 @@ test.describe(linked ? 'menu with Coaches & Students (it has profiles)' : 'menu 
     const primary = page.getByRole('navigation', { name: 'Primary' })
 
     if (linked) {
-      await expect(primary.getByRole('link', { name: 'Coaches & Students', exact: true })).toHaveAttribute('href', '/community')
+      await expect(primary.getByRole('link', { name: NAME, exact: true })).toHaveAttribute('href', '/community')
     } else {
       await expect(primary.getByRole('link', { name: 'Coaches & Students' })).toHaveCount(0)
       const group = primary.getByRole('link', { name: 'Achievements', exact: true })

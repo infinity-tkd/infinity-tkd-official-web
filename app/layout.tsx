@@ -138,6 +138,7 @@ export const metadata: Metadata = {
 // the first profile or the first announcement.
 const linked: LinkedPages = {
   community: !isThinCommunity(coachFaculty.length + athleteSpotlights.length),
+  onlyCoaches: coachFaculty.length > 0 && athleteSpotlights.length === 0,
   news: !isThinNews(newsItems.length),
 }
 

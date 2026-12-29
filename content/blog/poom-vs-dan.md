@@ -29,13 +29,13 @@ The ages come from [Kukkiwon's regulation of May 2026](https://www.kukkiwon.or.k
 
 ## Why children have their own rank
 
-The rules do not explain it, so this is our reading. A nine-year-old can learn eight forms and kick beautifully. The same child is still growing, and we would not ask them to teach a class or judge how hard to hit someone. A separate name says that the technique is there and the adult part comes later.
+A nine-year-old can learn eight forms and kick beautifully. The same child is still growing, and no coach would ask them to teach a class or to judge how hard to hit someone. You could explain it to a child like this: with a Poom the technique is there, and the adult part comes later.
 
-It is a full Kukkiwon rank all the same, with a [certificate](/blog/kukkiwon-certificate-cambodia) of its own. The child gets a number and [keeps it for life](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073). It is also the more common of the two: by the end of November 2026 Kukkiwon had registered [6.8 million Poom promotions and 5.7 million Dan promotions](https://kukkiwon.or.kr/eng/board/read?boardManagementNo=79&boardNo=4212&menuLevel=2&menuNo=121).
+It is a full Kukkiwon rank, with a [certificate](/blog/kukkiwon-certificate-cambodia) and a number that the child [keeps for life](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073). It is also the more common of the two: by the end of November 2026 Kukkiwon had registered [6.8 million Poom promotions and 5.7 million Dan promotions](https://kukkiwon.or.kr/eng/board/read?boardManagementNo=79&boardNo=4212&menuLevel=2&menuNo=121).
 
 ## An example, year by year
 
-Take a girl who starts at 6 and passes her 1st Poom at 9.
+Say a girl starts at 6 and passes her 1st Poom at 9.
 
 - At 10 she may test for 2nd Poom, after one year.
 - At 12 she may test for 3rd Poom, after two more.
@@ -43,7 +43,7 @@ Take a girl who starts at 6 and passes her 1st Poom at 9.
 
 Those are the earliest dates the rules allow. Most students [take longer](/blog/how-long-to-get-black-belt), and a pause for school exams is normal.
 
-Now take her cousin who starts at 14 and is ready at 17. He tests for 1st Dan directly and never holds a Poom.
+A teenager who starts at 14 and is ready at 17 never holds a Poom. That student tests for 1st Dan directly.
 
 ## Changing Poom to Dan at 15
 
@@ -55,16 +55,16 @@ The 4th Poom is different. It changes to 4th Dan at 18, and the rules ask for a 
 
 A student who began with Poom may take several Dan levels earlier than one who began with Dan. For 3rd Dan the youngest age is 15 instead of 18. For 4th Dan it is 18 instead of 21. By 6th Dan the two paths meet again at 30.
 
-We would not choose a starting age for that reason. A better guide is whether the child is [ready for a class](/blog/best-age-to-start-taekwondo).
+Do not hurry a small child into class because of it. Whether they are [ready for a class](/blog/best-age-to-start-taekwondo) matters far more than three years on a table of ranks.
 
 ## Questions about Poom and Dan
 
 {% faq question="Is a Poom a real black belt?" %}
-Yes. It is a rank registered by Kukkiwon, tested on the same subjects as 1st Dan: basic movements, forms and sparring.
+Yes. Kukkiwon registers it, and the child is tested on the same subjects as an adult going for 1st Dan: basic movements, forms and sparring. Here is [how that test works](/blog/kukkiwon-black-belt-test).
 {% /faq %}
 
 {% faq question="Which belt does a child wear on test day?" %}
-A candidate for 1st Poom wears a red belt at Kukkiwon's own tests. The red and black belt comes after passing.
+A candidate for 1st Poom wears a red belt at Kukkiwon's own tests. The red and black belt comes after passing. The colours before that are up to the school, as [the belt system explained](/blog/taekwondo-belt-system-explained) shows.
 {% /faq %}
 
 {% faq question="What if we forget to change it at 15?" %}

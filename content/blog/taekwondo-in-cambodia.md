@@ -14,17 +14,17 @@ The first records of Taekwondo in Cambodia are from the early 1970s. They stop a
 
 ## Before 1975
 
-The earliest trace we can point to is May 1973, when the Khmer Republic, as the country was then called, was among the nations at the [first World Championships](https://en.wikipedia.org/wiki/1973_World_Taekwondo_Championships) in Seoul. It won nothing there.
+The earliest date on record is May 1973, when the Khmer Republic, as the country was then called, was among the nations at the [first World Championships](https://en.wikipedia.org/wiki/1973_World_Taekwondo_Championships) in Seoul. It won nothing there.
 
 The next year went better. At the first Asian Championships, also in Seoul, Khim Samon and Khauv Sieng Veng won silver and Sam Sarun won bronze. Cambodia finished [third in the medal table](https://en.wikipedia.org/wiki/1974_Asian_Taekwondo_Championships).
 
-Who had taught them? A Korean newspaper profile says that Korean instructors based in Vietnam [performed for President Lon Nol](http://www.koreatkdnews.com/news/article.html?no=42617), without giving the year. We have not found a source we trust for the name of the first teacher in Phnom Penh. If you trained in the city before 1975, or know somebody who did, please [write to us](/contact).
+Who had taught them? A Korean newspaper profile says that Korean instructors based in Vietnam [performed for President Lon Nol](http://www.koreatkdnews.com/news/article.html?no=42617), without giving the year. The name of the first teacher in Phnom Penh is still missing from this page. If you trained in the city before 1975, or know somebody who did, please [write to us](/contact).
 
-After 1974 the records stop. Nothing we could find says what became of the athletes or their clubs under the Khmer Rouge.
+After 1974 the records stop. They do not say what became of these athletes and their clubs under the Khmer Rouge.
 
 ## A second start in the 1990s
 
-Two kinds of Taekwondo came back. North Korean instructors taught the ITF style from the early 1990s, mainly in the army. On the other side, Korean residents of Phnom Penh helped to rebuild the sport that is played at the Olympics. One of them, Kim Yong-deok, is credited with helping the national federation [join the world body in 1995](http://www.nbcambodia.com/archives/72065).
+[Two kinds of Taekwondo](/blog/wt-vs-itf-taekwondo) came back. North Korean instructors taught the ITF style from the early 1990s, mainly in the army. On the other side, Korean residents of Phnom Penh helped to rebuild the sport that is played at the Olympics. One of them, Kim Yong-deok, is credited with helping the national federation [join the world body in 1995](http://www.nbcambodia.com/archives/72065).
 
 On 10 December 1996 a coach named Choi Yong-sok landed in Phnom Penh. He is still here. He has worked under Korea's aid agency and, since 2009, as an instructor sent by Kukkiwon, and he remains head coach of the national team. On 10 December 2026, thirty years to the day, [Korea gave him a medal](https://www.dongponews.net/news/articleView.html?idxno=62296) for it.
 
@@ -32,7 +32,7 @@ By 2009 the federation counted [30 clubs and more than 5,000 members](https://re
 
 ## The Sorn sisters
 
-Only two Cambodians have ever competed in Taekwondo at the Olympic Games, and they are [sisters](https://www.olympedia.org/countries/CAM/sports/TKW). Sorn Davin fought in London in 2012 and Sorn Seavmey in Rio in 2016. Each carried the flag, and each is listed as equal eleventh.
+Only two Cambodians have ever competed in Taekwondo at the Olympic Games, and they are [sisters](https://www.olympedia.org/countries/CAM/sports/TKW). Sorn Davin fought in London in 2012 and Sorn Seavmey in Rio in 2016. Each carried the flag, and each is listed as equal eleventh. So the country's whole Olympic record in this sport was made by women, and we have an article on [Taekwondo for girls and women](/blog/taekwondo-for-girls-and-women) for anybody who wants to follow them.
 
 Between those two Games came the best-known day in the sport's history here. On 3 October 2014, in Incheon, Sorn Seavmey beat Fatemeh Rouhani of Iran [7 to 4 in the final](https://en.wikipedia.org/wiki/Taekwondo_at_the_2014_Asian_Games_%E2%80%93_Women%27s_73_kg) of the 73 kg class. Cambodia had won Asian Games medals before, in 1962 and 1970. This was its [first gold](https://oca.asia/news/3982-cambodias-incheon-asian-games-hero-wins-fourth-taekwondo-gold-at-sea-games.html).
 
@@ -49,7 +49,7 @@ Between those two Games came the best-known day in the sport's history here. On 
 | [2021 Hanoi, held in 2022](https://en.wikipedia.org/wiki/Taekwondo_at_the_2021_SEA_Games) | 1 | 1 | 3 |
 | [2023 Phnom Penh](https://cambodianess.com/article/taekwondo-bags-17-sea-games-medals) | 2 | 4 | 11 |
 
-Poomsae has its own line in this story. Cheat Khemara won bronze in 2009, Phal Sovannat in 2015, and Sim Rachana with Tuon Navut in 2017. In 2023 Voeun Sitha took silver in women's freestyle, and Chhorn Kimhak and Mang Kanithyda each won bronze in [recognized poomsae](https://en.wikipedia.org/wiki/Taekwondo_at_the_2023_SEA_Games). [Keo Moni, who later founded our school](/about), won bronze in men's freestyle and a second bronze with the mixed team, in which our co-founder Chon Sovan also competed. The [achievements page](/achievements) has those two results.
+Poomsae has its own line in this story. Cheat Khemara won bronze in 2009, Phal Sovannat in 2015, and Sim Rachana with Tuon Navut in 2017. In 2023 Voeun Sitha took silver in women's freestyle, and Chhorn Kimhak and Mang Kanithyda each won bronze in [recognised poomsae](https://en.wikipedia.org/wiki/Taekwondo_at_the_2023_SEA_Games). [Keo Moni, who later founded our school](/about), won bronze in men's freestyle and a second bronze with the mixed team, in which our co-founder Chon Sovan also competed. The [achievements page](/achievements) has those two results.
 
 There are no Cambodian results from the next SEA Games, held in Thailand in December 2025. There was fighting on the border between the two countries at the time, and the day after the opening ceremony the Cambodian Olympic committee [withdrew its whole delegation](https://www.abc.net.au/news/2025-12-10/cambodia-withdraws-atheletes-southeast-asian-games-thailand/106127382), citing safety.
 
@@ -59,7 +59,7 @@ At the Asian Games in Japan this autumn Cambodia entered [two Taekwondo athletes
 
 At home the sport looks busy. In January 2026 an open tournament at the Olympic Stadium drew [560 athletes from six countries](https://akp.gov.kh/post/detail/358710), and the National Olympic Committee counted [34 Cambodian clubs](https://olympiccambodia.com/page/news/2026-01-11-09-19-47) among them. The federation's president at that event was [Hang Chuon Naron](https://olympiccambodia.com/page/news/2026-01-09-09-11-34), the education minister, who already held the post [in 2018](http://www.worldtaekwondo.org/news/NS/view?nid=117897).
 
-Infinity Taekwondo is a very young part of this. We opened in Phnom Penh on 16 August 2025, and [how the school began](/blog/why-we-founded-infinity-taekwondo) has an article of its own.
+Infinity Taekwondo is a very young part of this. We opened in Phnom Penh on 16 August 2025, and [how the school began](/blog/why-we-founded-infinity-taekwondo) has an article of its own. If the sport itself is new to you, begin with [what Taekwondo is](/blog/what-is-taekwondo).
 
 {% faq question="Has Cambodia won an Olympic medal in Taekwondo?" %}
 Not yet. Two Cambodians have competed, Sorn Davin in 2012 and Sorn Seavmey in 2016, and both are listed as equal eleventh.

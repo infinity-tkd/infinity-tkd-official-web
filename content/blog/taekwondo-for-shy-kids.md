@@ -17,7 +17,7 @@ A shy child can do well in Taekwondo, because everyone stands in rows, moves tog
 
 Most shy children [were born that way](https://www.healthychildren.org/English/ages-stages/gradeschool/pages/Shyness-in-Children.aspx), according to the American Academy of Pediatrics, and most do well with other people once they have had time to warm up. The aim is a child who can walk into a new room and manage. They can stay quiet while they do it.
 
-Try to avoid saying "she's shy" over your child's head to the coach. Children listen, and labels stick. "She likes to look around first" is just as true.
+Try to avoid saying "she's shy" to the coach over your child's head, because children listen to that. "She likes to look around first" is just as true.
 
 ## Before the first class
 
@@ -41,23 +41,21 @@ Took their shoes off. Stood at the edge of the mat. Joined the warm-up. Held a p
 
 ## Why the class itself suits quiet children
 
-You do not have to talk. Everyone faces the front, so nobody stares at you. The coach shows a kick and every leg in the room goes up. A child can take part fully for weeks before saying a word to a neighbour.
+Everyone faces the front, so nobody stares at you, and you do not have to talk. The coach shows a kick and every leg in the room goes up. A child can take part fully for weeks before saying a word to a neighbour.
 
 Partner work comes with a script: bow, hold the pad, five kicks, change over. For a child who never knows how to start a conversation, that is a relief.
 
-Not every part is easy. Doing a form alone in front of others is hard for a shy child, and so is a belt test. A coach can lower that step. The first time, two children perform together. Later it is one child in front of a friend, and only then the class.
+Doing a form alone in front of others is still hard for a shy child, and so is a belt test. A coach can make that step lower. The first time, two children perform together. Later it is one child in front of a friend, and only then in front of the class.
 
-## What research says, and where it stops
+## Look for a class where children know each other
 
-We found no study that tried Taekwondo with shy children, so nobody should promise you a cure. Two studies are worth knowing.
+Company seems to matter. In a survey of 11,235 American children aged 9 to 13, those in team sports had fewer emotional and social difficulties, according to their parents. Children who did [only an individual sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC9159603/), and martial arts were counted there, had somewhat more than children who did no sport. A survey cannot say what caused what. It is still a good reason to choose a school where children hold pads for each other and know each other's names.
 
-In one, researchers followed 355 primary school pupils for a year. Shy children who [kept playing sport](https://doi.org/10.1037/0008-400x.40.3.153) said they felt less anxious at the end. Almost half of the pupils had dropped out of the study by then, which weakens the result.
+Staying with it seems to help too. Among 355 primary school pupils, shy children who [kept playing sport](https://doi.org/10.1037/0008-400x.40.3.153) said they felt less anxious a year later, although almost half of the pupils had left the study by then. Taekwondo itself has not been tested as a help for shyness, so be careful with a club that promises a cure. It is better to count [small successes](/blog/taekwondo-confidence), and a class is full of those.
 
-The other points in a different direction. Among 11,235 American children aged 9 to 13, those in team sports had fewer emotional and social difficulties, according to their parents. Those who did [only an individual sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC9159603/) had somewhat more than children who did no sport. Martial arts were counted as individual. That was a single snapshot and cannot say what caused what. It is still a reason to look for a school where children train together and know each other's names.
+## When to push a little
 
-## Do not overprotect either
-
-There is a trap on the other side. When Australian researchers followed [545 very inhibited preschoolers](https://pubmed.ncbi.nlm.nih.gov/34368891/) until ages 7 to 10, overprotective parenting was one of the things that went with more anxiety later, and so was harsh discipline. If your child is nervous but curious, go. If they ask to leave after half an hour, praise the half hour and say when you will come back.
+Keeping a nervous child at home has a price as well. Australian researchers followed [545 very inhibited preschoolers](https://pubmed.ncbi.nlm.nih.gov/34368891/) until they were 7 to 10. Overprotective parenting was one of the things that went with more anxiety later, and so was harsh discipline. If your child is nervous but curious, go. If they ask to leave after half an hour, praise the half hour and say when you will come back.
 
 ## When it is more than shyness
 

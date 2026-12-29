@@ -263,13 +263,14 @@ test.describe('with a mouse and the keyboard', () => {
     await page.goto('/')
     const titles = page.getByRole('navigation', { name: 'Primary' })
     const library = titles.getByRole('link', { name: 'Library', exact: true })
-    const achievements = titles.getByRole('link', { name: 'Achievements', exact: true })
+    // This title is "Achievements", "Coaches" or "Coaches & Students", depending on what the site has to show (config/navigation.ts).
     const from = (await library.boundingBox())!
-    const to = (await achievements.boundingBox())!
+    const next = titles.getByRole('link', { name: /^(Achievements|Coaches|Coaches & Students)$/ })
+    const to = (await next.boundingBox())!
     await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2, { steps: 6 })
     await expect(library).toHaveAttribute('aria-expanded', 'true')
     await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 })
-    await expect(achievements, 'the menu follows the pointer once it rests on a title').toHaveAttribute('aria-expanded', 'true')
+    await expect(next, 'the menu follows the pointer once it rests on a title').toHaveAttribute('aria-expanded', 'true')
     await expect(library).toHaveAttribute('aria-expanded', 'false')
   })
 
