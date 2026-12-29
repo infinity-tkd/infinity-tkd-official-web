@@ -21,11 +21,11 @@ export const historyItems: LibraryItem[] = [
     sourceUrl: 'https://www.worldtaekwondo.org',
     answerId: 'what-is-taekwondo',
     summary:
-      'A plain guide to Taekwondo: what the name means, what you practice in class, how the belts work and who can learn.',
+      'A plain guide to Taekwondo: what the name means, what you practise in class, how the belts work and who can learn.',
     seo: {
       title: 'What Is Taekwondo? Meaning, Belts and Classes',
       description:
-        'Taekwondo is a Korean martial art and Olympic sport built on kicks, patterns and sparring. Learn what the name means, what you practice and how belts work.',
+        'Taekwondo is a Korean martial art and Olympic sport built on kicks, patterns and sparring. Learn what the name means, what you practise and how belts work.',
       keywords: ['what is taekwondo', 'taekwondo meaning', 'taekwondo for beginners', 'taekwondo belts', 'is taekwondo an olympic sport'],
     },
     blogContent: [
@@ -45,15 +45,15 @@ export const historyItems: LibraryItem[] = [
         ],
       },
       {
-        heading: 'What do you practice in a Taekwondo class?',
+        heading: 'What do you practise in a Taekwondo class?',
         paragraphs: [
-          'A class combines a warm-up, conditioning and basic techniques with the main parts of the art. Kicks and strikes are practiced alone and with training equipment. Poomsae are set patterns of blocks, strikes and kicks performed against imaginary opponents. Kyorugi is sparring, done with protective gear and rules. Many schools also teach breaking (gyeokpa) and self-defense (hosinsul).',
+          'A class combines a warm-up, conditioning and basic techniques with the main parts of the art. Kicks and strikes are practised alone and with training equipment. Poomsae are set patterns of blocks, strikes and kicks performed against imaginary opponents. Kyorugi is sparring, done with protective gear and rules. Many schools also teach breaking (kyukpa) and self-defence (hosinsul).',
           'Classes also teach etiquette: bowing, respect for coaches and training partners, and the five tenets that guide students on the mat and in daily life.',
         ],
         links: [
           { href: '/library/poomsae', label: 'Poomsae: the patterns' },
           { href: '/library/kicking-fundamentals', label: 'Kicking fundamentals' },
-          { href: '/library/hosinsul', label: 'Self-defense (hosinsul)' },
+          { href: '/library/hosinsul', label: 'Self-defence (hosinsul)' },
           { href: '/library/history/taekwondo-philosophy-five-tenets-theory-of-power', label: 'The five tenets of Taekwondo' },
         ],
       },
@@ -71,7 +71,7 @@ export const historyItems: LibraryItem[] = [
       {
         heading: 'How do the belts work?',
         paragraphs: [
-          'Students start as white belts and move up through colored belts, passing a grading before each new belt. Each belt adds new patterns and techniques. The first black belt is 1st Dan, and black belt holders keep training for higher Dan ranks.',
+          'Students start as white belts and move up through coloured belts, passing a grading before each new belt. Each belt adds new patterns and techniques. The first black belt is 1st Dan, and black belt holders keep training for higher Dan ranks.',
         ],
         links: [{ href: '/belt-journey', label: 'The belt journey: every rank from white belt to 2nd Dan' }],
       },
@@ -83,7 +83,7 @@ export const historyItems: LibraryItem[] = [
         links: [
           { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
           { href: '/programs/adult-taekwondo', label: 'Taekwondo for adults and beginners' },
-          { href: '/free-class', label: 'Book a free trial class' },
+          { href: '/free-class', label: 'Book a free class' },
         ],
       },
       {
@@ -101,11 +101,11 @@ export const historyItems: LibraryItem[] = [
     ],
     keyDetails: [
       'The name: Tae (foot), Kwon (fist), Do (way).',
-      'The main parts: kicks and strikes, poomsae (patterns), kyorugi (sparring), gyeokpa (breaking) and hosinsul (self-defense).',
+      'The main parts: kicks and strikes, poomsae (patterns), kyorugi (sparring), kyukpa (breaking) and hosinsul (self-defence).',
       'The bodies: World Taekwondo runs the sport; Kukkiwon sets the curriculum and issues black belt certificates.',
     ],
     commonMistakes: [
-      'Thinking Taekwondo is only kicking. Patterns, balance, flexibility, discipline and basic self-defense are part of the art too.',
+      'Thinking Taekwondo is only kicking. Patterns, balance, flexibility, discipline and basic self-defence are part of the art too.',
       'Thinking Taekwondo is only for children. Adults train too, and many begin later in life.',
     ],
     translations: {
@@ -132,7 +132,7 @@ export const historyItems: LibraryItem[] = [
           {
             heading: 'តើអ្នកហាត់អ្វីខ្លះក្នុងថ្នាក់តេក្វាន់ដូ?',
             paragraphs: [
-              'ថ្នាក់មួយរួមមានការឡើងកម្តៅ ការហាត់ប្រាណ និងបច្ចេកទេសមូលដ្ឋាន ជាមួយផ្នែកសំខាន់ៗនៃក្បាច់គុន។ ការទាត់ និងការវាយត្រូវបានហាត់តែម្នាក់ឯង និងជាមួយឧបករណ៍ហ្វឹកហាត់។ មេគុន (Poomsae) ជាលំដាប់ក្បាច់រារាំង វាយ និងទាត់ដែលបានកំណត់ទុក ធ្វើប្រឆាំងនឹងគូប្រជែងស្រមៃ។ ការប្រកួតជាគូ (Kyorugi) ធ្វើជាមួយឧបករណ៍ការពារ និងច្បាប់ច្បាស់លាស់។ សាលាជាច្រើនក៏បង្រៀនការបំបែកក្តារ (Gyeokpa) និងការពារខ្លួន (Hosinsul) ដែរ។',
+              'ថ្នាក់មួយរួមមានការឡើងកម្តៅ ការហាត់ប្រាណ និងបច្ចេកទេសមូលដ្ឋាន ជាមួយផ្នែកសំខាន់ៗនៃក្បាច់គុន។ ការទាត់ និងការវាយត្រូវបានហាត់តែម្នាក់ឯង និងជាមួយឧបករណ៍ហ្វឹកហាត់។ មេគុន (Poomsae) ជាលំដាប់ក្បាច់រារាំង វាយ និងទាត់ដែលបានកំណត់ទុក ធ្វើប្រឆាំងនឹងគូប្រជែងស្រមៃ។ ការប្រកួតជាគូ (Kyorugi) ធ្វើជាមួយឧបករណ៍ការពារ និងច្បាប់ច្បាស់លាស់។ សាលាជាច្រើនក៏បង្រៀនការបំបែកក្តារ (Kyukpa) និងការពារខ្លួន (Hosinsul) ដែរ។',
               'ថ្នាក់រៀនក៏បង្រៀនសុជីវធម៌ផងដែរ៖ ការឱនគោរព ការគោរពគ្រូបង្វឹក និងដៃគូហាត់ និងគុណធម៌ទាំង ៥ ដែលណែនាំសិស្សទាំងលើកម្រាល និងក្នុងជីវិតប្រចាំថ្ងៃ។',
             ],
             links: [
@@ -186,7 +186,7 @@ export const historyItems: LibraryItem[] = [
         ],
         keyDetails: [
           'ឈ្មោះ៖ Tae (ជើង), Kwon (កណ្តាប់ដៃ), Do (មាគ៌ា)។',
-          'ផ្នែកសំខាន់ៗ៖ ការទាត់ និងការវាយ មេគុន (Poomsae) ការប្រកួតជាគូ (Kyorugi) ការបំបែកក្តារ (Gyeokpa) និងការពារខ្លួន (Hosinsul)។',
+          'ផ្នែកសំខាន់ៗ៖ ការទាត់ និងការវាយ មេគុន (Poomsae) ការប្រកួតជាគូ (Kyorugi) ការបំបែកក្តារ (Kyukpa) និងការពារខ្លួន (Hosinsul)។',
           'ស្ថាប័ន៖ World Taekwondo គ្រប់គ្រងកីឡា ហើយ Kukkiwon កំណត់កម្មវិធី និងចេញវិញ្ញាបនបត្រខ្សែក្រវាត់ខ្មៅ។',
         ],
         commonMistakes: [
@@ -214,9 +214,9 @@ export const historyItems: LibraryItem[] = [
     summary:
       'The chronological evolution of Korean bare-handed combat across the Three Kingdoms (Goguryeo Sun Bae, Silla Hwarang), the Goryeo Subakhui military examinations, and the Joseon Muyedobotongji martial compendium.',
     meaning: 'Tae (跆 - to strike with foot), Kwon (拳 - to strike with fist), Do (道 - the philosophical art or way).',
-    philosophy: 'Unarmed martial skill as state defense, ethical character cultivation, and spiritual discipline.',
+    philosophy: 'Unarmed martial skill as state defence, ethical character cultivation, and spiritual discipline.',
     blogContent: [
-      'Taekwondo (태권도) is an unarmed Korean martial art and combat sport centered on rapid kicking, punching, and defensive maneuvers. The name is formed by three Hanja elements: Tae (跆, to kick, trample, or strike with the foot), Kwon (拳, to strike with the fist or hand), and Do (道, the art, discipline, or way).',
+      'Taekwondo (태권도) is an unarmed Korean martial art and combat sport centred on rapid kicking, punching, and defensive maneuvers. The name is formed by three Hanja elements: Tae (跆, to kick, trample, or strike with the foot), Kwon (拳, to strike with the fist or hand), and Do (道, the art, discipline, or way).',
       'The Three Kingdoms Era (c. 1st Century BC – 7th Century AD): In Goguryeo (37 BC – 668 AD), an elite warrior corps named the Sun Bae ("men of virtue who never recoil from fighting") studied martial techniques alongside literature and history. Warriors were selected at the annual Sin Su Do festivals in archery, swordsmanship, and Subak. Vivid 1st-century frescoes in the Myung-Chong (Muyongchong) royal tomb depict two figures engaging in unarmed upright sparring.',
       'In the kingdom of Silla (57 BC – 935 AD), the Hwarang (Hwarangdo / Flower Knights), an aristocratic warrior group bound by the strict ethical code of Sesok-Ogye (Loyalty, Filial Obedience, Trust, Courage, and Restraint), established the moral foundation for modern Taekwondo tenets.',
       'During the Goryeo Dynasty (918–1392 AD), unarmed combat was formalized as Subak (or Subakhui). The military instituted mandatory Subak training for cadets, held national tournaments to recruit martial talent, and promoted masters directly to general officer ranks.',
@@ -272,18 +272,18 @@ export const historyItems: LibraryItem[] = [
       'The sacred cosmology of the Dobok (Heaven, Earth, and Man principle / Cheon-Ji-In), the historical evolution from Hanbok to modern Poomsae & Kyorugi uniforms, and the spiritual journey of the belt (Ddi) from pure white to worn black.',
     meaning: 'The Dobok is the sacred robe of self-cultivation; the belt is the unbroken record of perseverance.',
     philosophy:
-      'Wearing the Dobok cleanses worldly ego. The circular collar represents Heaven (Cheon / 天), the pants represent Earth (Ji / 地), and the belt tied around the center of gravity unites Human (In / 人) with the universe.',
+      'Wearing the Dobok cleanses worldly ego. The circular collar represents Heaven (Cheon / 天), the pants represent Earth (Ji / 地), and the belt tied around the centre of gravity unites Human (In / 人) with the universe.',
     blogContent: [
       'The Taekwondo uniform is called the Dobok (도복 / 道服), combining "Do" (the philosophical path or way of enlightenment) and "Bok" (clothing or sacred robes). More than simple sportswear, the Dobok is a sacred garment designed for spiritual self-perfection, humility, and moral purification.',
       'The Cosmological Principle of Cheon-Ji-In (Heaven, Earth, and Humanity): The traditional white Dobok is constructed around ancient Eastern cosmology: (1) The Upper Jacket (Jeogori) represents Heaven (Cheon / 天, Yang energy) surrounding the upper torso in a circle; (2) The Trousers (Baji) represent Earth (Ji / 地, Yin energy) grounding both legs in square stability; (3) The Belt (Ddi / 帶) tied around the lower abdomen (Danjeon) represents the Human Being (In / 人) harmonizing Heaven and Earth.',
-      'White Color Symbolism: The pristine white color honors Korea’s ancestral identity as the "White-Clad People" (Baekuiminjok / 白衣民族), symbolizing purity, innocence, peace, and a clean beginner’s mind that rejects external vanity.',
+      'White Colour Symbolism: The pristine white colour honours Korea’s ancestral identity as the "White-Clad People" (Baekuiminjok / 白衣民族), symbolizing purity, innocence, peace, and a clean beginner’s mind that rejects external vanity.',
       'Evolution of Dobok Styles across Federations and Disciplines:',
-      '• Standard Training Dobok: The pullover V-neck jacket standardized by Kukkiwon and World Taekwondo. Color belt ranks wear a pure white collar; junior black belt holders under age 15 wear a red-and-black "Poom" collar; Dan black belts wear a black collar.',
+      '• Standard Training Dobok: The pullover V-neck jacket standardized by Kukkiwon and World Taekwondo. Colour belt ranks wear a pure white collar; junior black belt holders under age 15 wear a red-and-black "Poom" collar; Dan black belts wear a black collar.',
       '• ITF Traditional Dobok: Features an open crossover jacket with Velcro/ties and black ribbon hem borders representing military precision.',
-      '• Official Competition Poomsae Dobok: Standardized by World Taekwondo with color coding based on age and gender (Cadets wear red/blue pants; Juniors wear dark blue pants; Seniors wear golden-yellow jackets with dark trousers; Grandmasters wear golden silk).',
+      '• Official Competition Poomsae Dobok: Standardized by World Taekwondo with colour coding based on age and gender (Cadets wear red/blue pants; Juniors wear dark blue pants; Seniors wear golden-yellow jackets with dark trousers; Grandmasters wear golden silk).',
       '• High-Performance Kyorugi Sparring Uniform: Modern breathable, ultra-lightweight, aerodynamic stretch fabric engineered to integrate smoothly with electronic PSS sensor protectors.',
       'The Philosophy and Evolution of the Belt (Ddi / 띠):',
-      'In ancient martial traditions, there were no colored belts. A practitioner received a simple white cotton sash. Over years of grueling outdoor training in mud, dust, sweat, and blood, the white sash naturally darkened to yellow, green, brown, and eventually pitch black. In traditional lore, after decades of continuous practice, the black belt begins to fray and wear thin, exposing the white fibers underneath—symbolizing that true mastery returns to the humble, open mind of a beginner (Shoshin / 초심).',
+      'In ancient martial traditions, there were no coloured belts. A practitioner received a simple white cotton sash. Over years of grueling outdoor training in mud, dust, sweat, and blood, the white sash naturally darkened to yellow, green, brown, and eventually pitch black. In traditional lore, after decades of continuous practice, the black belt begins to fray and wear thin, exposing the white fibers underneath—symbolizing that true mastery returns to the humble, open mind of a beginner (Shoshin / 초심).',
       'The Spiritual Meaning of Color Belt Progression:',
       'White Belt (Baektti / 白): Purity and innocence; a blank sheet of paper with no prior martial knowledge; the seed resting in winter soil.',
       'Yellow Belt (Hwangtti / 黃): The fertile earth; the seed germinating and planting initial roots as fundamentals are established.',
@@ -292,7 +292,7 @@ export const historyItems: LibraryItem[] = [
       'Red Belt (Hongtti / 紅): Danger and fire; cautioning the student to exercise strict mental self-control while warning adversaries of lethal power.',
       'Poom Belt (Poomtti / 품띠): Half-red and half-black; awarded to elite junior practitioners under 15 years old who possess black belt technical mastery (symbolizing the balance of Um and Yang).',
       'Black Belt (Heuktti / 黑 - 1st to 9th Dan): Imperviousness to darkness and fear; the culmination of basic training and the true beginning of the lifelong martial path (Dan / 段).',
-      'The Belt Knot Etiquette (Ddi Maegi): The belt is wrapped around the waist (symbolizing an undivided single purpose / Ilsim) and tied in a neat square triangle knot directly over the Danjeon (center of energy). Both hanging ends must be of equal length, signifying the perfect balance of physical technique and moral integrity.',
+      'The Belt Knot Etiquette (Ddi Maegi): The belt is wrapped around the waist (symbolizing an undivided single purpose / Ilsim) and tied in a neat square triangle knot directly over the Danjeon (centre of energy). Both hanging ends must be of equal length, signifying the perfect balance of physical technique and moral integrity.',
     ],
     steps: [
       'Cheon-Ji-In Cosmology: Upper jacket = Heaven (Cheon), Pants = Earth (Ji), Belt = Human (In).',
@@ -307,7 +307,7 @@ export const historyItems: LibraryItem[] = [
       'Belt Knot Balance: Both ends must be precisely equal length to reflect technical and moral equilibrium.',
     ],
     commonMistakes: [
-      'Washing the martial belt in hot water machines; traditional etiquette forbids washing the belt to honor the accumulated training effort.',
+      'Washing the martial belt in hot water machines; traditional etiquette forbids washing the belt to honour the accumulated training effort.',
       'Tying the belt with uneven ends, violating the principle of physical-spiritual balance.',
       'Wearing the Dobok outside the Dojang for casual street recreation.',
     ],
@@ -347,7 +347,7 @@ export const historyItems: LibraryItem[] = [
     summary:
       'A scholarly analysis of the two primary historiographical perspectives of Taekwondo: Traditionalism (2,000–5,000 year indigenous roots) vs Revisionism (1940s–1950s post-colonial synthesis).',
     meaning: 'Balancing cultural heritage pride with academic historical rigor.',
-    philosophy: 'Seeking truth through historical inquiry, honoring both ancient roots and modern technical innovations.',
+    philosophy: 'Seeking truth through historical inquiry, honouring both ancient roots and modern technical innovations.',
     blogContent: [
       'Scholarly and organizational accounts of Taekwondo’s development generally align with two primary historiographical viewpoints:',
       '1. The Traditionalist Perspective: Maintains that Taekwondo is an ancient, purely indigenous Korean martial art tracing back 2,000 to 5,000 years through traditional bare-handed styles such as Subak, Subak-hui, and Taekkyeon. This narrative was actively promoted and supported by the South Korean government and postwar martial institutions in the 1960s–1970s to establish a distinct national cultural identity divorced from Japanese colonial rule.',
@@ -402,7 +402,7 @@ export const historyItems: LibraryItem[] = [
       'From clandestine training during the Japanese occupation (1910–1945) to the founding of the 9 Kwans in post-liberation Seoul, the 1952 presidential military demo, the naming of "Taekwondo" in 1955, and the foundation of KTA in 1959–1965.',
     meaning: 'The historic unification of independent martial academies into a singular national system.',
     blogContent: [
-      'Japanese Occupation (1910–1945): Japanese colonial authorities strictly banned Korean cultural practices, the Korean language, and indigenous martial arts. Korean martial artists trained clandestinely or traveled abroad, learning Japanese Karate (Tang Soo Do / Kong Soo Do), Judo, Kendo, and Northern/Southern Chinese boxing.',
+      'Japanese Occupation (1910–1945): Japanese colonial authorities strictly banned Korean cultural practices, the Korean language, and indigenous martial arts. Korean martial artists trained clandestinely or travelled abroad, learning Japanese Karate (Tang Soo Do / Kong Soo Do), Judo, Kendo, and Northern/Southern Chinese boxing.',
       'The Original Kwans (1945–1950s): Following the 1945 liberation of Korea, seminal martial arts academies (Kwans) opened in Seoul. The founding kwans included Chung Do Kwan (Lee Won-kuk), Moo Duk Kwan (Hwang Kee), Song Moo Kwan (Ro Byung-jik), Chang Moo Kwan (Yoon Byung-in), Jidokwan (Chun Sang-sup), Han Moo Kwan, Oh Do Kwan (Choi Hong-hi & Nam Tae-hi), Kang Duk Won, and Jung Do Kwan.',
       '1952 Military Demonstration: During the Korean War in 1952, military officers Choi Hong-hi and Nam Tae-hi staged a memorable combat demonstration for South Korean President Syngman Rhee. Impressed when Nam broke 13 roof tiles with a single downward punch, President Rhee misidentified the art as Taekkyeon and ordered the armed forces to unify combat training under a single martial discipline.',
       'Adoption of the Name "Taekwondo" (April 11, 1955): Kwan leaders, masters, and military officials convened to unify their systems. Major General Choi Hong-hi proposed the name "Tae Kwon Do" (태권도), replacing "Su" (hand) with "Kwon" (fist) to reflect both high kicking and bare-hand strikes while preserving phonetic resemblance to ancestral Taekkyeon.',
@@ -465,7 +465,7 @@ export const historyItems: LibraryItem[] = [
     meaning: 'Understanding stylistic divergence, rulebook architectures, and pedagogical expressions.',
     blogContent: [
       'Over the latter half of the 20th century, Taekwondo diverged into distinct organizational federations and stylistic expressions:',
-      '1. International Taekwon-Do Federation (ITF): Founded in 1966 by General Choi Hong-hi. ITF emphasizes traditional military self-defense and the "Sine Wave" biomechanical movement principle (down-up-down body motion during stepping to maximize kinetic potential). Sparring is semi-contact / continuous, utilizing hand and foot pads with punches to the head permitted, but no chest protectors (hogu). ITF practices the 24 Chang Hon patterns (Tul).',
+      '1. International Taekwon-Do Federation (ITF): Founded in 1966 by General Choi Hong-hi. ITF emphasizes traditional military self-defence and the "Sine Wave" biomechanical movement principle (down-up-down body motion during stepping to maximize kinetic potential). Sparring is semi-contact / continuous, utilizing hand and foot pads with punches to the head permitted, but no chest protectors (hogu). ITF practices the 24 Chang Hon patterns (Tul).',
       '2. Kukkiwon (1972) & World Taekwondo (1973): Designated the World Taekwondo Headquarters (Kukkiwon) in Seoul and the IOC-recognized global governing body (WT). WT features full-contact Olympic sparring with chest protectors (hogu), headgear, and electronic impact sensor socks (PSS). Punches to the body are scored (1pt) while punches to the head are prohibited to encourage dynamic, high-velocity linear and spinning head kicks. WT practices the standardized Kukkiwon Taegeuk and Yudanja Poomsae forms.',
       '3. American Taekwondo Association (ATA / Songahm): Founded in 1969 by Grandmaster Haeng Ung Lee in the United States. ATA represents an independent private martial arts system featuring Songahm patterns, integrated weapon forms (Jahng Bong, Ssahng Jeol Bong), and point / continuous sparring divisions unified under ATA International.',
     ],
@@ -526,9 +526,9 @@ export const historyItems: LibraryItem[] = [
       'The foundational four pillars of Taekwondo curriculum, the Five Tenets (Courtesy, Integrity, Perseverance, Self-Control, Indomitable Spirit), and the biomechanical Theory of Power.',
     meaning: 'Harmonizing internal moral character with explosive biomechanical velocity.',
     blogContent: [
-      'Taekwondo training is constructed upon four core curriculum pillars: (1) Poomsae / Tul (Standardized Patterns), (2) Gyeorugi / Matseogi (Sparring), (3) Gyeokpa (Power, Speed & Special Breaking), and (4) Hosinsul & Conditioning (Practical Self-Defense, falling techniques / tteoreojigi, and cardiovascular stamina).',
+      'Taekwondo training is constructed upon four core curriculum pillars: (1) Poomsae / Tul (Standardized Patterns), (2) Gyeorugi / Matseogi (Sparring), (3) Kyukpa (Power, Speed & Special Breaking), and (4) Hosinsul & Conditioning (Practical Self-Defence, falling techniques / tteoreojigi, and cardiovascular stamina).',
       'The Five Tenets of Taekwondo (태권도 5대 훈):',
-      '1. Courtesy (Yeui / 禮儀): Demonstrating mutual respect, bowing with sincerity, honoring instructors, and showing polite humility.',
+      '1. Courtesy (Yeui / 禮儀): Demonstrating mutual respect, bowing with sincerity, honouring instructors, and showing polite humility.',
       '2. Integrity (Yeomchi / 廉恥): Knowing right from wrong, having the conscience to feel shame when at fault, and refusing deceitful conduct.',
       '3. Perseverance (Innae / 忍耐): Enduring hardship, pushing through physical fatigue, and pursuing mastery with steady patience.',
       '4. Self-Control (Geukgi / 克己): Mastering emotional impulses, temper, and maintaining discipline both inside the Dojang and in society.',
@@ -542,7 +542,7 @@ export const historyItems: LibraryItem[] = [
       '• Speed (Sokdo): Kinetic energy scales quadratically with velocity (E = 1/2 * m * v²), making striking acceleration far more impactful than raw muscle weight.',
     ],
     steps: [
-      'Curriculum Quadrant: Daily integration of Poomsae (Forms), Gyeorugi (Sparring), Gyeokpa (Breaking), and Hosinsul (Self-Defense).',
+      'Curriculum Quadrant: Daily integration of Poomsae (Forms), Gyeorugi (Sparring), Kyukpa (Breaking), and Hosinsul (Self-Defence).',
       'The 5 Tenets: Reciting and living by Yeui (Courtesy), Yeomchi (Integrity), Innae (Perseverance), Geukgi (Self-Control), and Baekjeolbulgul (Indomitable Spirit).',
       'Kinetic Equation: E = 1/2 * m * v² — emphasizing speed, hip rotational torque, and relaxed acceleration into final snap impact.',
       'Breath & Reaction Force: Simultaneous Kihap core brace and opposite chamber pull to double striking velocity.',
@@ -550,11 +550,11 @@ export const historyItems: LibraryItem[] = [
     keyDetails: [
       'Five Tenets: Yeui (Courtesy), Yeomchi (Integrity), Innae (Perseverance), Geukgi (Self-Control), Baekjeolbulgul (Indomitable Spirit).',
       'Theory of Power Factors: Reaction Force, Concentration, Equilibrium, Breath Control, Mass, Speed.',
-      'Four Pillars: Poomsae, Gyeorugi, Gyeokpa, Hosinsul.',
+      'Four Pillars: Poomsae, Gyeorugi, Kyukpa, Hosinsul.',
     ],
     commonMistakes: [
       'Assuming power comes from arm or leg muscle size alone; true power is generated by hip drive, speed, and kinetic chain alignment.',
-      'Treating the Five Tenets as mere words without practicing them outside the Dojang in daily life.',
+      'Treating the Five Tenets as mere words without practising them outside the Dojang in daily life.',
     ],
     translations: {
       km: {
@@ -594,14 +594,14 @@ export const historyItems: LibraryItem[] = [
       '1992–1994: Following a second demonstration appearance at the 1992 Barcelona Olympics, the International Olympic Committee (IOC) unanimously adopted Taekwondo as a full official Olympic medal sport during the 103rd IOC General Assembly in Paris on September 4, 1994 (now officially celebrated worldwide as World Taekwondo Day).',
       '2000 Sydney Olympic Games: Taekwondo made its historic competitive debut as an official medal sport with 103 athletes from 51 countries competing in 8 weight categories under World Taekwondo rules.',
       '2018 Statutory Designation: On March 30, 2018, the National Assembly of the Republic of Korea passed a historic statutory law officially designating Taekwondo as the legally recognized National Martial Art of South Korea (Kukki Taekwondo / 국기 태권도), enshrining state preservation, master development, and global cultural expansion into statutory law.',
-      'Present Day: Practiced by over 100 million martial artists across 213 member nations, Taekwondo stands as the world’s most globally diverse combat sport, featured in Athens 2004, Beijing 2008, London 2012, Rio 2016, Tokyo 2020, Paris 2024, and confirmed through Los Angeles 2028 and Brisbane 2032.',
+      'Present Day: Practised by over 100 million martial artists across 213 member nations, Taekwondo stands as the world’s most globally diverse combat sport, featured in Athens 2004, Beijing 2008, London 2012, Rio 2016, Tokyo 2020, Paris 2024, and confirmed through Los Angeles 2028 and Brisbane 2032.',
     ],
     steps: [
       '1986–1988: Asian Games medal debut and 1988 Seoul Olympic demonstration.',
       'September 4, 1994: 103rd IOC Paris Session votes Taekwondo into the full Olympic programme (World Taekwondo Day).',
       '2000 Sydney Olympics: Official medal sport debut across 8 weight categories.',
       'March 30, 2018: South Korean National Assembly enacts statutory law designating Taekwondo as the National Martial Art (Kukki Taekwondo).',
-      '2026+: Permanent Olympic core sport practiced across 213 national federations.',
+      '2026+: Permanent Olympic core sport practised across 213 national federations.',
     ],
     keyDetails: [
       'September 4: World Taekwondo Day commemorating the 1994 IOC Paris vote.',

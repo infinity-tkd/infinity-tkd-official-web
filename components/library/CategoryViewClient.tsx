@@ -136,12 +136,12 @@ export function CategoryViewClient({ category, items, answer }: CategoryViewClie
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>
               {language === 'km'
-                ? 'ត្រឡប់ទៅមជ្ឈមណ្ឌលមេរៀន'
+                ? 'ត្រឡប់ទៅបណ្ណាល័យ'
                 : language === 'zh'
-                ? '返回武道知识中心'
+                ? '返回技术库'
                 : language === 'ko'
-                ? '커리큘럼 허브로 돌아가기'
-                : 'Back to Curriculum Hub'}
+                ? '자료실로 돌아가기'
+                : 'Back to the Library'}
             </span>
           </Link>
 
@@ -163,33 +163,23 @@ export function CategoryViewClient({ category, items, answer }: CategoryViewClie
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold uppercase tracking-widest text-zinc-500">
             <Icon className="h-4 w-4 text-brand-red" aria-hidden="true" />
             <span>{categoryMeta.koreanTitle}</span>
-            <span aria-hidden="true">·</span>
-            <span>
-                  {language === 'km'
-                    ? 'សព្វវចនាធិប្បាយឯកទេស'
-                    : language === 'zh'
-                    ? '学科百科全书'
-                    : language === 'ko'
-                    ? '공인 백과사전'
-                    : 'Section Encyclopedia'}
-            </span>
           </p>
           <p className="mt-2 text-sm text-zinc-500">
                   {isCompetitionRulesCategory
                     ? language === 'km'
-                      ? 'ស្តង់ដារផ្លូវការ WT (Kyorugi & Poomsae)'
+                      ? 'Kyorugi និង Poomsae'
                       : language === 'zh'
-                      ? '官方世跆联标准 (竞技与品势)'
+                      ? '竞技与品势'
                       : language === 'ko'
-                      ? '세계연맹 공인 표준 (겨루기 & 품새)'
-                      : 'Official WT Standards (Kyorugi & Poomsae)'
+                      ? '겨루기와 품새'
+                      : 'Sparring (kyorugi) and poomsae'
                     : isPoomsaeCategory
                     ? language === 'km'
                       ? `Poomsae ${khmerDigits(items.length)} • ៣ ក្រុម`
-                      : `${items.length} Patterns • 3 Master Series`
+                      : `${items.length} forms in 3 groups`
                     : language === 'km'
                     ? `${khmerDigits(items.length)} មេរៀន`
-                    : `${items.length} Documented Techniques`}{' '}
+                    : `${items.length} lessons`}{' '}
             · {say('Kukkiwon WT Standards')}
           </p>
 

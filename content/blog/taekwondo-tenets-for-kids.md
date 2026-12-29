@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Taekwondo Education
 tags: [tenets, courtesy, integrity, perseverance, parents]
+cover: /photos/five-boards.jpg
+coverAlt: "A 3D picture of five wooden boards standing side by side on a mat"
 related: [taekwondo-self-control, taekwondo-etiquette, taekwondo-confidence]
 seoTitle: "The 5 Taekwondo Tenets for Kids, and How to Use Them"
 ---

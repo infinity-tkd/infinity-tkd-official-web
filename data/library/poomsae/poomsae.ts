@@ -235,7 +235,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Knowledge (지식): Trigram Tae (☱) features a broken line on top representing calm water on the lake’s surface, over two solid lines representing steady inner depth.',
         'Attitude (태도): Display gentle external composure combined with decisive internal firmness. Never tense nervously.',
         'Eye Focus (시선): Look calmly across the horizon before executing each strike, mirroring the serene stillness of clear water.',
-        'Posture & Balance (중심): Shift smoothly from 1-foot walking stances (Ap-seogi) into elongated 4.5-foot forward stances (Ap-kubi) without dropping your center of gravity abruptly.',
+        'Posture & Balance (중심): Shift smoothly from 1-foot walking stances (Ap-seogi) into elongated 4.5-foot forward stances (Ap-kubi) without dropping your centre of gravity abruptly.',
         'Timing & Rhythm (완급): Deliver the front snap kick and subsequent high punch in a smooth 1-2 cadence; do not fall onto the lead heel.',
         'Power (힘): Power is stored like deep water beneath a serene surface, released explosively at the terminal moment of the punch.',
         'Breathing & Kihop (기합): Breath flows naturally and smoothly throughout, concluding with a focused diaphragm shout (Kihap) on step 18.',
@@ -633,7 +633,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Seon symbolizes wind, sometimes gentle, sometimes forceful. Wind is yielding and penetrating, soothing and destructive; invisible and yet, manifesting. These characteristics are encompassed in Seon and seen in Taeguk five with actions that are subtle, but strong and pure.',
       practitionerRank: 'Green Belt (6th – 5th Geup)',
       philosophicalDirective:
-        'Students should endeavour to perform quick, flowing combinations when practicing this poomsae. Yielding gracefully when faced with rigid force, then striking with sudden typhoon-like velocity. The direction of movement for Taeguk five follows the trigram representing Seon.',
+        'Students should endeavour to perform quick, flowing combinations when practising this poomsae. Yielding gracefully when faced with rigid force, then striking with sudden typhoon-like velocity. The direction of movement for Taeguk five follows the trigram representing Seon.',
       introducedKeyTechniques: [
         'Sweeping downward hammerfist strike (Mejumeok Naeryo-chigi)',
         'Turning elbow strike against open palm (Palkup Dollyo-chigi)',
@@ -678,7 +678,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Knowledge (지식): Trigram Seon (☴) has two solid Yang lines on top supported by a broken Um line beneath, symbolizing the vast wind sweeping across a yielding earth.',
         'Attitude (태도): Show tactical flexibility and effortless adaptability; yield gently to superior mass, then strike with irresistible gale force.',
         'Eye Focus (시선): Follow the arc of the hammerfist and fix gaze decisively onto target palm during side kick and elbow combinations.',
-        'Posture & Balance (중심): Shift smoothly into Pyeonhiseogi ease stance and maintain low rooted center of gravity when landing in Dwikkoa-seogi (crossed stance).',
+        'Posture & Balance (중심): Shift smoothly into Pyeonhiseogi ease stance and maintain low rooted centre of gravity when landing in Dwikkoa-seogi (crossed stance).',
         'Timing & Rhythm (완급): Fast, fluid linkages between kicks, backfists, and blocks, simulating the gusting variability of the wind.',
         'Power (힘): Rotational hip torque on elbow strikes and explosive downward kinetic energy on the leaping stomp (Jitchikgi).',
         'Breathing & Kihop (기합): Continuous breath like an uninterrupted gust of wind, culminating in an explosive warrior Kihap on step 20 stomp and backfist.',
@@ -962,7 +962,7 @@ export const poomsaeItems: LibraryItem[] = [
         },
         line3Bottom: {
           name: 'Line 3 (Bottom / Earth Foundation / 9:00 ↔ 3:00)',
-          meaning: 'Rooted Tiger Defense & Return Footwork',
+          meaning: 'Rooted Tiger Defence & Return Footwork',
           isYang: false,
           stepsRange: 'Steps 1–4',
           stepForward: false,
@@ -1248,7 +1248,7 @@ export const poomsaeItems: LibraryItem[] = [
       meaningOfSymbol: 'Seonbae / Seonbi (Learned man of noble virtue)',
       masterCharacteristic: 'Wise',
       philosophicalMandate:
-        'Cultivates the erudite and honorable scholar-warrior (Seonbae) spirit—harmonizing lethal martial capability with ethical restraint, wisdom, and unyielding defense of the nation.',
+        'Cultivates the erudite and honourable scholar-warrior (Seonbae) spirit—harmonizing lethal martial capability with ethical restraint, wisdom, and unyielding defence of the nation.',
       junbiSeogi:
         'Tongmilgi (통밀기): Mental concentration ready stance positioning hands between the upper and lower abdomen where "Sin" (신 / divine spirit) and "Jeong" (정 / vital physical essence) converge.',
       introducedKeyTechniques: [
@@ -1271,7 +1271,7 @@ export const poomsaeItems: LibraryItem[] = [
     summary:
       'The premier Black Belt form showing the indomitable spirit and noble courage of the ancient Koryo Dynasty warriors who defended their nation against foreign invasions.',
     meaning:
-      'Honors the fearless heroism, unyielding martial integrity, and brilliant artistic culture of the Korean people.',
+      'Honours the fearless heroism, unyielding martial integrity, and brilliant artistic culture of the Korean people.',
     philosophy:
       'Every movement must project sharp dignity, inner composure, and unbreakable martial resoluteness.',
     steps: [
@@ -2053,7 +2053,7 @@ export const poomsaeItems: LibraryItem[] = [
           'Turning Punch (돌려지르기)',
           'Uppercut Punch (치지르기)',
         ],
-        specialtyFocus: 'Combines Olympic Kyorugi connecting footwork with demonstration aerials (540° spins) and self-defense hand strikes.',
+        specialtyFocus: 'Combines Olympic Kyorugi connecting footwork with demonstration aerials (540° spins) and self-defence hand strikes.',
       },
     },
     summary:
@@ -2180,9 +2180,9 @@ export const poomsaeItems: LibraryItem[] = [
           'Jumping Roundhouse Kick (뛰어 돌려차기)',
           'Back Whip Kick + Back Kick with same foot (뒤후려차고 같은 발 뒤차기)',
           'Inward Kick Block + Back Kick + Back Steps Back Kick (안다리막고 뒤차기 후 물러디딤 뒤차기)',
-          'Foot Defense Counterattacks (발을 이용한 방어 및 반격)',
+          'Foot Defence Counterattacks (발을 이용한 방어 및 반격)',
         ],
-        specialtyFocus: 'High-level Kyorugi and demonstration kicking, active foot-blocking defense, and esthetic martial artistry.',
+        specialtyFocus: 'High-level Kyorugi and demonstration kicking, active foot-blocking defence, and esthetic martial artistry.',
       },
     },
     summary:
@@ -2195,7 +2195,7 @@ export const poomsaeItems: LibraryItem[] = [
       'Follow the unique 5-pointed star diagram across the 10m ring.',
       'Execute high-level combinations of repeating front kicks and jumping alternating kicks.',
       'Deliver the signature same-foot combo: back whip kick immediately chained into a back kick.',
-      'Execute foot defense: block with inward kick followed by counter back kick with back steps.',
+      'Execute foot defence: block with inward kick followed by counter back kick with back steps.',
       'Demonstrate mature adult power, flexibility, and explosive acceleration at impact points.',
       'Conclude on the star apex with focused Danjeon breath control and master return to Joon-bi.',
     ],
@@ -2246,7 +2246,7 @@ export const poomsaeItems: LibraryItem[] = [
           'Jumping Roundhouse Kick (뛰어 돌려차기)',
           '720° Tornado Kick (720도 돌개차기)',
         ],
-        specialtyFocus: 'Peculiar high-level techniques demonstrating technical superiority of Taekwondo; movement art and self-defense.',
+        specialtyFocus: 'Peculiar high-level techniques demonstrating technical superiority of Taekwondo; movement art and self-defence.',
       },
     },
     summary:
@@ -2318,7 +2318,7 @@ export const poomsaeItems: LibraryItem[] = [
           'Cross Block (엇걸어막기)',
           'Palm Heel Downward Strike (바탕손 내려치기)',
         ],
-        specialtyFocus: 'Balances all 5 critical elements of Poomsae training; high demonstration value, wondrous kicking, and combat self-defense.',
+        specialtyFocus: 'Balances all 5 critical elements of Poomsae training; high demonstration value, wondrous kicking, and combat self-defence.',
       },
     },
     summary:
@@ -2390,7 +2390,7 @@ export const poomsaeItems: LibraryItem[] = [
     summary:
       'Part of the 10-form Kukkiwon New Poomsae suite, Eoullim represents harmony, balance, and mutual cooperation between hard and soft energies for mature competitors (30s–40s).',
     meaning:
-      'Shows the mature harmony where power and gentleness, speed and stillness, defense and offense blend into a smooth martial dance through fellowship with others.',
+      'Shows the mature harmony where power and gentleness, speed and stillness, defence and offence blend into a smooth martial dance through fellowship with others.',
     philosophy:
       'True strength lies not in friction, but in bringing opposing forces into supreme harmonious accord through mutual fellowship (Sangsaeng).',
     steps: [
@@ -2503,7 +2503,7 @@ export const poomsaeItems: LibraryItem[] = [
       officialDuration: '약 70초 (approx. 70 sec)',
       lineSymbolMeaning: '뿌리를 깊게 내리고 하늘로 곧게 뻗은 소나무(木) 형상 (The upright pine tree shape [木] rooted deep in the earth and stretching toward the sky).',
       officialMeaning: '백두대간 금강송처럼 늘 푸르고 곧은 지조와 절개를 상징.',
-      etymologyOrigin: 'Pure Korean "한" (Great / Noble) + "솔" (Pine tree) — honoring the immortal Geumgang Pine (금강송) enduring harsh winters along Korea\'s Baekdudaegan ridge.',
+      etymologyOrigin: 'Pure Korean "한" (Great / Noble) + "솔" (Pine tree) — honouring the immortal Geumgang Pine (금강송) enduring harsh winters along Korea\'s Baekdudaegan ridge.',
       developmentRationale: 'Engineered specifically for Senior Masters (50s–60s) to cultivate spinal verticality, joint preservation, internal energy (Naegong), and dignified power without excessive ballistic cartilage wear.',
       technicalCharacteristics: {
         signatureKicks: [
@@ -2522,7 +2522,7 @@ export const poomsaeItems: LibraryItem[] = [
     summary:
       'Symbolizes the great evergreen pine tree (Hansol) on the Baekdudaegan ridge. Designed for Senior Masters (50s–60s) with 44 movements executed across approx. 70 seconds.',
     meaning:
-      'Honors the senior martial artist who maintains youthful spirit, upright posture, and steadfast virtue through decades of dedication, like the Geumgang Pine standing green through winter snows.',
+      'Honours the senior martial artist who maintains youthful spirit, upright posture, and steadfast virtue through decades of dedication, like the Geumgang Pine standing green through winter snows.',
     philosophy:
       'Remain true to your noble principles through the winters of life; let your roots sink deep into the earth while your spine reaches upright to the heavens.',
     steps: [
@@ -2595,7 +2595,7 @@ export const poomsaeItems: LibraryItem[] = [
       'Sweeping circular knifehand deflections mimicking wings gliding in flight.',
       'Controlled kicks delivered at natural, joint-safe heights with clean chambering.',
       'Simultaneous bilateral wing strikes and deflection parries.',
-      'Single-leg crane balance transitions demonstrating serene center of gravity control.',
+      'Single-leg crane balance transitions demonstrating serene centre of gravity control.',
       'Return to ready stance in serene single-breath composure.',
     ],
     keyDetails: [

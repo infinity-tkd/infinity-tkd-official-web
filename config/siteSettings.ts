@@ -166,7 +166,7 @@ export const siteSettings: SiteSettings = {
       'Poomsae Training',
       'Freestyle Poomsae',
       'Taekwondo Demonstration Team',
-      'Hosinsul Self-Defense',
+      'Hosinsul Self-Defence',
       'Kids Martial Arts Phnom Penh',
       'Olympic Stadium Taekwondo Phnom Penh',
       'Kouk Khleang Sen Sok Martial Arts',

@@ -122,7 +122,7 @@ export const historyI18n: Record<string, {
 }> = {
   en: {
     pillarBadge: 'History',
-    searchPlaceholder: 'Search milestones, historical figures, treaties...',
+    searchPlaceholder: 'Search a year, a name or an event',
     filterAllEras: 'All 8 Eras',
     viewTimeline: 'Timeline',
     viewTable: 'Table',
@@ -162,7 +162,7 @@ export const historyI18n: Record<string, {
     colFeature: 'Evaluation Feature',
   },
   km: {
-    pillarBadge: 'សសរស្តម្ភកម្មវិធីសិក្សា',
+    pillarBadge: 'ប្រវត្តិ',
     searchPlaceholder: 'ស្វែងរកព្រឹត្តិការណ៍ប្រវត្តិសាស្ត្រ បុគ្គលសំខាន់ៗ...',
     filterAllEras: 'យុគសម័យទាំង ៨',
     viewTimeline: 'ទិដ្ឋភាពកាតលំដាប់កាល',
@@ -203,7 +203,7 @@ export const historyI18n: Record<string, {
     colFeature: 'លក្ខណៈវិនិច្ឆ័យ',
   },
   zh: {
-    pillarBadge: '核心课程支柱',
+    pillarBadge: '历史',
     searchPlaceholder: '搜索历史里程碑、先驱宗师、重大事件...',
     filterAllEras: '全部八大时代',
     viewTimeline: '编年卡片视图',
@@ -244,7 +244,7 @@ export const historyI18n: Record<string, {
     colFeature: '对比评估项目',
   },
   ko: {
-    pillarBadge: '커리큘럼 4대 핵심 지주',
+    pillarBadge: '역사',
     searchPlaceholder: '역사적 사건, 무예 인물, 공인 조약 검색...',
     filterAllEras: '8대 시대 전체',
     viewTimeline: '연대기 카드 뷰',
@@ -297,7 +297,7 @@ export function getLocalizedHistoryPillars(lang: string): LocalizedPillarMeta[] 
           key: 'timeline',
           title: '១. ប្រវត្តិសាស្ត្រ & កាលប្បវត្តិ',
           korean: '역사 연대표 (8대 시대)',
-          subtitle: '១៦ ព្រឹត្តិការណ៍ជាប្រវត្តិសាស្ត្រ & នាឡិកាកាលប្បវត្តិអន្តរកម្ម',
+          subtitle: '១៦ ព្រឹត្តិការណ៍ ពីកំណត់ត្រាដំបូង ដល់បច្ចុប្បន្ន',
         },
         {
           key: 'philosophy',
@@ -324,7 +324,7 @@ export function getLocalizedHistoryPillars(lang: string): LocalizedPillarMeta[] 
           key: 'timeline',
           title: '1. 发展历史与编年史',
           korean: '역사 연대표 (8대 시대)',
-          subtitle: '16大历史纪元里程碑与互动编年表',
+          subtitle: '16 个事件，从最早的记录到今天',
         },
         {
           key: 'philosophy',
@@ -336,7 +336,7 @@ export function getLocalizedHistoryPillars(lang: string): LocalizedPillarMeta[] 
           key: 'heritage',
           title: '3. 根基九大馆与历史大统合',
           korean: '기간 9대 관 (九大館) & 통합',
-          subtitle: '九大开山道馆、一代宗师与1978年国技院统一令',
+          subtitle: '最早的九个道馆，以及1978年的统一',
         },
         {
           key: 'organizations',
@@ -351,7 +351,7 @@ export function getLocalizedHistoryPillars(lang: string): LocalizedPillarMeta[] 
           key: 'timeline',
           title: '1. 역사 연대표 (8대 시대)',
           korean: '태권도 공인 8대 시대 구분',
-          subtitle: '16대 획기적 역사적 사건과 인터랙티브 크로노미터',
+          subtitle: '첫 기록부터 오늘까지 16가지 사건',
         },
         {
           key: 'philosophy',
@@ -363,7 +363,7 @@ export function getLocalizedHistoryPillars(lang: string): LocalizedPillarMeta[] 
           key: 'heritage',
           title: '3. 기간 9대 관 & 대통합',
           korean: '기간 9대 관(九大館) 역사',
-          subtitle: '창관 개산조, 원로 사범단 및 1978년 국기원 단일화 통합',
+          subtitle: '처음 생긴 아홉 관과 1978년의 통합',
         },
         {
           key: 'organizations',
@@ -376,27 +376,27 @@ export function getLocalizedHistoryPillars(lang: string): LocalizedPillarMeta[] 
       return [
         {
           key: 'timeline',
-          title: '1. History & Timeline',
+          title: '1. Timeline',
           korean: '역사 연대표 (8대 시대)',
-          subtitle: '16 Epochal Milestones & Interactive Chronometer',
+          subtitle: '16 events, from the first records to today',
         },
         {
           key: 'philosophy',
-          title: '2. Philosophy & Virtues',
+          title: '2. Values',
           korean: '태권도 정신 & 5대 덕목·훈',
-          subtitle: 'Geukgi & Hongik, 5 Virtues, 5 Tenets & Mudo Sports',
+          subtitle: 'The 5 virtues, the 5 tenets and what they mean',
         },
         {
           key: 'heritage',
-          title: '3. Heritage & 9 Kwans',
+          title: '3. The 9 schools (kwans)',
           korean: '기간 9대 관 (九大館) & 통합',
-          subtitle: 'Founding Dojangs, Grandmasters & 1978 Unification',
+          subtitle: 'The first schools, and how they became one in 1978',
         },
         {
           key: 'organizations',
-          title: '4. Global Organizations',
+          title: '4. Organisations',
           korean: '세계 주요 기구 비교 (WT • Kukkiwon • ITF • ATA)',
-          subtitle: 'Governance, Olympic Charter, Rules & Systems',
+          subtitle: 'Who does what: WT, Kukkiwon, ITF and ATA',
         },
       ]
   }

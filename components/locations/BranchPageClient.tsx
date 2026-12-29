@@ -5,13 +5,15 @@ import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Building2, Calendar, Check, Mail, MessageCircle, Navigation, Phone, Send } from 'lucide-react'
 import { dojangBranches } from '@/data/locations'
 import { branchPagePath, type BranchPageId } from '@/data/branchPages'
-import { DOJANG_VISIT, type VisitNote } from '@/data/dojangVisit'
+import type { CoachProfile } from '@/data/coaches'
+import { DOJANG_VISIT, WAY_IN, type VisitNote } from '@/data/dojangVisit'
 import { libraryCategoriesMeta } from '@/data/library/categories'
 import { MESSAGING_LINKS } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { sitePhoto } from '@/data/sitePhotos'
 import { fill } from '@/lib/membership'
 import { freeClassHref } from '@/lib/freeClass'
+import { TeamCards } from '@/components/team/TeamCards'
 import { ClassTime } from '@/components/ui/ClassTime'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { PageHero } from '@/components/ui/PageHero'
@@ -21,8 +23,8 @@ import { buttonStyles } from '@/components/ui/Button'
 
 /**
  * One dojang's own page: when classes run, what to know before a first visit, where it is and how to book. It states
- * only what the academy has confirmed (data/dojangVisit.ts); entrances, parking, coaches per branch and reviews join it
- * when there is something real to show.
+ * only what the academy has confirmed (data/dojangVisit.ts). The way in (WAY_IN), the coaches and the link for Google
+ * reviews (data/reviewLinks.json) show once there is something real to put there.
  */
 const COPY = {
   en: {
@@ -47,6 +49,11 @@ const COPY = {
     ctaTitle: 'Your first class is free',
     ctaText: 'Tell us who will train and which day suits you, and we will confirm your trial class.',
     otherDojang: 'Our other dojang',
+    wayIn: 'The way in, step by step',
+    team: 'Meet the coaches',
+    reviewTitle: 'Do you train here?',
+    reviewText: 'Your honest review helps other parents choose.',
+    reviewLink: 'Write a review on Google',
   },
   km: {
     pages: {
@@ -70,6 +77,11 @@ const COPY = {
     ctaTitle: 'ថ្នាក់ដំបូងមិនគិតថ្លៃ',
     ctaText: 'ប្រាប់យើងថាអ្នកណានឹងហ្វឹកហាត់ និងថ្ងៃណាងាយស្រួល យើងនឹងបញ្ជាក់ថ្នាក់សាកល្បងជូន។',
     otherDojang: 'សាខាមួយទៀត',
+    wayIn: 'ផ្លូវចូល ម្តងមួយជំហាន',
+    team: 'ស្គាល់គ្រូបង្វឹក',
+    reviewTitle: 'តើអ្នកហាត់នៅទីនេះមែនទេ?',
+    reviewText: 'មតិពិតរបស់អ្នកជួយឪពុកម្តាយដទៃទៀតក្នុងការជ្រើសរើស។',
+    reviewLink: 'សរសេរមតិនៅលើ Google',
   },
   zh: {
     pages: {
@@ -92,6 +104,11 @@ const COPY = {
     ctaTitle: '首次试课免费',
     ctaText: '告诉我们谁来训练、哪天方便，我们会确认您的试课时间。',
     otherDojang: '另一所道馆',
+    wayIn: '入口路线，一步一步',
+    team: '认识教练',
+    reviewTitle: '您在这里训练吗？',
+    reviewText: '您的真实评价能帮助其他家长做选择。',
+    reviewLink: '在 Google 上写评价',
   },
   ko: {
     pages: {
@@ -115,6 +132,11 @@ const COPY = {
     ctaTitle: '첫 수업 무료 체험',
     ctaText: '수련할 분과 편한 요일을 알려 주시면 체험 수업을 확정해 드립니다.',
     otherDojang: '다른 지점',
+    wayIn: '들어오는 길, 한 걸음씩',
+    team: '사범님 소개',
+    reviewTitle: '이곳에서 수련하시나요?',
+    reviewText: '솔직한 후기는 다른 부모님의 선택에 도움이 됩니다.',
+    reviewLink: 'Google에 후기 쓰기',
   },
 }
 
@@ -146,9 +168,13 @@ interface BranchPageProps {
   classesPerWeek: number
   /** The article about a first class: its Khmer version on a Khmer address, once that is published. */
   firstClassHref: string
+  /** The coaches in the editor; none yet hides the section. */
+  team: CoachProfile[]
+  /** "/review/olympic" once this dojang's Google review link is known (data/reviewLinks.json). */
+  reviewHref?: string
 }
 
-export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: BranchPageProps) {
+export function BranchPageClient({ branchId, classesPerWeek, firstClassHref, team, reviewHref }: BranchPageProps) {
   const { t, language, localizeList } = useLanguage()
   const copy = COPY[language]
   const page = copy.pages[branchId]
@@ -161,6 +187,7 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: B
   const photo = sitePhoto(branch.pageImage)
   const words = { classes: classesPerWeek, phone: branch.phone }
   const trialHref = freeClassHref({ branch: branch.id })
+  const wayIn = WAY_IN[branchId]
 
   return (
     <div className="pb-20 sm:pb-28">
@@ -262,6 +289,15 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: B
           </ul>
         </section>
 
+        {team.length > 0 && (
+          <section aria-labelledby="coaches">
+            <h2 id="coaches" className={headingClass}>
+              {copy.team}
+            </h2>
+            <TeamCards team={team} className="mt-6" />
+          </section>
+        )}
+
         <section aria-labelledby="get-there">
           <h2 id="get-there" className={headingClass}>
             {copy.getThere}
@@ -312,6 +348,31 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: B
               />
             </div>
           </div>
+
+          {wayIn.length > 0 && (
+            <>
+              <h3 className="mt-10 text-lg font-bold text-zinc-900 dark:text-white">{copy.wayIn}</h3>
+              <ol className="mt-4 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                {wayIn.map((step, index) => (
+                  <li key={step.photo}>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-200 dark:bg-zinc-900">
+                      <OptimizedImage
+                        src={step.photo}
+                        alt={sitePhoto(step.photo)?.alt[language] ?? ''}
+                        fill
+                        sizes="(min-width: 1024px) 304px, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <p className="mt-3 flex gap-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                      <span className="font-black text-brand-red">{index + 1}</span>
+                      {step.text[language]}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
         </section>
 
         <section aria-labelledby="learn">
@@ -353,6 +414,20 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref }: B
             ))}
           </ul>
         </section>
+
+        {reviewHref && (
+          <section aria-labelledby="review" className="flex flex-col items-start gap-4 border-y border-zinc-200 py-6 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
+            <div>
+              <h2 id="review" className="text-base font-bold text-zinc-900 dark:text-white">
+                {copy.reviewTitle}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{copy.reviewText}</p>
+            </div>
+            <a href={reviewHref} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: 'outline', className: 'shrink-0' })}>
+              {copy.reviewLink}
+            </a>
+          </section>
+        )}
 
         <CtaBanner
           title={copy.ctaTitle}

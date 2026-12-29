@@ -6,6 +6,8 @@ updated: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [first class, beginners, kids, free trial]
+cover: /photos/white-belt-infinity.jpg
+coverAlt: "A 3D picture of a white belt laid on a dark mat in the shape of the Infinity logo"
 related: [what-to-bring-to-taekwondo, taekwondo-etiquette, taekwondo-for-shy-kids]
 ---
 

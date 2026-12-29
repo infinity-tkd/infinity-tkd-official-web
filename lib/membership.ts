@@ -31,6 +31,11 @@ export interface MembershipPrices {
   prepay: PrepayPrice[]
 }
 
+/** What one class costs on the monthly price, in whole dollars: twelve payments spread over the year's classes. */
+export function pricePerClass({ monthly, classesPerWeek }: Pick<MembershipPrices, 'monthly' | 'classesPerWeek'>): number {
+  return Math.round((monthly.now * 12) / (52 * classesPerWeek))
+}
+
 export function membershipPrices({ offerOpen, registration, monthly, classesPerWeek, prepay }: Membership): MembershipPrices {
   const price = ({ regular, offer }: Membership['monthly']): PriceNow => (offerOpen ? { now: offer, was: regular } : { now: regular })
   const month = price(monthly)

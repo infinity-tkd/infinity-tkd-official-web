@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [age, kids, beginners, parents]
+cover: /photos/white-belts-in-four-sizes.jpg
+coverAlt: "A 3D picture of four rolled white belts, from small to large"
 related: [is-taekwondo-good-for-kids, poom-vs-dan, starting-taekwondo-as-an-adult]
 ---
 

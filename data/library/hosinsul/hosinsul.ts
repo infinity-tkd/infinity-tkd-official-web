@@ -33,7 +33,7 @@ export const hosinsulItems: LibraryItem[] = [
     steps: [
       'Trap the Arm: When the assailant extends a punch or grab, deflect slightly off-line and clamp their wrist with your lead hand.',
       'Establish the Fulcrum: Place your opposite arc hand (Khaljaebi) or lower radial forearm directly across the top of their elbow joint (just above the olecranon).',
-      'Downward Weight Drop: Step forward into Ap-kubi (Front Stance), dropping your center of mass while pulling their wrist upward and driving your forearm downward like a class-1 lever.',
+      'Downward Weight Drop: Step forward into Ap-kubi (Front Stance), dropping your centre of mass while pulling their wrist upward and driving your forearm downward like a class-1 lever.',
       'Joint Hyper-Extension / Submission: Maintain continuous downward pressure forcing the assailant to their knees or tapping out before ligament rupture occurs.',
     ],
     keyDetails: [
@@ -136,12 +136,12 @@ export const hosinsulItems: LibraryItem[] = [
       'A dynamic throwing technique utilizing explosive upward spring from the practitioner’s hips and waist while securing the opponent’s arm, torso, or leg, launching them airborne and slamming them to the mat.',
     meaning: 'Converting horizontal enemy assault momentum into vertical elevation and gravitational impact.',
     strikingSurface: 'Hip Fulcrum & Deep Pelvic Lever',
-    targetArea: 'Opponent’s Center of Gravity (Dan-jeon / Pelvis)',
+    targetArea: 'Opponent’s Centre of Gravity (Dan-jeon / Pelvis)',
     terminology: [
       { korean: '들어넘기기', romanized: 'Deureo-neomgigi', english: 'Lifting and Slamming Takedown', category: 'Throw' },
       { korean: '허리튕기기', romanized: 'Heori-twinggigi', english: 'Spring-like Waist Snap', category: 'Biomechanics' },
       { korean: '다리들기', romanized: 'Dari-deulgi', english: 'Single/Double Leg Scoop Lift', category: 'Grip' },
-      { korean: '낙법', romanized: 'Nakbop', english: 'Breakfall Defense (Safe landing)', category: 'Safety' },
+      { korean: '낙법', romanized: 'Nakbop', english: 'Breakfall Defence (Safe landing)', category: 'Safety' },
     ],
     coachingTips: [
       'Your hips MUST be positioned lower than the opponent’s hips before you begin the upward lift.',
@@ -155,7 +155,7 @@ export const hosinsulItems: LibraryItem[] = [
       'Explosive Waist Spring: Extend your legs and spring your hips upward, lifting the opponent cleanly off their feet and guiding their descent to the mat.',
     ],
     keyDetails: [
-      'Fulcrum Physics: Your hip serves as a stationary pivot over which the opponent’s center of gravity is tipped with minimal energy.',
+      'Fulcrum Physics: Your hip serves as a stationary pivot over which the opponent’s centre of gravity is tipped with minimal energy.',
       'Always practice with cooperative partners trained in safety breakfalls (Nakbop) to avoid concussions.',
     ],
     commonMistakes: [
@@ -557,7 +557,7 @@ export const hosinsulItems: LibraryItem[] = [
     steps: [
       'Chin Tuck: Instantly bury your chin deep into the crook of their elbow to shield your trachea and carotid arteries.',
       'Two-Handed Hook: Grip their choking forearm with both hands and pull downward with your full body weight.',
-      'Drop Base: Drop into a deep horse-riding stance (Juchum-seogi) to drastically lower your center of mass.',
+      'Drop Base: Drop into a deep horse-riding stance (Juchum-seogi) to drastically lower your centre of mass.',
       'Disrupt & Turn: Drive a backward elbow into their solar plexus or stomp their instep, turn inside their arm, and execute a hip throw.',
     ],
     keyDetails: [
@@ -602,13 +602,13 @@ export const hosinsulItems: LibraryItem[] = [
     strikingSurface: 'Two-on-One Clamping Vice & Push Kick',
     targetArea: 'Radial/Ulnar Wrist Joint, Eyes, Triceps Tendon',
     terminology: [
-      { korean: '무기호신술', romanized: 'Mugi-hosinsul', english: 'Weapon Defense Self-Defense', category: 'Weapons' },
+      { korean: '무기호신술', romanized: 'Mugi-hosinsul', english: 'Weapon Defence Self-Defence', category: 'Weapons' },
       { korean: '사선이탈', romanized: 'Saseon-ital', english: '45-Degree Angular Evasion', category: 'Footwork' },
       { korean: '양손제압', romanized: 'Yangson-jeap', english: 'Two-on-One Wrist Immobilization', category: 'Control' },
       { korean: '무장해제', romanized: 'Mujang-haeje', english: 'Weapon Strip Disarm', category: 'Disarm' },
     ],
     coachingTips: [
-      'The #1 rule of knife defense: Run if you can. Compliance or evacuation is always better than engaging a blade.',
+      'The #1 rule of knife defence: Run if you can. Compliance or evacuation is always better than engaging a blade.',
       'Never try to block a knife with bare forearms: step off the linear attack vector at 45 degrees.',
       'Once you clamp their weapon wrist, do not let go under any circumstances until the weapon hits the floor.',
     ],

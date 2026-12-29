@@ -41,9 +41,9 @@ export const PATHFINDER_KM = {
     'កម្មវិធីខ្សែក្រវាត់ស្នូលរបស់យើង៖ ចលនាមូលដ្ឋាន សុជីវធម៌ និង Poomsae ផ្លូវការ ចាប់ពី Taegeuk 1 ដល់ Poomsae ខ្សែក្រវាត់ខ្មៅ។',
 
   // What to do next
-  'Start with a free trial class': 'ចាប់ផ្តើមដោយថ្នាក់សាកល្បងឥតគិតថ្លៃ',
+  'Start with a free class': 'ចាប់ផ្តើមដោយថ្នាក់សាកល្បងឥតគិតថ្លៃ',
   'Begin with the basics, then join from green belt': 'ចាប់ផ្តើមពីមូលដ្ឋាន រួចចូលរួមចាប់ពីខ្សែក្រវាត់បៃតង',
-  'Show us your kicks at a free trial class': 'បង្ហាញក្បាច់ទាត់របស់អ្នកនៅថ្នាក់សាកល្បងឥតគិតថ្លៃ',
+  'Show us your kicks at a free class': 'បង្ហាញក្បាច់ទាត់របស់អ្នកនៅថ្នាក់សាកល្បងឥតគិតថ្លៃ',
   'Begin with the basics and talk to your coach about competing': 'ចាប់ផ្តើមពីមូលដ្ឋាន ហើយនិយាយជាមួយគ្រូអំពីការប្រកួត',
-  'Meet the coaches at a free trial class': 'ជួបគ្រូបង្វឹកនៅថ្នាក់សាកល្បងឥតគិតថ្លៃ',
+  'Meet the coaches at a free class': 'ជួបគ្រូបង្វឹកនៅថ្នាក់សាកល្បងឥតគិតថ្លៃ',
 } as const

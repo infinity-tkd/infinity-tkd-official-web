@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { BorderTrace } from '@/components/ui/BorderTrace'
 import { useLanguage } from '@/context/LanguageContext'
-import { dollars, fill, type MembershipPrices } from '@/lib/membership'
+import { dollars, fill, pricePerClass, type MembershipPrices } from '@/lib/membership'
 import { cn } from '@/lib/utils'
 
 /** Tiles in a row: matches grid-cols-5 below. */
@@ -79,7 +79,7 @@ export function PaymentChoices({ prices }: { prices: MembershipPrices }) {
       free: 0,
       price: dollars(monthly.now),
       unit: t.pricing.perMonth,
-      note: fill(t.pricing.perDay, { day: dollars(monthly.now / 30) }),
+      note: fill(t.pricing.perClass, { each: dollars(pricePerClass(prices)) }),
       strong: t.pricing.monthlyNote,
       featured: false,
     },

@@ -32,7 +32,7 @@ const COPY = {
     dojangs: 'Dojangs and class hours',
     programs: 'What we teach',
     programsValue:
-      'Kukkiwon Taekwondo: Recognized, New and Freestyle Poomsae, demonstration, tricking, hosinsul self-defense and board breaking.',
+      'Kukkiwon Taekwondo: Recognized, New and Freestyle Poomsae, demonstration, tricking, hosinsul self-defence and board breaking.',
     ranks: 'Belt ranks',
     prices: 'Prices',
     pricesLink: 'Current membership prices',

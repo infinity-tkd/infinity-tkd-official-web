@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [kids activities, phnom penh, screen time, parents]
+cover: /photos/royal-palace-park.jpg
+coverAlt: "The wide lawn in front of the Royal Palace in Phnom Penh on a sunny day"
 related: [after-school-activities-phnom-penh, family-taekwondo, taekwondo-workout-at-home]
 seoTitle: "Kids Activities in Phnom Penh: From Screen to Mat"
 ---

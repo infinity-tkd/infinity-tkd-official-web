@@ -151,7 +151,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
       },
       {
         mistake: 'Incomplete chamber.',
-        correction: 'Strengthen hip flexors and practice slow chamber drills.',
+        correction: 'Strengthen hip flexors and practise slow chamber drills.',
       },
       {
         mistake: 'Hard landings.',
@@ -492,7 +492,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         stepNumber: 3,
         title: 'Wall-Supported Thrust Mechanics',
         details: [
-          'Hold wall and practice horizontal piston thrust with toes pulled down and heel leading.',
+          'Hold wall and practise horizontal piston thrust with toes pulled down and heel leading.',
           'Verify that shoulder, hip, and heel form a single penetrating line.',
         ],
       },
@@ -516,7 +516,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     drillingMethods: {
       isolation: [
-        'Hurdle Jump Tuck Drills: Leap over foam barriers practicing pure flight tuck.',
+        'Hurdle Jump Tuck Drills: Leap over foam barriers practising pure flight tuck.',
         'Static Side Kick Extension Holds: 10-second isometric holds at shoulder height.',
       ],
       speedAndTiming: [
@@ -532,7 +532,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         'Step-up flying side kick onto elevated platforms.',
       ],
       safety: [
-        'Use crash mats when practicing distance leaps over obstacles.',
+        'Use crash mats when practising distance leaps over obstacles.',
         'Never land with heel locked into floor; roll through forefoot to heel.',
       ],
     },
@@ -1654,7 +1654,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     drillingMethods: {
       isolation: [
-        'Wall Support Hip Flips: Hold wall and practice rapid bilateral roundhouse chambers.',
+        'Wall Support Hip Flips: Hold wall and practise rapid bilateral roundhouse chambers.',
         'Band-resisted aerial knee flips.',
       ],
       speedAndTiming: [
@@ -2292,7 +2292,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
       },
       {
         title: 'Heel-Centered Impact Architecture',
-        desc: 'Lock the ankle into dorsiflexion and direct all kinetic energy through the center of the heel bone.',
+        desc: 'Lock the ankle into dorsiflexion and direct all kinetic energy through the centre of the heel bone.',
       },
       {
         title: 'Rapid Shoulder Spotting',
@@ -2429,7 +2429,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     keyDetails: [
       'Linear trajectory: The kick must travel straight back, never in a hook or circle.',
-      'Weapon: Center of the heel bone (Dwikkumchi) with toes pulled downward.',
+      'Weapon: Centre of the heel bone (Dwikkumchi) with toes pulled downward.',
       'Spotting: Visual target acquisition is mandatory before the heel extends.',
     ],
     commonMistakes: [
@@ -2608,7 +2608,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     keyDetails: [
       'Both strikes must hit at the exact same millisecond with equal force.',
-      'Torso remains upright and centered on the vertical axis throughout flight.',
+      'Torso remains upright and centred on the vertical axis throughout flight.',
       'Legs must snap closed before landing to protect joints.',
     ],
     commonMistakes: [
@@ -2686,7 +2686,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
         stepNumber: 1,
         title: 'Floor Scissor Positioning & Shape Review',
         details: [
-          'Lie on side/back on floor and practice extending one leg high and one leg low in scissor geometry.',
+          'Lie on side/back on floor and practise extending one leg high and one leg low in scissor geometry.',
           'Engrain the divergent muscle contractions without gravity.',
         ],
       },
@@ -2759,7 +2759,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition: 'Classic traditional poomsae application and high-dan rank demonstration show.',
-      poomsae: 'Demonstrated in advanced black belt poomsae applications and Hosinsul self-defense.',
+      poomsae: 'Demonstrated in advanced black belt poomsae applications and Hosinsul self-defence.',
       demonstration: 'Eye-catching dual-level board breaking demonstrating precision and geometry.',
       combinations: [
         'Step-In Scissor Kick -> Land -> Reverse Punch',

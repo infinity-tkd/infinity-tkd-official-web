@@ -1,10 +1,12 @@
 ---
 title: "How to Practice Poomsae at Home"
-description: "How to practice poomsae at home in 15 minutes: split the form, use a small space, film the last run and fix one thing. With a week's plan for Taegeuk 1."
+description: "How to practise poomsae at home in 15 minutes: split the form, use a small space, film the last run and fix one thing. With a week's plan for Taegeuk 1."
 date: 2026-12-23
 author: Infinity Taekwondo
 category: Training and Performance
 tags: [poomsae, practice, home, taegeuk]
+cover: /photos/practice-mat-at-home.jpg
+coverAlt: "A 3D picture of a red mat on a wooden floor, with a rolled white belt on it"
 related: [first-poomsae-competition, taekwondo-workout-at-home, goal-setting-with-belts]
 ---
 

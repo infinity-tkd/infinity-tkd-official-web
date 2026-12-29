@@ -270,7 +270,7 @@ export function getLocalizedEligibilityAndGear(lang: string): LocalizedEligibili
           'Protective Gear: Trunk PSS, Head PSS (Blue/Red; Cadet may use face shield), groin guard, forearm guards, shin guards, gloves, sensing socks, and mouthguard.',
           'Mouthguard: White/transparent, min 3mm thickness, upper teeth. Athletes with dental braces must wear dentist-approved dual mouthguard + clearance letter.',
           'Head PSS Protocol: Must be tucked under left arm upon FOP entry and put on only when instructed by the referee.',
-          'Jewelry: Strictly zero piercings, earrings, or hard items permitted.',
+          'Jewellery: Strictly zero piercings, earrings, or hard items permitted.',
         ],
       }
   }

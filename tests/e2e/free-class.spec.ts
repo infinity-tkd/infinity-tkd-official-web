@@ -29,7 +29,7 @@ test.describe('booking a free class', () => {
       await page.setViewportSize(viewport)
       await setPrefs(page)
       await page.goto('/')
-      await page.locator('main').getByRole('link', { name: 'Try a free class' }).first().click()
+      await page.locator('main').getByRole('link', { name: 'Book a free class' }).first().click()
       await expect(page).toHaveURL('/free-class')
 
       await age(page, '7-11').check()
@@ -174,7 +174,7 @@ test.describe('booking a free class', () => {
 
 test('every "free class" button leads to the booking page', async ({ page }) => {
   await setPrefs(page)
-  for (const path of ['/', '/programs/adults', '/locations/olympic-stadium', '/blog', '/contact', '/pricing']) {
+  for (const path of ['/', '/programs/adult-taekwondo', '/programs/teen-taekwondo', '/locations/olympic-stadium', '/blog', '/contact', '/pricing']) {
     await page.goto(path)
     expect(await page.locator('a[href*="/free-class"]').count(), path).toBeGreaterThan(0)
     expect(await page.locator('a[href*="/contact?subject=Free"], a[href*="/contact?subject=Trial"]').count(), path).toBe(0)

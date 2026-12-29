@@ -11,6 +11,6 @@ export const LOCATIONS_KM = {
   'WhatsApp Hotline': 'WhatsApp',
   Map: 'ផែនទី',
   'Full Map': 'ផែនទីពេញ',
-  'Free Trial Booking': 'ថ្នាក់សាកល្បងឥតគិតថ្លៃ',
+  'Free class': 'ថ្នាក់ឥតគិតថ្លៃ',
   'Train At': 'ហ្វឹកហាត់នៅ',
 } as const

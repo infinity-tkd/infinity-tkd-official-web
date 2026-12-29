@@ -1,9 +1,9 @@
 /** Khmer for the academy page (app/academy), its age groups and its timetable. See lib/useKhmer.ts. */
 export const ACADEMY_KM = {
   'All Ages & Formats': 'ក្រុមអាយុ & ប្រភេទថ្នាក់',
-  'Search program...': 'ស្វែងរកវគ្គសិក្សា...',
-  'Search academy programs': 'ស្វែងរកវគ្គសិក្សា',
-  'No Programs Found': 'រកមិនឃើញវគ្គសិក្សា',
+  'Search courses...': 'ស្វែងរកវគ្គសិក្សា...',
+  'Search courses': 'ស្វែងរកវគ្គសិក្សា',
+  'No courses found': 'រកមិនឃើញវគ្គសិក្សា',
   'No courses match your current search query.': 'គ្មានវគ្គសិក្សាត្រូវនឹងពាក្យស្វែងរករបស់អ្នកទេ។',
   'Reset Filters': 'លុបជម្រើស',
   'Close modal': 'បិទ',

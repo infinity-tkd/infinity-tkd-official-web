@@ -4,7 +4,7 @@ import { namedItem, optionalText, options, picture, requiredText, textList, tran
 
 const social = (label: string) => optionalText(label, { description: 'The full address, for example https://instagram.com/yourname' })
 
-/** content/coaches.json, read by data/coaches.ts (the coaches on /community). */
+/** content/coaches.json, read by data/coaches.ts (the coaches on /community, /about and both dojang pages). */
 export const coaches = singleton({
   label: 'Coaches and team',
   path: 'content/coaches',
@@ -14,15 +14,15 @@ export const coaches = singleton({
       fields.object({
         name: namedItem('Name'),
         koreanName: optionalText('Korean name (optional)'),
-        role: requiredText('Role', { description: 'For example Founder & Head of Academy' }),
-        danRank: requiredText('Rank or title', { description: 'For example 4th Dan Black Belt (Kukkiwon)' }),
+        role: requiredText('Role', { description: 'For example Co-Founder & Coach' }),
+        danRank: requiredText('Rank or title', { description: 'As written on the certificate, for example 3rd Dan' }),
         division: fields.select({ label: 'Team', options: options(COACH_DIVISIONS), defaultValue: 'The Dojang' }),
-        experience: requiredText('Experience', { description: 'For example 14+ Years' }),
+        experience: optionalText('Years of teaching (optional)', { description: 'For example 6 years' }),
         image: picture('coaches', 'Photo', { isRequired: true, description: 'A real photo of this person, never a stock photo.' }),
-        bio: requiredText('About', { multiline: true }),
+        bio: requiredText('Short story', { multiline: true, description: 'Three or four sentences: how this person started, what they teach, what they enjoy about it.' }),
         specialties: textList('Specialties', 'Specialty'),
         certifications: textList('Certifications', 'Certification'),
-        philosophy: requiredText('Philosophy (quote)', { multiline: true }),
+        philosophy: optionalText('One sentence in their own words (optional)', { multiline: true }),
         socials: fields.object(
           {
             instagram: social('Instagram'),

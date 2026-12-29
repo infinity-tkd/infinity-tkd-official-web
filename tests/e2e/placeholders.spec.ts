@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { setPrefs, trackErrors } from './helpers'
+import { contentList, setPrefs, trackErrors } from './helpers'
 
 /**
  * Sample statistics, staff profiles, testimonials and results were taken off the site (tests/unit/placeholders.test.ts
@@ -35,24 +35,25 @@ test.describe('home page', () => {
     await expect(page).toHaveURL(new RegExp(`${target}$`))
   })
 
-  test('lists the verified SEA Games bronze medals as its recent results, linking to the full list', async ({ page }) => {
+  test('ends with short links to the belts, the medals and the articles instead of repeating them', async ({ page }) => {
     await setPrefs(page)
     await page.goto('/')
-    const section = page.locator('section', { has: page.getByRole('heading', { name: 'Recent Victories' }) })
-    await expect(section.getByRole('heading', { level: 3, name: 'SEA Games' }).first()).toBeVisible()
-    await expect(section.getByText('Keo Moni').first()).toBeVisible()
-    await expect(section.getByRole('link', { name: /See our medals/ })).toHaveAttribute('href', '/achievements')
+    const section = page.getByRole('region', { name: 'Find out more' })
+    for (const path of ['/belt-journey', '/achievements', '/blog']) await expect(section.locator(`a[href="${path}"]`), path).toBeVisible()
   })
 })
 
 test.describe('/about', () => {
-  test('never offers a leadership tab with nobody in it', async ({ page }) => {
+  test('never offers a team tab with nobody in it', async ({ page }) => {
     await setPrefs(page)
     await page.goto('/about')
-    const tab = page.getByRole('tab', { name: 'Leadership Faculty' })
-    if ((await tab.count()) === 0) return // nobody listed: the tab is left out
+    await expect(page.getByRole('tab', { name: 'Our story' })).toBeVisible()
+    const coaches = contentList('coaches', 'coaches').length
+    const tab = page.getByRole('tab', { name: 'Our team' })
+    await expect(tab).toHaveCount(coaches > 0 ? 1 : 0)
+    if (coaches === 0) return
     await tab.click()
-    expect(await page.locator('main button[aria-haspopup="dialog"]').count(), 'people under the tab').toBeGreaterThan(0)
+    await expect(page.locator('main li h3')).toHaveCount(coaches)
   })
 })
 

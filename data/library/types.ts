@@ -79,7 +79,7 @@ export interface NewPoomsaeSpecInfo {
   technicalCharacteristics?: {
     signatureKicks: string[] // Skipping Kick, 540° Back Whip Kick, 720° Tornado Kick, etc.
     signatureHands?: string[] // Turning Punch, Uppercut Punch, etc.
-    specialtyFocus?: string // Kyorugi connections, demonstration prowess, self-defense bunkai
+    specialtyFocus?: string // Kyorugi connections, demonstration prowess, self-defence bunkai
   }
   etymologyOrigin?: string // e.g. Yongbieocheonga, Baekgisintongbigakssul, Hongik Ingan
 }

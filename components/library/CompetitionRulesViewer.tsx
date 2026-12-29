@@ -208,7 +208,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
               </div>
               <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
                 <strong className="text-zinc-900 dark:text-white block mb-0.5">-0.3 Major Deduction</strong>
-                <span className="text-zinc-500">Wrong stance length (Ap-koobi/Dwit-koobi), missed movement, loud breathing.</span>
+                <span className="text-zinc-500">Wrong stance length (Ap-kubi/Dwit-kubi), missed movement, loud breathing.</span>
               </div>
             </div>
           </div>

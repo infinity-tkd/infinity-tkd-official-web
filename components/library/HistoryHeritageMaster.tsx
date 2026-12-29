@@ -228,7 +228,7 @@ export function HistoryHeritageMaster() {
                 <div className="flex items-center gap-2 mb-1">
                   <Calendar className="w-4 h-4 text-brand-red" />
                   <span className="text-xs uppercase font-bold text-brand-red tracking-wider">
-                    {pillars[0]?.title} &bull; 8 Epochs
+                    {pillars[0]?.korean}
                   </span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
@@ -238,10 +238,10 @@ export function HistoryHeritageMaster() {
                   {language === 'km'
                     ? 'ស្វែងយល់អំពីការវិវត្តពីក្បាច់គុនរស់រានមានជីវិតបុរាណ និង Subak នៃសម័យ Goryeo រហូតដល់ការបង្កើតសាលាគុនទាំង ៥ ក្នុងឆ្នាំ ១៩៤៦ ការដាក់ឈ្មោះតេក្វាន់ដូឆ្នាំ ១៩៥៥ ការពង្រីកទូទាំងពិភពលោក និងឋានៈជាកីឡាជាតិស្របច្បាប់។'
                     : language === 'zh'
-                    ? '深入探索从上古生存搏击、高丽手搏戏到1946年光复五大馆创立、1955年定名跆拳道、进军奥运直至立法指定为大韩民国国技的历史全景。'
+                    ? '从朝鲜半岛的古老武艺与手搏，到20世纪40年代最早的道馆、1955年定名跆拳道，再到奥运会。'
                     : language === 'ko'
-                    ? '고대 생존 무예와 고려 수박희로부터 광복 직후 기간 5대 관의 개관, 1955년 명칭 제정, 올림픽 입성 및 법정 국기 지정에 이르는 유구한 역사를 탐색합니다.'
-                    : 'Explore how ancient survival combat and Goryeo Subak transformed into modern Kwonbeop, the 1946 Five Kwans, the 1955 naming of Taekwondo, global expansion, and statutory National Martial Art status.'}
+                    ? '옛 한국 무예와 수박에서 1940년대 처음 생긴 도장, 1955년 태권도라는 이름, 그리고 올림픽까지.'
+                    : 'From the old fighting arts of Korea and subak to the first schools of the 1940s, the name Taekwondo in 1955, and the Olympic Games.'}
                 </p>
               </div>
 
@@ -355,7 +355,7 @@ export function HistoryHeritageMaster() {
                   <div className="md:col-span-8 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
-                        Epoch #{item.epochNumber} Milestone
+                        Period {item.epochNumber} of 8
                       </span>
                       <span className="text-xs text-zinc-400 flex items-center gap-1">
                         <User className="w-3.5 h-3.5" /> {item.keyFigures.split(',')[0]}

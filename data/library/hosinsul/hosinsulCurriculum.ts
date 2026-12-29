@@ -1,7 +1,7 @@
 // =============================================================================
 // INFINITY TKD WEB - HOSINSUL (PRACTICAL SELF-DEFENSE) CURRICULUM & SAFETY
 // Complete belt-by-belt progression matrix from White Belt to 1st Dan+ Black Belt
-// Kukkiwon WT Practical Self-Defense Standards & Full Safety Protocol Suite
+// Kukkiwon WT Practical Self-Defence Standards & Full Safety Protocol Suite
 // =============================================================================
 
 export interface HosinsulTechnique {
@@ -129,7 +129,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
             mechanics:
               'Both hands cup the back of the skull, forearms glued to the temples, elbows pointing forward. Absorbs and deflects looping punches (haymakers) using the thick radial and ulnar bones.',
             category: 'Deflections',
-            targetArea: 'Cranial defense (radial & ulnar shield)',
+            targetArea: 'Cranial defence (radial & ulnar shield)',
           },
         ],
       },
@@ -208,7 +208,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
             koreanName: '같은 손목 빼기',
             romanized: 'Gateun Sonmok Ppaegi',
             mechanics:
-              'Form a tight fist, step back with the same-side leg to sink your center of gravity, rotate your forearm toward the weak link between the attacker\'s thumb and index finger, and whip your elbow down to your hip.',
+              'Form a tight fist, step back with the same-side leg to sink your centre of gravity, rotate your forearm toward the weak link between the attacker\'s thumb and index finger, and whip your elbow down to your hip.',
             category: 'Grip Escape',
             targetArea: 'Attacker\'s thumb-index junction',
           },
@@ -228,7 +228,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
             koreanName: '두 손 잡힌 손목 빼기',
             romanized: 'Duson Sonmok Ppaegi',
             mechanics:
-              'Thread your free hand through the center of their arms, clasp your own captured fist, drop your weight by bending both knees, and explode upward, levering through their thumb joints with your leg drive.',
+              'Thread your free hand through the centre of their arms, clasp your own captured fist, drop your weight by bending both knees, and explode upward, levering through their thumb joints with your leg drive.',
             category: 'Two-on-One Escape',
             targetArea: 'Dual-thumb lever via upward kinetic leg drive',
           },
@@ -273,7 +273,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
       },
       {
         id: 'wb-ground',
-        title: '6. Ground Defense & Positional Recovery',
+        title: '6. Ground Defence & Positional Recovery',
         iconType: 'ground',
         techniques: [
           {
@@ -491,7 +491,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
             koreanName: '양멱살 빼기',
             romanized: 'Yang-myeoksal Ppaegi',
             mechanics:
-              'Drive an upward double-wedge with both elbows, stepping forward into a deep front stance (Ap Koobi) to disrupt their balance, then step back sharply to rip the fabric free.',
+              'Drive an upward double-wedge with both elbows, stepping forward into a deep front stance (Ap-kubi) to disrupt their balance, then step back sharply to rip the fabric free.',
             category: 'Double Wedge Strip',
             targetArea: 'Balance disruption (Kuzushi) + Double elbow lever',
           },
@@ -546,7 +546,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
       },
       {
         id: 'yb-ground',
-        title: '6. Ground Defense & Positional Recovery',
+        title: '6. Ground Defence & Positional Recovery',
         iconType: 'ground',
         techniques: [
           {
@@ -770,7 +770,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
           },
           {
             id: 'gb-g-3',
-            name: 'Side Headlock Defense (Schoolyard Headlock)',
+            name: 'Side Headlock Defence (Schoolyard Headlock)',
             koreanName: '측면 헤드락 방어',
             romanized: 'Cheungmyeon Headlock Bang-eo',
             mechanics:
@@ -819,7 +819,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
       },
       {
         id: 'gb-ground',
-        title: '6. Ground Defense & Positional Recovery',
+        title: '6. Ground Defence & Positional Recovery',
         iconType: 'ground',
         techniques: [
           {
@@ -1082,7 +1082,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
       },
       {
         id: 'bb-ground',
-        title: '6. Ground Defense & Positional Recovery',
+        title: '6. Ground Defence & Positional Recovery',
         iconType: 'ground',
         techniques: [
           {
@@ -1345,7 +1345,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
       },
       {
         id: 'brb-ground',
-        title: '6. Ground Defense & Positional Recovery',
+        title: '6. Ground Defence & Positional Recovery',
         iconType: 'ground',
         techniques: [
           {
@@ -1618,12 +1618,12 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
       },
       {
         id: 'rb-ground',
-        title: '6. Ground Defense & Positional Recovery',
+        title: '6. Ground Defence & Positional Recovery',
         iconType: 'ground',
         techniques: [
           {
             id: 'rb-gr-1',
-            name: 'Grounded Knife Defense (Attacker in Mount)',
+            name: 'Grounded Knife Defence (Attacker in Mount)',
             koreanName: '마운트 상태 칼 방어',
             romanized: 'Mounted Knife Defense',
             mechanics:
@@ -1799,7 +1799,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
             koreanName: '2인 동시 측면 잡힘 반격',
             romanized: 'Two-Attacker Flank Counter',
             mechanics:
-              'Two attackers grab one of your arms each; drop your center of gravity suddenly to pull both inward; front-kick Attacker A’s groin, then pivot to push Attacker A directly into Attacker B\'s path.',
+              'Two attackers grab one of your arms each; drop your centre of gravity suddenly to pull both inward; front-kick Attacker A’s groin, then pivot to push Attacker A directly into Attacker B\'s path.',
             category: 'Funneling & Obstacle Creation',
             targetArea: 'Attacker A into Attacker B (Kinetic line alignment)',
           },
@@ -1891,7 +1891,7 @@ export const hosinsulCurriculum: HosinsulBeltCurriculum[] = [
       },
       {
         id: 'blb-ground',
-        title: '6. Ground Defense & Positional Neutralization',
+        title: '6. Ground Defence & Positional Neutralization',
         iconType: 'ground',
         techniques: [
           {
@@ -2039,7 +2039,7 @@ export const hosinsulSafetyFramework: HosinsulSafetyFramework = {
       resistanceLabel: '25–40% resistance',
       resistanceDesc: 'Holds grip firm and establishes base, but does not actively counter or strike back.',
       gearRequired: ['Standard Dobok', 'Mouthguard', 'Groin Guard'],
-      primaryFocus: 'Feeling the opponent’s center of mass; executing the break against real grip tension.',
+      primaryFocus: 'Feeling the opponent’s centre of mass; executing the break against real grip tension.',
     },
     {
       tier: 'Level 3',
@@ -2092,7 +2092,7 @@ export const hosinsulSafetyFramework: HosinsulSafetyFramework = {
       subtitle: 'Target-Wedge Method & Pad Safety',
       guidelines: [
         'Never deliver bare elbows or knees directly to a human partner’s head or spine.',
-        'The Target-Wedge Method: When practicing close-quarters elbows and knees, the partner holds a high-density curved shield (pao) or foam focus mitt flush to their torso/jaw line to absorb full impact.',
+        'The Target-Wedge Method: When practising close-quarters elbows and knees, the partner holds a high-density curved shield (pao) or foam focus mitt flush to their torso/jaw line to absorb full impact.',
         'If no pad is used, strikes stop 3 inches away with contact transferred to a light chest-tap using the open hand.',
       ],
     },
@@ -2102,7 +2102,7 @@ export const hosinsulSafetyFramework: HosinsulSafetyFramework = {
       subtitle: 'Guiding Descent & Dedicated Mat Zones',
       guidelines: [
         'The student initiating the throw is responsible for guiding their partner to the mat. Maintain sleeve or collar grip control on the way down to decelerate your partner’s landing.',
-        'Throws must occur in dedicated 3x3-meter safety zones clear of walls, pillars, and other practicing pairs.',
+        'Throws must occur in dedicated 3x3-meter safety zones clear of walls, pillars, and other practising pairs.',
         'Never attempt sacrifice throws (Sutemi-waza) or high-amplitude reaps without express instructor clearance.',
       ],
     },

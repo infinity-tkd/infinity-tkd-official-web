@@ -4,7 +4,7 @@ import { Check } from 'lucide-react'
 import { InfinityMotion } from '@/components/InfinityMotion'
 import { Price } from '@/components/pricing/Price'
 import { useLanguage } from '@/context/LanguageContext'
-import { dollars, fill, type MembershipPrices } from '@/lib/membership'
+import { dollars, fill, pricePerClass, type MembershipPrices } from '@/lib/membership'
 
 /**
  * The new student offer as a tear-off pass: what the first payment covers, then what it costs and what comes after it.
@@ -62,6 +62,7 @@ export function NewStudentPass({ prices }: { prices: MembershipPrices }) {
             <span className="text-base text-zinc-300">{t.pricing.perMonth}</span>
           </p>
           <p className="mt-2 text-base font-semibold text-white">{fill(t.pricing.classesAWeek, { classes: classesPerWeek })}</p>
+          <p className="mt-1 text-sm text-zinc-300">{fill(t.pricing.perClass, { each: dollars(pricePerClass(prices)) })}</p>
           <p className="mt-0.5 text-sm text-zinc-300">{t.pricing.passForLife}</p>
         </div>
 

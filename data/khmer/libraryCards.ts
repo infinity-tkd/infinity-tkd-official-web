@@ -201,7 +201,7 @@ export const LIBRARY_CARDS_KM: Readonly<Record<string, KhmerCard>> = {
   // ---- Hand techniques
   'sonnal-momtong-makki': {
     name: 'ទប់ដោយគែមដៃទាំងពីរ (Double Knife-Hand Block)',
-    summary: 'ការការពារក្នុងជំហរក្រោយ (Dwit-koobi) ដោយប្រើដៃបើកទាំងពីរ ដើម្បីបង្វែរការទាត់ និងការវាយ ព្រមទាំងការពារបេះដូង។',
+    summary: 'ការការពារក្នុងជំហរក្រោយ (Dwit-kubi) ដោយប្រើដៃបើកទាំងពីរ ដើម្បីបង្វែរការទាត់ និងការវាយ ព្រមទាំងការពារបេះដូង។',
     targetArea: 'ការពារផ្នែកកណ្តាលខ្លួន និងចុងដង្ហើម',
     strikingSurface: 'គែមខាងក្រៅនៃដៃបើក (Sonnal)',
   },

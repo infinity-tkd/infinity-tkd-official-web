@@ -29,7 +29,7 @@ export function MobileBottomNav() {
     academy: language === 'km' ? 'កម្មវិធី' : language === 'zh' ? '课程' : language === 'ko' ? '아카데미' : 'Academy',
     prices: language === 'km' ? 'តម្លៃ' : language === 'zh' ? '价格' : language === 'ko' ? '수련비' : 'Prices',
     locations: language === 'km' ? 'ទីតាំង' : language === 'zh' ? '道馆' : language === 'ko' ? '도장위치' : 'Locations',
-    trial: language === 'km' ? 'សាកល្បង' : language === 'zh' ? '预约' : language === 'ko' ? '체험' : 'Trial',
+    trial: language === 'km' ? 'សាកល្បង' : language === 'zh' ? '免费课' : language === 'ko' ? '무료 수업' : 'Free class',
   }
 
   const isHome = isPathActive(pathname, '/')

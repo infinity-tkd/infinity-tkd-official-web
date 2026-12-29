@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [checklist, uniform, dobok, kids, parents]
+cover: /photos/uniform-bottle-towel.jpg
+coverAlt: "A 3D picture of a folded uniform, a red water bottle and a rolled grey towel"
 related: [what-to-expect-at-your-first-taekwondo-class, taekwondo-etiquette, training-in-hot-weather]
 seoTitle: "What to Bring to Taekwondo Class: Parent Checklist"
 ---

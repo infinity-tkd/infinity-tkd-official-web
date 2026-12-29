@@ -3,11 +3,13 @@ import { notFound } from 'next/navigation'
 import { BranchPageClient } from '@/components/locations/BranchPageClient'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { BRANCH_PAGES, type BranchPageId } from '@/data/branchPages'
+import { coachFaculty } from '@/data/coaches'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
 import { membership } from '@/data/pricing'
 import { englishArticlePath, hasKhmerPage, khmerArticlePath } from '@/lib/khmerAddress'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
 import { getKhmerPosts } from '@/lib/khmerPosts'
+import { reviewHrefOf } from '@/lib/reviews'
 
 /** The branch pages (/locations/olympic-stadium, ...) in Khmer. Any other address is a 404. */
 export const dynamicParams = false
@@ -38,6 +40,8 @@ export default async function KhmerBranchPage({ params }: Props) {
         branchId={found.id}
         classesPerWeek={membership.classesPerWeek}
         firstClassHref={inKhmer ? khmerArticlePath(FIRST_CLASS_ARTICLE) : englishArticlePath(FIRST_CLASS_ARTICLE)}
+        team={coachFaculty}
+        reviewHref={reviewHrefOf(found.id)}
       />
     </>
   )

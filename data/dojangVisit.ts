@@ -30,6 +30,21 @@ export interface DojangVisitCopy {
   packingLink: string
 }
 
+export interface WayInStep {
+  /** A photo from public/photos, listed in data/sitePhotos.ts. */
+  photo: string
+  text: Record<'en' | 'km' | 'zh' | 'ko', string>
+}
+
+/**
+ * The way to the mat in photos, one step after another: the street or gate, the entrance, the hall. Empty until the
+ * academy has sent the photos and said which gate it is; the dojang's page shows the steps as soon as there is one.
+ */
+export const WAY_IN: Record<BranchPageId, WayInStep[]> = {
+  'kouk-khleang-branch': [],
+  'olympic-branch': [],
+}
+
 export const DOJANG_VISIT: Record<'en' | 'km' | 'zh' | 'ko', DojangVisitCopy> = {
   en: {
     basics: ['From age 4', '90 to 120 minutes a class', '{classes} classes a week', 'First class free'],

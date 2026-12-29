@@ -6,7 +6,7 @@ const TITLE = 'Taekwondo Technique Library: Poomsae & Kicks'
 const base = pageMetadata({
   title: TITLE,
   description:
-    'Free Taekwondo knowledge base by Infinity Taekwondo: every Kukkiwon Poomsae step by step, kicks, stances, hand techniques, self-defense, history and rules.',
+    'Free Taekwondo knowledge base by Infinity Taekwondo: every Kukkiwon Poomsae step by step, kicks, stances, hand techniques, self-defence, history and rules.',
   path: '/library',
   keywords: [
     'Taekwondo techniques',
@@ -14,7 +14,7 @@ const base = pageMetadata({
     'Taegeuk 1 to 8',
     'Taekwondo kicks',
     'Taekwondo stances',
-    'Taekwondo self-defense',
+    'Taekwondo self-defence',
     'Taekwondo history',
     'Taekwondo competition rules',
   ],

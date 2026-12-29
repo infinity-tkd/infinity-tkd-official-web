@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildCollectionJsonLd, jsonLdString } from '@/li
 export default function LibraryPage() {
   const jsonLd = [
     buildCollectionJsonLd({
-      name: 'Taekwondo Library: Poomsae, Kicks & Self-Defense',
+      name: 'Taekwondo Library: Poomsae, Kicks & Self-Defence',
       description:
-        'Free Taekwondo knowledge base by Infinity Taekwondo: every Kukkiwon Poomsae step by step, kicks, stances, hand techniques, self-defense, history and rules.',
+        'Free Taekwondo knowledge base by Infinity Taekwondo: every Kukkiwon Poomsae step by step, kicks, stances, hand techniques, self-defence, history and rules.',
       path: '/library',
       items: libraryCategoriesMeta.map((category) => ({
         name: `Taekwondo ${category.title}`,

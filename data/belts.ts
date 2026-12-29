@@ -1284,8 +1284,8 @@ export const TRAINING_DISCIPLINES: TrainingDiscipline[] = [
     key: 'hosinsul',
     label: 'Hosinsul',
     korean: '호신술',
-    summary: 'Practical Kukkiwon self-defense',
-    description: 'Kukkiwon self-defense taught belt by belt: escapes from grabs and chokes, joint locks, throws, and weapon defence for senior ranks.',
+    summary: 'Practical Kukkiwon self-defence',
+    description: 'Kukkiwon self-defence taught belt by belt: escapes from grabs and chokes, joint locks, throws, and weapon defence for senior ranks.',
     href: '/library/hosinsul',
     translations: {
       km: {
@@ -1310,17 +1310,17 @@ export const TRAINING_DISCIPLINES: TrainingDiscipline[] = [
     label: 'Board breaking',
     korean: '격파',
     summary: 'Power, speed and accuracy',
-    description: 'Board breaking (Kyokpa) tests power, speed and accuracy, from a single board at white belt to multi-target breaks for demonstrations.',
+    description: 'Board breaking (Kyukpa) tests power, speed and accuracy, from a single board at white belt to multi-target breaks for demonstrations.',
     translations: {
       km: {
         label: 'ការបំបែកក្តារ',
         summary: 'កម្លាំង ល្បឿន និងភាពត្រឹមត្រូវ',
-        description: 'ការបំបែកក្តារ (Kyokpa) សាកល្បងកម្លាំង ល្បឿន និងភាពត្រឹមត្រូវ ចាប់ពីក្តារមួយសន្លឹកនៅខ្សែក្រវាត់ស រហូតដល់ការបំបែកច្រើនគោលដៅសម្រាប់ការសម្តែង។',
+        description: 'ការបំបែកក្តារ (Kyukpa) សាកល្បងកម្លាំង ល្បឿន និងភាពត្រឹមត្រូវ ចាប់ពីក្តារមួយសន្លឹកនៅខ្សែក្រវាត់ស រហូតដល់ការបំបែកច្រើនគោលដៅសម្រាប់ការសម្តែង។',
       },
       zh: {
         label: '击破',
         summary: '力量、速度与精准',
-        description: '击破 (Kyokpa) 考验力量、速度与精准，从白带的单块木板，到表演用的多目标击破。',
+        description: '击破 (Kyukpa) 考验力量、速度与精准，从白带的单块木板，到表演用的多目标击破。',
       },
       ko: {
         label: '격파',

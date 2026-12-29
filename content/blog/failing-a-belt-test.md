@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Personal Development
 tags: [belt test, failure, resilience, parents, kids]
+cover: /photos/unbroken-board.jpg
+coverAlt: "A 3D picture of a wooden board that has not been broken, beside a white belt"
 related: [parent-guide-belt-test, taekwondo-confidence, white-belt-who-never-gave-up]
 ---
 

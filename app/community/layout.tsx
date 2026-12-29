@@ -9,7 +9,7 @@ const noProfilesYet = isThinCommunity(coachFaculty.length + athleteSpotlights.le
 export const metadata = pageMetadata({
   title: 'Taekwondo Coaches & Students',
   description: noProfilesYet
-    ? 'The coaches and students of Infinity Taekwondo in Phnom Penh, Cambodia. Profiles are being prepared; book a free trial class to meet the team.'
+    ? 'The coaches and students of Infinity Taekwondo in Phnom Penh, Cambodia. Profiles are being prepared; book a free class to meet the team.'
     : 'Meet the coaches and students of Infinity Taekwondo, who train Taekwondo with us in Phnom Penh, Cambodia.',
   path: '/community',
   keywords: ['Taekwondo coaches Phnom Penh', 'Taekwondo teachers Cambodia', 'Taekwondo students'],

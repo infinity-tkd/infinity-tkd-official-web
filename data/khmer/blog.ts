@@ -8,7 +8,6 @@ export const BLOG_KM = {
     'ការណែនាំអំពីការហ្វឹកហាត់ ដំបូន្មានសម្រាប់ការប្រឡងខ្សែក្រវាត់ និងរឿងរ៉ាវពីដូជាំងរបស់យើងនៅភ្នំពេញ។',
   'New articles are on the way': 'អត្ថបទថ្មីនឹងមកដល់ឆាប់ៗ',
   'Check back soon for training guides and news from the dojang.': 'សូមត្រឡប់មកវិញឆាប់ៗ សម្រាប់ការណែនាំអំពីការហ្វឹកហាត់ និងព័ត៌មានពីដូជាំង។',
-  'Latest from the': 'អត្ថបទថ្មីៗពី',
   dojang: 'ដូជាំង',
   'All articles': 'អត្ថបទទាំងអស់',
   'Read article': 'អានអត្ថបទ',
@@ -21,9 +20,9 @@ export const BLOG_KM = {
 
   'Train with us': 'ហ្វឹកហាត់ជាមួយយើង',
   'Ready to step on the mat?': 'ត្រៀមខ្លួនឡើងកម្រាលហើយឬនៅ?',
-  'Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team.':
-    'ចុះឈ្មោះថ្នាក់សាកល្បងឥតគិតថ្លៃ នៅដូជាំងណាមួយរបស់យើងនៅភ្នំពេញ ហើយជួបក្រុមគ្រូបង្វឹក។',
-  'Book a free trial': 'ចុះឈ្មោះរៀនសាកល្បង',
+  'Your first class is free, at either of our Phnom Penh dojangs.': 'ថ្នាក់ដំបូងរបស់អ្នកមិនគិតថ្លៃ នៅដូជាំងណាមួយក្នុងចំណោមដូជាំងទាំងពីររបស់យើងនៅភ្នំពេញ។',
+  'Book a free class': 'កក់ថ្នាក់ឥតគិតថ្លៃ',
+  'Near Phnom Penh? The first class is free, from age 4.': 'នៅជិតភ្នំពេញ? ថ្នាក់ដំបូងមិនគិតថ្លៃ ចាប់ពីអាយុ ៤ ឆ្នាំ។',
 
   // The five subjects (data/searchQuestions.ts)
   'Taekwondo Education': 'ចំណេះដឹងតេក្វាន់ដូ',
@@ -36,8 +35,8 @@ export const BLOG_KM = {
   'For parents deciding whether Taekwondo is right for their child: what children gain, the best age to start, safety, and what a first class is like.':
     'សម្រាប់ឪពុកម្តាយដែលកំពុងគិតថាតេក្វាន់ដូសមនឹងកូនឬអត់៖ អ្វីដែលកុមារទទួលបាន អាយុដែលល្អសម្រាប់ចាប់ផ្តើម សុវត្ថិភាព និងថ្នាក់ដំបូងមានអ្វីខ្លះ។',
   'Training and Performance': 'ការហ្វឹកហាត់ និងសមត្ថភាព',
-  'Training advice for students and practitioners: stretching, kicking technique and preparing for poomsae competition.':
-    'ដំបូន្មានសម្រាប់សិស្ស និងអ្នកហ្វឹកហាត់៖ ការពត់ពែន បច្ចេកទេសទាត់ និងការត្រៀមប្រកួត Poomsae។',
+  'Training advice for adults and students: stretching, higher kicks, practice at home, avoiding injuries and a first poomsae competition.':
+    'ដំបូន្មានសម្រាប់មនុស្សពេញវ័យ និងសិស្ស៖ ការពត់ពែន ការទាត់ឱ្យខ្ពស់ ការហាត់នៅផ្ទះ ការជៀសវាងរបួស និងការប្រកួត Poomsae លើកដំបូង។',
   'Brand and Community': 'សហគមន៍របស់យើង',
   'The story, the coaches, grading days and results of the Infinity Taekwondo community in Phnom Penh.':
     'រឿងរ៉ាវ គ្រូបង្វឹក ថ្ងៃប្រឡងខ្សែក្រវាត់ និងលទ្ធផលរបស់សហគមន៍ អុីនហ្វីនីធី តេក្វាន់ដូ នៅភ្នំពេញ។',
@@ -48,7 +47,6 @@ export const BLOG_KM = {
   'Kids Taekwondo classes': 'ថ្នាក់តេក្វាន់ដូសម្រាប់កុមារ',
   'Age groups for teens and adults (Academy)': 'ក្រុមអាយុសម្រាប់យុវវ័យ និងមនុស្សពេញវ័យ',
   'Parent questions, answered': 'ចម្លើយចំពោះសំណួររបស់ឪពុកម្តាយ',
-  'Book a free trial class': 'ចុះឈ្មោះថ្នាក់សាកល្បងឥតគិតថ្លៃ',
   'Results and medals': 'លទ្ធផល និងមេដាយ',
   'About Infinity Taekwondo': 'អំពី អុីនហ្វីនីធី តេក្វាន់ដូ',
   'Fact sheet: founders, dojangs and hours': 'ព័ត៌មានពិត៖ ស្ថាបនិក ដូជាំង និងម៉ោងសិក្សា',

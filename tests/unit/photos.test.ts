@@ -12,6 +12,7 @@ import { academyCourses } from '@/data/academy'
 import { studentAgeDivisions } from '@/data/ageDivisions'
 import { collaborationsData } from '@/data/collaborations'
 import { dojangBranches } from '@/data/locations'
+import { ALL_PHOTOS, ARTICLE_PHOTOS } from '@/data/articlePhotos'
 import { SITE_PHOTOS } from '@/data/sitePhotos'
 import { plateLines } from '@/lib/plateText'
 
@@ -57,8 +58,8 @@ describe('photos', () => {
 
   it('in public/photos are all listed, described in four languages and light enough', () => {
     const files = readdirSync('public/photos').map((name) => `/photos/${name}`)
-    assert.deepEqual(files.sort(), Object.keys(SITE_PHOTOS).sort())
-    for (const [src, photo] of Object.entries(SITE_PHOTOS)) {
+    assert.deepEqual(files.sort(), Object.keys(ALL_PHOTOS).sort())
+    for (const [src, photo] of Object.entries(ALL_PHOTOS)) {
       assert.ok(statSync(path.join('public', src)).size < 400_000, `too heavy: ${src}`)
       for (const text of Object.values(photo.alt)) assert.ok(text.trim().length > 10, `no description: ${src}`)
     }
@@ -66,14 +67,24 @@ describe('photos', () => {
 
   it('that are written in a page or an article are all listed', () => {
     const used = SHOWN.flatMap((line) => line.match(/\/photos\/[\w-]+\.\w+/g) ?? [])
-    assert.deepEqual([...new Set(used)].filter((src) => !(src in SITE_PHOTOS)), [])
+    assert.deepEqual([...new Set(used)].filter((src) => !(src in ALL_PHOTOS)), [])
+  })
+
+  it('are in the short list when a page shows them, and in the list for articles when only articles do', () => {
+    assert.deepEqual(Object.keys(SITE_PHOTOS).filter((src) => src in ARTICLE_PHOTOS), [])
+    // Articles and the drawn pictures for shared links are made on the server; everything else runs in the browser.
+    const onPages = SHOWN.filter((line) => !/^(content\/blog|data\/(sitePhotos|articlePhotos)\.ts|data\/sharePictures\.json)/.test(line))
+      .flatMap((line) => line.match(/\/photos\/[\w-]+\.\w+/g) ?? [])
+    assert.deepEqual([...new Set(onPages)].filter((src) => !(src in SITE_PHOTOS)), [])
+    const inTheBrowser = shownLines(['app', 'components', 'context', 'lib']).filter((line) => /data\/articlePhotos/.test(line) && !/^app\/(km\/)?blog\/\[slug\]\/page\.tsx/.test(line))
+    assert.deepEqual(inTheBrowser, [])
   })
 
   it('from outside name the author, the licence and the source', () => {
-    for (const [src, { credit }] of Object.entries(SITE_PHOTOS)) {
+    for (const [src, { credit }] of Object.entries(ALL_PHOTOS)) {
       if (!credit) continue
       assert.ok(credit.author, src)
-      assert.match(credit.licence, /^(CC0|CC BY(-SA)? \d\.\d|Public domain)$/, src)
+      assert.match(credit.licence, /^(CC0|CC BY(-SA)? \d\.\d( [A-Z]{2})?|Public domain)$/, src)
       assert.match(credit.licenceUrl, /^https:\/\/creativecommons\.org\//, src)
       assert.match(credit.source, /^https:\/\//, src)
     }

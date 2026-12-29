@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
+import { readFileSync } from 'fs'
 import path from 'path'
 import { OPTIMIZED_IMAGE_REMOTE_PATTERNS } from './config/imageHosts.mjs'
 import { UPLOADS_CONTENT_SECURITY_POLICY } from './config/uploadsPolicy.mjs'
+
+const REVIEW_LINKS = JSON.parse(readFileSync(new URL('./data/reviewLinks.json', import.meta.url), 'utf8'))
 
 const isFigma = Boolean(process.env.FIGMA)
 
@@ -127,7 +130,10 @@ const nextConfig = {
     // The blog's categories are now the five content pillars (data/searchQuestions.ts). The three old category
     // addresses lead to the pillar their post moved to, so no old link ends on a missing page.
     return [
-      { source: '/blog/category/getting-started', destination: '/blog/category/children-and-family', permanent: true },
+      // The QR code on the review card of each dojang (data/reviewLinks.json): to its Google review window, or to the
+    // dojang's own page while there is no link yet. Temporary redirects, so a printed card works after a change.
+    ...Object.entries(REVIEW_LINKS).map(([name, { google, page }]) => ({ source: `/review/${name}`, destination: google || page, permanent: false })),
+    { source: '/blog/category/getting-started', destination: '/blog/category/children-and-family', permanent: true },
       { source: '/blog/category/belts-grading', destination: '/blog/category/taekwondo-education', permanent: true },
       { source: '/blog/category/training', destination: '/blog/category/taekwondo-education', permanent: true },
       // Articles rewritten under a new address on 2026-12-23: the old address leads to the new article.

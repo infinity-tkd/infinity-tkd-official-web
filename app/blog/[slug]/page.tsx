@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ChevronRight, Clock, UserRound } from 'lucide-react'
+import { ArticleInvitation } from '@/components/blog/ArticleInvitation'
 import { PostBody } from '@/components/blog/PostBody'
 import { PostCard } from '@/components/blog/PostCard'
 import { ShareButtons } from '@/components/blog/ShareButtons'
@@ -16,9 +17,11 @@ import { khmerText, khmerWords } from '@/lib/khmerText'
 import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { PhotoCredit } from '@/components/ui/PhotoCredit'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, shareImageUrl, toMeta } from '@/lib/blog'
 import { DEFAULT_AUTHOR } from '@/lib/blogParse'
 import { faqItemsOf } from '@/lib/blogFaq'
+import { splitForInvitation } from '@/lib/blogInvitation'
 import { sourcesOf } from '@/lib/blogSources'
 import { relatedLinks } from '@/lib/answers'
 import { articleLanguages, khmerArticlePath } from '@/lib/khmerAddress'
@@ -135,6 +138,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   // The article is English; the words around it follow the visitor's language.
   const say = khmerText(BLOG_KM)
+  const [opening, rest] = splitForInvitation(post.content)
 
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
@@ -211,7 +215,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 />
               </div>
               {post.cover.caption && <figcaption className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">{post.cover.caption}</figcaption>}
-              <PhotoCredit src={post.cover.src} className="mt-3 text-zinc-500 dark:text-zinc-400" />
+              <PhotoCredit credit={ALL_PHOTOS[post.cover.src]?.credit} className="mt-3 text-zinc-500 dark:text-zinc-400" />
             </figure>
           )}
 
@@ -233,7 +237,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             )}
 
             <div className={hasToc ? 'lg:col-start-1 lg:row-start-1 min-w-0' : 'lg:col-span-2 max-w-3xl min-w-0'}>
-              <PostBody>{post.content}</PostBody>
+              <PostBody>{opening}</PostBody>
+              {rest && (
+                <>
+                  <ArticleInvitation text={say('Near Phnom Penh? The first class is free, from age 4.')} label={say('Book a free class')} />
+                  <PostBody>{rest}</PostBody>
+                </>
+              )}
 
               {post.tags.length > 0 && (
                 <ul className="mt-10 flex flex-wrap gap-2" aria-label="Tags">
@@ -285,9 +295,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <CtaBanner
             eyebrow={say('Train with us')}
             title={say('Ready to step on the mat?')}
-            description={say('Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team.')}
+            description={say('Your first class is free, at either of our Phnom Penh dojangs.')}
             href="/free-class"
-            label={say('Book a free trial')}
+            label={say('Book a free class')}
           />
         </div>
       </article>

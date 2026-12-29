@@ -16,7 +16,7 @@ export const trickingAcrobaticsItems: LibraryItem[] = [
     summary:
       'A horizontal 360-degree aerial roll over an inverted axis without hands touching the floor.',
     steps: [
-      'Execute a deep U-dip approach step to lower center of mass.',
+      'Execute a deep U-dip approach step to lower centre of mass.',
       'Swing your torso upward and kick the back leg hard toward the ceiling (Butterfly Kick takeoff).',
       'Once both legs are horizontal in the air, snap your arms tight into your chest.',
       'Execute a full 360-degree longitudinal axial spin in mid-air.',

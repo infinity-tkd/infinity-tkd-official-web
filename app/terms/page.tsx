@@ -99,7 +99,7 @@ export default function TermsPage() {
       </div>
 
       <p>
-        These Terms of Service govern enrollment, participation, and access to all training facilities, programs, and digital curriculum provided by Infinity Taekwondo across our Phnom Penh branches (Kouk Khleang Branch and Olympic Branch).
+        These Terms of Service govern enrollment, participation, and access to all training facilities, programmes, and digital curriculum provided by Infinity Taekwondo across our Phnom Penh branches (Kouk Khleang Branch and Olympic Branch).
       </p>
 
       {/* SECTION 1 */}
@@ -118,10 +118,10 @@ export default function TermsPage() {
           <strong>Bowing Protocol:</strong> Students and instructors must bow upon entering or exiting the training mat (Dojang), acknowledging the masters, national flags, and fellow peers.
         </li>
         <li>
-          <strong>Uniform (Dobok) Standard:</strong> An official, clean Infinity Taekwondo Dobok with the student&rsquo;s current belt rank must be worn at all regular classes. Jewelry, watches, and outdoor footwear must be removed prior to stepping onto the mats.
+          <strong>Uniform (Dobok) Standard:</strong> An official, clean Infinity Taekwondo Dobok with the student&rsquo;s current belt rank must be worn at all regular classes. Jewellery, watches, and outdoor footwear must be removed prior to stepping onto the mats.
         </li>
         <li>
-          <strong>Zero Tolerance for Bullying &amp; Aggression:</strong> Taekwondo techniques must never be used outside the Dojang for aggression. Malicious behavior, reckless conduct, or unsportsmanlike attitude will result in immediate expulsion without refund.
+          <strong>Zero Tolerance for Bullying &amp; Aggression:</strong> Taekwondo techniques must never be used outside the Dojang for aggression. Malicious behaviour, reckless conduct, or unsportsmanlike attitude will result in immediate expulsion without refund.
         </li>
       </ul>
 
@@ -132,7 +132,7 @@ export default function TermsPage() {
           <AlertTriangle className="w-4 h-4" /> Assumption of Inherent Martial Arts Risk
         </div>
         <p className="leading-relaxed">
-          Martial arts training, partner self-defense (Hosinsul) drills, jumping and acrobatic kicks, board breaking (Kyukpa), and physical conditioning involve inherent risks of injury (including sprains, fractures, concussions, and muscular strain).
+          Martial arts training, partner self-defence (Hosinsul) drills, jumping and acrobatic kicks, board breaking (Kyukpa), and physical conditioning involve inherent risks of injury (including sprains, fractures, concussions, and muscular strain).
         </p>
       </div>
 

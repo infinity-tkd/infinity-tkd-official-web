@@ -86,7 +86,6 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
                 : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
             )}
           >
-            <span aria-hidden="true">{lang.flag}</span>
             <span className="truncate">{lang.nativeName}</span>
           </button>
         ))}
@@ -114,7 +113,6 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-brand-red'
             )}
           >
-            <span aria-hidden="true">{lang.flag}</span>
             <span>{lang.nativeName}</span>
           </button>
         ))}
@@ -143,7 +141,8 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
       >
         {/* The globe is only decoration: it makes way on the narrowest phones and in the tight desktop header (1024-1279px). */}
         <Globe className="w-3.5 h-3.5 text-zinc-500 shrink-0 max-[21.25em]:hidden lg:max-xl:hidden" aria-hidden="true" />
-        <span className="mr-0.5" aria-hidden="true">{currentLanguageOption.flag}</span>
+        {/* No flags: a language is not a country, and Windows shows the two letters of the country instead ("GB"). */}
+        <span className="font-semibold sm:hidden">{currentLanguageOption.short}</span>
         <span className="hidden sm:inline-block font-semibold">{currentLanguageOption.nativeName}</span>
         <ChevronDown
           className={cn('w-3 h-3 text-zinc-400 transition-transform duration-300 shrink-0', isOpen && '-rotate-180')}
@@ -172,12 +171,9 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
                     : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 )}
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-base" aria-hidden="true">{lang.flag}</span>
-                  <div>
-                    <span className="block font-bold">{lang.nativeName}</span>
-                    <span className="text-[11px] text-zinc-400 font-normal">{lang.label}</span>
-                  </div>
+                <div>
+                  <span className="block font-bold">{lang.nativeName}</span>
+                  <span className="text-[11px] text-zinc-500 font-normal">{lang.label}</span>
                 </div>
                 {isSelected && <Check className="w-4 h-4 text-brand-red" />}
               </button>

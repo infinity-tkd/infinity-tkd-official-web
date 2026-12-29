@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [safety, injuries, concussion, kids, parents]
+cover: /photos/stacked-mats.jpg
+coverAlt: "A 3D picture of five thick training mats in blue and red, with a white belt on top"
 related: [preventing-taekwondo-injuries, choose-taekwondo-school-phnom-penh, is-taekwondo-good-for-kids]
 seoTitle: "Is Taekwondo Safe for Kids? Ask Any Club This"
 ---
@@ -46,7 +48,7 @@ If you get irritation in place of answers, that is an answer too.
 
 ## Our own answers
 
-We do not run a sparring programme, so kicking at another student's head is no part of our classes. Children are grouped by age, starting with the Little Tigers, who are 4 to 6. A coach has to stop when a child is hurt, afraid or asks to stop. The other rules, and whom to tell if something is wrong, are on our [safeguarding page](/safeguarding).
+We do not run a sparring programme, so kicking at another student's head is no part of our classes. From Tuesday to Friday, Kouk Khleang has classes for children only. At weekends, and at the Olympic Stadium, all ages share one class. A coach has to stop when a child is hurt, afraid or asks to stop. The other rules, and whom to tell if something is wrong, are on our [safeguarding page](/safeguarding).
 
 No class is free of accidents. Children land badly, stub toes and pull muscles in a dojang as they do in a playground.
 

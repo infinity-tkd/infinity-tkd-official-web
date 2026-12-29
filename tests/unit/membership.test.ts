@@ -99,10 +99,13 @@ describe('content/pricing.json', () => {
         const full = path.join(folder, name)
         return statSync(full).isDirectory() ? files(full) : /\.(tsx?|json|md)$/.test(name) ? [full] : []
       })
+    // The words drawn into the picture for shared links: a page drops its picture once the price in it is not the
+    // price in the editor (lib/sharePictures.ts, tests/unit/sharePictures.test.ts).
+    const DRAWN = path.join('data', 'sharePictures.json')
     // The current prices and the ones before December 2026. A code comment is not shown to anyone, and $45^\circ$ is an
     // angle in a lesson.
     const price = /\$\s?(?:45|50|52|65|68|72|79|85|90|96|99|120|270|540)\b(?!,\d|\.\d|\^)/
-    const found = ['app', 'components', 'config', 'content', 'data', 'lib'].flatMap(files).flatMap((file) =>
+    const found = ['app', 'components', 'config', 'content', 'data', 'lib'].flatMap(files).filter((file) => file !== DRAWN).flatMap((file) =>
       readFileSync(file, 'utf8')
         .split('\n')
         .flatMap((line, index) => (price.test(line) && !/^\s*(\/\/|\/?\*)/.test(line) ? [`${file}:${index + 1} ${line.trim().slice(0, 90)}`] : []))

@@ -6,7 +6,7 @@
  * it needed (2026-12-28). No photo is downloaded here, only the address that the browser picks is read.
  */
 import { expect, test } from '@playwright/test'
-import { SITE_PHOTOS } from '@/data/sitePhotos'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 
 const SCREENS = [
   { name: 'phone', width: 390, height: 844, deviceScaleFactor: 3 },
@@ -16,7 +16,7 @@ const SCREENS = [
   { name: 'MacBook', width: 1440, height: 900, deviceScaleFactor: 2 },
   { name: 'big screen', width: 1920, height: 1080, deviceScaleFactor: 1 },
 ]
-const PAGES = ['/', '/about', '/academy', '/free-class', '/locations', '/programs/adult-taekwondo', '/blog', '/blog/how-to-kick-higher']
+const PAGES = ['/', '/about', '/academy', '/free-class', '/locations', '/programs/adult-taekwondo', '/programs/teen-taekwondo', '/locations/olympic-stadium', '/blog', '/blog/how-to-kick-higher']
 
 for (const { name, width, height, deviceScaleFactor } of SCREENS) {
   test(`photos have enough dots on a ${name}`, async ({ browser }) => {
@@ -45,7 +45,7 @@ for (const { name, width, height, deviceScaleFactor } of SCREENS) {
         if (photo.width < 100) continue
         const query = new URL(photo.address).searchParams
         const src = query.get('url') ?? ''
-        const file = SITE_PHOTOS[src]
+        const file = ALL_PHOTOS[src]
         expect(file, `${path}: ${src} is not listed in data/sitePhotos.ts`).toBeTruthy()
         const drawn = photo.fit === 'cover' ? Math.max(photo.width, (photo.height * file.width) / file.height) : photo.width
         // A photo cannot have more dots than its own file.
@@ -60,3 +60,27 @@ for (const { name, width, height, deviceScaleFactor } of SCREENS) {
     expect(soft).toEqual([])
   })
 }
+
+/**
+ * A lazy photo is only asked for after the page is laid out. On the first screen of a phone that is too late: the About
+ * page showed its founders 1.4 seconds later than its text (2026-12-29, simulated mid-range phone).
+ */
+test('a photo on the first screen of a phone is asked for at once', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })
+  const page = await context.newPage()
+  const late: string[] = []
+  for (const path of [...PAGES, '/pricing', '/library', '/km/about', '/km/programs/teen-taekwondo']) {
+    await page.goto(path, { waitUntil: 'load' })
+    const waiting = await page.evaluate(() =>
+      Array.from(document.images)
+        .filter((image) => {
+          const frame = image.getBoundingClientRect()
+          return image.loading === 'lazy' && frame.top < innerHeight && frame.bottom > 0 && frame.width * frame.height > 40_000
+        })
+        .map((image) => image.getAttribute('src') ?? '')
+    )
+    late.push(...waiting.map((src) => `${path}: ${decodeURIComponent(src)}`))
+  }
+  await context.close()
+  expect(late).toEqual([])
+})

@@ -203,7 +203,7 @@ test.describe('what each visitor came for', () => {
     await expect(main.getByRole('link', { name: /^Start for \$\d+$/ })).toHaveAttribute('href', '/pricing')
     const where = page.getByRole('region', { name: 'Where to train' })
     await expect(where.getByText('Tuesday to Friday')).toBeVisible()
-    await expect(where.getByText('06:00 PM – 08:00 PM').first()).toBeVisible()
+    await expect(where.getByText('6:00 PM – 8:00 PM').first()).toBeVisible()
     // The classes for children only are not offered to an adult.
     await expect(where.getByText(/Kids/)).toHaveCount(0)
     await expect(where.getByRole('link', { name: /Kouk Khleang/ })).toHaveAttribute('href', '/locations/kouk-khleang-sen-sok')
@@ -230,8 +230,8 @@ test.describe('windows that open over the page', () => {
     const WINDOWS: [string, RegExp[], RegExp][] = [
       ['/academy', [], /see the course|view syllabus/i],
       // Its cards used to be painted over the window: it opened inside a box that fades in.
-      ['/library', [/^History/i], /full article reader/i],
-      ['/library/history', [/heritage/i], /kwan/i],
+      ['/library', [/^Show all/i], /taegeuk/i],
+      ['/library/history', [/9 schools/i], /kwan/i],
       ['/library/poomsae', [], /taegeuk/i],
       ['/library/hosinsul', [/^techniques/i], /release|snapping/i],
       ['/achievements', [], /sea games/i],

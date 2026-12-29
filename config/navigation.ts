@@ -69,8 +69,14 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         href: '/programs/kids-taekwondo',
         label: (t) => t.footer.kidsProgram,
-        description: 'Classes for children, by age group',
+        description: 'Classes for children from age 4',
         icon: Smile,
+      },
+      {
+        href: '/programs/teen-taekwondo',
+        label: (t) => t.footer.teenProgram,
+        description: 'Classes for ages 12 to 17',
+        icon: Users,
       },
       {
         href: '/programs/adult-taekwondo',
@@ -265,6 +271,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { href: '/academy', label: (t) => t.footer.syllabus },
       { href: '/programs/kids-taekwondo', label: (t) => t.footer.kidsProgram },
+      { href: '/programs/teen-taekwondo', label: (t) => t.footer.teenProgram },
       { href: '/programs/adult-taekwondo', label: (t) => t.footer.adultProgram },
       { href: '/library', label: (t) => t.nav.library },
       { href: '/pricing', label: (t) => t.footer.pricing },

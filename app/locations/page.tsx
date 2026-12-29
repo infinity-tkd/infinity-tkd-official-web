@@ -265,7 +265,7 @@ export default function LocationsPage() {
 
                 <div className="dark space-y-4 rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-white sm:p-8">
                   <div>
-                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">{say('Free Trial Booking')}</span>
+                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">{say('Free class')}</span>
                     <h3 className="text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
                       {say('Train At')} {activeBranch.name.split(' (')[0]}
                     </h3>

@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext } from '@playwright/test'
 import { SHARE_DESCRIPTION, SHARE_IMAGE } from '@/lib/seo'
+import { SHARE_PICTURES } from '@/lib/sharePictures'
 import { SITE } from './helpers'
 
 /**
@@ -48,6 +49,20 @@ test.describe('link previews', () => {
       expect(head, 'the old address is nowhere in the head').not.toContain('infinitytaekwondo.com')
     })
   }
+
+  test('the pages people share most have a picture of their own, in English and in Khmer', async ({ request, baseURL }) => {
+    for (const [path, { file }] of Object.entries(SHARE_PICTURES)) {
+      for (const address of [path, `/km${path}`]) {
+        const head = await headOf(request, `${baseURL}${address}`)
+        expect(tag(head, 'og:image'), address).toBe(`${SITE}${file}`)
+        expect(tag(head, 'twitter:image'), address).toBe(`${SITE}${file}`)
+        expect(tag(head, 'og:image:type'), address).toBe('image/jpeg')
+      }
+      const picture = await request.get(`${baseURL}${file}`, { headers: CRAWLER })
+      expect(picture.status(), file).toBe(200)
+      expect(picture.headers()['content-type'], file).toBe('image/jpeg')
+    }
+  })
 
   test('the picture is public, a real 1200 x 630 PNG and small', async ({ request, baseURL }) => {
     const response = await request.get(`${baseURL}${SHARE_IMAGE.url}`, { headers: CRAWLER })

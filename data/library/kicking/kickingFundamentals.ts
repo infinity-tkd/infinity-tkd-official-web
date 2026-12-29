@@ -543,7 +543,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
         title: 'Application and Combination',
         details: [
           'Drill both front leg (quick push) and rear leg (power push) versions.',
-          'Push Kick -> Roundhouse Kick (defense to offense).',
+          'Push Kick -> Roundhouse Kick (defence to offence).',
           'Push Kick -> Back Kick (counter after reset).',
           'Jumping Push Kick (Twio Mil Chagi) for freestyle dynamics.',
         ],
@@ -601,7 +601,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       freestyleTricking:
         'Develops takeoff power for linear aerials. Used in sequences like: Push -> Tornado Kick, Push -> Pop 540, Push -> Hook Kick combination for flow.',
       combinations: [
-        'Push Kick -> Roundhouse Kick (defense to offense)',
+        'Push Kick -> Roundhouse Kick (defence to offence)',
         'Push Kick -> Back Kick (counter after reset)',
         'Push Kick -> Hook Kick (flow sequence)',
       ],
@@ -1507,7 +1507,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
     beltLevel: 'Green Belt and Above',
     badgeColor: '#09BB00',
     kickTrajectory: 'thrust',
-    strikingSurface: 'Center of the heel (Dwikkumchi) with ankle flexed',
+    strikingSurface: 'Centre of the heel (Dwikkumchi) with ankle flexed',
     targetArea: 'Solar Plexus, Liver, Floating Ribs, Center Torso Hogu',
     summary:
       "The Back Kick (Dwit Chagi) is a rearward thrusting kick that delivers force through the heel, targeting an opponent approaching from behind or directly in front after a turn. It represents counterattack mastery, demanding sharp body awareness and perfect control of direction. In sparring, it's one of the most powerful counter techniques, while in freestyle or demo performances, it's valued for its explosive speed and accuracy when combined with spins or jumps.",
@@ -1529,7 +1529,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
       },
       {
         title: 'Heel Contact',
-        desc: 'Strike through the center of the heel for maximum penetration.',
+        desc: 'Strike through the centre of the heel for maximum penetration.',
       },
       {
         title: 'Core Engagement',
@@ -1676,7 +1676,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
     steps: [
       'From fighting stance, look over your shoulder toward the target.',
       'Turn hips and shoulders away from the opponent while lifting the rear knee straight up toward the chest.',
-      'Drive the kicking leg straight backward using hip thrust, striking with the center of the heel.',
+      'Drive the kicking leg straight backward using hip thrust, striking with the centre of the heel.',
       'Snap the leg back quickly to the chamber position after impact.',
       'Return smoothly to fighting stance and reestablish defensive guard.',
     ],
@@ -1868,7 +1868,7 @@ export const kickingFundamentalsItems: LibraryItem[] = [
     performanceAndApplication: {
       competition:
         'Used in advanced poomsae for demonstrating hip flexibility and precision. In freestyle poomsae, it’s a clean linking or setup move for more acrobatic kicks (e.g., 540 -> Twist, or Twist -> Tornado Roundhouse).',
-      poomsae: 'Practiced in high Dan patterns (Keumgang / Hansoo).',
+      poomsae: 'Practised in high Dan patterns (Keumgang / Hansoo).',
       freestyleTricking:
         'Combines naturally with Roundhouse, Hook, and Axe Kicks. Often used as a transition kick in tricking combos (e.g., Cheat 720 -> Twist Kick -> Hook Kick).',
       combinations: [

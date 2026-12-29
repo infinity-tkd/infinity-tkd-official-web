@@ -342,7 +342,7 @@ export const poomsaeI18n: Record<string, PoomsaeI18nDictionary> = {
     cardKeyTechLabel: 'Key Techniques:',
     nonLinearDanProgressionTitle: 'Non-Linear Dan Progression:',
     competitionDynamicsTitle: 'Competition Floor Spatial Challenge:',
-    selfDefenseBunkaiTitle: 'Self-Defense (Hosinsul Bunkai):',
+    selfDefenseBunkaiTitle: 'Self-Defence (Hosinsul Bunkai):',
 
     dualityPairTitle: 'Philosophical Duality Pair:',
     oppositeCounterpartLabel: 'Opposite Counterpart:',
@@ -1279,16 +1279,16 @@ export function getPoomsaeFoundations(lang: string): PoomsaeFoundationsData {
       }
     default:
       return {
-        title: 'Poomsae Foundations: Essence, Origins & Master Principles',
+        title: 'What poomsae is, and where it comes from',
         koreanTitle: '품새의 본질과 수련 요결 (Poomsae Principles)',
         whatIsPoomsae: {
           title: 'What is Poomsae? (Patterns)',
           definition:
             'Patterns, or Poomsae, are pre-arranged sequences of movements that create a unified martial form featuring a comprehensive range of Taekwondo techniques.',
           origins:
-            'Poomsae initially developed as a method to practice offensive and defensive techniques without requiring a training partner. Drawing from traditional Korean martial arts (Taekkyeon, Subak) and Japanese Kata, Poomsae forms the base of modern Taekwondo curriculum and belt promotion grading.',
+            'Poomsae initially developed as a method to practise offensive and defensive techniques without requiring a training partner. Drawing from traditional Korean martial arts (Taekkyeon, Subak) and Japanese Kata, Poomsae forms the base of modern Taekwondo curriculum and belt promotion grading.',
           combatSimulation:
-            'Pre-arranged patterns offer practitioners the vital opportunity to master techniques by simulating real-time defense and attack against imaginary opponents from all directions.',
+            'Pre-arranged patterns offer practitioners the vital opportunity to master techniques by simulating real-time defence and attack against imaginary opponents from all directions.',
           mindBodyIntegration:
             'Without the chaotic pressure of free sparring, Poomsae allows you to explore techniques fully and focus on absolute precision, balance, and complete biomechanical extension. To execute Poomsae at an elite level requires the mind and body to move as one unified instrument. Competition Poomsae is an excellent demonstration of how mental focus and physical mastery come together.',
         },
@@ -1299,15 +1299,15 @@ export function getPoomsaeFoundations(lang: string): PoomsaeFoundationsData {
           pillars: [
             {
               title: 'Preserving Core Striking & Blocking',
-              desc: 'Olympic-style sparring (Kyorugi) is almost exclusively kick-oriented. Poomsae actively preserves knife-hand strikes, elbow strikes, spear-hand thrusts, and multi-level blocks that form the real self-defense arsenal.',
+              desc: 'Olympic-style sparring (Kyorugi) is almost exclusively kick-oriented. Poomsae actively preserves knife-hand strikes, elbow strikes, spear-hand thrusts, and multi-level blocks that form the real self-defence arsenal.',
             },
             {
               title: 'Biomechanical Balance & Grounded Posture',
               desc: 'Unlike sparring where competitors bounce lightly on their toes for speed, Poomsae instills deep rooted stances (Ap-kubi, Dwi-kubi, Beom-seogi, Hakdari-seogi) that develop deep muscular balance and core power.',
             },
             {
-              title: 'Self-Defense (Hosinsul) Bunkai Applications',
-              desc: 'Every block, grab, and strike in a pattern carries practical combat applications for close-quarter street defense, joint manipulation, and vital-point neutralization.',
+              title: 'Self-Defence (Hosinsul) Bunkai Applications',
+              desc: 'Every block, grab, and strike in a pattern carries practical combat applications for close-quarter street defence, joint manipulation, and vital-point neutralization.',
             },
           ],
         },
@@ -1325,7 +1325,7 @@ export function getPoomsaeFoundations(lang: string): PoomsaeFoundationsData {
             {
               title: '2. Weak or Floating Stances (Footwork Stability)',
               koreanTitle: '불안정한 보법 (Weak Base)',
-              problem: 'Adopting high, loose sparring-style stances where the center of gravity floats and heels lift off the mat.',
+              problem: 'Adopting high, loose sparring-style stances where the centre of gravity floats and heels lift off the mat.',
               correction:
                 'Unlike sparring where stances are used for speed and mobility, stances in Poomsae must be strong, grounded, stable, and geometrically correct. Lock the rear foot at the exact required angle (e.g. 30° in Ap-kubi) and maintain solid floor connection.',
             },
@@ -1979,10 +1979,10 @@ export function getYudanjaGuide(lang: string): YudanjaGuideData {
       }
     default:
       return {
-        title: 'The Yudanja Poomsae Series: 1st Dan to 9th Dan Grandmastery',
+        title: 'The black belt forms, 1st to 9th Dan',
         koreanTitle: '유단자 품새 (Dan Grade Master Curriculum)',
         definition:
-          'In World Taekwondo (WT) and Kukkiwon style, the Black Belt Dan grade patterns are officially designated as the Yudanja Poomsae series. While the Taegeuk series governs Kup (color belt) grades, the Yudanja series guides practitioners from 1st Dan Black Belt through 9th Dan Grandmaster.',
+          'In World Taekwondo (WT) and Kukkiwon style, the Black Belt Dan grade patterns are officially designated as the Yudanja Poomsae series. While the Taegeuk series governs Kup (colour belt) grades, the Yudanja series guides practitioners from 1st Dan Black Belt through 9th Dan Grandmaster.',
         contrastWithTaegeuk: {
           title: 'Contrasting the Yudanja Series with Taegeuk Poomsae',
           summary:
@@ -2006,7 +2006,7 @@ export function getYudanjaGuide(lang: string): YudanjaGuideData {
             {
               aspect: 'Application Depth',
               taegeuk: 'Fundamental offensive and defensive coordination',
-              yudanja: 'Advanced joint locks, vital-point strikes, and street self-defense (Hosinsul) combat simulation',
+              yudanja: 'Advanced joint locks, vital-point strikes, and street self-defence (Hosinsul) combat simulation',
             },
           ],
         },
@@ -2151,13 +2151,13 @@ export function getYudanjaGuide(lang: string): YudanjaGuideData {
           },
         ],
         gradingsAndCompetition: {
-          title: 'Dan Gradings, Non-Linear Progression & Competition Dynamics',
+          title: 'Dan tests and competitions',
           nonLinearProgression:
             'Progression through Dan Grade Poomsae is not as linear as Kup Grade Poomsae. It is common for Dan Grades to learn patterns well in advance of their grade exam—both for competition preparation and because of the required multi-year waiting intervals between Dan exams (e.g. 1 year for 1st Dan, 2 years for 2nd Dan, 3 years for 3rd Dan, up to 8–9 years for 8th/9th Dan).',
           competitionDynamics:
             'The rich variety of unique floor patterns and advanced biomechanics makes the Yudanja series the centerpiece of recognized Poomsae competitions worldwide (Cadet, Junior, Under 30, Under 40, Under 50, Under 60, and Masters divisions).',
           selfDefenseBunkai:
-            'Poomsae is designed to simulate combat attack and defense without a partner. At the Yudanja Dan level, students must dedicate time to understanding how each movement functions as a direct self-defense application (Hosinsul / Bunkai), beyond mere aesthetic performance.',
+            'Poomsae is designed to simulate combat attack and defence without a partner. At the Yudanja Dan level, students must dedicate time to understanding how each movement functions as a direct self-defence application (Hosinsul / Bunkai), beyond mere aesthetic performance.',
         },
         authoritativeClarifications: {
           hansooNote: 'Official Clarification: 8th Dan Poomsae is officially named "Hansoo" (한수 / 漢水, meaning water). Citations referencing "Haelo" or "Haero" are obsolete typographical errors.',
@@ -2338,7 +2338,7 @@ export const EN_FOUR_EXECUTION_ELEMENTS: FourExecutionElementsData = {
       concept: 'Spatial orientation governing which angle the practitioner faces throughout the form.',
       details: [
         '12 o’clock (Front / Buk - 북): Direct engagement with imaginary forward opponent.',
-        '3 o’clock (Right / Dong - 동): 90-degree lateral flank defense and counter-attack.',
+        '3 o’clock (Right / Dong - 동): 90-degree lateral flank defence and counter-attack.',
         '6 o’clock (Rear / Nam - 남): Return path, retrogression, and rear threat neutralization.',
         '9 o’clock (Left / Seo - 서): Initial 90-degree pivot initiating all horizontal lines.',
       ],
@@ -2348,7 +2348,7 @@ export const EN_FOUR_EXECUTION_ELEMENTS: FourExecutionElementsData = {
     {
       id: 'stance',
       title: '3. Stance (서기 / Stance)',
-      koreanTitle: '서기 (Weight Distribution & Center of Gravity)',
+      koreanTitle: '서기 (Weight Distribution & Centre of Gravity)',
       concept: 'Positioning and spacing of feet, knee flexion, and body weight distribution.',
       details: [
         'Ap-seogi (Walking Stance): 50/50 equal balance, 1 foot-length step, naturally upright.',
@@ -2376,7 +2376,7 @@ export const EN_FOUR_EXECUTION_ELEMENTS: FourExecutionElementsData = {
     },
   ],
   wangFloorRule: {
-    title: 'The "王" (King) Floor Plan & The Trigram Stepping Law',
+    title: 'The floor pattern, shaped like 王 (king)',
     chineseCharacter: '王',
     definition:
       'In Taegeuk forms, the three horizontal lines of the Chinese character "王" directly represent the three lines of the I Ching trigram. The top line represents Heaven, the middle line represents Man, and the bottom line represents Earth.',
@@ -2388,7 +2388,7 @@ export const EN_FOUR_EXECUTION_ELEMENTS: FourExecutionElementsData = {
       'This direct correlation allows the martial artist to literally write the cosmological trigram across the dojang floor through their physical footsteps.',
   },
   clockSystem: {
-    title: 'The Classical 4-Point Clock System',
+    title: 'Directions as hours on a clock',
     description:
       'To eliminate directional ambiguity during practice and grading, classical poomsae treatises assign clock hours to all four quadrants.',
     directions: [
@@ -2437,7 +2437,7 @@ export const KM_FOUR_EXECUTION_ELEMENTS: FourExecutionElementsData = {
     {
       id: 'stance',
       title: '៣. ជំហរគ្រឹះ (Stance / 서기)',
-      koreanTitle: '서기 (Weight Distribution & Center of Gravity)',
+      koreanTitle: '서기 (Weight Distribution & Centre of Gravity)',
       concept: 'ទីតាំង និងគម្លាតនៃប្រអប់ជើង ការបត់ជង្គង់ និងការបែងចែកទម្ងន់រាងកាយឱ្យមានលំនឹង។',
       details: [
         'Ap-seogi (ជំហរដើរធម្មតា)៖ ទម្ងន់ ៥០/៥០ ស្មើគ្នា ជំហានប្រវែង ១ ប្រអប់ជើង ដងខ្លួនត្រង់បែបធម្មជាតិ។',
@@ -2526,7 +2526,7 @@ export const ZH_FOUR_EXECUTION_ELEMENTS: FourExecutionElementsData = {
     {
       id: 'stance',
       title: '3. 稳固步法 (서기 / Stance)',
-      koreanTitle: '서기 (Weight Distribution & Center of Gravity)',
+      koreanTitle: '서기 (Weight Distribution & Centre of Gravity)',
       concept: '双足间距、膝盖屈曲弹性以及全身重心中轴在地面上的稳定分布。',
       details: [
         '前步 / 自然步 (Ap-seogi)：重心 50/50 平均分布，步幅为单脚自然迈步长，上身中正挺拔。',
@@ -2615,7 +2615,7 @@ export const KO_FOUR_EXECUTION_ELEMENTS: FourExecutionElementsData = {
     {
       id: 'stance',
       title: '3. 서기 (서기 / Stance)',
-      koreanTitle: '서기 (Weight Distribution & Center of Gravity)',
+      koreanTitle: '서기 (Weight Distribution & Centre of Gravity)',
       concept: '양발의 위치, 보폭, 무릎의 탄력 각도 및 신체 중심(단전)의 안정된 하중 배분.',
       details: [
         '앞서기(Walking Stance): 체중 50/50 균등 배분, 1발 길이 자연스러운 보폭, 곧은 상체.',
@@ -2717,10 +2717,10 @@ export const EN_EIGHT_PERFORMANCE_PILLARS: EightPerformancePillarsData = {
     },
     {
       number: 6,
-      title: 'Balance & Center of Gravity (균형 / Gyunhyeong)',
+      title: 'Balance & Centre of Gravity (균형 / Gyunhyeong)',
       koreanTitle: '신체 균형과 중심 유지 (Equilibrium & Weight Distribution)',
       summary: 'Staying rooted in the stance without wobbling or leaning; maintaining upright spine alignment throughout transitions and high kicks.',
-      executionGuide: 'Keep your center of gravity low and stable (Danjeon). Do not rise or drop your head during horizontal steps unless mandated by the stance transition.',
+      executionGuide: 'Keep your centre of gravity low and stable (Danjeon). Do not rise or drop your head during horizontal steps unless mandated by the stance transition.',
       masterCue: 'A master’s head stays on a level plane throughout the stepping lines.',
     },
     {
@@ -2783,7 +2783,7 @@ export const KM_EIGHT_PERFORMANCE_PILLARS: EightPerformancePillarsData = {
     {
       number: 5,
       title: '៥. ឥរិយាបថ និងលំនឹងរាងកាយ (Posture & Balance / 자세와 중심)',
-      koreanTitle: '무게중심 제어 (Center of Gravity Control)',
+      koreanTitle: '무게중심 제어 (Centre of Gravity Control)',
       summary: 'ការគ្រប់គ្រងចំណុចកណ្តាលនៃទំនាញផែនដី (Danjeon) តាមរយៈជំហររឹងមាំ ដែលអនុញ្ញាតឱ្យបញ្ចេញកម្លាំងចលករជាអតិបរមាដោយមិនបាត់បង់លំនឹង។',
       executionGuide: 'រក្សាឆ្អឹងខ្នងឱ្យត្រង់ និងស្មាឱ្យស្មើ។ កុំងក់ក្បាលឡើងចុះនៅពេលបោះជំហាន។ រំកិលខ្លួនយ៉ាងរលូនលើកម្រាល។',
       masterCue: 'ចាក់ឫសជើងដូចដើមឈើ; បង្វិលខ្លួនឱ្យស្អាតនៅលើបាតជើងខាងមុខ។',
@@ -2856,7 +2856,7 @@ export const ZH_EIGHT_PERFORMANCE_PILLARS: EightPerformancePillarsData = {
     {
       number: 5,
       title: '5. 重心中轴与身形平衡 (자세와 중심 / Junsim)',
-      koreanTitle: '무게중심 제어 (Center of Gravity Control)',
+      koreanTitle: '무게중심 제어 (Centre of Gravity Control)',
       summary: '通过坚如磐石的步法深扎根基，精准调控下丹田重心，确保在释放最大动能时不出现丝毫晃动。',
       executionGuide: '保持脊柱垂直挺立，双肩水平持平。在水平迈步移动时切忌上下颠簸点头。如行云流水般平稳掠过地面。',
       masterCue: '双足扎根如松，脚掌中轴灵敏转动。',
@@ -2929,7 +2929,7 @@ export const KO_EIGHT_PERFORMANCE_PILLARS: EightPerformancePillarsData = {
     {
       number: 5,
       title: '5. 자세와 무게중심 제어 (자세와 중심 / Junsim)',
-      koreanTitle: '무게중심 제어 (Center of Gravity Control)',
+      koreanTitle: '무게중심 제어 (Centre of Gravity Control)',
       summary: '견고한 보법을 통해 단전의 무게중심을 낮고 안정되게 유지함으로써, 균형을 잃지 않고 최대의 운동역학적 충격력을 발휘하는 능력입니다.',
       executionGuide: '척추를 곧게 세우고 양어깨의 수평을 유지하십시오. 발을 내딛을 때 머리가 위아래로 흔들리지 않도록 지면을 부드럽게 미끄러지듯 이동해야 합니다.',
       masterCue: '발은 대지에 깊게 뿌리내리고, 회전은 앞축을 중심으로 정밀하게 이루어집니다.',
@@ -2964,7 +2964,7 @@ export const KO_EIGHT_PERFORMANCE_PILLARS: EightPerformancePillarsData = {
 export const DEFAULT_EIGHT_PERFORMANCE_PILLARS: EightPerformancePillarsData = EN_EIGHT_PERFORMANCE_PILLARS
 
 export const EN_PALGWE_COMPARISON: PalgweComparisonData = {
-  title: 'The 1967 Palgwe vs 1971 Taegeuk Historical Matrix',
+  title: 'Palgwe (1967) and Taegeuk (1971) compared',
   subtitle: 'Evolution from Traditional Kwan Kata to Modern WT Olympic Curriculum',
   historicalTimeline: 'Adopted January 30, 1967 (KTA) & Transitioned 1971 (Kukkiwon)',
   summary:
@@ -3959,7 +3959,7 @@ function getRawLocalizedWhatIsTaegeuk(lang: string): WhatIsTaegeukData {
       }
     default:
       return {
-        title: 'What is Taegeuk? Philosophy, Trigrams & The Historic 1971 Evolution',
+        title: 'What is Taegeuk?',
         koreanTitle: '태극(太極)의 본질과 1971년 품새 대전환',
         definition:
           'As a word, "Taegeuk" refers to the ultimate unity of opposites—the perpetual dance of Yin and Yang (Eum & Yang) creating universal harmony. Taegeuk is also the name of the red (Yang) and blue (Eum) circle at the heart of the South Korean flag.',
@@ -4018,7 +4018,7 @@ function getRawLocalizedWhatIsTaegeuk(lang: string): WhatIsTaegeukData {
         pre1971PalgwaeHistory: {
           title: 'The Pre-1971 Transition: From Palgwae to Taegeuk Poomsae',
           summary:
-            'Before 1971, Kukkiwon and the Korea Taekwondo Association (KTA) taught 8 colored belt patterns called the "Palgwae" forms. "Pal" means eight, and "Gwae" means trigram.',
+            'Before 1971, Kukkiwon and the Korea Taekwondo Association (KTA) taught 8 coloured belt patterns called the "Palgwae" forms. "Pal" means eight, and "Gwae" means trigram.',
           whyReplaced:
             'In the late 1960s, as the Nine Kwans unified under the KTA, technical masters noted that the Palgwae forms retained rigid, mechanical karate-kata influences. In 1971, the KTA Poomsae Standardization Committee created the Taegeuk 1–8 series, introducing natural walking stances (Ap-seogi), fluid kicking combinations, and rhythmic speed designed to prepare students for dynamic Olympic sparring (Kyorugi).',
           keyDifferences: [
@@ -4599,7 +4599,7 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'high-dan',
           title: 'មេគុន Yudanja (យូដាន់ចា)',
           koreanTitle: '유단자 품새 (៩ មេគុន)',
-          subtitle: 'កម្រិតមេគុនខ្សែក្រវាត់ខ្មៅ Yudanja (1st Dan ដល់ 9th Dan Grandmaster)',
+          subtitle: 'មេគុនប្រាំបួនសម្រាប់ខ្សែក្រវាត់ខ្មៅ ពី 1st ដល់ 9th Dan',
           count: 9,
           description:
             'កម្មវិធីសិក្សាផ្លូវការរបស់ Kukkiwon សម្រាប់ខ្សែក្រវាត់ខ្មៅ បង្កប់នូវប្រវត្តិសាស្ត្រកូរ៉េ ភូមិសាស្ត្រពិសិដ្ឋ និងទស្សនវិជ្ជាភាពជាតែមួយពី Koryo រហូតដល់ Ilyeo។',
@@ -4639,7 +4639,7 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'taegeuk',
           title: '太极品势系列 (Taegeuk Series)',
           koreanTitle: '태극 품새 (八套基石套路)',
-          subtitle: '易经八卦宇宙观与万物化生之阶梯',
+          subtitle: '色带学员的八套品势，一步一步走向黑带',
           count: 8,
           description:
             '世界跆拳道联盟官方色带必修套路，对应《周易》八卦之象。每一章均具象化大自然的一种运行规律，从乾天（太极一章）至坤地（太极八章）。',
@@ -4657,7 +4657,7 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'high-dan',
           title: '有段者品势系列 (Yudanja Series)',
           koreanTitle: '유단자 품새 (九套黑带至尊套路)',
-          subtitle: '黑带一段至九段宗师级登峰造极之道',
+          subtitle: '黑带一段至九段的九套品势',
           count: 9,
           description:
             '国技院官方公认黑带必修教范，凝练了半岛历史风云、名山大川、元晓大师佛学真如及天地人合一的武道至高境界。',
@@ -4675,7 +4675,7 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'new-poomsae',
           title: '现代新竞技品势系列 (New Poomsae)',
           koreanTitle: '새 품새 (国技院国际锦标赛套系)',
-          subtitle: '现代国际顶尖大赛专用与全年龄段专属定制体系',
+          subtitle: '为比赛编排的十套新品势',
           count: 10,
           description:
             '由国技院技术研究所专为国际竞技品势大赛研发。针对青少年组融合极高难度特技腾空踢，针对大师组强调内劲吐纳与气定神闲。',
@@ -4697,7 +4697,7 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'taegeuk',
           title: '태극 품새 시리즈 (Taegeuk Series)',
           koreanTitle: '태극 품새 (8개 유급자 공인 품새)',
-          subtitle: '주역 팔괘(八卦)의 삼라만상 조화와 창조의 원리',
+          subtitle: '유급자를 위한 여덟 품새, 검은띠까지 한 단계씩',
           count: 8,
           description:
             '세계태권도연맹(WT)과 국기원의 유급자 공인 표준 품새로, 주역 팔괘를 바탕으로 건(하늘)에서 곤(땅)에 이르는 자연의 섭리를 체현합니다.',
@@ -4715,7 +4715,7 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'high-dan',
           title: '유단자 품새 시리즈 (Yudanja Series)',
           koreanTitle: '유단자 품새 (9개 유단자·유품자 공인 품새)',
-          subtitle: '1단 승단에서 9단 대사범에 이르는 무도 혼의 완성',
+          subtitle: '1단부터 9단까지, 유단자를 위한 아홉 품새',
           count: 9,
           description:
             '국기원 공인 유단자 승단 표준 품새로, 한민족의 유구한 역사, 영산의 기백, 원효대사의 일심 사상과 무도적 깨달음을 형상화하였습니다.',
@@ -4733,7 +4733,7 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'new-poomsae',
           title: '새 품새 시리즈 (New Poomsae Suite)',
           koreanTitle: '새 품새 (국기원 경기용 신규 공인 품새)',
-          subtitle: '엘리트 국제 경기용 고난도 기량 및 연령대별 특화 품새',
+          subtitle: '대회를 위해 만든 열 가지 새 품새',
           count: 10,
           description:
             '국기원 태권도연구소가 세계선수권 등 공인 경기 품새의 차별화를 위해 제정. 유소년·청년부의 고난도 도약차기와 장년·실버부의 내면 기품을 특화함.',
@@ -4755,13 +4755,13 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'taegeuk',
           title: 'Taegeuk Series',
           koreanTitle: '태극 품새 (8 Patterns)',
-          subtitle: 'The 8 Universal Trigrams (Palgwae) & Foundations of Creation',
+          subtitle: 'Eight forms for the colour belts, one for each step to black belt',
           count: 8,
           description:
-            'The foundational World Taekwondo syllabus representing the 8 Trigrams (Palgwae) of the I Ching. Each form shows an elemental force of nature from Heaven (Keon) to Earth (Gon).',
-          targetDivision: '8th Geup to 1st Geup (Color Belts to Dan Candidate)',
+            'The forms every student learns before black belt. Each one is named after something in nature, from heaven (Keon) in Taegeuk 1 to earth (Gon) in Taegeuk 8.',
+          targetDivision: 'Colour belts, 8th to 1st Geup',
           accentColor: '#EF2F38',
-          badgeText: 'Color Belt Curriculum',
+          badgeText: 'Colour belts',
           filterOptions: [
             { label: 'All 8 Forms', value: 'all' },
             { label: 'Beginner (8th–7th Geup)', value: 'beginner' },
@@ -4773,13 +4773,13 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'high-dan',
           title: 'Yudanja Series (유단자 품새)',
           koreanTitle: '유단자 품새 (9 Patterns)',
-          subtitle: 'Black Belt Dan Mastery (1st Dan to 9th Dan Grandmaster)',
+          subtitle: 'Nine forms for black belts, from 1st to 9th Dan',
           count: 9,
           description:
-            'The official Kukkiwon Black Belt curriculum showing Korean history, sacred geography, Buddhist oneness (Wonhyo), and the cosmic order from Koryo warrior spirit to Ilyeo enlightenment.',
-          targetDivision: '1st Dan to 9th Dan Black Belt Masters',
+            'The Kukkiwon black belt forms. Their names come from Korean history, mountains and rivers, and Buddhist thought, from Koryo to Ilyeo.',
+          targetDivision: 'Black belts, 1st to 9th Dan',
           accentColor: '#000000',
-          badgeText: 'Yudanja Dan Mastery',
+          badgeText: 'Black belts',
           filterOptions: [
             { label: 'All 9 Dan Forms', value: 'all' },
             { label: '1st–3rd Dan (Koryo, Keumgang, Taebaek)', value: '1-3-dan' },
@@ -4791,13 +4791,13 @@ export function getLocalizedSeriesConfig(lang: string): Record<PoomsaeSeriesKey,
           key: 'new-poomsae',
           title: 'New Poomsae Series',
           koreanTitle: '새 품새 (Kukkiwon Competition Suite)',
-          subtitle: 'Elite Modern Tournament Forms & Age-Division Specialization',
+          subtitle: 'Ten newer forms, made for competition',
           count: 10,
           description:
-            'Developed by the Kukkiwon Taekwondo Research Institute for elite competition differentiation. Features high-difficulty aerial kicks for youth/adults and internal energy flow for masters.',
+            'Made by the Kukkiwon for poomsae competitions. Each one suits an age group: jumping kicks for the young, slower and calmer movements for older students.',
           targetDivision: 'Cadet/Junior (Under 18), Senior (18–30), Masters (30–49, 50+)',
           accentColor: '#0085FF',
-          badgeText: 'Elite Competition Suite',
+          badgeText: 'Competition',
           filterOptions: [
             { label: 'All 10 Forms', value: 'all' },
             { label: 'Under 18 (Himchari, Yamang)', value: 'under-18' },

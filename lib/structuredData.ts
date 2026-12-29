@@ -56,7 +56,7 @@ export function buildSiteJsonLd() {
         logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },
         image: `${SITE_URL}${SHARE_IMAGE.url}`,
         description:
-          'Infinity Taekwondo is a Taekwondo academy in Phnom Penh, Cambodia, founded in 2025 by Keo Moni and Chon Sovan, bronze medallists in freestyle poomsae at the 2023 SEA Games. It teaches Poomsae, freestyle Poomsae, kicking, self-defense and competition.',
+          'Infinity Taekwondo is a Taekwondo academy in Phnom Penh, Cambodia, founded in 2025 by Keo Moni and Chon Sovan, bronze medallists in freestyle poomsae at the 2023 SEA Games. It teaches Poomsae, freestyle Poomsae, kicking, self-defence and competition.',
         sport: 'Taekwondo',
         knowsAbout: [
           'Taekwondo',
@@ -67,7 +67,7 @@ export function buildSiteJsonLd() {
           'World Taekwondo',
           'Taekwondo belt ranks',
           'Taekwondo kicks',
-          'Hosinsul self-defense',
+          'Hosinsul self-defence',
           'Martial arts tricking',
           'Taekwondo science',
         ],
@@ -143,7 +143,7 @@ export function buildSiteJsonLd() {
         name: 'Infinity Taekwondo',
         alternateName: 'Infinity TKD',
         description:
-          'Infinity Taekwondo: Taekwondo classes in Phnom Penh, Cambodia, and a free Taekwondo library of Poomsae, kicks, stances, self-defense, history and rules.',
+          'Infinity Taekwondo: Taekwondo classes in Phnom Penh, Cambodia, and a free Taekwondo library of Poomsae, kicks, stances, self-defence, history and rules.',
         publisher: { '@id': ORG_ID },
         inLanguage: ['en', 'km', 'ko', 'zh'],
       },

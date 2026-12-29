@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Personal Development
 tags: [etiquette, bowing, respect, dojang, korean culture]
+cover: /photos/folded-uniform-black-belt.jpg
+coverAlt: "A 3D picture of a folded white uniform tied with a black belt"
 related: [taekwondo-korean-terms, what-to-expect-at-your-first-taekwondo-class, taekwondo-tenets-for-kids]
 seoTitle: "Taekwondo Etiquette: Why We Bow in the Dojang"
 ---

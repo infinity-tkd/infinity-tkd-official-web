@@ -8,6 +8,7 @@ import { academyCourses, type AcademyCourse } from '@/data/academy'
 import { BeltProgressionGuide } from '@/components/BeltProgressionGuide'
 import { ClassScheduleTable } from '@/components/ClassScheduleTable'
 import { AgeDivisionsAndFormats } from '@/components/AgeDivisionsAndFormats'
+import { PillarsSection } from '@/components/PillarsSection'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { useLanguage } from '@/context/LanguageContext'
@@ -197,10 +198,10 @@ export default function AcademyPage() {
                 <input
                   ref={searchBox}
                   type="text"
-                  placeholder={say('Search program...')}
+                  placeholder={say('Search courses...')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label={say('Search academy programs')}
+                  aria-label={say('Search courses')}
                   className="w-full pl-9 pr-3 py-2 text-base lg:text-sm min-h-[44px] rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-brand-red transition-colors"
                 />
               </div>
@@ -277,7 +278,7 @@ export default function AcademyPage() {
               <div className="p-12 text-center rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 max-w-xl mx-auto">
                 <Search className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
                 <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-1">
-                  {say('No Programs Found')}
+                  {say('No courses found')}
                 </h2>
                 <p className="text-[13px] text-zinc-500 mb-4">
                   {say('No courses match your current search query.')}
@@ -296,6 +297,9 @@ export default function AcademyPage() {
           </div>
         </section>
       )}
+
+      {/* What the courses add up to: the art, its science, and competing. */}
+      {currentView === 'courses' && <PillarsSection />}
 
       {/* VIEW 2: ALL AGES & CLASS FORMATS */}
       {currentView === 'ages' && (

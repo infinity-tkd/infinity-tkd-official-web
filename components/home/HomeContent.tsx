@@ -1,15 +1,12 @@
-import { BeltJourneyPreview } from '@/components/home/BeltJourneyPreview'
 import { ProgramPathfinder } from '@/components/ProgramPathfinder'
 import { TestimonialsSection } from '@/components/TestimonialsSection'
 import { HeroSection } from '@/components/home/HeroSection'
 import { StatsBanner } from '@/components/home/StatsBanner'
 import { DojangSection } from '@/components/home/DojangSection'
 import { NewStudentOffer } from '@/components/home/NewStudentOffer'
-import { PillarsSection } from '@/components/home/PillarsSection'
 import { BranchesSection } from '@/components/home/BranchesSection'
 import { FirstStepSection } from '@/components/home/FirstStepSection'
-import { RecordsSection } from '@/components/home/RecordsSection'
-import { LatestJournal } from '@/components/home/LatestJournal'
+import { ExploreSection } from '@/components/home/ExploreSection'
 import { LatestNews } from '@/components/home/LatestNews'
 import { membership } from '@/data/pricing'
 import { getAnswerEntry } from '@/lib/answers'
@@ -17,7 +14,7 @@ import { membershipPrices } from '@/lib/membership'
 
 /**
  * Everything on the home page, for its English address (app/page.tsx) and its Khmer one (app/km/page.tsx). A server
- * component: it renders the blog teaser from Markdown at build time, and the interactive sections are client components.
+ * component; the interactive sections are client components.
  */
 export function HomeContent() {
   const prices = membershipPrices(membership)
@@ -50,13 +47,10 @@ export function HomeContent() {
 
       <DojangSection />
 
-      {/* All eight ranks at a glance; the full interactive guide lives at /belt-journey. */}
-      <BeltJourneyPreview />
-
-      <PillarsSection />
-      <RecordsSection />
-      <LatestJournal />
       <TestimonialsSection />
+
+      {/* The belts, medals, library and articles: one card each, because each has a page of its own. */}
+      <ExploreSection />
     </div>
   )
 }

@@ -6,6 +6,8 @@ updated: 2026-12-23
 author: Infinity Taekwondo
 category: Personal Development
 tags: [discipline, coaching, parents, habits]
+cover: /photos/three-black-belts.jpg
+coverAlt: "Three black belts with their arms crossed, standing among the seats of a stadium"
 related: [taekwondo-self-control, taekwondo-etiquette, leadership-in-the-dojang]
 seoTitle: "How Taekwondo Builds Discipline Without Shouting"
 ---

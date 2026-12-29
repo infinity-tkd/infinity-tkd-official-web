@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { siteSettings } from '@/config/siteSettings'
 import { hasKhmerPage, khmerPath, pageLanguages } from '@/lib/khmerAddress'
+import { sharePictureOf } from '@/lib/sharePictures'
 
 export const SITE_NAME = 'Infinity Taekwondo'
 export const SITE_URL = siteSettings.brand.canonicalDomain
@@ -12,6 +13,12 @@ export const SITE_URL = siteSettings.brand.canonicalDomain
  * It is public by design and is not a secret.
  */
 export const FACEBOOK_DOMAIN_VERIFICATION = 'ce5dnik4kqve4obcjmdvw3ghpu6z8s'
+
+/**
+ * Google Search Console's code for this website: the `content` of the "HTML tag" it offers to prove who owns the site.
+ * Empty until the owner has it; then every page carries the tag. Public by design, not a secret.
+ */
+export const GOOGLE_SITE_VERIFICATION: string = ''
 
 /**
  * The picture Telegram, Facebook, Messenger, WhatsApp and X show when a link is shared (Open Graph):
@@ -52,7 +59,7 @@ export const LIBRARY_DISCIPLINE: Record<string, string> = {
   'kicking-advanced': 'Kick',
   'hand-techniques': 'Hand Technique',
   stances: 'Stance',
-  hosinsul: 'Self-Defense',
+  hosinsul: 'Self-Defence',
   'tricking-acrobatics': 'Tricking',
   history: 'History',
   'competition-rules': 'Rules',
@@ -99,7 +106,7 @@ export interface PageSeo {
   path: string
   /** Page-specific search phrases; the core brand and sport phrases are added automatically. */
   keywords?: string[]
-  /** Social card image; defaults to the brand picture (SHARE_IMAGE). */
+  /** Social card image; defaults to the page's own picture (lib/sharePictures.ts), else the brand picture (SHARE_IMAGE). */
   image?: SeoImage
   type?: 'website' | 'article'
   /** Ask search engines not to list the page (see lib/indexing.ts). Its links are still followed. */
@@ -127,6 +134,7 @@ export function pageMetadata({
   const socialTitle = lang === 'km' ? khmerTitle : withBrand(title)
   const address = lang === 'km' ? khmerPath(path) : path
   const bilingual = hasKhmerPage(path)
+  const picture = image ?? sharePictureOf(path) ?? SHARE_IMAGE
   return {
     // Only set when asked: an absent value keeps the site-wide "index, follow" from app/layout.tsx.
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
@@ -142,13 +150,13 @@ export function pageMetadata({
       locale: lang === 'km' ? 'km_KH' : 'en_US',
       ...(bilingual ? { alternateLocale: lang === 'km' ? 'en_US' : 'km_KH' } : {}),
       type,
-      images: [image ?? SHARE_IMAGE],
+      images: [picture],
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description,
-      images: [image ? (typeof image === 'string' ? image : image.url) : SHARE_IMAGE],
+      images: [typeof image === 'string' ? image : image ? image.url : picture],
     },
   }
 }

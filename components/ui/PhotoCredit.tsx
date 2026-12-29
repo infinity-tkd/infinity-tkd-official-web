@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/context/LanguageContext'
-import { sitePhoto } from '@/data/sitePhotos'
+import { sitePhoto, type PhotoCreditInfo } from '@/data/sitePhotos'
 import type { Language } from '@/data/translations'
 import { cn } from '@/lib/utils'
 
@@ -14,11 +14,11 @@ const LABELS: Record<Language, { photo: string; cropped: string }> = {
 
 /**
  * Names the author and licence of a photo that is not ours, as its licence asks. Shows nothing for our own photos, so
- * it can sit beside any picture.
+ * it can sit beside any picture. Articles pass the credit themselves: their photos are not in the list that pages read.
  */
-export function PhotoCredit({ src, className }: { src?: string; className?: string }) {
+export function PhotoCredit({ src, credit: given, className }: { src?: string; credit?: PhotoCreditInfo; className?: string }) {
   const { language } = useLanguage()
-  const credit = sitePhoto(src)?.credit
+  const credit = given ?? sitePhoto(src)?.credit
   if (!credit) return null
   const label = LABELS[language]
   const link = 'underline decoration-1 underline-offset-2 hover:no-underline'

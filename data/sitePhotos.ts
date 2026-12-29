@@ -5,8 +5,9 @@
  * licence that lets anyone use them when the author is named: those have a `credit`, and the page that shows one also
  * shows <PhotoCredit>. An outside photo never stands for our own students, coaches or dojang, and says what it is.
  *
- * To add a photo: save it in public/photos (1920 px wide at most, under 400 KB), then add it here. A file that is not
- * listed, or a listed file that is missing, fails tests/unit/photos.test.ts. People are named only when the owner has
+ * To add a photo: save it in public/photos (1920 px wide at most, under 400 KB), then add it here, or in
+ * data/articlePhotos.ts when only articles show it: every page downloads this list, so it stays short. A file that is
+ * not listed, or a listed file that is missing, fails tests/unit/photos.test.ts. People are named only when the owner has
  * said who they are or their belt says so. Children: only with a parent's written yes.
  *
  * The Khmer, Chinese and Korean descriptions are written for review: a native reader should check them.
@@ -58,16 +59,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       km: 'កណ្តាលការលោត ជង្គង់បត់មុនពេលជើងទៅដល់ក្តារ',
       zh: '腾空途中先收膝，再踢向木板',
       ko: '뛰어오른 상태에서 송판을 차기 전에 무릎을 접는 모습',
-    },
-  },
-  '/photos/upside-down-kick.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'A black belt upside down in the air, kicking a board that a partner holds',
-      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់ក្រឡាប់ក្នុងអាកាស ហើយទាត់ក្តារដែលដៃគូកាន់',
-      zh: '一名黑带在空中倒翻，踢向同伴手持的木板',
-      ko: '유단자가 공중에서 거꾸로 돌며 파트너가 든 송판을 차는 모습',
     },
   },
   '/photos/spin-in-the-air.jpg': {
@@ -142,26 +133,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       ko: '해 질 무렵 국립 올림픽 경기장을 배경으로 뛰어올라 위로 곧게 차는 유단자',
     },
   },
-  '/photos/stadium-high-kick.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'A black belt kicks straight up during a jump, in front of the National Olympic Stadium at sunset',
-      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់លោតទាត់ត្រង់ទៅលើ នៅពីមុខពហុកីឡដ្ឋានជាតិអូឡាំពិក ពេលថ្ងៃលិច',
-      zh: '日落时分，一名黑带在国家奥林匹克体育场前跳起，向正上方踢腿',
-      ko: '해 질 무렵 국립 올림픽 경기장을 배경으로 뛰어올라 위로 곧게 차는 유단자',
-    },
-  },
-  '/photos/stadium-turn-at-sunset.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'A Taekwondo student turns in the air above the National Olympic Stadium in Phnom Penh at sunset',
-      km: 'សិស្សតេក្វាន់ដូម្នាក់បង្វិលខ្លួនលើអាកាស ពីលើពហុកីឡដ្ឋានជាតិអូឡាំពិក ភ្នំពេញ ពេលថ្ងៃលិច',
-      zh: '日落时分，一名跆拳道学员在金边国家奥林匹克体育场上空转体',
-      ko: '해 질 무렵 프놈펜 국립 올림픽 경기장 위에서 몸을 돌리는 태권도 수련생',
-    },
-  },
   '/photos/kouk-khleang-board-kick.jpg': {
     width: 1920,
     height: 1080,
@@ -170,16 +141,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       km: 'នៅដូជាំងគោកឃ្លាង ខ្សែក្រវាត់ខ្មៅម្នាក់កាន់ក្តារ ហើយម្នាក់ទៀតទាត់ក្តារទាំងខ្លួនបញ្ច្រាសលើអាកាស',
       zh: '在 Kouk Khleang 道馆，一名黑带手持木板，另一人在空中倒身踢板',
       ko: '코욱 클레앙 도장에서 한 유단자가 송판을 들고, 다른 유단자가 공중에서 거꾸로 송판을 찬다',
-    },
-  },
-  '/photos/two-black-belts-guard.jpg': {
-    width: 1920,
-    height: 1371,
-    alt: {
-      en: 'Two black belts in white uniforms face each other with their fists raised, in front of a running track in the sun',
-      km: 'ខ្សែក្រវាត់ខ្មៅពីរនាក់ក្នុងឯកសណ្ឋានស ឈរទល់មុខគ្នាលើកដៃការពារ នៅមុខទីលានរត់ ក្រោមពន្លឺថ្ងៃ',
-      zh: '阳光下，两名身穿白色道服的黑带在跑道前面对面举拳站立',
-      ko: '햇살이 비치는 육상 트랙 앞에서 흰 도복을 입은 유단자 두 명이 주먹을 들고 마주 선 모습',
     },
   },
   '/photos/black-belt-at-the-top-of-the-stairs.jpg': {
@@ -200,16 +161,6 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       km: 'ខ្សែក្រវាត់ខ្មៅបីនាក់ឈរឱបដៃ នៅកណ្តាលកៅអីពហុកីឡដ្ឋាន',
       zh: '三名黑带双臂交叉，站在体育场的座位之间',
       ko: '경기장 좌석 사이에 팔짱을 끼고 선 유단자 세 명',
-    },
-  },
-  '/photos/two-side-kicks-together.jpg': {
-    width: 1920,
-    height: 1083,
-    alt: {
-      en: 'Two black belts do the same high side kick at the same moment, on the top row of a stadium',
-      km: 'ខ្សែក្រវាត់ខ្មៅពីរនាក់ទាត់ចំហៀងខ្ពស់ដូចគ្នា ក្នុងពេលតែមួយ នៅជួរខាងលើនៃពហុកីឡដ្ឋាន',
-      zh: '两名黑带在体育场最高一排同时做出相同的高位侧踢',
-      ko: '경기장 맨 윗줄에서 유단자 두 명이 동시에 똑같은 높은 옆차기를 하는 모습',
     },
   },
   // Not a photo: a 3D picture made for /free-class (Blender, 2026-12-28). Its description says so.
@@ -243,199 +194,9 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       ko: '한 줄기 조명 아래 다리를 거의 수직으로 올린 높은 차기',
     },
   },
-  '/photos/olympic-sparring.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'Two fighters in red and blue protectors sparring at the 2008 Olympic Games, with the referee beside them',
-      km: 'អ្នកប្រកួតពីរនាក់ពាក់អាវការពារក្រហម និងខៀវ ប្រកួត Kyorugi ក្នុងកីឡាអូឡាំពិកឆ្នាំ ២០០៨ មានអាជ្ញាកណ្តាលនៅក្បែរ',
-      zh: '2008年奥运会跆拳道竞技比赛，两名选手身穿红蓝护具，裁判在旁',
-      ko: '2008 올림픽에서 홍·청 보호구를 착용한 두 선수가 겨루고 심판이 옆에 선 모습',
-    },
-    credit: {
-      author: 'Luketkd',
-      licence: 'CC BY-SA 3.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
-      source: 'https://commons.wikimedia.org/wiki/File:COOK_(GBR)_VS_ZHU_(CHN)_BM_-80KGM12.JPG',
-    },
-  },
-  '/photos/black-belt.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'A rolled-up Taekwondo black belt with gold embroidery, lying on a white uniform',
-      km: 'ខ្សែក្រវាត់ខ្មៅតេក្វាន់ដូមូររួច មានប៉ាក់ពណ៌មាស ដាក់លើឯកសណ្ឋានស',
-      zh: '一条卷起的跆拳道黑带，绣有金色字样，放在白色道服上',
-      ko: '흰 도복 위에 놓인, 금색 자수가 있는 말아 둔 태권도 검은 띠',
-    },
-    credit: {
-      author: 'Mokkie',
-      licence: 'CC BY-SA 3.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Taekwondo_black_belt.jpg',
-    },
-  },
   // For the blog articles (2026-12-23).
-  '/photos/kukkiwon-entrance.jpg': {
-    width: 1600,
-    height: 900,
-    alt: {
-      en: 'The entrance of Kukkiwon in Seoul, with rows of flags in front of the building',
-      km: 'ច្រកចូល Kukkiwon នៅទីក្រុងសេអ៊ូល មានទង់ជាជួរនៅខាងមុខអគារ',
-      zh: '首尔国技院正门，楼前旗帜成排',
-      ko: '깃발이 줄지어 선 서울 국기원 정문',
-    },
-    credit: {
-      author: 'LucaPagani7',
-      licence: 'CC0',
-      licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      source: 'https://commons.wikimedia.org/wiki/File:Kukkiwon_South_Gate_2026.jpg',
-    },
-  },
-  '/photos/kukkiwon-from-above.jpg': {
-    width: 1600,
-    height: 900,
-    alt: {
-      en: 'Kukkiwon seen from above, a hall with a blue tiled roof among the towers of Gangnam in Seoul',
-      km: 'Kukkiwon មើលពីលើ អគារដំបូលពណ៌ខៀវនៅកណ្តាលអគារខ្ពស់ៗក្នុងទីក្រុងសេអ៊ូល',
-      zh: '俯瞰国技院：首尔江南高楼之间的蓝瓦屋顶大厅',
-      ko: '위에서 본 국기원, 서울 강남 빌딩 사이의 푸른 기와지붕 건물',
-    },
-    credit: {
-      author: 'Seoul Institute',
-      licence: 'CC BY 4.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Kukkiwon_(2019).jpg',
-    },
-  },
-  '/photos/olympic-taekwondo-rio.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'Two fighters and a referee on the Taekwondo mat at the Rio 2016 Olympic Games',
-      km: 'អ្នកប្រកួតពីរនាក់ និងអាជ្ញាកណ្តាលម្នាក់នៅលើកម្រាលតេក្វាន់ដូ ក្នុងកីឡាអូឡាំពិក Rio ឆ្នាំ ២០១៦',
-      zh: '2016年里约奥运会跆拳道赛场上的两名选手和裁判',
-      ko: '2016 리우 올림픽 태권도 경기장의 두 선수와 심판',
-    },
-    credit: {
-      author: 'Marcelo Martins Teixeira',
-      licence: 'CC BY 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Rio_2016_(28920862040).jpg',
-    },
-  },
-  '/photos/cambodian-flags-stadium.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'A row of Cambodian flags flying at the National Olympic Stadium in Phnom Penh',
-      km: 'ទង់ជាតិកម្ពុជាមួយជួរកំពុងបក់រវិចនៅពហុកីឡដ្ឋានជាតិអូឡាំពិក ភ្នំពេញ',
-      zh: '金边国家奥林匹克体育场上飘扬的一排柬埔寨国旗',
-      ko: '프놈펜 국립 올림픽 스타디움에 줄지어 휘날리는 캄보디아 국기',
-    },
-    credit: {
-      author: 'I G',
-      licence: 'CC BY 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Cambodian_Flags_at_Phnom_Penh_Olympic_Stadium_(14541246156).jpg',
-    },
-  },
-  '/photos/angkor-wat-fighters.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'Fighters carved in stone in a battle scene on a wall of Angkor Wat',
-      km: 'ចម្លាក់អ្នកចម្បាំងក្នុងឈុតសង្គ្រាមនៅលើជញ្ជាំងប្រាសាទអង្គរវត្ត',
-      zh: '吴哥窟墙上石刻战斗场面中的武士',
-      ko: '앙코르와트 벽의 전투 장면에 새겨진 전사들',
-    },
-    credit: {
-      author: 'PeterParkerBioChemistry',
-      licence: 'CC0',
-      licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      source: 'https://commons.wikimedia.org/wiki/File:Angkor_Wat_bas-reliefs_elbowstrike_pradalserey_kunkhmer.jpg',
-    },
-  },
-  '/photos/olympic-stadium-runners.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'People running on the track of the National Olympic Stadium in Phnom Penh',
-      km: 'មនុស្សកំពុងរត់នៅលើផ្លូវរត់នៃពហុកីឡដ្ឋានជាតិអូឡាំពិក ភ្នំពេញ',
-      zh: '人们在金边国家奥林匹克体育场跑道上跑步',
-      ko: '프놈펜 국립 올림픽 스타디움 트랙에서 달리는 사람들',
-    },
-    credit: {
-      author: 'I G',
-      licence: 'CC BY 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Joggers_or_Runners_at_Phnom_Penh_Olympic_Stadium_(14377712848).jpg',
-    },
-  },
-  '/photos/kukkiwon-team-in-line.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'Members of the Kukkiwon demonstration team stand in line in white uniforms',
-      km: 'សមាជិកក្រុមសម្តែងរបស់ Kukkiwon ឈរជាជួរក្នុងឯកសណ្ឋានស',
-      zh: '国技院示范团成员身穿白色道服列队站立',
-      ko: '흰 도복을 입고 줄지어 선 국기원 시범단 단원들',
-    },
-    credit: {
-      author: 'Korea.net / Korean Culture and Information Service (Jeon Han)',
-      licence: 'CC BY-SA 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Taekwondo_Namsan_41_(7628111352).jpg',
-    },
-  },
-  '/photos/kukkiwon-team-flying-kick.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'A member of the Kukkiwon demonstration team flies over a teammate and breaks boards that others hold',
-      km: 'សមាជិកក្រុមសម្តែងរបស់ Kukkiwon ម្នាក់លោតរំលងមិត្តរួមក្រុម ហើយទាត់បំបែកក្តារដែលអ្នកដទៃកាន់',
-      zh: '国技院示范团一名成员腾空越过队友，踢破他人手持的木板',
-      ko: '국기원 시범단원이 동료 위로 뛰어올라 다른 단원들이 든 송판을 격파하는 모습',
-    },
-    credit: {
-      author: 'Korea.net / Korean Culture and Information Service (Jeon Han)',
-      licence: 'CC BY-SA 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Taekwondo_Namsan_12_(7628125294).jpg',
-    },
-  },
-  '/photos/kukkiwon-team-stage.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'The Kukkiwon demonstration team kicks high together on an open stage in Seoul, 2012',
-      km: 'ក្រុមសម្តែងរបស់ Kukkiwon ទាត់ខ្ពស់ព្រមគ្នានៅលើឆាកក្រៅអគារក្នុងទីក្រុងសេអ៊ូល ឆ្នាំ ២០១២',
-      zh: '2012年，国技院示范团在首尔露天舞台上齐做高踢',
-      ko: '2012년 서울 야외 무대에서 함께 높이 차는 국기원 시범단',
-    },
-    credit: {
-      author: 'Korea.net / Korean Culture and Information Service (Jeon Han)',
-      licence: 'CC BY-SA 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Taekwondo_Namsan_40_(7628112084).jpg',
-    },
-  },
-  '/photos/kukkiwon-team-punches.jpg': {
-    width: 1920,
-    height: 1080,
-    alt: {
-      en: 'Three black belts of the Kukkiwon demonstration team punch at the same moment',
-      km: 'ខ្សែក្រវាត់ខ្មៅបីនាក់នៃក្រុមសម្តែងរបស់ Kukkiwon ដាល់ព្រមគ្នា',
-      zh: '国技院示范团三名黑带同时出拳',
-      ko: '국기원 시범단 유단자 세 명이 동시에 지르는 모습',
-    },
-    credit: {
-      author: 'Korea.net / Korean Culture and Information Service (Jeon Han)',
-      licence: 'CC BY-SA 2.0',
-      licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
-      source: 'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Taekwondo_Namsan_15_(7628123862).jpg',
-    },
-  },
+  // For the articles that had no picture (2026-12-29): the owner's photos in landscape, three outside photos, and 3D
+  // pictures made in Blender. Those show things, never a student, and their description says that they are 3D.
 }
 
 /** What we know about a photo, or undefined for a picture that is not in public/photos. */

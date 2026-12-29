@@ -159,7 +159,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     pillar: 'A',
     answer: {
-      en: 'Taekwondo is a Korean martial art and Olympic sport known for its kicks, its patterns (poomsae) and its sparring (kyorugi). The name means "the way of the foot and the fist". People of all ages can train, and students progress through colored belts up to black belt.',
+      en: 'Taekwondo is a Korean martial art and Olympic sport known for its kicks, its patterns (poomsae) and its sparring (kyorugi). The name means "the way of the foot and the fist". People of all ages can train, and students progress through coloured belts up to black belt.',
       km: 'តេក្វាន់ដូជាក្បាច់គុនកូរ៉េ និងកីឡាអូឡាំពិក ដែលស្គាល់ដោយការទាត់ មេគុន (Poomsae) និងការប្រកួតជាគូ (Kyorugi)។ ឈ្មោះនេះមានន័យថា «មាគ៌ានៃជើង និងកណ្តាប់ដៃ»។ មនុស្សគ្រប់វ័យអាចហាត់បាន ហើយសិស្សរីកចម្រើនតាមខ្សែក្រវាត់ពណ៌ រហូតដល់ខ្សែក្រវាត់ខ្មៅ។',
     },
     more: [{ href: '/blog/what-is-taekwondo', label: { en: 'What is Taekwondo? A full guide for beginners' } }],
@@ -264,7 +264,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     pillar: 'A',
     answer: {
-      en: 'The Infinity Taekwondo syllabus is planned around two years or more of regular training from a first class to a 1st Dan black belt, passing through the color belts in order. Exact timing depends on attendance and on being ready at each test. A Kukkiwon black belt is a Dan rank certified by Kukkiwon, the World Taekwondo Headquarters in Seoul.',
+      en: 'The Infinity Taekwondo syllabus is planned around two years or more of regular training from a first class to a 1st Dan black belt, passing through the colour belts in order. Exact timing depends on attendance and on being ready at each test. A Kukkiwon black belt is a Dan rank certified by Kukkiwon, the World Taekwondo Headquarters in Seoul.',
       km: 'កម្មវិធីសិក្សារបស់ អុីនហ្វីនីធី តេក្វាន់ដូ ត្រូវបានរៀបចំសម្រាប់ការហាត់ទៀងទាត់ពីរឆ្នាំ ឬច្រើនជាងនេះ ចាប់ពីថ្នាក់រៀនដំបូងរហូតដល់ខ្សែក្រវាត់ខ្មៅ Dan ទី ១ ដោយឆ្លងកាត់ខ្សែក្រវាត់ពណ៌តាមលំដាប់។ ពេលវេលាពិតប្រាកដអាស្រ័យលើការចូលរួមហាត់ និងការត្រៀមខ្លួននៅការប្រឡងនីមួយៗ។ ខ្សែក្រវាត់ខ្មៅ Kukkiwon ជាឋានៈ Dan ដែលបញ្ជាក់ដោយ Kukkiwon ជាទីស្នាក់ការកណ្តាល World Taekwondo នៅទីក្រុងសេអ៊ូល។',
     },
     more: [
@@ -298,7 +298,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
     wanted: ['en', 'km'],
     pillar: 'A',
     answer: {
-      en: 'The Taegeuk poomsae are the eight standard forms, Taegeuk 1 to 8, that every Kukkiwon and World Taekwondo student learns on the way to black belt. Each form is named after one of eight trigrams and is learned in order through the color belts, building stances, blocks, strikes and kicks.',
+      en: 'The Taegeuk poomsae are the eight standard forms, Taegeuk 1 to 8, that every Kukkiwon and World Taekwondo student learns on the way to black belt. Each form is named after one of eight trigrams and is learned in order through the colour belts, building stances, blocks, strikes and kicks.',
       km: 'Taegeuk Poomsae ជាមេគុនស្តង់ដារទាំងប្រាំបី គឺ Taegeuk ១ ដល់ ៨ ដែលសិស្ស Kukkiwon និង World Taekwondo គ្រប់រូបរៀនតាមផ្លូវទៅកាន់ខ្សែក្រវាត់ខ្មៅ។ មេគុននីមួយៗយកឈ្មោះតាមត្រីគ្រាមមួយក្នុងចំណោមប្រាំបី ហើយរៀនតាមលំដាប់តាមខ្សែក្រវាត់ពណ៌ ដើម្បីបណ្តុះជំហរ ការរារាំង ការវាយ និងការទាត់។',
     },
     related: ['black-belt-time', 'poom-vs-dan', 'what-is-taekwondo'],
@@ -357,7 +357,7 @@ export const SEARCH_QUESTIONS: SearchQuestion[] = [
       en: 'Fill in the short form on the free class page, or message us on WhatsApp or Telegram. Tell us the age of the student, which dojang is closer to you and which day suits you. We will confirm the time, and your first class is free with no commitment to join.',
       km: 'សូមបំពេញទម្រង់ខ្លីនៅទំព័រថ្នាក់ឥតគិតថ្លៃ ឬផ្ញើសារមកយើងតាម WhatsApp ឬ Telegram។ ប្រាប់យើងពីអាយុសិស្ស ដូជាំង (Dojang) មួយណាជិតអ្នក និងថ្ងៃណាងាយស្រួលសម្រាប់អ្នក។ យើងនឹងបញ្ជាក់ម៉ោង ហើយថ្នាក់ដំបូងរបស់អ្នកមិនគិតថ្លៃ ដោយមិនតម្រូវឱ្យចូលរៀនបន្តទេ។',
     },
-    more: [{ href: '/free-class', label: { en: 'Book a free trial class', km: 'ចុះឈ្មោះរៀនសាកល្បងឥតគិតថ្លៃ' } }],
+    more: [{ href: '/free-class', label: { en: 'Book a free class', km: 'កក់ថ្នាក់ឥតគិតថ្លៃ' } }],
     related: ['beginners-first-class', 'class-cost', 'learn-in-phnom-penh'],
     updated: CHECKED,
   },
@@ -458,7 +458,7 @@ export const PILLARS: Pillar[] = [
     linksInto: [
       { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
       { href: '/faq', label: 'Parent questions, answered' },
-      { href: '/free-class', label: 'Book a free trial class' },
+      { href: '/free-class', label: 'Book a free class' },
     ],
   },
   {

@@ -1,7 +1,6 @@
 'use client'
 
 import * as React from 'react'
-import { useDialogFocus } from '@/lib/a11y'
 import Image from 'next/image'
 import Link from '@/components/ui/SiteLink'
 import {
@@ -13,24 +12,20 @@ import {
   Check,
   Compass,
   Eye,
-  Facebook,
   Flame,
-  Instagram,
-  Linkedin,
   Milestone,
   Rocket,
   Shield,
   Target,
   Users,
-  X,
   Zap,
 } from 'lucide-react'
-import { teamMembers, type TeamMember } from '@/data/team'
+import { coachFaculty } from '@/data/coaches'
 import { collaborationsData } from '@/data/collaborations'
 import { PartnerLogo } from '@/components/collaborations/PartnerLogo'
+import { TeamCards } from '@/components/team/TeamCards'
 import { InfinityLogo, INFINITY_SYMBOL } from '@/components/InfinityLogo'
 import { InfinityBrainAnimation } from '@/components/InfinityBrainAnimation'
-import { SafeImage } from '@/components/SafeImage'
 import { SafeGrid } from '@/components/SafeGrid'
 import { PageHero } from '@/components/ui/PageHero'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
@@ -38,6 +33,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { buttonStyles } from '@/components/ui/Button'
+import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { beltProgression } from '@/data/belts'
 import { cn } from '@/lib/utils'
@@ -46,49 +42,20 @@ import { PLACES_KM } from '@/data/khmer/collaborations'
 import { sitePhoto } from '@/data/sitePhotos'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 
+/** Chon Sovan, co-founder. */
+const FOUNDER_PHOTO = '/photos/chon-sovan-flying-kick.jpg'
+
 type AboutTab = 'story' | 'mind' | 'quad' | 'values' | 'tenets' | 'journey' | 'faculty'
 
 export default function AboutPage() {
   const { t, localizeList, language } = useLanguage()
   const say = useKhmer(ABOUT_KM)
   const place = useKhmerWords(PLACES_KM)
-  const [selectedMember, setSelectedMember] = React.useState<TeamMember | null>(null)
-  const memberDialogRef = React.useRef<HTMLDivElement>(null)
-  useDialogFocus(Boolean(selectedMember), memberDialogRef)
-  const [activeTab, setActiveTab] = React.useState<AboutTab>('story')
+  const [activeTab, setActiveTab] = React.useState<AboutTab>('journey')
+  /** The first view stands still: a fade would hold back what people came to read. Only a change of tab fades in. */
+  const [switched, setSwitched] = React.useState(false)
   const [selectedBeltColor, setSelectedBeltColor] = React.useState<string>('red')
   const panelRef = React.useRef<HTMLDivElement>(null)
-  const closeRef = React.useRef<HTMLButtonElement>(null)
-
-  const localizedTeam = React.useMemo(() => {
-    return localizeList(teamMembers)
-  }, [localizeList])
-
-  const openMember = (member: TeamMember) => {
-    setSelectedMember(member)
-  }
-
-  const closeMember = () => {
-    setSelectedMember(null)
-  }
-
-  // Profile dialog: focus moves to its close button, Escape closes it, and focus returns to the
-  // card that opened it.
-  React.useEffect(() => {
-    if (!selectedMember) return
-    const opener = document.activeElement as HTMLElement | null
-    closeRef.current?.focus()
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedMember(null)
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleKeyDown)
-      opener?.focus()
-    }
-  }, [selectedMember])
 
   // Belt marks come from the shared belt structure (data/belts.ts), so names, colours and
   // timelines always match the belt journey (in the visitor's language).
@@ -271,7 +238,6 @@ export default function AboutPage() {
       koreanEra: '도장 창립 (2025)',
       title: 'Infinity Taekwondo Is Founded',
       subtitle: 'Phnom Penh · 16 August 2025',
-      photo: '/photos/chon-sovan-flying-kick.jpg',
       badge: say('Foundation'),
       badgeColor: '#EF2F38',
       desc: 'Keo Moni and Chon Sovan opened Infinity Taekwondo in Phnom Penh on 16 August 2025, building its training around recognized and freestyle poomsae.',
@@ -393,14 +359,14 @@ export default function AboutPage() {
 
   const allTabs = [
               {
-                id: 'story',
-                label: language === 'km' ? 'និមិត្តសញ្ញា' : language === 'zh' ? '标志' : language === 'ko' ? '로고' : say('Our logo'),
-                icon: Compass,
+                id: 'journey',
+                label: language === 'zh' ? '我们的故事' : language === 'ko' ? '우리 이야기' : say('Our story'),
+                icon: Milestone,
               },
               {
-                id: 'mind',
-                label: language === 'km' ? 'ខួរក្បាល & ចិត្ត' : language === 'zh' ? '大脑与心' : language === 'ko' ? '뇌와 마음' : 'Brain & mind',
-                icon: Brain,
+                id: 'faculty',
+                label: language === 'km' ? 'គណៈគ្រូបង្វឹក' : language === 'zh' ? '教练团队' : language === 'ko' ? '지도진' : say('Our team'),
+                icon: Users,
               },
               {
                 id: 'quad',
@@ -418,23 +384,24 @@ export default function AboutPage() {
                 icon: Shield,
               },
               {
-                id: 'journey',
-                label: language === 'km' ? 'ដំណើររបស់យើង' : language === 'zh' ? '我们的历程' : language === 'ko' ? '걸어온 길' : 'Our journey',
-                icon: Milestone,
+                id: 'mind',
+                label: language === 'km' ? 'ខួរក្បាល & ចិត្ត' : language === 'zh' ? '大脑与心' : language === 'ko' ? '뇌와 마음' : 'Brain & mind',
+                icon: Brain,
               },
               {
-                id: 'faculty',
-                label: language === 'km' ? 'គណៈគ្រូបង្វឹក' : language === 'zh' ? '教练团队' : language === 'ko' ? '지도진' : say('Our team'),
-                icon: Users,
+                id: 'story',
+                label: language === 'km' ? 'និមិត្តសញ្ញា' : language === 'zh' ? '标志' : language === 'ko' ? '로고' : say('Our logo'),
+                icon: Compass,
               },
   ] as { id: AboutTab; label: string; icon: React.ElementType }[]
 
-  // The leadership tab shows only while data/team.ts holds profiles that can be shown (it is empty until real ones are added).
-  const tabs = allTabs.filter((tab) => tab.id !== 'faculty' || teamMembers.length > 0)
+  // The team shows as soon as the editor holds one real profile ("Coaches and team", content/coaches.json).
+  const tabs = allTabs.filter((tab) => tab.id !== 'faculty' || coachFaculty.length > 0)
 
   // Switching section from deep inside a long one brings the new section's top into view.
   const selectTab = (tab: AboutTab) => {
     setActiveTab(tab)
+    setSwitched(true)
     const panel = panelRef.current
     if (panel && panel.getBoundingClientRect().top < 150) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -752,11 +719,51 @@ export default function AboutPage() {
             const currentM = getLocalizedMilestone(milestones[currentIndex])
 
             return (
-              <section className="animate-fade-in">
+              <div className={cn('space-y-16 sm:space-y-24', switched && 'animate-fade-in')}>
+              {/* Who started the school, and why. The facts are those of the article it leads to. */}
+              <section aria-labelledby="founders" className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-14">
+                <div className="md:col-span-6">
+                  <SectionHeader id="founders" align="left" size="md" eyebrowStyle="text" eyebrow={say('Our founders')} title="Keo Moni &" accent="Chon Sovan" />
+                  <div className="mt-5 space-y-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <p>
+                      {say('In May 2023 they won bronze for Cambodia in freestyle poomsae at the SEA Games in Phnom Penh. On 16 August 2025 they opened Infinity Taekwondo in the same city.')}
+                    </p>
+                    <p>
+                      {say('They teach traditional Kukkiwon Taekwondo and freestyle poomsae, from age 4 upwards, and want to help 1,000 students in Cambodia reach a black belt by 2030.')}
+                    </p>
+                  </div>
+                  <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {[
+                      { name: 'Keo Moni', role: say('Founder & CEO') },
+                      { name: 'Chon Sovan', role: say('Co-Founder & Coach, 3rd Dan') },
+                    ].map((founder) => (
+                      <div key={founder.name} className="border-l-2 border-zinc-200 pl-4 dark:border-zinc-800">
+                        <dt className="text-base font-bold text-zinc-900 dark:text-white">{founder.name}</dt>
+                        <dd className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">{founder.role}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <Link
+                    href="/blog/why-we-founded-infinity-taekwondo"
+                    className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white"
+                  >
+                    {say('Why we founded the school')} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                  </Link>
+                </div>
+                {/* On a phone the words come first, so that nobody waits for the photo; from a tablet up it stands on the left. */}
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 md:order-first md:col-span-6">
+                  <PhotoOrPlate
+                    src={FOUNDER_PHOTO}
+                    alt={sitePhoto(FOUNDER_PHOTO)?.alt[language] ?? ''}
+                    sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </section>
+
+              <section>
                 <SectionHeader
                   size="md"
-                  eyebrowStyle="text"
-                  eyebrow={say('Our story')}
                   title={say('The journey of')}
                   accent={say('Infinity Taekwondo')}
                   description={say('From the SEA Games podium in 2023 to two dojangs in Phnom Penh, and the goals ahead.')}
@@ -824,11 +831,6 @@ export default function AboutPage() {
                         </h3>
                         <p className="mt-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">{currentM.subtitle}</p>
                         <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">{currentM.desc}</p>
-                        {currentM.photo && (
-                          <div className="mt-6 aspect-[4/3] overflow-hidden rounded-xl bg-zinc-900">
-                            <PhotoOrPlate src={currentM.photo} alt="" sizes="(min-width: 1024px) 560px, 100vw" className="h-full w-full object-cover" />
-                          </div>
-                        )}
                       </div>
 
                       <div className="space-y-4 md:col-span-5">
@@ -897,11 +899,6 @@ export default function AboutPage() {
                             </h3>
                             <p className="mt-1 text-sm font-semibold text-zinc-700 dark:text-zinc-300">{lm.subtitle}</p>
                             <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{lm.desc}</p>
-                            {m.photo && (
-                              <div className="mt-4 aspect-[4/3] max-w-lg overflow-hidden rounded-xl bg-zinc-900">
-                                <PhotoOrPlate src={m.photo} alt="" sizes="(min-width: 640px) 512px, 100vw" className="h-full w-full object-cover" />
-                              </div>
-                            )}
                             <ul className="mt-4 flex flex-wrap gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                               {lm.highlights.map((h, i) => (
                                 <li
@@ -919,6 +916,7 @@ export default function AboutPage() {
                   </ol>
                 )}
               </section>
+              </div>
             )
           })()}
 
@@ -935,29 +933,7 @@ export default function AboutPage() {
               accent={t.about.facultyTitle2}
               description={t.about.facultySubtitle}
             />
-            <SafeGrid className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4" isolateItems>
-              {localizedTeam.map((member) => (
-                <button
-                  key={member.id}
-                  type="button"
-                  onClick={() => openMember(member)}
-                  aria-haspopup="dialog"
-                  className="group block w-full cursor-pointer text-left"
-                >
-                  <span className="block aspect-[3/4] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-                    <SafeImage
-                      src={member.image}
-                      alt=""
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03] motion-reduce:transition-none"
-                    />
-                  </span>
-                  <span className="mt-4 block text-base font-black uppercase leading-tight tracking-tight text-zinc-900 transition-colors group-hover:text-brand-red sm:text-lg dark:text-white">
-                    {member.name}
-                  </span>
-                  <span className="mt-1 block text-xs font-bold uppercase tracking-wider text-brand-red">{member.role}</span>
-                </button>
-              ))}
-            </SafeGrid>
+            <TeamCards team={coachFaculty} className="mt-10" />
           </section>
         )}
       </div>
@@ -1028,124 +1004,15 @@ export default function AboutPage() {
       {/* ==================================================================== */}
       <section className="container mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
         <CtaBanner
-          eyebrow={say('Free trial')}
+          eyebrow={say('Free class')}
           title={say('Come and try a class')}
           description={say('Train at our Kouk Khleang headquarters or our Olympic Stadium branch with SEA Games medallists Keo Moni and Chon Sovan.')}
-          href="/contact"
-          label={say('Book Free Trial')}
+          href={FREE_TRIAL_HREF}
+          label={t.nav.bookTrial}
           secondary={{ href: '/locations', label: say('View Dojang Branches') }}
         />
       </section>
 
-      {/* ==================================================================== */}
-      {/* LEADERSHIP PROFILE (sheet on phones, centred dialog from tablet up) */}
-      {/* ==================================================================== */}
-      {selectedMember && (
-        <div
-          className="fixed inset-0 z-[60] flex animate-fade-in items-end justify-center p-0 sm:items-center sm:p-6"
-          onClick={closeMember}
-          ref={memberDialogRef}
-          role="dialog"
-          aria-modal="true"
-          tabIndex={-1}
-          aria-labelledby="member-modal-title"
-        >
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
-
-          <div
-            className="relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-zinc-200 bg-white shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl md:flex-row dark:border-zinc-800 dark:bg-zinc-950"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={closeMember}
-              className="absolute right-4 top-4 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/70"
-              aria-label={say('Close dialog')}
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-
-            <div className="relative h-56 w-full shrink-0 bg-zinc-100 sm:h-80 md:h-auto md:w-5/12 dark:bg-zinc-900">
-              <SafeImage src={selectedMember.image} alt={selectedMember.name} className="h-full w-full object-cover" />
-            </div>
-
-            <div className="touch-scroll w-full space-y-6 overflow-y-auto p-6 sm:p-8 md:w-7/12 md:p-10">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-brand-red">{selectedMember.role}</p>
-                <h3
-                  id="member-modal-title"
-                  className="mt-2 text-2xl font-black uppercase tracking-tight text-zinc-900 sm:text-3xl dark:text-white"
-                >
-                  {selectedMember.name}
-                </h3>
-                <p className="mt-1 text-sm font-semibold text-zinc-500">{selectedMember.division}</p>
-              </div>
-
-              <div className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{selectedMember.bio}</div>
-
-              <div>
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{say('Credentials & Dan Ranks')}</h4>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {selectedMember.credentials.map((cred) => (
-                    <li
-                      key={cred}
-                      className="rounded-lg bg-zinc-100 px-2.5 py-1 text-xs font-semibold text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
-                    >
-                      {cred}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <ul className="flex flex-wrap gap-2">
-                {selectedMember.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-col items-center justify-between gap-4 border-t border-zinc-200 pt-5 sm:flex-row dark:border-zinc-800">
-                <div className="flex gap-2">
-                  {(
-                    [
-                      ['instagram', Instagram, 'Instagram'],
-                      ['linkedin', Linkedin, 'LinkedIn'],
-                      ['facebook', Facebook, 'Facebook'],
-                    ] as const
-                  ).map(([key, Icon, name]) => {
-                    const href = selectedMember.socials?.[key]
-                    if (!href) return null
-                    return (
-                      <a
-                        key={key}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={name}
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-white"
-                      >
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )
-                  })}
-                </div>
-
-                <Link
-                  href={`/contact?subject=Direct%20Inquiry%20with%20${encodeURIComponent(selectedMember.name)}`}
-                  className={buttonStyles({ variant: 'primary', className: 'w-full sm:w-auto' })}
-                >
-                  {say('Contact Dojang')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
