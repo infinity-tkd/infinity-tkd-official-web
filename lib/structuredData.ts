@@ -24,6 +24,16 @@ const HQ_ADDRESS = {
   addressCountry: 'KH',
 }
 
+/**
+ * Where each dojang's pin stands on Google Maps (the owner confirmed the Kouk Khleang one on 29 December 2026). In a long
+ * Google Maps address the pin is the pair after "!3d" and "!4d". The pair after "@", and the "!2d" in an embedded map, is
+ * only the middle of the screen: here that is about 280 metres to the west.
+ */
+export const MAP_PINS = {
+  'kouk-khleang-branch': { latitude: 11.5769319, longitude: 104.8613853 },
+  'olympic-branch': { latitude: 11.5562607, longitude: 104.9115537 },
+} as const
+
 /** Opening hours from a branch's class timetable in data/locations.ts (see lib/openingHours.ts). */
 function branchHours(id: string) {
   const branch = dojangBranches.find((b) => b.id === id)
@@ -112,7 +122,7 @@ export function buildSiteJsonLd() {
         telephone: PRIMARY_PHONE,
         email: siteSettings.contact.generalEmail,
         address: HQ_ADDRESS,
-        geo: { '@type': 'GeoCoordinates', latitude: 11.5769319, longitude: 104.8588104 },
+        geo: { '@type': 'GeoCoordinates', ...MAP_PINS['kouk-khleang-branch'] },
         hasMap: siteSettings.contact.headquartersAddress.mapLocationUrl,
         openingHoursSpecification: branchHours('kouk-khleang-branch'),
       },
@@ -132,7 +142,7 @@ export function buildSiteJsonLd() {
           postalCode: '120301',
           addressCountry: 'KH',
         },
-        geo: { '@type': 'GeoCoordinates', latitude: 11.5562607, longitude: 104.9089788 },
+        geo: { '@type': 'GeoCoordinates', ...MAP_PINS['olympic-branch'] },
         hasMap: siteSettings.contact.olympicBranchAddress.mapLocationUrl,
         openingHoursSpecification: branchHours('olympic-branch'),
       },
