@@ -561,6 +561,90 @@ export const ARTICLE_PHOTOS: Record<string, SitePhoto> = {
       ko: '3D 이미지: 어두운 훈련 매트 위에 풀어 놓은 흰 띠',
     },
   },
+  '/photos/sorn-davin-london-2012.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'Sorn Davin of Cambodia in blue and María Espinoza of Mexico in red kick at the London 2012 Olympics, with the referee behind them',
+      km: 'កីឡាការិនីកម្ពុជា Sorn Davin ពាក់ពណ៌ខៀវ និង María Espinoza មកពីម៉ិកស៊ិកពាក់ពណ៌ក្រហម កំពុងទាត់គ្នានៅកីឡាអូឡាំពិកឡុងដ៍ ២០១២ ដោយមានអាជ្ញាកណ្តាលនៅខាងក្រោយ',
+      zh: '2012 年伦敦奥运会上，穿蓝色护具的柬埔寨选手 Sorn Davin 与穿红色护具的墨西哥选手 María Espinoza 正在踢击，主裁判站在后面',
+      ko: '2012년 런던 올림픽에서 파란색 호구의 캄보디아 소른 다빈과 빨간색 호구의 멕시코 마리아 에스피노사가 발차기를 하고, 뒤에 주심이 서 있는 모습',
+    },
+    credit: {
+      author: 'Gbrumfiel',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      source: 'https://commons.wikimedia.org/wiki/File:Davin_Sorn_vs_Mar%C3%ADa_Espinoza_at_the_2012_Olympic_games.jpg',
+    },
+  },
+  '/photos/paris-2024-taekwondo-court.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'Referees stand around the eight-sided Taekwondo court at the Paris 2024 Olympics, with cameras and spectators behind them',
+      km: 'អាជ្ញាកណ្តាលឈរជុំវិញសង្វៀនតេក្វាន់ដូរាងប្រាំបីជ្រុងនៅកីឡាអូឡាំពិកប៉ារីស ២០២៤ ដោយមានកាមេរ៉ា និងអ្នកទស្សនានៅខាងក្រោយ',
+      zh: '2024 年巴黎奥运会上，裁判站在八角形跆拳道场地周围，后面是摄像机和观众',
+      ko: '2024년 파리 올림픽의 팔각형 태권도 경기장 둘레에 심판들이 서 있고, 뒤에 카메라와 관중이 보이는 모습',
+    },
+    credit: {
+      author: 'AlSepPhoenix',
+      licence: 'CC BY 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+      source: 'https://commons.wikimedia.org/wiki/File:Grand_Palais_-_JO_Paris_2024_-_Taekwondo_(07).jpg',
+    },
+  },
+  '/photos/paris-2024-taekwondo-hall.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'The Taekwondo hall of the Paris 2024 Olympics seen from above, with the court, large screens and rows of computers',
+      km: 'សាលប្រកួតតេក្វាន់ដូនៅកីឡាអូឡាំពិកប៉ារីស ២០២៤ មើលពីលើ មានសង្វៀន អេក្រង់ធំៗ និងជួរកុំព្យូទ័រ',
+      zh: '从高处看 2024 年巴黎奥运会跆拳道馆：比赛场地、大屏幕和一排排电脑',
+      ko: '위에서 본 2024년 파리 올림픽 태권도 경기장, 경기 매트와 대형 화면, 줄지어 놓인 컴퓨터가 보이는 모습',
+    },
+    credit: {
+      author: 'AlSepPhoenix',
+      licence: 'CC BY 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+      source: 'https://commons.wikimedia.org/wiki/File:Grand_Palais_-_JO_Paris_2024_-_Taekwondo_(03).jpg',
+    },
+  },
+  '/photos/virtual-reality-headset.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A person seen from behind wears a white virtual reality headset and lifts a controller, with their reflection in dark glass',
+      km: 'មនុស្សម្នាក់មើលពីក្រោយ ពាក់ឧបករណ៍ VR ពណ៌ស ហើយលើកឧបករណ៍បញ្ជា ដោយមានស្រមោលឆ្លុះក្នុងកញ្ចក់ងងឹត',
+      zh: '一个人的背影：头戴白色虚拟现实头盔，举起手柄，深色玻璃上映出倒影',
+      ko: '흰색 가상현실 헤드셋을 쓰고 컨트롤러를 든 사람의 뒷모습, 어두운 유리에 비친 모습이 함께 보임',
+    },
+    credit: {
+      author: 'InclusiveGameLab',
+      licence: 'CC BY-SA 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      source: 'https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Person-Playing-Virtual-Reality_9_CC-BY-SA.jpg',
+    },
+  },
+  '/photos/phone-on-a-tripod.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a phone on a small tripod that films a red kicking pad on a dark training floor',
+      km: 'រូបភាព 3D នៃទូរស័ព្ទលើជើងទម្រតូច កំពុងថតទ្រនាប់ទាត់ពណ៌ក្រហមលើកម្រាលហ្វឹកហាត់ងងឹត',
+      zh: '三维图：小三脚架上的手机正在拍摄深色训练垫上的红色脚靶',
+      ko: '3D 이미지: 어두운 훈련장 바닥에서 작은 삼각대 위의 휴대전화가 빨간 발차기 미트를 촬영하는 모습',
+    },
+  },
+  '/photos/phone-and-black-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a phone with a plain white card on its screen, lying next to a rolled black belt',
+      km: 'រូបភាព 3D នៃទូរស័ព្ទដែលមានកាតពណ៌សធម្មតាលើអេក្រង់ ដាក់ក្បែរខ្សែក្រវាត់ខ្មៅដែលមូររួច',
+      zh: '三维图：手机屏幕上是一张简单的白色卡片，旁边放着一条卷好的黑带',
+      ko: '3D 이미지: 화면에 단순한 흰색 카드가 보이는 휴대전화가 말아 둔 검은 띠 옆에 놓인 모습',
+    },
+  },
 }
 
 /** Every photo in public/photos. For the server and the tests, never for a component that runs in the browser. */

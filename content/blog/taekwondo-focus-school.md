@@ -67,6 +67,8 @@ Usually it is better to train less than to stop. One class a week keeps the habi
 The trials lasted between 8 and 16 weeks. Give it a school term, and ask the teacher without saying what you hope to hear.
 {% /faq %}
 
+A student who is curious about how training works can also [propose a small project](/incubator) and plan it with a coach.
+
 ## Sources
 
 - [Promoting self-regulation through school-based martial arts](https://doi.org/10.1016/j.appdev.2004.04.002), Lakes and Hoyt, 2004

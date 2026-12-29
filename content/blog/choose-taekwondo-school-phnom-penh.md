@@ -124,6 +124,7 @@ You should put the same questions to us.
 
 - Our founders and their results are on the [About page](/about). Chon Sovan holds a 3rd Dan.
 - Our rules for coaches, including discipline, messages and photographs, are on the [safeguarding page](/safeguarding).
+- Who teaches here is on the [coaches page](/community).
 - We teach the Kukkiwon curriculum and have no sparring programme.
 - [Prices](/pricing) are public, and prepaid months are not refunded. You can stop with 30 days' notice, or pause for up to 60 days a year.
 - We have [two branches](/blog/which-dojang), in Sen Sok and at the Olympic Stadium, and the [first class is free](/free-class).
