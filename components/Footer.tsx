@@ -44,11 +44,15 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
 const iconLinkClass =
   'flex h-11 w-11 min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-brand-red hover:text-white touch-press'
 
-/** `linked`: which of the pages that can be empty have something to show, so the footer links to them (see getNavGroups). */
-export function Footer({ linked }: { linked: LinkedPages }) {
+/** `linked`: which of the pages that can be empty have something to show, so the footer links to them (see getNavGroups).
+ * `builtIn`: the year the site was built. The first drawing must match the page as sent, so on 1 January the new year comes
+ * right after it. */
+export function Footer({ linked, builtIn }: { linked: LinkedPages; builtIn: number }) {
   const { t, language } = useLanguage()
   const say = useKhmer(SITE_KM)
   const columns = getFooterColumns(linked)
+  const [year, setYear] = React.useState(builtIn)
+  React.useEffect(() => setYear(new Date().getFullYear()), [])
 
   const channels = [
     { label: 'WhatsApp', href: MESSAGING_LINKS.whatsapp, icon: MessageCircle },
@@ -134,7 +138,7 @@ export function Footer({ linked }: { linked: LinkedPages }) {
             bottom-right corner on every screen size (phones: both sides, so the centred lines stay centred). */}
         <div className="flex flex-col items-center justify-between gap-3 text-balance px-14 pt-8 text-center text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:pl-0 sm:pr-16 sm:text-left">
           <p>
-            © {new Date().getFullYear()} {language === 'km' ? `${siteSettings.brand.khmerName}។` : 'Infinity Taekwondo.'} {t.footer.copyright}
+            © {year} {language === 'km' ? `${siteSettings.brand.khmerName}។` : 'Infinity Taekwondo.'} {t.footer.copyright}
           </p>
           <p className="flex flex-wrap items-center justify-center gap-x-2 text-[11px] text-zinc-500">
             <span>{say('Kukkiwon curriculum')}</span>
