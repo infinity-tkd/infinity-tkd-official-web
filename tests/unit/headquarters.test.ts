@@ -14,7 +14,7 @@ const HQ = 'kouk-khleang-branch'
 
 type GraphNode = {
   '@id': string
-  address?: { streetAddress: string; addressRegion: string }
+  address?: { streetAddress: string; addressRegion: string; postalCode: string }
   location?: { '@id': string }[]
 }
 
@@ -43,6 +43,14 @@ describe('the headquarters', () => {
     assert.equal(organization?.address?.streetAddress, branch.address.street)
     assert.equal(organization?.address?.addressRegion, branch.address.district)
     assert.ok(organization?.location?.[0]['@id'].endsWith(`#${HQ}`), 'structured data lists another branch first')
+  })
+
+  it('gives each dojang the postal code of its own sangkat', () => {
+    const graph = buildSiteJsonLd()['@graph'] as unknown as GraphNode[]
+    const code = (id: string) => graph.find((node) => node['@id'].endsWith(`/#${id}`))?.address?.postalCode
+    assert.equal(code('organization'), '120806') // Kouk Khleang (120803 is Khmuonh)
+    assert.equal(code(HQ), '120806')
+    assert.equal(code('olympic-branch'), '120307') // Veal Vong (120301 is Ou Ruessei Ti Muoy)
   })
 
   it('gives every branch a page of its own', () => {
