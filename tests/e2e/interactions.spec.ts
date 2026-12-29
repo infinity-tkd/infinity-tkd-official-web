@@ -2,7 +2,10 @@ import { expect, test, type Page } from '@playwright/test'
 import { contentList, expectDialogFocusFlow, setPrefs } from './helpers'
 
 // Coaches start empty (see tests/unit/placeholders.test.ts); what a coach's profile does is tested once there is one.
-const coaches = contentList('coaches', 'coaches').length
+const coachList = contentList('coaches', 'coaches')
+/** A small team whose cards say everything has no search box and no window to open (PLAIN_TEAM in app/community/page.tsx). */
+const plainTeam = coachList.length <= 6 && coachList.every((coach) => !coach.philosophy && ![coach.specialties, coach.certifications].flat().filter(Boolean).length)
+const coaches = plainTeam ? 0 : coachList.length
 
 test.describe('navigation', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -106,7 +109,7 @@ test.describe('dialogs', () => {
   const cards = (page: Page) => page.locator('main [role="button"]').first()
   const DIALOGS: { name: string; path: string; opener: (page: Page) => ReturnType<Page['locator']>; skipWhen?: string }[] = [
     { name: 'course syllabus', path: '/academy', opener: (page) => page.getByRole('button', { name: /see the course/i }).first() },
-    { name: 'coach profile', path: '/community', opener: cards, skipWhen: coaches === 0 ? 'no coach profile is published yet' : undefined },
+    { name: 'coach profile', path: '/community', opener: cards, skipWhen: coaches === 0 ? 'no coach profile has more to open than its card' : undefined },
     { name: 'trophy record', path: '/achievements', opener: cards },
     { name: 'history milestone', path: '/library/history', opener: cards },
   ]
@@ -125,7 +128,7 @@ test.describe('search and empty states', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
   test('a search with no match shows an empty state, and Reset brings the list back (coaches)', async ({ page }) => {
-    test.skip(coaches === 0, 'no coach profile is published yet')
+    test.skip(coaches === 0, 'no coach profile has more to open than its card')
     await setPrefs(page)
     await page.goto('/community')
     const search = page.getByLabel('Search coaches and specialties')

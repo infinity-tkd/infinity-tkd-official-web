@@ -1,7 +1,8 @@
 ---
 title: "Behind the Demo: How a Team Builds a Performance"
-description: "How a Taekwondo demonstration team builds a show: picking the skills, setting the order, rehearsing the boards, and how two famous teams go about it."
+description: "How a Taekwondo demonstration team builds a show: choosing the skills, the running order, the board holders, six weeks of rehearsal and the day itself."
 date: 2026-12-23
+updated: 2026-12-29
 author: Infinity Taekwondo
 category: Brand and Community
 tags: [demonstration, performance, board breaking, kukkiwon]
@@ -11,7 +12,7 @@ related: [board-breaking-kyukpa, tricking-for-beginners, what-is-freestyle-pooms
 seoTitle: "Taekwondo Demonstration Team: How a Show Is Built"
 ---
 
-A Taekwondo demonstration team chooses its skills, puts them in order and rehearses until the kickers and the board holders work as one. A practical way to plan is backwards, starting from the last and biggest break, and to leave the music until the end. Before its first television round, World Taekwondo's team rehearsed every Saturday for two months.
+A Taekwondo demonstration team chooses its skills, puts them in order and rehearses until the kickers and the board holders work as one. We plan backwards, from the last and biggest break to the first bow, and add the music at the end. For a five-minute show at a school, six weeks is a comfortable time.
 
 ## Two famous teams
 
@@ -24,49 +25,77 @@ People mix them up, so here they are side by side.
 
 The team that got the Golden Buzzer on America's Got Talent in June 2021 was [World Taekwondo's](https://www.worldtaekwondo.org/news/NS/view?nid=138206). It reached the final that September and [did not win](https://www.worldtaekwondo.org/news/NS/view?nid=138363).
 
-## What two months look like
-
-A [Korean newspaper](https://www.segye.com/newsView/20210628507639) asked the World Taekwondo team how it had prepared for its first round on the show. The answer was eight to nine hours every Saturday for two months. Most members were university students. They had been chosen by interview and by tests in poomsae and in jumping and spinning breaks, and the Korean members on stage all held a 3rd Dan or higher.
-
-Jobs were shared out as well. There was a chief director, a show director and a coach. Each round carried its own message, and the first was about self-control.
+A [Korean newspaper](https://www.segye.com/newsView/20210628507639) asked that team how it had prepared for its first round. The answer was eight to nine hours every Saturday for two months. Most members were university students. They had been chosen by interview and by tests in poomsae and in jumping and spinning breaks, and the Korean members on stage all held a 3rd Dan or higher. There was a chief director, a show director and a coach. Each round carried its own message, and the first was about self-control.
 
 To join the Kukkiwon team in 2025, [176 people applied](https://newsseoul.co.kr/news/view/1065602423726671). For full-time members the fitness test included a 4,000-metre run.
 
-## Building one, step by step
+You need none of that for a school festival. The way they work is worth copying, though: one person decides, every show has one idea, and the date for rehearsal is fixed.
 
-This is how we would put together five minutes for a school festival. You can use it for your own club.
+## Five minutes, step by step
 
-### Pick the ending
+### 1. Pick the ending
 
 The last ten seconds are what people film. Choose a break that your best jumper lands nine times out of ten in training. Something they manage half the time belongs in next year's show.
 
-### Work back from it
+### 2. Work back from it
 
 You need contrast. Something quiet and exact, such as a [poomsae](/library/poomsae) done in unison, makes the loud part louder. Self-defence with a partner gives the audience a story. If children are taking part, put them near the start, while everybody is fresh.
 
-A running order might be: group form, small children with pads, self-defence, single breaks, a row of breaks, the high break.
+| Minute | What happens | People |
+| --- | --- | --- |
+| 0:00 | Walk on, bow, one shout together | Everybody |
+| 0:20 | Group form, slow and then fast | Six to eight |
+| 1:20 | Small children with pads | Children and two holders |
+| 2:00 | Self-defence, one attacker and then two | Three |
+| 2:50 | Single breaks: front, side, spinning | Three kickers, three holders |
+| 3:40 | A row of breaks without a pause | One kicker, five holders |
+| 4:20 | The high break | One kicker, holder, helpers |
+| 4:40 | Final pose, bow | Everybody |
 
-### Count the holders
+Notice how often the same people have to be somewhere else. Write names into the table, and you will see at once who has eight seconds to cross the stage.
 
-A flying kick at one board needs one kicker, one holder, and sometimes two people as a step. All of them have to be in the right place at the right moment, so holders need as much rehearsal as kickers. They also need to be shown how to grip a board, because their fingers are close to the kick.
+### 3. Count the holders
 
-### Add music last
+A flying kick at one board needs one kicker, one holder and sometimes two people as a step. Holders need as much rehearsal as kickers. They have to arrive early, find the height, lock the arms, put one foot back, turn the face away, and stand like a wall. A holder who gives way at the last moment can hurt two people.
 
-If you begin with the music, every late board ruins the show. Rehearse to a count first. Then find a track with room in it.
+Show them how to grip, too, because their fingers are close to the kick. Our article on [board breaking](/blog/board-breaking-kyukpa) explains what the wood does.
 
-### Rehearse the mistakes
+### 4. Rehearse the mistakes
 
-What happens when a board does not break? Agree on it. One more try, then the next person goes, and nobody pulls a face. An audience will forgive a miss if the team stays calm.
+What happens when a board does not break? Agree on it. One more try, then the next person goes, and nobody pulls a face. Practise that a few times on purpose, with a board that is too thick. An audience will forgive a miss if the team stays calm.
 
-### Walk the floor
+### 5. Add the music last
 
-School stages are slippery, sloping, or full of cables. Go early, barefoot, and move the show two metres back if you have to.
+If you begin with the music, every late board ruins the show. Rehearse to a count first. Then find a track with room in it, and keep a second or two of air before each big moment.
+
+![Members of the Kukkiwon demonstration team kick at the same moment on an open-air stage in front of a Korean palace gate](/photos/kukkiwon-team-stage.jpg)
+
+## Six weeks
+
+| Week | What gets done |
+| --- | --- |
+| 1 | Choose the ending, write the table, give out the jobs |
+| 2 | Learn each part separately |
+| 3 | Join the parts, slowly, without boards. Holders use pads |
+| 4 | First run with boards for the easy breaks |
+| 5 | Full runs with music. Film each one from the audience's side |
+| 6 | One run in uniform in front of parents, then only light work |
+
+Count the boards as you go. Two or three runs with real wood use up more than you think, and ordering late is the most common problem we can imagine for week six. Many teams use plastic boards that click back together for the early runs.
+
+## The day
+
+School stages are slippery, sloping, or full of cables. Go early, walk the floor barefoot, and move the show two metres back if you have to. Look up as well, because a lamp or a banner may hang where your kicker wants to fly.
+
+Sweep the floor between the breaks. Splinters are small and bare feet find them. Give that job to one person by name.
+
+Keep people behind a line, further away than seems necessary. Pieces of board fly, and small children walk towards anything exciting.
 
 ## How people get hurt
 
 In a survey of 472 Korean Taekwondo athletes, those in demonstration teams were injured mostly at the [ankle (55%) and the knee (25%)](https://www.jssm.org/jssm-21-473.xml-Fulltext). Across all groups about nine injuries in ten happened in training. The demonstration athletes most often blamed too much training and tiredness, and after that a lack of skill for what they were trying.
 
-We would plan days off, and leave out any jump that is not ready. Our [injury article](/blog/preventing-taekwondo-injuries) has the warm-up.
+So plan days off into the six weeks, and leave out any jump that is not ready by week four. Our [injury article](/blog/preventing-taekwondo-injuries) has the warm-up.
 
 ## It is also a competition
 
@@ -74,9 +103,19 @@ World Taekwondo holds championships in demonstration and breaking. In Chuncheon 
 
 ## Demonstration at Infinity
 
-Demonstration is part of what we teach, next to [breaking](/blog/board-breaking-kyukpa) and [freestyle](/blog/what-is-freestyle-poomsae). White belts break one board, brown belts two and red belts three. We photograph or film a child only when a parent has agreed, as our [safeguarding page](/safeguarding) says.
+Our founders belong to the first generation of demonstration and [freestyle](/blog/what-is-freestyle-poomsae) in Cambodia, and it is still close to the heart of what we do. Students break a board from white belt on, brown belts two and red belts three.
 
-Would your school or event like to see it? [Write to us](/collaborations). If you would rather be the one in the air, [start with a class](/free-class).
+We publish a photo or video of a child only when a parent has agreed, as our [safeguarding page](/safeguarding) says. If you invite any team to your school, ask how they handle that.
+
+Would your school or event like a demonstration? [Write to us](/collaborations). If you would rather be the one in the air, [start with a class](/free-class).
+
+{% faq question="How long should a demonstration be?" %}
+Five minutes is plenty for a school or a company event. If you are offered fifteen, do seven good ones and let people try a front kick on a pad afterwards. They will remember that longest.
+{% /faq %}
+
+{% faq question="Can beginners take part?" %}
+Yes. A group form, holding a pad, or one simple break with the palm is within reach of a yellow belt. The jumps belong to people who land them safely in training.
+{% /faq %}
 
 ## Sources
 

@@ -17,7 +17,7 @@ Tricking mixes Taekwondo kicks with flips and twists from gymnastics. A Taekwond
 
 Researchers describe it as [martial arts kicks combined with gymnastics and breakdance](https://pmc.ncbi.nlm.nih.gov/articles/PMC13785025/). They call it a relatively new extreme sport, built from flips, twists and kicks that can be joined in almost any order.
 
-For us it is part of a bigger thing. Freestyle poomsae asks for jumping and spinning kicks and an acrobatic movement, all [scored by judges](/blog/what-is-freestyle-poomsae). Demonstration teams use the same skills around boards.
+For us it is part of a bigger thing. Freestyle poomsae asks for jumping and spinning kicks and an acrobatic movement, all [scored by judges](/blog/what-is-freestyle-poomsae). In a [demonstration](/blog/behind-the-demo) the same skills are used to break boards.
 
 ## The order
 
@@ -45,27 +45,13 @@ Take off, turn, kick, and land on the kicking leg. Start low. Height comes from 
 
 Only with a coach who teaches them, on mats, with somebody spotting. The [butterfly twist](/library/tricking-acrobatics/butterfly-twist-b-twist) belongs here as well.
 
-This order is coaching practice. We found no study that tests it against another.
-
-## How long does each step take?
-
-We will not give you weeks, because we found nobody who has measured it. It depends on your age, your strength and how often you train.
-
-A fair rule is ten clean ones out of ten, on two separate days, before the next step.
-
-## Where people get hurt
-
-There is no study of injuries in tricking that we could find, so we looked at its neighbours.
-
-Among gymnasts treated in American hospitals, the typical injury at ages 6 to 10 was [a broken lower arm](https://pmc.ncbi.nlm.nih.gov/articles/PMC10170233/). Over the age of 10 it was a sprained ankle. In parkour, most injuries that reached a hospital came from [landing or hitting something](https://pubmed.ncbi.nlm.nih.gov/28455090/).
-
-Soft surfaces give false confidence. In trampoline parks, [foam and airbag areas had more injuries](https://pubmed.ncbi.nlm.nih.gov/38058227/) per hour than the park as a whole. One likely reason is that people try things there that they are not ready for.
-
-And please, no flips in the garden or on a home trampoline. The American Academy of Pediatrics [strongly discourages trampolines at home](https://pubmed.ncbi.nlm.nih.gov/23008455/) and names flips and falls among the causes of neck injuries.
-
 {% callout kind="warning" title="Who should wait" %}
 Anyone with an injury that still hurts. Anyone who has had a concussion and has not been cleared by a doctor. Children who cannot yet land and roll under control, however good their kicks are.
 {% /callout %}
+
+## How long does each step take?
+
+Longer for some than for others, because age, strength and hours of practice all play a part. Count repetitions and leave the calendar alone. A fair rule is ten clean ones out of ten, on two separate days, before the next step.
 
 ## Training plan for a beginner
 
@@ -81,9 +67,19 @@ Film the last attempt and stop there.
 
 After a holiday, go back a step. In a study of [17 children who trick](https://ccd.ucam.edu/index.php/revista/article/view/2070), ten weeks without training cost them agility, strength and jumping height.
 
+## Where people get hurt
+
+Tricking is too young to have injury figures of its own, but its neighbours have them, and they point to the landing.
+
+Among gymnasts treated in American hospitals, the typical injury at ages 6 to 10 was [a broken lower arm](https://pmc.ncbi.nlm.nih.gov/articles/PMC10170233/). Over the age of 10 it was a sprained ankle. In parkour, most injuries that reached a hospital came from [landing or hitting something](https://pubmed.ncbi.nlm.nih.gov/28455090/).
+
+Soft surfaces give false confidence. In trampoline parks, [foam and airbag areas had more injuries](https://pubmed.ncbi.nlm.nih.gov/38058227/) per hour than the park as a whole. One likely reason is that people try things there that they are not ready for.
+
+And please, no flips in the garden or on a home trampoline. The American Academy of Pediatrics [strongly discourages trampolines at home](https://pubmed.ncbi.nlm.nih.gov/23008455/) and names flips and falls among the causes of neck injuries.
+
 ## At Infinity
 
-Here tricking starts at green belt. By then you need three things: a roundhouse kick, a tornado kick and a cartwheel. If you come to us only for the flips, the first months will be a disappointment, because white and yellow belts work on their basics.
+Here white belts begin with safe falls and rolls, and the jumps and spins of freestyle open at [green belt](/belt-journey). By then you need three things: a roundhouse kick, a tornado kick and a cartwheel. If you come to us only for the flips, the first months will be a disappointment, because white and yellow belts work on their basics.
 
 Ask a coach after class, or [start with a free trial](/free-class) if you are new.
 
@@ -91,8 +87,8 @@ Ask a coach after class, or [start with a free trial](/free-class) if you are ne
 
 - [Learning pathways in martial arts tricking](https://pmc.ncbi.nlm.nih.gov/articles/PMC13785025/), Pastel and others, 2026
 - [Training interventions for landing](https://pmc.ncbi.nlm.nih.gov/articles/PMC10254820/), Bathe and others, 2023
+- [Ten weeks without training in young trickers](https://ccd.ucam.edu/index.php/revista/article/view/2070), Branquinho and others, 2024
 - [Injuries in gymnastics participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC10170233/), Albright and others, 2023
 - [Parkour injuries in emergency departments](https://pubmed.ncbi.nlm.nih.gov/28455090/), Rossheim and Stephenson, 2017
 - [Trampoline park injury trends](https://pubmed.ncbi.nlm.nih.gov/38058227/), Teague and others, Pediatrics, 2024
 - [Trampoline safety in childhood](https://pubmed.ncbi.nlm.nih.gov/23008455/), American Academy of Pediatrics, 2012
-- [Ten weeks without training in young trickers](https://ccd.ucam.edu/index.php/revista/article/view/2070), Branquinho and others, 2024

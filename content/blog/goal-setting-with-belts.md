@@ -15,15 +15,11 @@ The belt method has four steps: choose one skill, make the next step small enoug
 
 ## Why belts are cut into pieces
 
-A white belt who thinks about the black belt every day will be miserable by March. The syllabus hides it behind smaller things. To reach yellow, our students learn [one form, a few stances and kicks, and one board break](/belt-journey).
-
-There is good evidence for cutting goals up. In an experiment with children who struggled in maths, those with a [small target for each session](https://doi.org/10.1037/0022-3514.41.3.586) learned faster and enjoyed it more. Children given one big target for the whole course did no better than children with no target at all.
-
-We should say that nobody has tested belts themselves in this way. We are borrowing from the classroom, which seems fair, since we are about to lend it back.
+A white belt who thinks about the black belt every day will be miserable by March. The syllabus hides it behind smaller things. To reach yellow, our students learn [one form, a few stances and kicks, and one board break](/belt-journey). Each [colour after that](/blog/taekwondo-belt-system-explained) adds a piece of about the same size.
 
 ## The four steps, with an example
 
-Take Sokha, who is ten and invented for this article. He mixes up his seven times table.
+Say a boy of ten mixes up his seven times table. We will call him Sokha.
 
 ### 1. Name the skill
 
@@ -31,11 +27,15 @@ Take Sokha, who is ten and invented for this article. He mixes up his seven time
 
 ### 2. Make it this week's size
 
-Monday to Friday: 7 × 1 to 7 × 5. The rest waits.
+Monday to Friday he learns 7 × 1 to 7 × 5, and the rest waits.
+
+Cutting goals up works. In an experiment with children who struggled in maths, those with a [small target for each session](https://doi.org/10.1037/0022-3514.41.3.586) learned faster and enjoyed it more. Children given one big target for the whole course did no better than children with no target at all.
 
 ### 3. Plan for the obstacle
 
 Sokha forgets because dinner comes and then a cartoon. So he writes a sentence with *if* and *then*: "If I have put my plate in the sink, then I say the sevens twice." Across [94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1), plans in this form helped people reach their goals by a medium to large margin.
+
+Most obstacles at home are boring: the phone, a tired evening, a little brother. That makes them easy to plan for. In an American city school, one group of ten and eleven-year-olds imagined good results. Another imagined them, then named what would get in the way and made an if-then plan. The [second group](https://pubmed.ncbi.nlm.nih.gov/25068007/) improved more in grades, attendance and behaviour. A later review of 21 studies of the method found [a small to medium gain](https://pubmed.ncbi.nlm.nih.gov/34054628/).
 
 ### 4. Set a test day
 
@@ -43,29 +43,23 @@ Saturday after breakfast, five questions, out loud, to his aunt. Pass, and next 
 
 ## Count what you do, more than what you get
 
-In sport, goals about the process beat goals about the result by a wide margin. A review of [27 studies](https://doi.org/10.1080/1750984x.2022.2116723) found a large effect for goals such as "bring the knee up first" and almost none for goals such as winning. We could not see how many of those studies were with children.
+In sport, goals about the process beat goals about the result by a wide margin. A review of [27 studies](https://doi.org/10.1080/1750984x.2022.2116723) found a large effect for goals such as "bring the knee up first" and almost none for goals such as winning.
 
 At school, "ten minutes of reading before bed" is a process goal. "Top three in the class" is a result, and it depends on what thirty other children do.
 
-## Name the obstacle out loud
-
-Positive thinking alone may not be enough. In an American city school, one group of ten and eleven-year-olds imagined good results. Another imagined them, then named what would get in the way and made an if-then plan. The [second group](https://pubmed.ncbi.nlm.nih.gov/25068007/) improved more in grades, attendance and behaviour. A later review of 21 studies of the method found [a small to medium gain](https://pubmed.ncbi.nlm.nih.gov/34054628/), so expect help and no miracles.
-
-Most obstacles at home are boring: the phone, a tired evening, a little brother. Boring obstacles are easy to plan for.
-
 ## Common mistakes
 
-Too many goals. One belt at a time is a rule for a reason.
+**Too many goals.** One for school and one for the mat is plenty.
 
-A date for the black belt. The time [varies](/blog/how-long-to-get-black-belt) from person to person, and a fixed date turns every ordinary bad week into a failure.
+**A date for the black belt.** The time [varies](/blog/how-long-to-get-black-belt) from person to person, and a fixed date turns every ordinary bad week into a failure.
 
-A parent's goal in a child's handwriting. Goals work a little better when they are [challenging and shared with others](https://doi.org/10.1037/ccp0000260), but the child should be the one to pick it, even if they pick something you find silly.
+**A parent's goal in a child's handwriting.** Goals work a little better when they are [challenging and shared with others](https://doi.org/10.1037/ccp0000260), but the child should be the one to pick it, even if they pick something you find silly.
 
-Goals for everything. In a 2025 opinion piece, four researchers in Australia warned that fixed targets may take [the fun out of youth sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC12573355/). They suggest open goals as well, such as "see how well you can play today". Leave part of the week without any goal.
+**Goals for everything.** In a 2025 opinion piece, four researchers in Australia warned that fixed targets may take [the fun out of youth sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC12573355/). They suggest open goals as well, such as "see how well you can play today". Leave part of the week without any goal.
 
 ## About that Yale story
 
-You may have read that 3% of a Yale class wrote down their goals and later owned more than the other 97% together. Yale's own library says [no such study ever took place](https://ask.library.yale.edu/faq/175224). Writing goals down is still a decent idea. It just never made anyone in that story rich.
+You may have read that 3% of a Yale class wrote down their goals and later owned more than the other 97% together. Yale's own library says [no such study ever took place](https://ask.library.yale.edu/faq/175224). Write the goal down anyway, because a note on the fridge is harder to forget.
 
 Try the four steps for two weeks with one school subject and one Taekwondo skill side by side. For the second, our guide to [practising poomsae at home](/blog/practice-poomsae-at-home) has a plan you can copy.
 

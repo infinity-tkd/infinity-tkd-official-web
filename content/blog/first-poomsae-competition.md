@@ -36,13 +36,13 @@ Starting the form again costs 0.6, so it is usually better to carry on.
 | 2 | Two forms in a row, with about 30 seconds between, in uniform |
 | 1 | Shorter sessions. Perform once for family or for the class |
 
-The two forms in a row matter. In a match you perform one, wait, and perform another, and the second is where tired legs show. The three men from Chinese Taipei who won the under-30 team title at the 2022 World Championships [did the same in training](https://www.worldtaekwondo.org/news/NS/view?nid=138808): one form, a brief stop, another form.
+Do not skip week 2. In a match you perform one form, wait, and perform another, and the second is where tired legs show. The [Kukkiwon black belt test](/blog/kukkiwon-black-belt-test) asks for two forms as well, so it is a habit worth having. The three men from Chinese Taipei who won the under-30 team title at the 2022 World Championships [did the same in training](https://www.worldtaekwondo.org/news/NS/view?nid=138808): one form, a brief stop, another form.
 
 ## Advice from people who have done it
 
 Barbara Brand of the United States won the under-65 world title in 2022, at the age of 63. Her method, [as she told World Taekwondo](https://www.worldtaekwondo.org/news/NS/view?nid=138826), is to polish one technique at a time, link them up, and take out every movement that does not belong. She also accepts that some training days feel bad.
 
-Evie Co of Great Britain, who won a European bronze medal in 2025 and competes in the under-17 events, says that [nerves help her](https://www.britishtaekwondo.org.uk/?p=45833) and that enjoying it matters most. If your hands shake, you are in good company.
+Evie Co of Great Britain, who won a European bronze medal in 2025 and competes in the under-17 events, says that [nerves help her](https://www.britishtaekwondo.org.uk/?p=45833) and that enjoying it matters most.
 
 ## What happens on the day
 
@@ -60,7 +60,7 @@ You have up to 90 seconds for a form. Time is rarely the problem, because nervou
 - Nail scissors
 - Your registration papers and proof of age
 
-No watch, no rings, no earrings.
+Leave watches, rings and earrings at home.
 
 ## Age groups and forms
 
@@ -82,7 +82,7 @@ Changing something the night before. Your body will do last month's version anyw
 
 Ask your coach for two things to keep and one to change. Then write down your score. At your second event you will have something to compare it with.
 
-If you want to train for this with us, start with the [poomsae library](/library/poomsae) and [practise at home](/blog/practice-poomsae-at-home) between classes. Then [talk to a coach](/contact) about which event would be right.
+If you want to train for this with us, start with the [poomsae library](/library/poomsae) and [practise at home](/blog/practice-poomsae-at-home) between classes. Competition training here is by selection, so [talk to a coach](/contact) early about which event would be right.
 
 ## Sources
 

@@ -84,3 +84,18 @@ test('a photo on the first screen of a phone is asked for at once', async ({ bro
   await context.close()
   expect(late).toEqual([])
 })
+
+/**
+ * A photo between the paragraphs used to take no space until it had arrived, and the words below it jumped down by a
+ * whole screen (2026-12-29).
+ */
+test('an article keeps the space for its photos, and names the photographer of one that is not ours', async ({ page }) => {
+  await page.route(/_next\/image/, (route) => route.abort())
+  for (const path of ['/blog/how-long-to-get-black-belt', '/blog/how-to-kick-higher', '/blog/behind-the-demo']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    const flat = await page.locator('article p > img, article figure img').evaluateAll((images) => images.filter((image) => image.getBoundingClientRect().height < 150).map((image) => image.getAttribute('alt')))
+    expect(flat, path).toEqual([])
+  }
+  const outside = page.locator('article figure', { has: page.locator('img[srcset*="kukkiwon-team-stage"]') })
+  await expect(outside.getByText(/^Photo: /)).toBeVisible()
+})

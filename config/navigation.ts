@@ -189,6 +189,8 @@ export const NAV_GROUPS: NavGroup[] = [
 export interface LinkedPages {
   /** Coaches & Students has at least one profile. */
   community: boolean
+  /** Those profiles are all coaches: no student is published yet, so the links say "Coaches". */
+  onlyCoaches?: boolean
   /** News has at least one announcement. */
   news: boolean
 }
@@ -198,10 +200,11 @@ export interface LinkedPages {
  * `app/layout.tsx` decides with `isThinCommunity`, the rule that also keeps the page out of the sitemap and asks search
  * engines to skip it. Until then its group is called "Achievements" and holds the other pages, so no link leads to a
  * page that says "Profiles coming soon". The link comes back by itself when the first coach or student is published.
+ * While it shows only coaches, its links say "Coaches", so nobody looks for students there.
  * News follows the same rule with `isThinNews`: linked from the first announcement on.
  */
 export function getNavGroups(linked: LinkedPages): NavGroup[] {
-  if (linked.community && linked.news) return NAV_GROUPS
+  if (linked.community && linked.news && !linked.onlyCoaches) return NAV_GROUPS
   return NAV_GROUPS.map((group): NavGroup => {
     if (group.id === 'community' && !linked.community) {
       return {
@@ -210,6 +213,13 @@ export function getNavGroups(linked: LinkedPages): NavGroup[] {
         href: '/achievements',
         label: (t) => t.nav.achievements,
         items: group.items.filter((item) => item.href !== '/community'),
+      }
+    }
+    if (group.id === 'community' && linked.onlyCoaches) {
+      return {
+        ...group,
+        label: (t) => t.community.tabCoaches,
+        items: group.items.map((item) => (item.href === '/community' ? { ...item, label: (t) => t.community.tabCoaches, description: 'The people who teach here' } : item)),
       }
     }
     if (group.id === 'about' && !linked.news) return { ...group, items: group.items.filter((item) => item.href !== '/news') }
@@ -308,10 +318,12 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 
 /** The footer columns to show: without Coaches & Students, or News, until that page has something to show. */
 export function getFooterColumns(linked: LinkedPages): FooterColumn[] {
-  if (linked.community && linked.news) return FOOTER_COLUMNS
+  if (linked.community && linked.news && !linked.onlyCoaches) return FOOTER_COLUMNS
   return FOOTER_COLUMNS.map((column) => ({
     ...column,
-    links: column.links.filter((link) => (link.href !== '/community' || linked.community) && (link.href !== '/news' || linked.news)),
+    links: column.links
+      .filter((link) => (link.href !== '/community' || linked.community) && (link.href !== '/news' || linked.news))
+      .map((link) => (link.href === '/community' && linked.onlyCoaches ? { ...link, label: (t) => t.community.tabCoaches } : link)),
   }))
 }
 

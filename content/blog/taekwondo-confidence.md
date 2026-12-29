@@ -12,14 +12,6 @@ related: [taekwondo-for-shy-kids, goal-setting-with-belts, failing-a-belt-test]
 
 Taekwondo can build confidence because it is made of small tasks that a child can fail on Tuesday and manage on Saturday. Psychologists find that doing something hard yourself is usually the strongest source of the belief that you can. Compliments do less, and exaggerated ones can backfire with a child who doubts themselves.
 
-## Why doing beats being told
-
-The psychologist Albert Bandura spent decades on this question. A review of the school research that followed his work found that a child's own experience of success, which he called mastery, is [typically the strongest source](https://doi.org/10.3102/0034654308321456) of confidence. Watching others and hearing encouragement come after it.
-
-One of his experiments explains belts better than any brochure. He and Dale Schunk worked with children who were weak at maths and bored by it. Some were given a small target for each session. Others got one large target for the end. The children with [near targets](https://doi.org/10.1037/0022-3514.41.3.586) learned quickly, began to believe in themselves and even grew interested in maths. The distant target did nothing measurable.
-
-A black belt is a distant target. The next line of a poomsae is a near one. We found no study that tried this on the mat, so the step from maths to Taekwondo is our own.
-
 ## What a small win looks like on the mat
 
 A board break is the obvious example. In our syllabus a white belt breaks [one board](/belt-journey) with a front kick or a palm strike. The board is real and it does not flatter anyone. When it breaks, no one needs to tell the child what happened.
@@ -33,31 +25,37 @@ Most wins are quieter than that:
 
 A coach's job is to see these and name them, once, in a normal voice.
 
-## The trouble with praise
+## Why doing beats being told
 
-Parents want to help, and praise feels like help. It depends on what is praised.
+The psychologist Albert Bandura spent decades on this question. A review of the school research that followed his work found that a child's own experience of success, which he called mastery, is [typically the strongest source](https://doi.org/10.3102/0034654308321456) of confidence. Watching others and hearing encouragement come after it.
 
-In a famous set of studies from 1998, children told they were clever [gave up sooner](https://pubmed.ncbi.nlm.nih.gov/9686450/) after a setback than children praised for working hard. You will find that result in many parenting books. You will less often read about a careful repeat in China, part of a series [with 624 children](https://pubmed.ncbi.nlm.nih.gov/31464486/), which did not find the same effect on motivation. So we would not treat it as a law.
+He and Dale Schunk once worked with children who were weak at maths and bored by it. Some were given a small target for each session. Others got one large target for the end. The children with [near targets](https://doi.org/10.1037/0022-3514.41.3.586) learned quickly, began to believe in themselves and even grew interested in maths. The distant target did nothing measurable.
 
-The finding about exaggeration is more practical. When adults called an ordinary drawing "incredibly beautiful", children who already doubted themselves [chose easier tasks](https://doi.org/10.1177/0956797613514251) next. Perhaps they feared they could not live up to it.
+We use the same idea on the mat. A black belt is years away, and the next line of a poomsae can be learned by Saturday. The [belt system](/blog/taekwondo-belt-system-explained) cuts the long road into pieces of that size.
 
-What seems safe is to say what you saw. "Your foot came back to the same place each time." It is specific and true, and it tells the child you were watching.
+## Say what you saw
 
-## Confidence is a result
+Praise can go wrong when it is too big. When adults called an ordinary drawing "incredibly beautiful", children who already doubted themselves [chose easier tasks](https://doi.org/10.1177/0956797613514251) next. Perhaps they feared they could not live up to it.
+
+So describe what happened. "Your foot came back to the same place each time." It is specific and true, and it tells the child you were watching.
+
+Many parenting books add that you should praise effort and never cleverness. In a famous set of studies from 1998, children told they were clever [gave up sooner](https://pubmed.ncbi.nlm.nih.gov/9686450/) after a setback than children praised for working hard. A careful repeat in China, part of a series [with 624 children](https://pubmed.ncbi.nlm.nih.gov/31464486/), did not find the same effect on motivation, so do not worry if "clever girl" slips out.
+
+## The feeling comes after the work
 
 Schools once ran programmes to raise self-esteem in the hope that better marks would follow. A large review in 2003 found [no good evidence](https://doi.org/10.1111/1529-1006.01431) that they did. High self-esteem was partly the result of doing well.
 
-We like that finding. It means that nobody has to pump a child up. Give them something worth learning, break it into steps, let them struggle a little, and the feeling comes behind.
+For a parent that is good news, because nobody has to pump a child up. Give them something worth learning, break it into steps and let them struggle a little.
 
 ## At home
 
 Ask for a demonstration. "Show me the kick you learned" is better than "How was class?", which has only ever had one answer.
 
-Let your child teach you. Stand in the living room and be a bad white belt. Correcting a parent is a small win of its own.
+Let your child teach you. Stand in the living room, be a bad white belt and let them correct you.
 
-Keep a record of dates in place of results. A wall calendar with a mark for each practice shows a child how much they have done, and it cannot be argued with in a bad week.
+Put a mark on a wall calendar for each practice. In a bad week, when your child says that they never get better, count the marks together.
 
-Do not compare. A sister who got her yellow belt faster is no use to anyone here.
+Leave the faster sister out of it. The useful comparison is with what your child could do a month ago.
 
 ## What it will not fix
 

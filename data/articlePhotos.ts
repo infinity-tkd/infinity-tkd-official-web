@@ -475,6 +475,92 @@ export const ARTICLE_PHOTOS: Record<string, SitePhoto> = {
       ko: '3D 이미지: 나무 바닥 위의 빨간 매트와 그 위에 말아 둔 흰 띠',
     },
   },
+  '/photos/infinity-group-with-flag.jpg': {
+    width: 1814,
+    height: 1550,
+    alt: {
+      en: 'Ten people in Taekwondo uniforms and sports clothes stand behind a black Infinity Taekwondo flag outdoors',
+      km: 'មនុស្សដប់នាក់ក្នុងឯកសណ្ឋានតេក្វាន់ដូ និងសម្លៀកបំពាក់កីឡា ឈរខាងក្រោយទង់ខ្មៅរបស់ Infinity នៅខាងក្រៅ',
+      zh: '十个人身穿跆拳道道服和运动服，站在户外的黑色 Infinity 旗帜后面',
+      ko: '태권도 도복과 운동복을 입은 열 명이 야외에서 검은색 Infinity 깃발 뒤에 선 모습',
+    },
+  },
+  '/photos/high-kick-between-the-seats.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A black belt holds a high side kick on the steps of a stadium between white and red seats',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់ទាត់ចំហៀងខ្ពស់ នៅលើជណ្តើរពហុកីឡដ្ឋាន រវាងកៅអីពណ៌ស និងក្រហម',
+      zh: '一名黑带站在体育场红白座椅之间的台阶上，保持高位侧踢',
+      ko: '경기장의 흰색과 빨간색 좌석 사이 계단에서 높은 옆차기를 유지하는 유단자',
+    },
+  },
+  '/photos/flying-kick-after-sunset.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A black belt in a flying kick against a dark red evening sky over Phnom Penh',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់លោតទាត់លើអាកាស ក្រោមមេឃពណ៌ក្រហមងងឹតពេលល្ងាច នៅភ្នំពេញ',
+      zh: '金边暗红色的傍晚天空下，一名黑带腾空飞踢',
+      ko: '프놈펜의 검붉은 저녁 하늘을 배경으로 뛰어 차는 유단자',
+    },
+  },
+  '/photos/two-women-black-belts.jpg': {
+    width: 1440,
+    height: 900,
+    alt: {
+      en: 'Two women in white uniforms and black belts, one facing the camera and one turned to the side, in low light',
+      km: 'ស្ត្រីពីរនាក់ក្នុងឯកសណ្ឋានស និងខ្សែក្រវាត់ខ្មៅ ម្នាក់មើលមកកាមេរ៉ា ម្នាក់បែរទៅចំហៀង ក្នុងពន្លឺតិច',
+      zh: '两名身穿白色道服、系黑带的女子，一人面向镜头，一人侧身，光线昏暗',
+      ko: '흰 도복에 검은 띠를 맨 여성 두 명, 한 명은 카메라를 보고 한 명은 옆으로 선 어두운 조명의 사진',
+    },
+  },
+  '/photos/kick-at-a-target.jpg': {
+    width: 1920,
+    height: 1250,
+    alt: {
+      en: 'An athlete kicks high towards a yellow target that a partner holds up',
+      km: 'អត្តពលិកម្នាក់ទាត់ខ្ពស់ទៅរកផ្ទាំងគោលពណ៌លឿងដែលដៃគូលើកកាន់',
+      zh: '一名运动员高踢同伴举起的黄色脚靶',
+      ko: '파트너가 들어 올린 노란색 미트를 향해 높이 차는 선수',
+    },
+  },
+  '/photos/black-belt-knot.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'Close view of the flat knot of a black martial arts belt',
+      km: 'រូបថតជិតនៃចំណងរាបស្មើរបស់ខ្សែក្រវាត់ខ្មៅ',
+      zh: '武术黑带上扁平绳结的近距离特写',
+      ko: '검은 띠의 납작한 매듭을 가까이서 찍은 사진',
+    },
+    credit: {
+      author: 'NainDeathlegs',
+      licence: 'CC BY-SA 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      source: 'https://commons.wikimedia.org/wiki/File:Black_belt_tied.jpg',
+    },
+  },
+  '/photos/twelve-rolled-belts.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of twelve rolled belts in three rows on a dark mat, the first one red and the others white',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់មូរដប់ពីរជាបីជួរលើកម្រាលងងឹត ខ្សែទីមួយពណ៌ក្រហម ឯខ្សែផ្សេងទៀតពណ៌ស',
+      zh: '三维图：深色垫子上三排共十二条卷好的腰带，第一条是红色，其余是白色',
+      ko: '3D 이미지: 어두운 매트 위에 세 줄로 놓인 말아 둔 띠 열두 개, 첫 번째는 빨간색이고 나머지는 흰색',
+    },
+  },
+  '/photos/untied-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of an untied white belt lying on a dark training mat',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់សដែលស្រាយចេញ ដាក់លើកម្រាលហ្វឹកហាត់ពណ៌ងងឹត',
+      zh: '三维图：一条解开的白带放在深色训练垫上',
+      ko: '3D 이미지: 어두운 훈련 매트 위에 풀어 놓은 흰 띠',
+    },
+  },
 }
 
 /** Every photo in public/photos. For the server and the tests, never for a component that runs in the browser. */

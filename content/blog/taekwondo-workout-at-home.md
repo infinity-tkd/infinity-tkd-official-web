@@ -42,15 +42,15 @@ If you have not exercised for a long time, have a health condition or are pregna
 
 ## Is a short workout worth it?
 
-We copied the shape of the middle part from a study at McMaster University in Canada. Inactive young adults did five one-minute bursts of bodyweight exercise, three times a week for six weeks, and were [fitter at the end](https://pmc.ncbi.nlm.nih.gov/articles/PMC8136567/) than a group that did nothing. There were only 19 people in the trial, and their strength did not change. Our Taekwondo version has not been tested by anybody.
+We copied the shape of the middle part from a study at McMaster University in Canada. Inactive young adults did five one-minute bursts of bodyweight exercise, three times a week for six weeks, and were [fitter at the end](https://pmc.ncbi.nlm.nih.gov/articles/PMC8136567/) than a group that did nothing. It was a small trial with 19 people, and their strength did not change. The kicks are our addition.
 
 Other results are mixed. People of about 70 managed a similar plan [at home without supervision](https://pmc.ncbi.nlm.nih.gov/articles/PMC9238013/) and improved in a month. In a study of 77 adults with an average age of 54, scattered [one-minute bursts](https://pmc.ncbi.nlm.nih.gov/articles/PMC12330779/) did not raise fitness more than stretching did.
 
-We would call it useful and cheap, and leave it at that.
+So treat it as a cheap way to keep moving on the days between classes. For what a full class adds, see [Taekwondo for fitness](/blog/taekwondo-for-fitness).
 
 ## Keeping it up
 
-Starting is easy. In a Canadian trial, 142 health workers were asked to train at home with an app for 80 minutes a week. In the second week [55% did the full amount](https://pmc.ncbi.nlm.nih.gov/articles/PMC10413218/), and in the twelfth 23%. All of them had volunteered.
+Starting is the easy part. In a Canadian trial, 142 health workers were asked to train at home with an app for 80 minutes a week. In the second week [55% did the full amount](https://pmc.ncbi.nlm.nih.gov/articles/PMC10413218/), and in the twelfth 23%. All of them had volunteered.
 
 Some things that make it easier to go on:
 
@@ -63,7 +63,7 @@ Some things that make it easier to go on:
 
 Shorten the hard minutes to 30 seconds and turn them into a game. Everyone kicks when the counter says an even number, for instance. Younger children tire quickly and recover quickly, so give them more rounds and less of each.
 
-Teach the rule that nobody kicks towards a person. At home there is always a little brother behind you.
+Teach the rule that nobody kicks towards a person, and look behind you before every round. Small children follow the noise.
 
 ## How to make it harder
 
@@ -71,7 +71,7 @@ After three or four weeks, change one thing at a time. Hold the last kick of eac
 
 Do not add a fourth or fifth day at once. Two classes and two home sessions a week is plenty for a beginner.
 
-If you prefer to work on technique in quiet, use the same 20 minutes for [poomsae at home](/blog/practice-poomsae-at-home). To see what a full class adds, [try one for free](/free-class).
+If you prefer to work on technique in quiet, use the same 20 minutes for [poomsae at home](/blog/practice-poomsae-at-home). A coach can check your kicks when you [try a class for free](/free-class).
 
 ## Sources
 

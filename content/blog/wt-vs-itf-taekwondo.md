@@ -14,7 +14,7 @@ WT is the Olympic sport of Taekwondo, governed by World Taekwondo. ITF is the st
 
 ## The sparring rules compared
 
-We read three rulebooks from 2026: [World Taekwondo's](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09), in force since 1 November, and those of the two larger ITF bodies, [one registered in Lausanne](https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf) and [one based in Vienna](https://itf-tkd.org/wp-content/uploads/2026/03/itf-tournament-rules-ver.22.03.2026.pdf).
+This table comes from three rulebooks of 2026: [World Taekwondo's](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09), in force since 1 November, and those of the two larger ITF bodies, [one registered in Lausanne](https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf) and [one based in Vienna](https://itf-tkd.org/wp-content/uploads/2026/03/itf-tournament-rules-ver.22.03.2026.pdf). If both names are new to you, read [what Taekwondo is](/blog/what-is-taekwondo) first.
 
 | | WT | ITF |
 | --- | --- | --- |
@@ -42,11 +42,11 @@ General Choi, who is credited with the name Taekwondo, [founded the ITF in March
 
 Choi died in 2002. Since then [more than one organisation](https://en.wikipedia.org/wiki/International_Taekwon-Do_Federation) has called itself the ITF, each saying it carries on his work. If you are joining an ITF club, ask which one it belongs to, because that decides where your certificate is valid.
 
-People sometimes say that WT is South Korean and ITF is North Korean. That is too simple. The Vienna ITF has a North Korean president. The Lausanne-registered one does not, and it [claims members in 113 countries](https://itftkd.sport/blog/statement-on-unesco-nomination-no-02266/).
+You may hear that WT is South Korean and ITF is North Korean, which is too simple. The Vienna ITF has a North Korean president. The Lausanne-registered one does not, and it [claims members in 113 countries](https://itftkd.sport/blog/statement-on-unesco-nomination-no-02266/).
 
 ## Have they made peace?
 
-Partly. WT and the Vienna ITF signed an agreement in 2014 and [performed together](https://www.infobae.com/aroundtherings/federations/2021/07/12/wtf-itf-in-historic-demonstration-of-harmony-and-unity) at the 2015 World Championships in Chelyabinsk. In 2018 their teams appeared around the PyeongChang Winter Olympics and then in [Pyongyang, in front of more than 2,300 people](http://www.worldtaekwondo.org/news/NS/view?nid=114354). They agreed there to form a committee on joining the two together. No merger has followed that we know of.
+Partly. WT and the Vienna ITF signed an agreement in 2014 and [performed together](https://www.infobae.com/aroundtherings/federations/2021/07/12/wtf-itf-in-historic-demonstration-of-harmony-and-unity) at the 2015 World Championships in Chelyabinsk. In 2018 their teams appeared around the PyeongChang Winter Olympics and then in [Pyongyang, in front of more than 2,300 people](http://www.worldtaekwondo.org/news/NS/view?nid=114354). They agreed there to form a committee on joining the two together. Eight years later they are still separate bodies, with separate rulebooks.
 
 ## Both are in Cambodia
 
@@ -56,7 +56,7 @@ Infinity teaches the [Kukkiwon and WT side](/blog/kukkiwon-vs-world-taekwondo). 
 
 Go by the teacher and the distance before the letters on the sign. A careful coach fifteen minutes away beats a famous style across the river.
 
-The letters matter in two cases. For the Olympics, the SEA Games or a Kukkiwon Dan, you need a WT and Kukkiwon club. If you like the idea of using your hands more, with light contact, visit an ITF class.
+The letters do decide some things. For the Olympics, the SEA Games or a Kukkiwon Dan, you need a WT and Kukkiwon club. If you like the idea of using your hands more, with light contact, visit an ITF class. In either one, notice how the coach treats the weakest student in the room, and ask about the [rules for working with children](/safeguarding) if the class is for your child.
 
 {% faq question="Can I switch from ITF to WT?" %}
 Yes. Your balance and kicks come with you. You will learn new forms, and your Dan from one side is not automatically accepted by the other, so ask the new school how it handles ranks.

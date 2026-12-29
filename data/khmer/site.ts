@@ -27,6 +27,7 @@ export const SITE_KM = {
   'Share an idea and plan it with a coach': 'ចែករំលែកគំនិត ហើយរៀបចំផែនការជាមួយគ្រូ',
   'Doboks, belts and training equipment': 'ឯកសណ្ឋាន ខ្សែក្រវាត់ និងសម្ភារៈហ្វឹកហាត់',
   'Our coaches and students': 'គ្រូបង្វឹក និងសិស្សរបស់យើង',
+  'The people who teach here': 'អ្នកដែលបង្រៀននៅទីនេះ',
   'Medals and awards won by our athletes': 'មេដាយ និងពានរង្វាន់របស់កីឡាករយើង',
   'Teach Taekwondo with us': 'បង្រៀនតេក្វាន់ដូជាមួយយើង',
   'Our story, values and the five tenets': 'រឿងរ៉ាវ តម្លៃ និងគោលការណ៍ទាំងប្រាំ',

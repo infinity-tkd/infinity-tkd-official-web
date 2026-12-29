@@ -4,6 +4,7 @@ import Link from '@/components/ui/SiteLink'
 import { PageHero } from '@/components/ui/PageHero'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { PostCard } from '@/components/blog/PostCard'
+import { BlogSearch } from '@/components/blog/BlogSearch'
 import { CategoryNav } from '@/components/blog/CategoryNav'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
 import { newestThenPlan } from '@/lib/blogOrder'
@@ -70,7 +71,8 @@ export default function BlogIndexPage() {
             </div>
           ) : (
             <>
-              <div className="mb-8 sm:mb-10">
+              <div className="mb-8 space-y-5 sm:mb-10">
+                <BlogSearch />
                 <CategoryNav categories={categories} totalCount={posts.length} />
               </div>
 

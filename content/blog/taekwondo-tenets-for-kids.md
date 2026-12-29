@@ -11,15 +11,7 @@ related: [taekwondo-self-control, taekwondo-etiquette, taekwondo-confidence]
 seoTitle: "The 5 Taekwondo Tenets for Kids, and How to Use Them"
 ---
 
-The five tenets of Taekwondo are courtesy, integrity, perseverance, self-control and indomitable spirit. For a child that means: be kind, tell the truth, keep trying, stop and think, and get up again. Learning the words takes five minutes. Below is what each one looks like at home, with ideas that have been tested on real children where we could find them.
-
-## Where the five come from
-
-General Choi Hong-hi, who founded the International Taekwon-Do Federation in 1966, [set them down](https://itftkd.sport/history/our-philosophy/) for his students. World Taekwondo, the other family, [lists the same five](https://www.worldtaekwondo.org/inside/aboutwt/AboutTaekwondo/contents) on its website.
-
-Kukkiwon, whose curriculum we teach, has [its own list](https://kukkiwon.or.kr/eng/contents/view?contentsNo=94&menuLevel=2&menuNo=95): perseverance, courage, courtesy, justice and service, under two ideals, overcoming yourself and helping others. Nobody has to choose. Courtesy and perseverance are on both.
-
-You may read that the tenets are 2,000 years old. We found nothing to support that.
+The five tenets of Taekwondo are courtesy, integrity, perseverance, self-control and indomitable spirit. For a child that means: be kind, tell the truth, keep trying, stop and think, and get up again. Learning the words takes five minutes. The rest of this page is about using them at home, with small things you can try this week.
 
 ## Courtesy: *yeui*
 
@@ -27,7 +19,7 @@ You may read that the tenets are 2,000 years old. We found nothing to support th
 
 **At home:** thank children for the act. "You helped your sister with her shoes, thank you."
 
-Researchers found that asking children aged 3 to 6 to ["be a helper"](https://pubmed.ncbi.nlm.nih.gov/24779480/) made them help more than asking them "to help". A later study found the catch. After something went wrong, [the label backfired](https://pubmed.ncbi.nlm.nih.gov/30230532/), and those children helped less. Naming what they did is safer than naming what they are.
+It is tempting to say "you are such a good helper". With children aged 3 to 6 that kind of label does work at first, and those asked to ["be a helper"](https://pubmed.ncbi.nlm.nih.gov/24779480/) helped more than those asked "to help". When something then went wrong, though, [the label backfired](https://pubmed.ncbi.nlm.nih.gov/30230532/) and they helped less. Naming what they did is safer than naming what they are.
 
 ## Integrity: *yeomchi*
 
@@ -47,7 +39,7 @@ In the dojang it looks like this: "Coach, I only did eight."
 
 Then keep your hands to yourself. When adults took over a hard puzzle, four and five-year-olds [gave up sooner on the next one](https://pubmed.ncbi.nlm.nih.gov/33484166/).
 
-There is a trick for small children. In one experiment those who pretended to be [Batman](https://pubmed.ncbi.nlm.nih.gov/27982409/) stayed longest with a boring task.
+There is a trick for small children. Those who pretended to be [Batman](https://pubmed.ncbi.nlm.nih.gov/27982409/) stayed longest with a boring task, so a hero may be allowed to do the last ten kicks.
 
 ## Self-control: *geukgi*
 
@@ -61,9 +53,9 @@ Games do it best. Play "freeze" in the kitchen, or Simon Says with kicks. Our ar
 
 **In a child's words:** I fell down. Watch this.
 
-Written in Chinese characters, the Korean word pictures something bent a hundred times that does not give way. It is the hardest of the five to say. No study we know of has tested it, or the five tenets as a set.
+It is the hardest of the five to say. Written in Chinese characters, the Korean word pictures something bent a hundred times that does not give way.
 
-**At home:** tell family stories about the time it went wrong. The failed driving test, the shop that closed, what happened after. Children hear plenty about success.
+**At home:** tell family stories about the time it went wrong. The failed driving test, the shop that closed, what happened after. Children hear plenty about success. This is also the tenet a child needs after a bad day at training, and it sits close to [confidence](/blog/taekwondo-confidence), which grows from having got up before.
 
 ## One week, five tenets
 
@@ -83,23 +75,29 @@ Using a tenet as a stick. "Where is your integrity?" shames a child, and shame [
 
 Expecting it from the child alone. They will copy whatever the driver says in traffic.
 
-{% faq question="Do students have to know the tenets for a belt test?" %}
-At Infinity the tenets are part of what a student learns, and red belts write an essay on them.
-{% /faq %}
+## Where the five come from
 
-For older readers, the library has a longer page on the [philosophy behind the tenets](/library/history/taekwondo-philosophy-five-tenets-theory-of-power). Younger ones can meet them in person in our [kids' classes](/programs/kids-taekwondo).
+General Choi Hong-hi, who founded the International Taekwon-Do Federation in 1966, [set them down](https://itftkd.sport/history/our-philosophy/) for his students. World Taekwondo, the other family, [lists the same five](https://www.worldtaekwondo.org/inside/aboutwt/AboutTaekwondo/contents) on its website. So they are a modern list, although you may read that they are 2,000 years old.
+
+Kukkiwon, whose curriculum we teach, has [its own list](https://kukkiwon.or.kr/eng/contents/view?contentsNo=94&menuLevel=2&menuNo=95): perseverance, courage, courtesy, justice and service, under two ideals, overcoming yourself and helping others. Nobody has to choose. Courtesy and perseverance are on both.
+
+For older readers, the library has a longer page on the [philosophy behind the tenets](/library/history/taekwondo-philosophy-five-tenets-theory-of-power), and our article on [Taekwondo as a way of life](/blog/taekwondo-way-of-life) takes the two Kukkiwon ideals further. Younger ones can meet the five in person in our [kids' classes](/programs/kids-taekwondo).
+
+{% faq question="Do students have to know the tenets for a belt test?" %}
+At Infinity the tenets are part of what a student learns from white belt on, and red belts write an essay on them and on the philosophy of Taekwondo.
+{% /faq %}
 
 ## Sources
 
-- [Our philosophy](https://itftkd.sport/history/our-philosophy/), International Taekwon-Do Federation
-- [About Taekwondo](https://www.worldtaekwondo.org/inside/aboutwt/AboutTaekwondo/contents), World Taekwondo
-- [Spirit of Taekwondo](https://kukkiwon.or.kr/eng/contents/view?contentsNo=94&menuLevel=2&menuNo=95), Kukkiwon
-- [Yeomchi](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?nation=eng&nationCode=6&mainSearchWord=%EC%97%BC%EC%B9%98), National Institute of Korean Language
 - ["Helping" and "being a helper"](https://pubmed.ncbi.nlm.nih.gov/24779480/), Bryan, Master and Walton, 2014
 - [When asking children to be helpers backfires](https://pubmed.ncbi.nlm.nih.gov/30230532/), Foster-Hanson and others, 2020
+- [Yeomchi](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?nation=eng&nationCode=6&mainSearchWord=%EC%97%BC%EC%B9%98), National Institute of Korean Language
 - [Encouraging children to tell the truth](https://pubmed.ncbi.nlm.nih.gov/25447716/), Talwar, Arruda and Yachison, 2015
 - [Stories and honesty in preschoolers](https://pmc.ncbi.nlm.nih.gov/articles/PMC12189090/), Sai and others, 2025
 - [Infants make more attempts after seeing adults persist](https://pubmed.ncbi.nlm.nih.gov/28935806/), Leonard, Lee and Schulz, 2017
 - [Children persist less when adults take over](https://pubmed.ncbi.nlm.nih.gov/33484166/), Leonard and others, 2021
 - [The "Batman effect"](https://pubmed.ncbi.nlm.nih.gov/27982409/), White and others, 2017
 - [Positive parenting tips, ages 6 to 8](https://stacks.cdc.gov/view/cdc/155268), CDC
+- [Our philosophy](https://itftkd.sport/history/our-philosophy/), International Taekwon-Do Federation
+- [About Taekwondo](https://www.worldtaekwondo.org/inside/aboutwt/AboutTaekwondo/contents), World Taekwondo
+- [Spirit of Taekwondo](https://kukkiwon.or.kr/eng/contents/view?contentsNo=94&menuLevel=2&menuNo=95), Kukkiwon

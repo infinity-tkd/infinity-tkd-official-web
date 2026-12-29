@@ -12,32 +12,15 @@ related: [goal-setting-with-belts, taekwondo-self-control, is-taekwondo-good-for
 
 Probably a little. In three trials with pupils, children who did Taekwondo paid better attention than children who had ordinary PE. The gains were small to moderate and did not appear on every test. There is no solid proof that Taekwondo raises grades, and it does not treat ADHD.
 
-## The studies, one by one
+## How to help it reach the desk
 
-| Study | Who | What improved | What did not |
-| --- | --- | --- | --- |
-| [United States, 2004](https://doi.org/10.1016/j.appdev.2004.04.002) | 207 pupils from well-off families, three months | Focus, persistence, classroom conduct, mental arithmetic | The youngest classes gained least, and girls gained less than boys |
-| [United Kingdom, 2022](https://pubmed.ncbi.nlm.nih.gov/34941300/) | 240 pupils aged 7 to 11, 11 weeks | Attention rated by teachers, one computer test | Memory, switching between tasks, holding back |
-| [South Korea, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5430278/) | 35 children aged 10 to 12, 16 weeks | One of three scores on a colour and word test | The other two |
-| [China, 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12990622/) | 40 children aged 7 to 8, 8 weeks | Holding attention, moving it from one thing to another | Doing two things at once, taking in many things at a glance |
+Use the class routine at home. In an American school trial, students opened every Taekwondo lesson with [three questions to themselves](https://pmc.ncbi.nlm.nih.gov/articles/PMC3159917/): Where am I? What am I doing? What should I be doing? They work just as well before homework.
 
-For the American study we relied on [a later review](https://pmc.ncbi.nlm.nih.gov/articles/PMC3159917/) that describes it, because the paper itself is behind a paywall.
+Work in short rounds, with [one small target](/blog/goal-setting-with-belts) for each. Ten minutes of homework, two minutes standing up, ten minutes more. Kick practice is allowed in the two minutes.
 
-Something improved in all four. The Korean trial is the weakest, because its other group did no training at all, so any sport might have done the same. When researchers pooled [11 Taekwondo trials](https://pmc.ncbi.nlm.nih.gov/articles/PMC12852433/) with 335 people of all ages, they also found a moderate gain in thinking skills.
+Mind the clock. A tired child cannot concentrate, whatever sport they do. Choose a class time that leaves room for dinner and sleep. At Kouk Khleang there is a children's class at [3:30 in the afternoon](/locations/kouk-khleang-sen-sok) from Tuesday to Friday, which is over by five.
 
-## Now the sceptics
-
-A large American data set found [no difference in classroom behaviour](https://pmc.ncbi.nlm.nih.gov/articles/PMC2766365/) between pupils who did martial arts outside school and those who did not.
-
-There is a wider doubt too. A 2023 review of reviews looked at exercise of every kind and found that, once unpublished results were allowed for, its effect on thinking was [close to zero](https://pubmed.ncbi.nlm.nih.gov/36973359/). Other scientists disagree, and the argument is still going on.
-
-We read all this as follows. A good class can help a child practise paying attention. How much of that follows them into a maths lesson is uncertain.
-
-## What about grades?
-
-The best evidence comes from karate. In a European project, 721 children in 20 schools did [karate in place of PE for a year](https://pmc.ncbi.nlm.nih.gov/articles/PMC10818116/). Their grades went up slightly compared with the others. The difference was real and small, the kind you would see in a class average and not in one child's report.
-
-If a club tells you that Taekwondo improves marks by a certain percentage, ask where the number comes from.
+Drop something if the week is full. A child with four activities is practising being in a hurry.
 
 ## Why it might work
 
@@ -47,18 +30,33 @@ A poomsae does both. To perform [Taegeuk 2](/library/poomsae/taegeuk-2-ee-jang) 
 
 The same review says that children with the weakest attention gain the most. That fits what parents hope for, and it is one more reason to be patient with a child who seems lost in the first month.
 
-## How to help it reach the desk
+## The studies, one by one
 
-Use the class routine at home. Before homework, ask your child the three questions from the American trial: Where am I? What am I doing? What should I be doing?
+| Study | Who | What improved | What did not |
+| --- | --- | --- | --- |
+| [United States, 2004](https://doi.org/10.1016/j.appdev.2004.04.002) | 207 pupils from well-off families, three months | Focus, persistence, classroom conduct, mental arithmetic | The youngest classes gained least, and girls gained less than boys |
+| [United Kingdom, 2022](https://pubmed.ncbi.nlm.nih.gov/34941300/) | 240 pupils aged 7 to 11, 11 weeks | Attention rated by teachers, one computer test | Memory, switching between tasks, holding back |
+| [South Korea, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5430278/) | 35 children aged 10 to 12, 16 weeks | One of three scores on a colour and word test | The other two |
+| [China, 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12990622/) | 40 children aged 7 to 8, 8 weeks | Holding attention, moving it from one thing to another | Doing two things at once, taking in many things at a glance |
 
-Work in short rounds, with [one small target](/blog/goal-setting-with-belts) for each. Ten minutes of homework, two minutes standing up, ten minutes more. Kick practice is allowed in the two minutes.
+Something improved in all four. The details of the American one come from [a later review](https://pmc.ncbi.nlm.nih.gov/articles/PMC3159917/). The Korean trial is the weakest, because its other group did no training at all, so any sport might have done the same. When researchers pooled [11 Taekwondo trials](https://pmc.ncbi.nlm.nih.gov/articles/PMC12852433/) with 335 people of all ages, they also found a moderate gain in thinking skills.
 
-Mind the clock. A tired child cannot concentrate, whatever sport they do. Choose a class time that leaves room for dinner and sleep. At Kouk Khleang there is a children's class at [3:30 in the afternoon](/locations/kouk-khleang-sen-sok) from Tuesday to Friday, which is over by five.
+## Why some scientists doubt it
 
-Drop something if the week is full. A child with four activities is practising being in a hurry.
+A large American data set found [no difference in classroom behaviour](https://pmc.ncbi.nlm.nih.gov/articles/PMC2766365/) between pupils who did martial arts outside school and those who did not.
+
+Exercise in general is disputed too. A 2023 review of reviews looked at exercise of every kind and found that, once unpublished results were allowed for, its effect on thinking was [close to zero](https://pubmed.ncbi.nlm.nih.gov/36973359/). Other scientists disagree, and the argument is still going on.
+
+So a good class can help a child practise paying attention, and how much of that follows them into a maths lesson is uncertain. The other [benefits for children](/blog/is-taekwondo-good-for-kids), such as strength and balance, are easier to see.
+
+## What about grades?
+
+The best evidence comes from karate. In a European project, 721 children in 20 schools did [karate in place of PE for a year](https://pmc.ncbi.nlm.nih.gov/articles/PMC10818116/). Their grades went up slightly compared with the others. The difference was real and small. You would see it in a class average, and hardly in one child's report.
+
+If a club tells you that Taekwondo improves marks by a certain percentage, ask where the number comes from.
 
 {% faq question="Can Taekwondo help a child with ADHD?" %}
-It may suit them, because the class moves and the rules are clear. It is no treatment, and none of the studies above tested it as one. Talk to your doctor, keep any plan you have, and tell the coach what works for your child.
+It may suit them, because the class moves and the rules are clear. It is no treatment, and none of the trials in this article tested it as one. Talk to your doctor, keep any plan you have, and tell the coach what works for your child.
 {% /faq %}
 
 {% faq question="Should my child stop training before exams?" %}

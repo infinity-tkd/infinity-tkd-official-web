@@ -26,27 +26,27 @@ Coaches build it up in steps. First comes the slow kick, where the leg goes out 
 
 The same skill shows in smaller things: not answering back when a call goes against you, or letting go at once when a partner taps in self-defence practice.
 
-## What it has to do with life outside
-
-Here the evidence is strong, although it is not about Taekwondo. In New Zealand, researchers have followed about 1,000 people [from birth to the age of 32](https://pubmed.ncbi.nlm.nih.gov/21262822/) and beyond. Those who had more self-control as children were healthier and better off as adults and less often in trouble with the law. The pattern ran step by step along the whole scale, and it held after family income and intelligence were taken into account.
-
-The researchers also found that self-control [changes over a lifetime](https://pubmed.ncbi.nlm.nih.gov/33397808/). A wild six-year-old is not a finished person.
-
-You may be thinking of the marshmallow test, in which children who waited for a second sweet were said to do better in life. That one has shrunk on closer study. In a [larger repeat](https://pubmed.ncbi.nlm.nih.gov/29799765/), most of the link disappeared once family background and early ability were counted, and it [did not reliably predict](https://pubmed.ncbi.nlm.nih.gov/39073534/) how people were doing at 26.
-
-## Can it be taught?
-
-Yes, to some degree. Of 49 trials with children and teenagers, [two thirds of the programmes](https://pubmed.ncbi.nlm.nih.gov/29710097/) improved self-control, including four of the six based on exercise.
-
-For Taekwondo alone the results are mixed. A British school trial of 11 weeks improved how well pupils could direct their attention, but [not how well they could hold back an impulse](https://pubmed.ncbi.nlm.nih.gov/34941300/). In a small American pilot, two classes and 60 pupils, [parents saw a large improvement](https://pmc.ncbi.nlm.nih.gov/articles/PMC3927879/) in their children's restraint after nine months. It may be that this needs longer than a school term. We found no study that followed children all the way to a red belt, so that is a guess.
-
 ## Three things to try at home
 
 Freeze games come first, for small children: dance, and stop when the music stops. It is the same skill as a controlled kick.
 
 Second, borrow a hero. In an experiment with 4 and 6-year-olds, children stuck to a boring task longer when they [pretended to be Batman](https://pubmed.ncbi.nlm.nih.gov/27982409/). "What would a black belt do now?" may work in the same way.
 
-Third, show your own brakes. "I am angry, so I am going to drink some water and then we will talk" is a full lesson, and your child gets it free.
+Third, show your own brakes. "I am angry, so I am going to drink some water and then we will talk" is a full lesson.
+
+## What it has to do with life outside
+
+Self-control reaches a long way past the mat. In New Zealand, researchers have followed about 1,000 people [from birth to the age of 32](https://pubmed.ncbi.nlm.nih.gov/21262822/) and beyond. Those who had more self-control as children were healthier and better off as adults and less often in trouble with the law. The pattern ran step by step along the whole scale, and it held after family income and intelligence were taken into account.
+
+The researchers also found that self-control [changes over a lifetime](https://pubmed.ncbi.nlm.nih.gov/33397808/). A wild six-year-old is not a finished person.
+
+The famous marshmallow test, in which children who waited for a second sweet were said to do better in life, has shrunk on closer study. In a [larger repeat](https://pubmed.ncbi.nlm.nih.gov/29799765/), most of the link disappeared once family background and early ability were counted, and it [did not reliably predict](https://pubmed.ncbi.nlm.nih.gov/39073534/) how people were doing at 26.
+
+## Can it be taught?
+
+Yes, to some degree. Of 49 trials with children and teenagers, [two thirds of the programmes](https://pubmed.ncbi.nlm.nih.gov/29710097/) improved self-control, including four of the six based on exercise.
+
+Trials of Taekwondo itself give mixed results. A British school trial of 11 weeks improved how well pupils could direct their attention, but [not how well they could hold back an impulse](https://pubmed.ncbi.nlm.nih.gov/34941300/). In a small American pilot, two classes and 60 pupils, [parents saw a large improvement](https://pmc.ncbi.nlm.nih.gov/articles/PMC3927879/) in their children's restraint after nine months. It may be that this needs longer than a school term. On our plan a student reaches the red belt after about 18 months.
 
 {% faq question="Why does my child's school have no red belt before black?" %}
 Schools choose their own colours. Some use red, some brown, some both. Whatever its colour, the last belt before black usually plays this part.

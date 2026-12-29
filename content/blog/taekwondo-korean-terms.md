@@ -41,7 +41,7 @@ Hardly any of these are special to Taekwondo. Koreans say *sijak* and *geuman* e
 | 범서기 | beomseogi | Tiger stance, front heel lifted |
 | 학다리서기 | hakdariseogi | Crane stance, on one leg |
 
-*Beom* is another word for tiger, and *hak* is a crane. Tell a child to stand like a crane and the explanation is finished. The [stances page](/library/stances) has pictures.
+*Beom* is another word for tiger, and *hak* is a crane, which helps when you explain the stance to a child. The [stances page](/library/stances) has pictures.
 
 ## Hands
 
@@ -127,7 +127,7 @@ Korean has two sets of numbers and Taekwondo uses both.
 | 9 | 아홉 ahop | 구 gu |
 | 10 | 열 yeol | 십 sip |
 
-You count kicks with *hana, dul, set*. Forms take the other set, so the first one is Taegeuk *il* jang and the eighth is Taegeuk *pal* jang. Nobody says Taegeuk hana.
+You count kicks with *hana, dul, set*. Forms take the other set, so the first one is Taegeuk *il* jang and the eighth is Taegeuk *pal* jang.
 
 ## Why does every school spell them differently?
 
@@ -139,7 +139,9 @@ Korea has an [official way](https://www.korean.go.kr/front_eng/roman/roman_01.do
 
 Take one table a week. Say the word when you do the movement, since the body remembers better than the eye. The [Korean learners' dictionary](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?nation=eng&nationCode=6&mainSearchWord=%EA%B2%BD%EB%A1%80) is free, and many entries have a recording you can play.
 
-Some of these words come up when you [test for a belt](/blog/inside-grading-day). You will find the kicks explained one by one in our [technique library](/library), starting with the [front kick](/library/kicking-fundamentals/front-kick-ap-chagi).
+Start with the ones that keep you out of trouble: *charyeot, gyeongnye, junbi, sijak, geuman*. Ask somebody at home to call them in any order while you do the movement. After that, count your kicks aloud in Korean every time you practise, and the numbers will look after themselves.
+
+Some of these words come up when you [test for a belt](/blog/inside-grading-day), and *geup* and *dan* make more sense once you know [how the belts work](/blog/taekwondo-belt-system-explained). You will find the kicks explained one by one in our [technique library](/library), starting with the [front kick](/library/kicking-fundamentals/front-kick-ap-chagi).
 
 ## Sources
 

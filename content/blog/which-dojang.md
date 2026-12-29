@@ -21,7 +21,7 @@ Choose Kouk Khleang in Sen Sok if you want weekday classes, a class for children
 | Weekday classes | 7:00 to 8:30 (children), 9:00 to 11:00, 1:00 to 3:00, 3:30 to 5:00 (children), 6:00 to 8:00 | None |
 | Weekend classes | 7:00 to 9:00, 9:30 to 11:30, 1:00 to 3:00, 3:30 to 5:30, 6:00 to 8:00 | 9:00 to 11:00 |
 
-Those are the hours in December 2026. If you are reading this much later, check the [locations page](/locations).
+Both are closed on Monday. Those are the hours in December 2026, so if you are reading this much later, check the [locations page](/locations).
 
 ## Kouk Khleang, Sen Sok
 
@@ -33,9 +33,9 @@ Kouk Khleang is one of the [six sangkats of Khan Sen Sok](http://db.ncdd.gov.kh/
 
 ## National Olympic Stadium
 
-The stadium branch meets on Saturday and Sunday mornings. It suits families who live in the centre, students at nearby schools and anyone whose week is already full.
+The stadium branch meets on Saturday and Sunday mornings. It suits people who live in the centre or whose week is already full. All ages share the class, so it is also a good place for a parent and child who want to [train together](/blog/family-taekwondo). Members train twice a week, and here that means both mornings.
 
-The place has a history of its own. Vann Molyvann designed the National Sports Complex, and it [opened on 12 November 1964](https://journals.openedition.org/abe/11019). It was meant for the regional games of 1963, which were [cancelled](https://mplus.org.hk/en/collection/objects/model-national-sports-complex-19621964-phnom-penh-cambodia-2020329), and earth dug from the wet ground was shaped into the stands. Despite the name, it has never held an Olympic Games. In 2024 the outdoor stadium was [given 25,000 new seats](https://cambodianess.com/article/olympic-stadium-gets-seat-upgrade-for-fifa-standard-matches).
+You will also be training at one of the best-known buildings in the city. Vann Molyvann designed the National Sports Complex, and it [opened on 12 November 1964](https://journals.openedition.org/abe/11019). It was meant for the regional games of 1963, which were [cancelled](https://mplus.org.hk/en/collection/objects/model-national-sports-complex-19621964-phnom-penh-cambodia-2020329), and earth dug from the wet ground was shaped into the stands. Despite the name, it has never held an Olympic Games. In 2024 the outdoor stadium was [given 25,000 new seats](https://cambodianess.com/article/olympic-stadium-gets-seat-upgrade-for-fifa-standard-matches).
 
 The complex is big, with several gates. Before your first visit, ask us on 012 220 124 which gate is closest. The [Olympic Stadium page](/locations/olympic-stadium) has the map pin.
 

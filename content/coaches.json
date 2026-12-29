@@ -1,3 +1,76 @@
 {
-  "coaches": []
+  "coaches": [
+    {
+      "name": {
+        "name": "Chon Sovan",
+        "slug": "chon-sovan"
+      },
+      "role": "Co-Founder & Coach",
+      "danRank": "3rd Dan",
+      "division": "The Dojang",
+      "image": "/uploads/coaches/chon-sovan.jpg",
+      "bio": "Co-founded Infinity Taekwondo in August 2025. Won bronze with Cambodia’s mixed freestyle poomsae team at the 2023 SEA Games.",
+      "specialties": [],
+      "certifications": [],
+      "socials": {},
+      "translations": [
+        {
+          "language": "km",
+          "role": "សហស្ថាបនិក និងគ្រូបង្វឹក",
+          "danRank": "ខ្សែក្រវាត់ខ្មៅ ៣ ដាន់",
+          "bio": "សហស្ថាបនិករបស់ អុីនហ្វីនីធី តេក្វាន់ដូ ខែសីហា ឆ្នាំ ២០២៥។ ស៊ីហ្គេម ២០២៣៖ មេដាយសំរិទ្ធ Freestyle Poomsae ក្រុមចម្រុះ។",
+          "specialties": [],
+          "certifications": []
+        },
+        {
+          "language": "zh",
+          "role": "联合创始人兼教练",
+          "danRank": "黑带三段",
+          "bio": "2025年8月共同创办无限跆拳道。2023年东南亚运动会随柬埔寨混合团体自由品势队获得铜牌。",
+          "specialties": [],
+          "certifications": []
+        },
+        {
+          "language": "ko",
+          "role": "공동 창립자 겸 코치",
+          "danRank": "검은띠 3단",
+          "bio": "2025년 8월 인피니티 태권도를 공동 창립했습니다. 2023 동남아시안게임에서 캄보디아 혼성 단체 자유품새 동메달을 땄습니다.",
+          "specialties": [],
+          "certifications": []
+        }
+      ]
+    },
+    {
+      "name": {
+        "name": "Nuth Danita",
+        "slug": "nuth-danita"
+      },
+      "role": "Coach",
+      "division": "The Dojang",
+      "image": "/uploads/coaches/nuth-danita.jpg",
+      "specialties": [],
+      "certifications": [],
+      "socials": {},
+      "translations": [
+        {
+          "language": "km",
+          "role": "គ្រូបង្វឹក",
+          "specialties": [],
+          "certifications": []
+        },
+        {
+          "language": "zh",
+          "role": "教练",
+          "specialties": [],
+          "certifications": []
+        },
+        {
+          "language": "ko",
+          "role": "코치",
+          "specialties": [],
+          "certifications": []
+        }
+      ]
+    }
+  ]
 }

@@ -12,19 +12,11 @@ related: [taekwondo-stretching-routine, is-taekwondo-safe-for-kids, tricking-for
 
 Taekwondo most often hurts the foot and ankle, followed by the knee, and the usual damage is a sprain or a bruise. The best-tested protection is a 10 to 20-minute warm-up with balance, strength and landing exercises, done at every class. Rest pain that lasts, and never train on after a blow to the head.
 
-## What gets hurt
-
-Good records exist for [285 elite athletes in South Korea](https://pmc.ncbi.nlm.nih.gov/articles/PMC7399793/) who were followed for a year. Sprains made up 27% of their injuries, bruises 25% and fractures 21%. They were hurt about five times as often in competition as in practice.
-
-Elite fighters are not beginners, and we found no good study of beginners. The pattern still helps. Half of the injuries came from contact with another player, and kicking was the most common moment to get hurt. In [18 studies of tournaments](https://pubmed.ncbi.nlm.nih.gov/28829198/) the legs suffered most, and 61% of injuries happened in defence.
-
-Poomsae students get hurt differently. Of 263 forms competitors, [two thirds had pain from overuse](https://pubmed.ncbi.nlm.nih.gov/27387495/), most often in the knee. It was more common in women, in people who trained longer hours and in those who had been injured before. The moves they blamed most were the side kick and the front kick.
-
 ## The warm-up with the best evidence
 
-Researchers pooled 15 large trials with more than 21,000 young players, mostly in football and similar sports. Warm-ups that include balance, strength, jumping and landing cut injuries by [roughly a third](https://pmc.ncbi.nlm.nih.gov/articles/PMC9140806/). Teams that kept at it all season gained most.
+Warm-ups that include balance, strength, jumping and landing cut injuries by [roughly a third](https://pmc.ncbi.nlm.nih.gov/articles/PMC9140806/). That comes from 15 large trials with more than 21,000 young players, mostly in football and similar sports. Teams that kept at it all season gained most.
 
-We found no such trial in Taekwondo. This list is our own, built from the same parts:
+This version for the dojang is our own, built from the same parts:
 
 1. Two minutes of easy jogging or skipping
 2. Ten slow squats, knees over the toes
@@ -42,11 +34,17 @@ Stretching alone is not enough. A panel of 20 experts agreed in 2025 that it [do
 
 Turn the standing foot in a [roundhouse kick](/library/kicking-fundamentals/roundhouse-kick-dollyo-chagi). If the foot sticks while the hip turns, the knee takes the twist. On a rubber mat with sweaty feet this needs attention.
 
-Land with bent knees. Bring the kick back before you put it down.
+Land with bent knees, and bring the kick back before you put it down.
 
 For a roundhouse on a pad, hit with the top of the foot and point the toes. For a front kick, pull the toes back and hit with the ball of the foot. Toes that are left in the way get jammed.
 
 Learn to hold the pad as well. Fingers wrapped round its edge can be hurt by a kick that slips.
+
+## What gets hurt, and when
+
+Good records come from [285 elite athletes in South Korea](https://pmc.ncbi.nlm.nih.gov/articles/PMC7399793/) who were followed for a year. Sprains made up 27% of their injuries, bruises 25% and fractures 21%. They were hurt about five times as often in competition as in practice. Half of the injuries came from contact with another player, and kicking was the most common moment to get hurt. In [18 studies of tournaments](https://pubmed.ncbi.nlm.nih.gov/28829198/) the legs suffered most, and 61% of injuries happened in defence.
+
+A beginner in a class without sparring meets few of those situations. Poomsae has its own problem, which is repetition. Of 263 forms competitors, [two thirds had pain from overuse](https://pubmed.ncbi.nlm.nih.gov/27387495/), most often in the knee. It was more common in women, in people who trained longer hours and in those who had been injured before. The moves they blamed most were the side kick and the front kick.
 
 ## If you twist an ankle
 
@@ -74,15 +72,15 @@ Add hours slowly. Going from two classes a week to five in the holidays is how o
 
 Do not starve to make a weight. In elite Taekwondo athletes, injuries nearly [doubled during quick weight loss](https://pubmed.ncbi.nlm.nih.gov/35469548/), and for children it should not be a topic at all.
 
-Head guards and mouthguards have their place in contact training, and the safety article says what each can do. This page is general advice. A doctor who can see and touch the injury knows better.
+This page is general advice. A doctor who can see and touch the injury knows better. If you are new and want to learn the landings before the jumps, [the first class is free](/free-class).
 
 ## Sources
 
+- [Effectiveness of warm-up programmes](https://pmc.ncbi.nlm.nih.gov/articles/PMC9140806/), Ding and others, 2022
+- [Recommendations on stretching: an expert consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/), Warneke and others, 2025
 - [Injuries in Korean elite Taekwondo athletes](https://pmc.ncbi.nlm.nih.gov/articles/PMC7399793/), Son and others, 2020
 - [Injuries in Taekwondo: a systematic review](https://pubmed.ncbi.nlm.nih.gov/28829198/), Thomas and others, 2017
 - [Chronic overuse pain in Taekwondo athletes](https://pubmed.ncbi.nlm.nih.gov/27387495/), Koh, 2017
-- [Effectiveness of warm-up programmes](https://pmc.ncbi.nlm.nih.gov/articles/PMC9140806/), Ding and others, 2022
-- [Recommendations on stretching: an expert consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/), Warneke and others, 2025
 - [Sprains and strains](https://www.nhs.uk/conditions/sprains-and-strains/), NHS, April 2024
 - [Consensus statement on concussion in sport](https://doi.org/10.1136/bjsports-2023-106898), British Journal of Sports Medicine, 2023
 - [Medical suspension form for concussion](https://www.worldtaekwondo.org/att_file/documents/2_2023%20Concussion%20-%20Suspension%20form%20-%20SCAT5.docx), World Taekwondo, 2023

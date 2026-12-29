@@ -4,7 +4,10 @@ import ReactMarkdown, { defaultUrlTransform, type Components, type ExtraProps } 
 import remarkGfm from 'remark-gfm'
 import { headingId } from '@/lib/blogParse'
 import { isInternalHref as isInternal, isSafeHref } from '@/lib/safeHref'
+import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { SafeImage } from '@/components/SafeImage'
+import { PhotoCredit } from '@/components/ui/PhotoCredit'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 
 /** Flattens React children to plain text so headings can derive their anchor id. */
 function textOf(node: React.ReactNode): string {
@@ -20,13 +23,32 @@ type PictureProps = { src?: string | Blob; alt?: string; title?: string }
 // (An address the reader refused, such as javascript:..., arrives as "": no address at all, never an empty src.)
 const addressOf = (src: PictureProps['src']) => (typeof src === 'string' && src.trim() ? src : undefined)
 
-const contentImage = ({ src, alt }: PictureProps) => (
-  <SafeImage
-    src={addressOf(src)}
-    alt={alt ?? ''}
-    className="my-8 w-full rounded-2xl border border-zinc-200 dark:border-zinc-800"
-  />
-)
+const pictureFrame = 'w-full rounded-2xl border border-zinc-200 dark:border-zinc-800'
+
+/**
+ * One of our photos has a known size: the page keeps its space free, so the words below do not jump when it arrives, and
+ * a phone downloads a small file. A picture from elsewhere is shown by SafeImage, which knows what to do with share links.
+ */
+function Picture({ src, alt, spaced = false }: PictureProps & { spaced?: boolean }) {
+  const address = addressOf(src)
+  const photo = address ? ALL_PHOTOS[address] : undefined
+  const frame = `${spaced ? 'my-8 ' : ''}${pictureFrame}`
+  if (!address || !photo) return <SafeImage src={address} alt={alt ?? ''} className={frame} />
+  // An upright photo as wide as the text would fill the whole screen of a tablet or computer.
+  const upright = photo.height > photo.width
+  return (
+    <OptimizedImage
+      src={address}
+      alt={alt ?? ''}
+      width={photo.width}
+      height={photo.height}
+      sizes={upright ? '(min-width: 640px) 512px, 100vw' : '(min-width: 1024px) 700px, 100vw'}
+      className={`h-auto ${frame} ${upright ? 'mx-auto sm:max-w-lg' : ''}`}
+    />
+  )
+}
+
+const contentImage = ({ src, alt }: PictureProps) => <Picture src={src} alt={alt} spaced />
 
 /** The picture when a paragraph holds nothing else: that is how a picture on a line of its own arrives. */
 function onlyPicture(children: React.ReactNode): React.ReactElement<PictureProps> | null {
@@ -97,17 +119,16 @@ const components: Components = {
     </h3>
   ),
   p: ({ children }) => {
-    // A picture on its own line with a caption (the editor's "Caption" box, or ![alt](address "caption")) becomes a figure.
-    const picture = onlyPicture(children)
-    if (picture?.props.title) {
+    // A picture on its own line becomes a figure when it has a caption (the editor's "Caption" box, or ![alt](address "caption"))
+    // or, being somebody else's photo, has to name its photographer.
+    const picture = onlyPicture(children)?.props
+    const credit = picture && ALL_PHOTOS[addressOf(picture.src) ?? '']?.credit
+    if (picture && (picture.title || credit)) {
       return (
         <figure className="my-8">
-          <SafeImage
-            src={addressOf(picture.props.src)}
-            alt={picture.props.alt ?? ''}
-            className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-800"
-          />
-          <figcaption className="mt-3 text-center text-sm text-zinc-500 dark:text-zinc-400">{picture.props.title}</figcaption>
+          <Picture src={picture.src} alt={picture.alt} />
+          {picture.title && <figcaption className="mt-3 text-center text-sm text-zinc-500 dark:text-zinc-400">{picture.title}</figcaption>}
+          {credit && <PhotoCredit credit={credit} className="mt-3 text-center text-zinc-500 dark:text-zinc-400" />}
         </figure>
       )
     }

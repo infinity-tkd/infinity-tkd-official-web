@@ -26,7 +26,7 @@ Kukkiwon looks after ranks: it registers black belts, trains instructors and pub
 
 A white belt in Phnom Penh learns the Taegeuk forms, which belong to Kukkiwon's curriculum. Years later the same student takes a black belt test under [Kukkiwon's rules](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072), and the certificate that arrives carries Kukkiwon's name.
 
-World Taekwondo appears when somebody competes. Its rulebook says how points are scored, which protectors to wear and what the referee's hand signals mean. A hobby student can train for twenty years without filling in a single World Taekwondo form.
+World Taekwondo appears when somebody competes. Its rulebook says how points are scored, which protectors to wear and what the referee's hand signals mean. Somebody who trains for pleasure may never fill in a World Taekwondo form in their life. If the words are new to you, begin with [what Taekwondo is](/blog/what-is-taekwondo).
 
 ## Where the two meet
 
@@ -36,13 +36,13 @@ An athlete who wants to fight at a World Championship or the Olympic Games needs
 
 Kukkiwon came first. The hall opened in November 1972 as a national centre for training and testing, and the World Taekwondo Federation, [set up the next year](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf), moved into the same building. One man, Kim Un-yong, led both. That is partly why people still mix them up.
 
-They have drifted apart since. In 2017 World Taekwondo discussed giving out Dan certificates of its own. A [2024 study](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf) of the two bodies describes that plan as on hold, and the 2026 rules still name Kukkiwon's certificate.
+They have drifted apart since. In 2017 World Taekwondo even discussed giving out Dan certificates of its own. That plan was [on hold in 2024](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf), and the 2026 rules still name Kukkiwon's certificate.
 
 Their legal positions differ as well. Kukkiwon is written into [a South Korean law](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=70575), which lists promotion tests, instructor training and demonstration teams among its duties. The same law has named Taekwondo as Korea's national sport since 2018. World Taekwondo is an international federation recognised by the Olympic movement.
 
 ## Which one should your school belong to?
 
-Ask about Kukkiwon first, because it affects every student who reaches black belt. Who recommends students for the test? What Dan do they hold? The [certificate guide](/blog/kukkiwon-certificate-cambodia) lists what to ask.
+Ask about Kukkiwon first, because it affects every student who reaches black belt. You want to know who recommends students for the [black belt test](/blog/kukkiwon-black-belt-test) and which Dan that person holds. The [certificate guide](/blog/kukkiwon-certificate-cambodia) has the other questions, including the ones about money.
 
 If your child dreams of competing, ask about the national federation as well, since World Taekwondo works through national associations and does not sign up individual clubs.
 

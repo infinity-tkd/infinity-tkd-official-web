@@ -36,7 +36,7 @@ What you train at each level is on the [belt journey](/belt-journey).
 
 ## Who decides the colours?
 
-Your school does. [Kukkiwon's rules](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) are about Poom and Dan. They leave the coloured belts to the masters who run the schools, so you will not find an official list of colours or their meanings.
+Your school does. [Kukkiwon's rules](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) are about Poom and Dan, and they leave the coloured belts to the masters who run the schools. There is no official list of colours or of what they mean.
 
 One detail is laid down for the black belt test itself. A candidate for 1st Dan or 1st Poom wears red. Poom holders going higher wear a belt that is half red and half black.
 
@@ -48,25 +48,23 @@ You will hear a story about a plant. White is the empty field. Yellow is the soi
 
 It is a teaching story, and children like it. Schools tell it with small differences, and none of the versions is official. There is more about it on the library page on [uniform and belts](/library/history/dobok-and-ddi-philosophy-uniform-and-belts).
 
-You may also have heard that belts turned black from years of sweat and dirt. It is a good picture and a poor explanation, as the next part shows.
-
 ## Where coloured belts come from
 
-They are borrowed from judo. Its founder, Kano Jigoro, [introduced the white and black belt in 1883](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf). Colours for the ranks between them followed in the late 1920s and 1930s, and the idea reached Korea through judo and karate.
+You may have heard that belts turned black from years of sweat and dirt. In fact they are borrowed from judo. Its founder, Kano Jigoro, [introduced the white and black belt in 1883](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf). Colours for the ranks between them followed in the late 1920s and 1930s, and the idea reached Korea through judo and karate.
 
-So the belt is a teacher's tool, less than 150 years old. It lets a coach see at a glance who knows what in a mixed class.
+The belt is a teacher's tool, then, and less than 150 years old. In a mixed class it lets a coach see at a glance who knows what. If yours keeps coming undone, there is a page on [how to tie it](/blog/how-to-tie-a-taekwondo-belt).
 
 ## How you move up
 
-Your coach tells you when you are ready and what the test will contain. At Infinity that is the form, the kicks, board breaking and etiquette. [Inside a grading day](/blog/inside-grading-day) goes through it belt by belt.
+Your coach tells you when you are ready and what the test will contain. At Infinity that is the form, the kicks, board breaking and etiquette. [Inside a grading day](/blog/inside-grading-day) goes through it belt by belt. A colour belt test has its own fee, so ask for the amount when the coach gives you the date.
 
 The first steps come quickly, and the later ones take four to six months each on our plan. If you would like a number for the whole way, read [how long a black belt takes](/blog/how-long-to-get-black-belt).
 
 ## After black
 
-A 1st Dan means that you know the basics well. It is a rank at which people begin to teach under supervision.
+A 1st Dan means that you know the basics well. It is a rank at which people begin to teach under supervision. You reach it by the [Kukkiwon test](/blog/kukkiwon-black-belt-test), which looks quite different from a colour belt test.
 
-The waiting time grows with each rank: one year from 1st to 2nd Dan, two from 2nd to 3rd, and so on up to nine years between 8th and 9th. A person cannot reach 9th Dan before the age of 53. In Kukkiwon's [current regulation](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073) a 10th Dan exists only as an honour given after death.
+The waiting time grows with each rank: one year from 1st to 2nd Dan, two from 2nd to 3rd, and so on up to nine years between 8th and 9th. Nobody can reach 9th Dan [before the age of 53](https://tkdcon.net/en/portale/promotion/highDanPromoGuideView.do?selectMenuCode=PE043200). In Kukkiwon's [current regulation](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073) a 10th Dan exists only as an honour given after death.
 
 {% faq question="Is a brown belt higher than a red belt?" %}
 At Infinity red comes after brown. Many schools have no brown belt at all, and some put the two the other way round.
@@ -77,7 +75,7 @@ Sometimes a coach lets a student with experience move faster through the coloure
 {% /faq %}
 
 {% faq question="Do you lose your belt if you stop training?" %}
-No. A Dan rank is yours for life. After a long break most people choose to train at the back for a few weeks, which is wise.
+No. A Dan rank is yours for life. After a long break, train at the back for a few weeks until the forms return.
 {% /faq %}
 
 ## Sources

@@ -19,23 +19,23 @@ Only Kukkiwon [issues Kukkiwon Poom and Dan certificates](https://www.kukkiwon.o
 
 Not every black belt may recommend. Kukkiwon's rules ask for a master who holds [4th Dan or higher and an international master certificate](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072), and the student must be someone that master has taught directly. A coach with a lower rank can prepare you very well, but the recommendation has to come from a person who meets those conditions.
 
-In some countries a national body handles the applications. In others a registered master applies to Kukkiwon directly. We looked for a public notice saying which of the two applies to Cambodia and did not find one, so ask your school how its applications are sent.
+In some countries a national body sends the applications, and in others a registered master applies to Kukkiwon directly. Ask your school which way it uses and who signs.
 
 ## From test to certificate
 
-1. You pass a test for [1st Poom or 1st Dan](/blog/poom-vs-dan).
+1. You pass the test for [1st Poom or 1st Dan](/blog/poom-vs-dan). What happens in it is in our article on the [Kukkiwon black belt test](/blog/kukkiwon-black-belt-test).
 2. The master enters your details in [TCON](https://tkdcon.net/en/portale/promotion/processOfIssuingGuideView.do?selectMenuCode=PE043100), Kukkiwon's online system, and pays by card.
 3. Kukkiwon reviews applications on the 14th and the 28th of each month. The file must be in ten days before.
 4. Your number appears online within a week of approval.
 5. The printed certificate is sent within about two months.
 
-Spelling is worth a minute of your time at step 2. The certificate can show your name, nationality, date of birth, test date and school, and Khmer names are written in Latin letters in more than one way. Use the spelling in your passport.
+Give the spelling a minute of your time at step 2. The certificate can show your name, nationality, date of birth, test date and school, and Khmer names are written in Latin letters in more than one way. Use the spelling in your passport, and look at the screen yourself before the master sends it.
 
 Expat families should know one more rule. A person who tests outside their country of nationality must normally have [lived there for at least six months](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072).
 
 ## What it costs
 
-There is no public price for a first certificate in Cambodia that we could find, and Kukkiwon's rules allow overseas fees to differ by country. Your school should tell you the full amount in writing before you test, and what part of it goes to Seoul.
+Kukkiwon lets its fees abroad differ from country to country, so a price on a foreign website may not be the price here. Ask your school for the full amount in writing before you test, and which part of it goes to Seoul.
 
 Some later services do have [published prices](https://tkdcon.net/en/portale/promotion/reissuingGuideView.do?selectMenuCode=PE043400), without shipping:
 
@@ -51,11 +51,9 @@ A parent cannot type a number into a public page. Kukkiwon says [privacy law pre
 
 - log in to tkdcon.net in front of you and open the record
 - order the 5 USD confirmation document
-- open the QR code in the [Kukkiwon Digital ID](https://tkdcon.net/portalk/issu/svc/digitalIdGuide.do), which a second phone can scan. It was announced in May 2026, and we have not been able to confirm that it works for holders in Cambodia yet.
+- open the QR code in the [Kukkiwon Digital ID](https://tkdcon.net/portalk/issu/svc/digitalIdGuide.do), which a second phone can scan. The app is new (May 2026), so let the holder try it first, and use one of the other two ways if it does not work here.
 
-It is a normal thing to ask of any teacher.
-
-It has become more relevant this year. In May 2026 Kukkiwon [warned masters about certificates that imitate its own](https://tkdcon.net/en/portale/support/notice/selectNoticeDetail.do?searchBbscttSn=879). A school's own diploma is fine, and most schools give one for coloured belts. It becomes a problem when someone sells it as a Kukkiwon Dan.
+It is a normal thing to ask of any teacher, and there is a reason to do it. In May 2026 Kukkiwon [warned masters about certificates that imitate its own](https://tkdcon.net/en/portale/support/notice/selectNoticeDetail.do?searchBbscttSn=879). A school's own diploma is fine, and many schools give one for coloured belts. It becomes a problem when someone sells it as a Kukkiwon Dan.
 
 ## Taekwondo's official bodies in Cambodia
 
@@ -65,9 +63,9 @@ The federation organises the national side of the sport, and Kukkiwon keeps the 
 
 ## What the certificate is good for
 
-It lets another Kukkiwon school, in Phnom Penh or Paris, see your rank without testing you again. It is needed for the next Dan. Athletes also need a Kukkiwon Poom or Dan for [World Taekwondo championships](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09).
+It lets another Kukkiwon school, in Phnom Penh or Paris, see your rank without testing you again. You need it for the next Dan. Athletes also need a Kukkiwon Poom or Dan for [World Taekwondo championships](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09).
 
-It is no school diploma or work permit, and it does not say how good a teacher someone is. For that you still have to [visit the school and ask questions](/blog/choose-taekwondo-school-phnom-penh).
+It is no school diploma or work permit, and it does not tell you how good a teacher someone is. For that you still have to [visit the school and ask questions](/blog/choose-taekwondo-school-phnom-penh).
 
 {% callout kind="tip" title="Four questions for any school, ours included" %}
 Who recommends students to Kukkiwon, and what Dan do they hold? How many students have received a certificate? What is the total cost? May I see a coach's own record?

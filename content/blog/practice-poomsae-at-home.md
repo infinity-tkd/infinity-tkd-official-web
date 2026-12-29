@@ -14,9 +14,9 @@ Practise poomsae at home in short sessions of about 15 minutes, several days a w
 
 ## Short and often
 
-We found no study on how best to learn a poomsae. The nearest good evidence comes from another skill made of exact movements: surgery. Across [11 trials](https://pubmed.ncbi.nlm.nih.gov/28843958/), trainees who spread their practice over several days remembered more than those who did it all at once.
+Four sessions of 15 minutes are probably worth more than an hour on Sunday. The best evidence for that comes from another skill made of exact movements, which is surgery. Across [11 trials](https://pubmed.ncbi.nlm.nih.gov/28843958/), trainees who spread their practice over several days remembered more than those who did it all at once.
 
-So four sessions of 15 minutes are probably worth more than an hour on Sunday. That suits a home with homework, dinner and a small brother in it.
+It also fits into a real evening. A quarter of an hour can be found between homework and dinner, and a full hour usually cannot.
 
 ## A week with Taegeuk 1
 
@@ -31,7 +31,7 @@ So four sessions of 15 minutes are probably worth more than an hour on Sunday. T
 | Saturday | The whole form, slowly, three times; film the last | 15 |
 | Sunday | Rest, or watch one good performance | 5 |
 
-Notice that the film comes at the end of the week. On Wednesday it would only depress you.
+The film comes at the end of the week, when the order is safe and there are details to look for. On Wednesday it would only depress you.
 
 ## No room? Cheat
 
@@ -55,7 +55,7 @@ Filming yourself is less magical than people say. Young gymnasts in [one small s
 
 After the film, write down three faults and cross out two. Work on what is left for the whole week.
 
-If you cannot decide, take this order: first the direction of the turns, then the stances, then the height of the blocks, then the speed. A form with wrong turns is another form. Speed comes last because it hides the rest.
+If you cannot decide, take this order: first the direction of the turns, then the stances, then the height of the blocks, then the speed. A form with wrong turns is another form. Speed comes last, since it hides all the others.
 
 {% callout kind="tip" title="Rehearse it in bed" %}
 Lie still and go through the form in your head, with the turns. Studies with young people find it [promising alongside real practice](https://pmc.ncbi.nlm.nih.gov/articles/PMC8465066/), although the evidence is weak. If you get lost at the same place twice, you have found tomorrow's fifteen minutes.

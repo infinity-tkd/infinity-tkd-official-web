@@ -15,16 +15,6 @@ If your child spends the evening on a phone, the easiest fix is a fixed time and
 
 We will come to Taekwondo at the end. Most of what follows costs nothing.
 
-## How much screen time is too much?
-
-The answer depends on age, and it changed recently for older children.
-
-For the very young the World Health Organization is strict: [no sedentary screen time before age 2](https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more), and no more than an hour a day from 2 to 4. Children of 3 and 4 also need at least three hours of movement spread over the day.
-
-For school-age children the American Academy of Pediatrics no longer gives a number of hours. Its [current advice](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx) is to look at what the child is watching, talk about it, and keep screens out of bedrooms, meals and the hour before sleep.
-
-Phones are part of life for Cambodian teenagers. In a study published in 2022, [about 81% of 12 to 17 year-olds](https://ecpat.org/wp-content/uploads/2022/09/DH_Cambodia_ONLINE_final_JS-1.pdf) had been online in the past three months, and most of those went online every day. We do not know of a reliable figure for how many hours. The settings on your child's phone will show you theirs.
-
 ## Free places to run
 
 [CamboKidz](https://www.cambokidz.com/post/10-free-outdoor-playgrounds-for-your-kids), a local site for parents, keeps a list of free outdoor playgrounds. Among them:
@@ -48,7 +38,7 @@ Pick the time of day when the screen causes the most arguments. For many childre
 
 Let the child choose between two activities you have already approved. "Football or swimming?" gives them a real say.
 
-Move with them at first. A ten-year-old who will not go outside alone will often go if a parent comes too. If the evening is too hot or it is raining, our [20-minute home workout](/blog/taekwondo-workout-at-home) needs only a bit of floor.
+Move with them at first. A ten-year-old who will not go outside alone will often go if a parent comes too, and some families end up [training together](/blog/family-taekwondo). If the evening is too hot or it is raining, our [20-minute home workout](/blog/taekwondo-workout-at-home) needs only a bit of floor.
 
 Then write it on paper and put it on the wall. Here is a week for a child who studies in the morning:
 
@@ -64,9 +54,19 @@ Then write it on paper and put it on the wall. Here is a week for a child who st
 
 That is four active days without a single ban. WHO's target for ages 5 to 17 is [an hour of activity a day](https://www.who.int/initiatives/behealthy/physical-activity), so there is room to build.
 
+## How much screen time is too much?
+
+The answer depends on age, and it changed recently for older children.
+
+For the very young the World Health Organization is strict: [no sedentary screen time before age 2](https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more), and no more than an hour a day from 2 to 4. Children of 3 and 4 also need at least three hours of movement spread over the day.
+
+For school-age children the American Academy of Pediatrics no longer gives a number of hours. Its [current advice](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx) is to look at what the child is watching, talk about it, and keep screens out of bedrooms, meals and the hour before sleep.
+
+Phones are part of life for Cambodian teenagers. In a study published in 2022, [about 81% of 12 to 17 year-olds](https://ecpat.org/wp-content/uploads/2022/09/DH_Cambodia_ONLINE_final_JS-1.pdf) had been online in the past three months, and most of those went online every day. For the number of hours, look in the settings of your child's phone. Look at your own while you are there, because it makes the conversation fairer.
+
 ## Where the mat comes in
 
-A class helps with the hardest part, which is turning up. The time is fixed, a coach is waiting, and other children notice when yours is missing. Taekwondo adds a next goal that is always close, such as one more line of a [poomsae](/library/poomsae/taegeuk-1-il-jang) or the next belt.
+A class helps with the hardest part, which is turning up. The time is fixed, and a coach notices when your child is missing. Taekwondo adds a next goal that is always close, such as one more line of a [poomsae](/library/poomsae/taegeuk-1-il-jang) or the next belt. When the enthusiasm dips, and at some point it does, we have advice on [what to do if your child wants to quit](/blog/when-your-child-wants-to-quit).
 
 It does have a price and a drive attached. If money or distance makes that hard, two regular evenings at a playground do a great deal as well. You can see [what we charge](/pricing) and [where we are](/locations) before you decide, and the first class is [free to try](/free-class).
 

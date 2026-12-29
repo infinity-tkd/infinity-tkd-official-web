@@ -1,5 +1,5 @@
 /**
- * Every article of the blog plan (2026-12-23) keeps the promises the plan was written under: it answers its question
+ * Every article of the blog plan (2026-12-23, six more on 2026-12-29) keeps the promises the plan was written under: it answers its question
  * first, names its sources, is dated with a real day, and does not repeat another article.
  *
  * The rules are for the articles listed here, not for posts the owner writes later in the editor.
@@ -17,6 +17,7 @@ import { ALL_PHOTOS } from '@/data/articlePhotos'
 import { libraryCategoriesMeta, libraryItems } from '@/data/library'
 import { BRANCH_PAGES } from '@/data/branchPages'
 import { PROGRAM_IDS, programPath } from '@/data/programs'
+import { membership } from '@/data/pricing'
 import { PILLARS } from '@/data/searchQuestions'
 
 const PLAN = [
@@ -24,13 +25,15 @@ const PLAN = [
   'what-is-taekwondo', 'how-long-to-get-black-belt', 'kukkiwon-certificate-cambodia', 'taekwondo-vs-karate-for-kids', 'poom-vs-dan',
   'kukkiwon-vs-world-taekwondo', 'taekwondo-kun-khmer-bokator', 'taekwondo-korean-terms', 'what-is-freestyle-poomsae', 'taekwondo-tenets-for-kids',
   'wt-vs-itf-taekwondo', 'board-breaking-kyukpa', 'taekwondo-belt-system-explained', 'poomsae-vs-kyorugi',
+  'kukkiwon-black-belt-test', 'how-to-tie-a-taekwondo-belt',
   // Personal Development
   'taekwondo-discipline', 'taekwondo-confidence', 'taekwondo-etiquette', 'taekwondo-self-control', 'goal-setting-with-belts',
-  'taekwondo-focus-school', 'leadership-in-the-dojang', 'failing-a-belt-test', 'white-belt-who-never-gave-up',
+  'taekwondo-focus-school', 'leadership-in-the-dojang', 'failing-a-belt-test', 'white-belt-who-never-gave-up', 'taekwondo-way-of-life',
   // Children and Family
   'is-taekwondo-good-for-kids', 'best-age-to-start-taekwondo', 'choose-taekwondo-school-phnom-penh', 'is-taekwondo-safe-for-kids', 'taekwondo-for-shy-kids',
   'after-school-activities-phnom-penh', 'parent-guide-belt-test', 'what-to-bring-to-taekwondo', 'taekwondo-and-bullying', 'family-taekwondo',
-  'kids-activities-phnom-penh', 'what-to-expect-at-your-first-taekwondo-class',
+  'kids-activities-phnom-penh', 'what-to-expect-at-your-first-taekwondo-class', 'taekwondo-for-girls-and-women', 'when-your-child-wants-to-quit',
+  'taekwondo-cost-one-year',
   // Training and Performance
   'starting-taekwondo-as-an-adult', 'taekwondo-stretching-routine', 'practice-poomsae-at-home', 'training-in-hot-weather', 'how-to-kick-higher',
   'first-poomsae-competition', 'taekwondo-workout-at-home', 'taekwondo-for-fitness', 'preventing-taekwondo-injuries', 'tricking-for-beginners',
@@ -126,7 +129,7 @@ describe('the articles of the blog plan', () => {
   it('link to at least three pages of this site, all of them real', () => {
     assert.deepEqual(
       problems(({ slug, post }) => {
-        const inside = findMarkdownLinks(post.content).map((link) => link.address).filter((address) => address.startsWith('/'))
+        const inside = findMarkdownLinks(post.content).map((link) => link.address).filter((address) => address.startsWith('/') && !(address in ALL_PHOTOS))
         return [
           ...(new Set(inside).size < 3 ? [`${new Set(inside).size} inside link(s)`] : []),
           ...inside.filter((address) => !isPage(address)).map((address) => `no page at ${address}`),
@@ -181,6 +184,19 @@ describe('the articles of the blog plan', () => {
     )
   })
 
+  it('name the prices of today: the article about a year and the school guide follow content/pricing.json', () => {
+    const { registration, monthly, prepay } = membership
+    const [offer, regular] = (['offer', 'regular'] as const).map((price) => ({ join: registration[price], month: monthly[price], year: registration[price] + 11 * monthly[price] }))
+    const longest = prepay.reduce((best, deal) => (deal.paidMonths > best.paidMonths ? deal : best))
+    const ahead = offer.join + longest.paidMonths * offer.month
+    const text = (slug: string) => written.find((article) => article.slug === slug)?.post.content ?? ''
+    const year = text('taekwondo-cost-one-year')
+    for (const { join, month, year: total } of [offer, regular]) {
+      for (const part of [`$${join}`, `11 × $${month} = $${11 * month}`, `**$${total}**`, `$${12 * month}`]) assert.ok(year.includes(part), `the year's cost does not say ${part}`)
+    }
+    assert.ok(year.includes(`$${ahead} for ${1 + longest.paidMonths + longest.freeMonths} months`), `paying ahead: $${ahead}`)
+    assert.ok(text('choose-taekwondo-school-phnom-penh').includes(`${offer.year} dollars`), 'the school guide has an old total')
+  })
   it('claim nothing the owner has not confirmed', () => {
     const claims = /\b(\d+\+? (happy )?(students|members) (train|trust)|award[- ]winning|best (school|academy|dojang) in|certified instructors?|our students (say|tell)|\d{1,3} ?% of our|leading (academy|school)|number one)\b/i
     assert.deepEqual(problems(({ post }) => claims.test(plainText(post.content)) && `"${claims.exec(plainText(post.content))?.[0]}"`), [])
