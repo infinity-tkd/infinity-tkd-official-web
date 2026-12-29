@@ -52,6 +52,8 @@ export default function AboutPage() {
   const say = useKhmer(ABOUT_KM)
   const place = useKhmerWords(PLACES_KM)
   const [activeTab, setActiveTab] = React.useState<AboutTab>('journey')
+  /** The first view stands still: a fade would hold back what people came to read. Only a change of tab fades in. */
+  const [switched, setSwitched] = React.useState(false)
   const [selectedBeltColor, setSelectedBeltColor] = React.useState<string>('red')
   const panelRef = React.useRef<HTMLDivElement>(null)
 
@@ -399,6 +401,7 @@ export default function AboutPage() {
   // Switching section from deep inside a long one brings the new section's top into view.
   const selectTab = (tab: AboutTab) => {
     setActiveTab(tab)
+    setSwitched(true)
     const panel = panelRef.current
     if (panel && panel.getBoundingClientRect().top < 150) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -716,17 +719,9 @@ export default function AboutPage() {
             const currentM = getLocalizedMilestone(milestones[currentIndex])
 
             return (
-              <div className="animate-fade-in space-y-16 sm:space-y-24">
+              <div className={cn('space-y-16 sm:space-y-24', switched && 'animate-fade-in')}>
               {/* Who started the school, and why. The facts are those of the article it leads to. */}
               <section aria-labelledby="founders" className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-14">
-                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 md:col-span-6">
-                  <PhotoOrPlate
-                    src={FOUNDER_PHOTO}
-                    alt={sitePhoto(FOUNDER_PHOTO)?.alt[language] ?? ''}
-                    sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
                 <div className="md:col-span-6">
                   <SectionHeader id="founders" align="left" size="md" eyebrowStyle="text" eyebrow={say('Our founders')} title="Keo Moni &" accent="Chon Sovan" />
                   <div className="mt-5 space-y-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -754,6 +749,15 @@ export default function AboutPage() {
                   >
                     {say('Why we founded the school')} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
                   </Link>
+                </div>
+                {/* On a phone the words come first, so that nobody waits for the photo; from a tablet up it stands on the left. */}
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 md:order-first md:col-span-6">
+                  <PhotoOrPlate
+                    src={FOUNDER_PHOTO}
+                    alt={sitePhoto(FOUNDER_PHOTO)?.alt[language] ?? ''}
+                    sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               </section>
 

@@ -60,3 +60,27 @@ for (const { name, width, height, deviceScaleFactor } of SCREENS) {
     expect(soft).toEqual([])
   })
 }
+
+/**
+ * A lazy photo is only asked for after the page is laid out. On the first screen of a phone that is too late: the About
+ * page showed its founders 1.4 seconds later than its text (2026-12-29, simulated mid-range phone).
+ */
+test('a photo on the first screen of a phone is asked for at once', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })
+  const page = await context.newPage()
+  const late: string[] = []
+  for (const path of [...PAGES, '/pricing', '/library', '/km/about', '/km/programs/teen-taekwondo']) {
+    await page.goto(path, { waitUntil: 'load' })
+    const waiting = await page.evaluate(() =>
+      Array.from(document.images)
+        .filter((image) => {
+          const frame = image.getBoundingClientRect()
+          return image.loading === 'lazy' && frame.top < innerHeight && frame.bottom > 0 && frame.width * frame.height > 40_000
+        })
+        .map((image) => image.getAttribute('src') ?? '')
+    )
+    late.push(...waiting.map((src) => `${path}: ${decodeURIComponent(src)}`))
+  }
+  await context.close()
+  expect(late).toEqual([])
+})
