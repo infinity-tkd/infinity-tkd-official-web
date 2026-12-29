@@ -2,7 +2,7 @@
 title: "Starting Taekwondo as an Adult: 30, 40, 50 and Up"
 description: "Starting Taekwondo as an adult at 30, 40, 50 or later: a quick health check, what to change at each age, the first twelve weeks, and people who began late."
 date: 2026-12-23
-updated: 2026-12-29
+updated: 2026-12-30
 author: Infinity Taekwondo
 category: Training and Performance
 tags: [adults, beginners, over 50, fitness]
@@ -89,7 +89,7 @@ A wider review of hard martial arts for older adults found [six studies with 240
 
 Jack Burns of Michigan had always been the boy picked last in gym class. At about 40 he was looking for ["something I could do with them that wasn't dance"](https://www.yahoo.com/lifestyle/min-ryu-why-people-learn-090915415.html). "Them" were three daughters. All four began in 2016. Burns fell ill, went back in 2017, and at 49 was a first-degree black belt.
 
-Steve Coyne of Georgia, in the United States, used to sit through his grandson's class with an e-reader, until he asked himself why he was not on the mat too. He signed up at 67, with bad knees and a bad back. For more than a year he did not think about a black belt at all, and he [earned one](https://valdostadailytimes.com/?p=420399) three and a half years after he began.
+Steve Coyne of Georgia, in the United States, used to sit through his grandson's class with an e-reader, until he asked himself why he was not on the mat too. He signed up in his sixties, with bad knees and a bad back. He had never tried a martial art, but he was fit: he had run 30 marathons. A black belt became his goal only after more than a year, and he [earned it](https://valdostadailytimes.com/?p=420399) three and a half years after he began.
 
 In Singapore, Lynn Soh came across a class in a shopping centre in 2018, when she was already in her seventies. She had knee trouble and sciatica and could not squat. The [first black belt came in 2020](https://mothership.sg/2022/03/taekwondo-black-belt-granny). Barbara Cunningham of New Jersey took up Taekwondo at 75, and at 86 she is [a third-degree black belt](https://newjersey.news12.com/jersey-proud-86-year-old-earns-second-degree-black-belt-at-wayne-martial-arts-school).
 
@@ -143,7 +143,7 @@ Yes, in a class that is open to all ages. [Family Taekwondo](/blog/family-taekwo
 - [Taekwondo training improves balance in volunteers over 40](https://pmc.ncbi.nlm.nih.gov/articles/PMC3595983/), Pons van Dijk and others, 2013
 - [Hard martial arts for older adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC9797003/), Miller and others, 2022
 - [Why people learn Taekwondo in Monroe County](https://www.yahoo.com/lifestyle/min-ryu-why-people-learn-090915415.html), The Monroe News, November 2024
-- [Steve Coyne, who began at 67](https://valdostadailytimes.com/?p=420399), Valdosta Daily Times, June 2017
+- [Steve Coyne, who began in his sixties](https://valdostadailytimes.com/?p=420399), Valdosta Daily Times, June 2017
 - [Lynn Soh, black belt in her seventies](https://mothership.sg/2022/03/taekwondo-black-belt-granny), Mothership, March 2022
 - [Barbara Cunningham, black belt at 86](https://newjersey.news12.com/jersey-proud-86-year-old-earns-second-degree-black-belt-at-wayne-martial-arts-school), News 12 New Jersey, August 2026
 - [My Taekwondo journey](https://www.britishtaekwondo.org.uk/david-flanders-my-taekwondo-journey/), David Flanders, British Taekwondo, November 2024
