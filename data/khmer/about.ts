@@ -1,4 +1,4 @@
-/** Khmer for the About page (app/about/page.tsx). See lib/useKhmer.ts. */
+/** Khmer for the About page (components/about/AboutPage.tsx). See lib/useKhmer.ts. */
 export const ABOUT_KM = {
   'About Infinity Taekwondo': 'អំពី អុីនហ្វីនីធី តេក្វាន់ដូ',
 

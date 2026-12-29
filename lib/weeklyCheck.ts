@@ -38,8 +38,8 @@ export async function checkPages(siteUrl: string): Promise<PageResult[]> {
   )
 }
 
-/** The report as the staff read it. */
-export function weeklyReport(pages: PageResult[], now = new Date()): Lead {
+/** The report as the staff read it. `told`: how many new pages the search engines heard about (lib/searchEngines.ts). */
+export function weeklyReport(pages: PageResult[], now = new Date(), told: number | null = 0): Lead {
   const broken = pages.filter(({ status }) => status !== 200 && !NOT_FOR_ROBOTS.includes(status))
   const unknown = pages.filter(({ status }) => NOT_FOR_ROBOTS.includes(status))
   const names = (list: PageResult[]) => list.map(({ name, status }) => `${name} (${status || 'no answer'})`).join(', ')
@@ -53,6 +53,8 @@ export function weeklyReport(pages: PageResult[], now = new Date()): Lead {
       ...(broken.length ? [{ label: 'Pages with a problem', value: names(broken) }] : []),
       ...(unknown.length ? [{ label: 'Pages that could not be checked', value: names(unknown) }] : []),
       ...(!broken.length && !unknown.length ? [{ label: 'Pages', value: `all ${pages.length} important pages open normally.` }] : []),
+      ...(told ? [{ label: 'New on the website', value: `we told Bing about ${told} new or changed ${told === 1 ? 'page' : 'pages'}.` }] : []),
+      ...(told === null ? [{ label: 'Search engines', value: 'Bing could not be told about new pages this week. It still finds them, only later.' }] : []),
       { label: 'Bookings this month', value: `tap ${month}` },
       { label: 'Please check', value: 'has everyone who wrote to us got an answer? Put a 👍 on each message you have answered.' },
     ],

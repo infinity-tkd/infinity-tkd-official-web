@@ -32,7 +32,8 @@ import { DEFAULT_AUTHOR } from '@/lib/blogParse'
 import { articleLanguages, englishArticlePath, khmerArticlePath } from '@/lib/khmerAddress'
 import { withKhmerLinks } from '@/lib/khmerPostParse'
 import { getKhmerPost, getKhmerPosts, getPublishedKhmerPosts } from '@/lib/khmerPosts'
-import { SHARE_IMAGE, SITE_NAME, fitTitle, titleForms, withBrand } from '@/lib/seo'
+import { articleShareImage } from '@/lib/articleShare'
+import { SITE_NAME, fitTitle, titleForms, withBrand } from '@/lib/seo'
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, jsonLdString } from '@/lib/structuredData'
 
 // A Khmer version that does not exist, or may not be shown yet, is a 404.
@@ -54,8 +55,7 @@ export async function generateMetadata({ params }: KhmerBlogPostPageProps): Prom
   const path = khmerArticlePath(post.slug)
   const title = post.seoTitle ?? post.title
   const description = post.seoDescription ?? post.description
-  const sharedImage = shareImageUrl(post.english)
-  const image = sharedImage ? { url: sharedImage, alt: post.coverAlt ?? post.title } : SHARE_IMAGE
+  const image = articleShareImage(post.english, post.coverAlt ?? post.title)
   // Search engines hear about it, and that it is the Khmer of the English article, only once it is published.
   const listed = post.status === 'live' && !post.english.unlisted
 

@@ -18,6 +18,7 @@ import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { ALL_PHOTOS } from '@/data/articlePhotos'
+import { articleShareImage } from '@/lib/articleShare'
 import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, shareImageUrl, toMeta } from '@/lib/blog'
 import { DEFAULT_AUTHOR } from '@/lib/blogParse'
 import { faqItemsOf } from '@/lib/blogFaq'
@@ -27,7 +28,7 @@ import { relatedLinks } from '@/lib/answers'
 import { articleLanguages, khmerArticlePath } from '@/lib/khmerAddress'
 import { getKhmerPost } from '@/lib/khmerPosts'
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, jsonLdString } from '@/lib/structuredData'
-import { SHARE_IMAGE, fitTitle, titleForms } from '@/lib/seo'
+import { SITE_NAME, fitTitle, titleForms } from '@/lib/seo'
 import { SEARCH_QUESTIONS, pillarByCategory } from '@/data/searchQuestions'
 import { READ_IN_KHMER } from '@/data/khmerArticle'
 import { siteSettings } from '@/config/siteSettings'
@@ -53,8 +54,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   // Link previews and search engines need the direct picture address, not a Drive/Dropbox share page. The picture
   // chosen for sharing wins over the cover; one that cannot serve there (a link that does not work, a picture
   // embedded in the text) falls back to the next, and finally to the site's own picture.
-  const sharedImage = shareImageUrl(post)
-  const image = sharedImage ? { url: sharedImage, alt: post.cover?.alt ?? post.title } : SHARE_IMAGE
+  const image = articleShareImage(post, post.cover?.alt ?? post.title)
   // What search engines and link previews show can be set apart from what the page shows.
   const searchTitle = post.seoTitle ?? post.title
   const searchDescription = post.seoDescription ?? post.description
@@ -68,13 +68,17 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     description: searchDescription,
     authors: [{ name: post.author }],
     keywords: post.tags,
-    alternates: { canonical: path, ...(translated ? { languages: articleLanguages(post.slug) } : {}) },
+    // A page that sets `alternates` replaces the site-wide ones, so the feed of new articles is named again here.
+    alternates: { canonical: path, types: { 'application/rss+xml': '/blog/feed.xml' }, ...(translated ? { languages: articleLanguages(post.slug) } : {}) },
     // A post hidden from the blog list is also kept out of search engines (it is not secret: anyone with the link can open it).
     ...(post.unlisted ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${searchTitle} | Infinity Taekwondo`,
       description: searchDescription,
       url: path,
+      siteName: SITE_NAME,
+      locale: 'en_US',
+      ...(translated ? { alternateLocale: 'km_KH' } : {}),
       type: 'article',
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,

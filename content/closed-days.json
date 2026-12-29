@@ -1,0 +1,23 @@
+{
+  "days": [
+    {
+      "date": "2027-01-01",
+      "branch": "kouk-khleang-branch",
+      "reason": "New Year’s Day",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ទិវាចូលឆ្នាំសកល"
+        },
+        {
+          "language": "zh",
+          "reason": "元旦"
+        },
+        {
+          "language": "ko",
+          "reason": "새해 첫날"
+        }
+      ]
+    }
+  ]
+}

@@ -50,6 +50,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
+  // The browser paints its own parts (scroll bars, form fields, the moment before the page is there) in the visitor's mode.
+  colorScheme: 'light dark',
 }
 
 const DEFAULT_TITLE = 'Infinity Taekwondo | Taekwondo Academy in Phnom Penh, Cambodia'
@@ -84,6 +86,9 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: 'sports',
+  // iPhones otherwise turn numbers that look like a phone number (a date, a price, a class time) into call links, inside
+  // the page we sent. Our real phone numbers, email addresses and maps are proper links (tests/e2e/head-tags.spec.ts).
+  formatDetection: { telephone: false, date: false, address: false, email: false },
   // Note: no site-wide canonical or language links, which every page would inherit. Each page sets its own canonical, and
   // a page with a Khmer address (lib/khmerAddress.ts) declares the pair itself: Chinese and Korean are only switched in
   // the browser, on the same address.

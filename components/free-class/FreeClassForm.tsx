@@ -14,6 +14,7 @@ import { FREE_CLASS_COPY } from '@/data/freeClassCopy'
 import { HEARD_FROM, HEARD_QUESTION } from '@/data/heardFrom'
 import { KIDS_CLASS_TIMES, dojangBranches } from '@/data/locations'
 import { readableTime } from '@/lib/classTime'
+import { CLOSED_WORDS, closedNext, dayInWords, todayInPhnomPenh, type ClosedDay } from '@/lib/closedDays'
 import { useEarlyForm } from '@/lib/earlyTyping'
 import {
   NO_NOTE,
@@ -95,7 +96,7 @@ function LinkChoices({ onParams }: { onParams: (params: URLSearchParams) => void
 type Problem = 'wait' | 'code' | 'required' | 'reach' | 'failed'
 
 /** The booking form: who, where, when, and how to reach you. It sends a request to the academy, which a person answers. */
-export function FreeClassForm() {
+export function FreeClassForm({ closed }: { closed: ClosedDay[] }) {
   const { t, language, localizeList } = useLanguage()
   const copy = FREE_CLASS_COPY[language]
   const branches = localizeList(dojangBranches)
@@ -133,6 +134,16 @@ export function FreeClassForm() {
   // A day or time that the chosen dojang does not have counts as "not chosen", on the screen and in what is sent.
   const choice = validChoice(form)
   const slots = choice.day ? classSlots(choice.branch, choice.day, choice.age) : []
+  // "Friday" while the coming Friday is a holiday: say so, and which Friday has a class again. Only after somebody picked
+  // a day, so the page as sent never depends on today's date.
+  const holiday = choice.day ? closedNext(closed, choice.day, choice.branch, todayInPhnomPenh()) : undefined
+  const holidayNote = holiday
+    ? fill(CLOSED_WORDS[language].form, {
+        date: dayInWords(holiday.day.date, language, t.schedule.days),
+        reason: holiday.day.reason[language] ?? holiday.day.reason.en,
+        next: dayInWords(holiday.next, language, t.schedule.days),
+      })
+    : ''
   const slotLabel = (slot: string) => (KIDS_CLASS_TIMES.includes(slot) ? `${readableTime(slot)} (${t.schedule.kidsClass})` : readableTime(slot))
 
   const set = (field: keyof typeof EMPTY_FORM) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -305,6 +316,10 @@ export function FreeClassForm() {
               ))}
             </Select>
           </div>
+          {/* Always there, so that a screen reader announces the words when they come. */}
+          <p role="status" className={cn('text-sm font-semibold leading-relaxed text-zinc-900 sm:col-span-2 dark:text-white', !holidayNote && 'hidden')}>
+            {holidayNote}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-x-4 gap-y-7 sm:grid-cols-2">

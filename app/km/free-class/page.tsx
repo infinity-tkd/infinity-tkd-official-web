@@ -1,6 +1,8 @@
 import { FreeClassPage } from '@/components/free-class/FreeClassPage'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { closedDays } from '@/data/closedDays'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
+import { closedAhead, todayInPhnomPenh } from '@/lib/closedDays'
 import { englishArticlePath, khmerArticlePath } from '@/lib/khmerAddress'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
 import { getKhmerPosts } from '@/lib/khmerPosts'
@@ -14,7 +16,7 @@ export default function KhmerFreeClassPage() {
   return (
     <>
       <JsonLd data={[khmerBreadcrumb('/free-class')]} />
-      <FreeClassPage firstClassHref={inKhmer ? khmerArticlePath(FIRST_CLASS_ARTICLE) : englishArticlePath(FIRST_CLASS_ARTICLE)} />
+      <FreeClassPage closed={closedAhead(closedDays, todayInPhnomPenh())} firstClassHref={inKhmer ? khmerArticlePath(FIRST_CLASS_ARTICLE) : englishArticlePath(FIRST_CLASS_ARTICLE)} />
     </>
   )
 }

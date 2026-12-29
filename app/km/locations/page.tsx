@@ -1,4 +1,4 @@
-import LocationsPage from '@/app/locations/page'
+import LocationsPage from '@/components/locations/LocationsPage'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
 

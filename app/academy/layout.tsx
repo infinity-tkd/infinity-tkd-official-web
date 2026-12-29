@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageTrail } from '@/lib/pageTrail'
 import { SITE_URL, pageMetadata } from '@/lib/seo'
 import { jsonLdString } from '@/lib/structuredData'
 import { academyCourses } from '@/data/academy'
@@ -32,6 +34,7 @@ export default function AcademyLayout({ children }: { children: React.ReactNode 
 
   return (
     <>
+      <JsonLd data={[pageTrail('/academy')]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(courseSchema) }}

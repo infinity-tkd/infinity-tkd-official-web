@@ -11,6 +11,8 @@ import { newestThenPlan } from '@/lib/blogOrder'
 import { BLOG_KM } from '@/data/khmer/blog'
 import { PILLARS } from '@/data/searchQuestions'
 import { khmerText, khmerWords } from '@/lib/khmerText'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageTrail } from '@/lib/pageTrail'
 import { pageMetadata } from '@/lib/seo'
 
 const say = khmerText(BLOG_KM)
@@ -52,6 +54,7 @@ export default function BlogIndexPage() {
 
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
+      <JsonLd data={[pageTrail('/blog')]} />
       <PageHero
         eyebrow={say('Blog')}
         eyebrowIcon={Newspaper}

@@ -1,5 +1,7 @@
 import { FreeClassPage } from '@/components/free-class/FreeClassPage'
+import { closedDays } from '@/data/closedDays'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
+import { closedAhead, todayInPhnomPenh } from '@/lib/closedDays'
 import { englishArticlePath } from '@/lib/khmerAddress'
 import { pageMetadata } from '@/lib/seo'
 import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/structuredData'
@@ -21,7 +23,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }} />
-      <FreeClassPage firstClassHref={englishArticlePath(FIRST_CLASS_ARTICLE)} />
+      <FreeClassPage closed={closedAhead(closedDays, todayInPhnomPenh())} firstClassHref={englishArticlePath(FIRST_CLASS_ARTICLE)} />
     </>
   )
 }

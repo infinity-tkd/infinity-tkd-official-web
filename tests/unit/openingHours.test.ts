@@ -3,7 +3,9 @@
  */
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { closedDays } from '@/data/closedDays'
 import { dojangBranches } from '@/data/locations'
+import { closedAhead, todayInPhnomPenh } from '@/lib/closedDays'
 import { openingHoursFor, slotTimes, to24Hour } from '@/lib/openingHours'
 import { buildSiteJsonLd } from '@/lib/structuredData'
 
@@ -52,7 +54,12 @@ describe('opening hours of each branch', () => {
     for (const branch of dojangBranches) {
       const node = graph.find((entry) => entry['@id'].endsWith(`#${branch.id}`))
       assert.ok(node, `no structured data for ${branch.id}`)
-      assert.deepEqual(node.openingHoursSpecification, openingHoursFor(branch), branch.id)
+      // The weekly hours first, then the closed days that are still to come, each from 00:00 to 00:00 as Google asks.
+      const hours = node.openingHoursSpecification as { validFrom?: string; opens: string; closes: string }[]
+      assert.deepEqual(hours.filter((entry) => !entry.validFrom), openingHoursFor(branch), branch.id)
+      const closed = hours.filter((entry) => entry.validFrom)
+      assert.deepEqual(closed.map((entry) => entry.validFrom), closedAhead(closedDays, todayInPhnomPenh(), branch.id).map((day) => day.date))
+      for (const entry of closed) assert.deepEqual([entry.opens, entry.closes], ['00:00', '00:00'])
     }
   })
 
