@@ -2,12 +2,14 @@
 
 import * as React from 'react'
 import { useLanguage } from '@/context/LanguageContext'
+import { phrasesIn, type Language } from '@/data/translations'
 
 /**
  * Khmer for a page whose English is written in its own component.
  *
  * Each page has a phrase book in data/khmer/: the English sentence, then the Khmer one. The page keeps its English where
- * it is and says `say('Who we are looking for')`. The English is also what Chinese and Korean readers get, as before.
+ * it is and says `say('Who we are looking for')`. Chinese and Korean for the same sentences are in
+ * data/translations/phrases/; a sentence that is not there yet is shown in English.
  * TypeScript refuses a sentence that is missing from the book, so changing the English means changing the Khmer too.
  *
  * Words used all over the site (menus, buttons, prices) are in data/translations/ in all four languages instead.
@@ -18,9 +20,15 @@ export type PhraseBook = Readonly<Record<string, string>>
 /** A sentence that has Khmer in this book. */
 export type Phrase<Book extends PhraseBook> = keyof Book & string
 
+/** The sentence in the reader's language, or in English when we do not have it. */
+export function inLanguage(book: PhraseBook, english: string, language: Language): string {
+  const words = language === 'km' ? book : phrasesIn(language)
+  return Object.hasOwn(words, english) ? words[english] : english
+}
+
 export function useKhmer<Book extends PhraseBook>(book: Book): (english: Phrase<Book>) => string {
   const { language } = useLanguage()
-  return React.useCallback((english: Phrase<Book>) => (language === 'km' ? book[english] : english), [book, language])
+  return React.useCallback((english: Phrase<Book>) => inLanguage(book, english, language), [book, language])
 }
 
 /**
@@ -29,8 +37,5 @@ export function useKhmer<Book extends PhraseBook>(book: Book): (english: Phrase<
  */
 export function useKhmerWords(book: PhraseBook): (english: string) => string {
   const { language } = useLanguage()
-  return React.useCallback(
-    (english: string) => (language === 'km' && Object.hasOwn(book, english) ? book[english] : english),
-    [book, language]
-  )
+  return React.useCallback((english: string) => inLanguage(book, english, language), [book, language])
 }

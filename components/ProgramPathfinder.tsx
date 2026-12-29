@@ -193,6 +193,12 @@ export function ProgramPathfinder() {
   }
 
   const rec = getRecommendation()
+  const stepInWords = {
+    en: `Step ${step} of 3`,
+    km: `ជំហានទី ${khmerDigits(step)} ក្នុងចំណោម ៣`,
+    zh: `第 ${step} 步，共 3 步`,
+    ko: `3단계 중 ${step}단계`,
+  }[language]
   const optionClass =
     'group flex min-h-[80px] cursor-pointer flex-col justify-center rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red touch-press dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600'
   const optionLabelClass = 'text-sm font-bold text-zinc-900 transition-colors group-hover:text-brand-red dark:text-white'
@@ -213,7 +219,7 @@ export function ProgramPathfinder() {
 
       {/* Step indicator */}
       <p className="sr-only" aria-live="polite">
-        {step > 3 ? say('Your recommendation') : language === 'km' ? `ជំហានទី ${khmerDigits(step)} ក្នុងចំណោម ៣` : `Step ${step} of 3`}
+        {step > 3 ? say('Your recommendation') : stepInWords}
       </p>
       <div className="mb-8 flex items-center justify-center gap-2" aria-hidden="true">
         {[1, 2, 3].map((s) => (

@@ -213,7 +213,7 @@ export default function AboutPage() {
         zh: {
           title: '为柬埔寨夺得东南亚运动会铜牌',
           subtitle: '自由品势 · 2023年金边东南亚运动会',
-          desc: '在创办 无限跆拳道之前，两位创始人代表柬埔寨出战2023年金边东南亚运动会。Keo Moni 获得男子个人自由品势铜牌，Keo Moni 与 Chon Sovan 随柬埔寨混合团体自由品势队获得铜牌。',
+          desc: '在创办无限跆拳道之前，两位创始人代表柬埔寨出战2023年金边东南亚运动会。Keo Moni 获得男子个人自由品势铜牌，Keo Moni 与 Chon Sovan 随柬埔寨混合团体自由品势队获得铜牌。',
           highlights: [
             'Keo Moni：男子个人自由品势铜牌',
             'Keo Moni 与 Chon Sovan：混合团体自由品势铜牌',
@@ -262,7 +262,7 @@ export default function AboutPage() {
         zh: {
           title: '无限跆拳道正式创立',
           subtitle: '金边 · 2025年8月16日',
-          desc: 'Keo Moni 与 Chon Sovan 于2025年8月16日在金边创办 无限跆拳道，以公认品势与自由品势为训练核心。',
+          desc: 'Keo Moni 与 Chon Sovan 于2025年8月16日在金边创办无限跆拳道，以公认品势与自由品势为训练核心。',
           highlights: ['创立于柬埔寨金边', '由两位东南亚运动会奖牌得主带领', '以公认品势与自由品势为核心'],
         },
         ko: {
@@ -684,8 +684,13 @@ export default function AboutPage() {
                         {tenet.number}
                       </span>
                       <h3 className="text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">{tenet.name}</h3>
-                      <span className="text-sm font-bold text-brand-red">{tenet.korean}</span>
-                      <span className="text-xs text-zinc-500">[{tenet.pronunciation}]</span>
+                      {/* In Korean the name itself is the Korean word. */}
+                      {!tenet.korean.startsWith(tenet.name) && (
+                        <>
+                          <span className="text-sm font-bold text-brand-red">{tenet.korean}</span>
+                          <span className="text-xs text-zinc-500">[{tenet.pronunciation}]</span>
+                        </>
+                      )}
                     </div>
                     <p className="mt-2 text-sm font-medium leading-relaxed text-zinc-700 dark:text-zinc-300">{tenet.principle}</p>
                     <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -1104,7 +1109,8 @@ function InfoCard({
         )}
       </div>
       <h3 className="mt-6 text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white">{title}</h3>
-      {korean && <p className="mt-1 text-xs font-bold tracking-wide text-brand-red">{korean}</p>}
+      {/* In Korean the title itself is the Korean word. */}
+      {korean && !korean.startsWith(title) && <p className="mt-1 text-xs font-bold tracking-wide text-brand-red">{korean}</p>}
       {tagline && <p className="mt-4 text-sm font-semibold leading-snug text-zinc-800 dark:text-zinc-200">{tagline}</p>}
       <p className={cn('text-sm leading-relaxed text-zinc-600 dark:text-zinc-400', tagline ? 'mt-2' : 'mt-4')}>{children}</p>
     </article>
