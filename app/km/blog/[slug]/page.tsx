@@ -19,7 +19,7 @@ import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
-import { SITE_PHOTOS } from '@/data/sitePhotos'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 import { splitForInvitation } from '@/lib/blogInvitation'
 import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { siteSettings } from '@/config/siteSettings'
@@ -184,7 +184,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
               <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-900">
                 <OptimizedImage
                   src={english.cover.src}
-                  alt={post.coverAlt ?? SITE_PHOTOS[english.cover.src]?.alt.km ?? post.title}
+                  alt={post.coverAlt ?? ALL_PHOTOS[english.cover.src]?.alt.km ?? post.title}
                   fill
                   priority
                   sizes="(min-width: 1024px) 1024px, 100vw"
@@ -196,7 +196,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
                   {caption}
                 </figcaption>
               )}
-              <PhotoCredit src={english.cover.src} className="mt-3 text-zinc-500 dark:text-zinc-400" />
+              <PhotoCredit credit={ALL_PHOTOS[english.cover.src]?.credit} className="mt-3 text-zinc-500 dark:text-zinc-400" />
             </figure>
           )}
 

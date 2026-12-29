@@ -13,7 +13,7 @@ import { plainText } from '@/lib/blogFaq'
 import { sourcesOf } from '@/lib/blogSources'
 import { splitBlocks } from '@/lib/blogBlocks'
 import { splitForInvitation } from '@/lib/blogInvitation'
-import { SITE_PHOTOS } from '@/data/sitePhotos'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 import { libraryCategoriesMeta, libraryItems } from '@/data/library'
 import { BRANCH_PAGES } from '@/data/branchPages'
 import { PROGRAM_IDS, programPath } from '@/data/programs'
@@ -161,7 +161,7 @@ describe('the articles of the blog plan', () => {
   })
 
   it('each show a picture of their own, one the site has a description and a credit for', () => {
-    assert.deepEqual(problems(({ post }) => (!post.cover ? 'no picture' : !(post.cover.src in SITE_PHOTOS) && `${post.cover.src} is not in data/sitePhotos.ts`)), [])
+    assert.deepEqual(problems(({ post }) => (!post.cover ? 'no picture' : !(post.cover.src in ALL_PHOTOS) && `${post.cover.src} is not in data/sitePhotos.ts`)), [])
     const covers = written.map(({ post }) => post.cover?.src)
     assert.equal(new Set(covers).size, covers.length, 'two articles share a picture')
   })

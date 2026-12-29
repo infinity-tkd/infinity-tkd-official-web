@@ -8,7 +8,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { PROGRAM_IDS, programPath } from '@/data/programs'
 import { BRANCH_PAGES } from '@/data/branchPages'
 import { membership } from '@/data/pricing'
-import { SITE_PHOTOS } from '@/data/sitePhotos'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 import { hasKhmerPage } from '@/lib/khmerAddress'
 import { membershipPrices } from '@/lib/membership'
 import { SHARE_IMAGE, pageMetadata } from '@/lib/seo'
@@ -35,9 +35,9 @@ describe('pictures for shared links', () => {
       assert.ok(existsSync(`public${file}`), `${file} is drawn`)
       assert.deepEqual(sizeOf(`public${file}`), [1200, 630], file)
       assert.ok(statSync(`public${file}`).size < 300 * 1024, `${file} is under 300 KB`)
-      assert.ok(photo in SITE_PHOTOS, photo)
+      assert.ok(photo in ALL_PHOTOS, photo)
       // The owner's own photos and our 3D pictures: a shared card has no room for a photographer's name.
-      assert.equal(SITE_PHOTOS[photo].credit, undefined, `${photo} needs no credit`)
+      assert.equal(ALL_PHOTOS[photo].credit, undefined, `${photo} needs no credit`)
     }
   })
 

@@ -6,7 +6,7 @@
  * it needed (2026-12-28). No photo is downloaded here, only the address that the browser picks is read.
  */
 import { expect, test } from '@playwright/test'
-import { SITE_PHOTOS } from '@/data/sitePhotos'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 
 const SCREENS = [
   { name: 'phone', width: 390, height: 844, deviceScaleFactor: 3 },
@@ -45,7 +45,7 @@ for (const { name, width, height, deviceScaleFactor } of SCREENS) {
         if (photo.width < 100) continue
         const query = new URL(photo.address).searchParams
         const src = query.get('url') ?? ''
-        const file = SITE_PHOTOS[src]
+        const file = ALL_PHOTOS[src]
         expect(file, `${path}: ${src} is not listed in data/sitePhotos.ts`).toBeTruthy()
         const drawn = photo.fit === 'cover' ? Math.max(photo.width, (photo.height * file.width) / file.height) : photo.width
         // A photo cannot have more dots than its own file.

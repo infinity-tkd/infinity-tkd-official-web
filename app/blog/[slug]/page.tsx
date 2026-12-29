@@ -17,6 +17,7 @@ import { khmerText, khmerWords } from '@/lib/khmerText'
 import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { PhotoCredit } from '@/components/ui/PhotoCredit'
+import { ALL_PHOTOS } from '@/data/articlePhotos'
 import { formatPostDate, getAllPostSlugs, getPostBySlug, getRelatedPosts, shareImageUrl, toMeta } from '@/lib/blog'
 import { DEFAULT_AUTHOR } from '@/lib/blogParse'
 import { faqItemsOf } from '@/lib/blogFaq'
@@ -214,7 +215,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 />
               </div>
               {post.cover.caption && <figcaption className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">{post.cover.caption}</figcaption>}
-              <PhotoCredit src={post.cover.src} className="mt-3 text-zinc-500 dark:text-zinc-400" />
+              <PhotoCredit credit={ALL_PHOTOS[post.cover.src]?.credit} className="mt-3 text-zinc-500 dark:text-zinc-400" />
             </figure>
           )}
 
