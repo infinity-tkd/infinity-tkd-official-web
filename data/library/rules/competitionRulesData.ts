@@ -43,7 +43,7 @@ export interface HealthBarScoringAction {
 export const kyorugiPointValues: KyorugiPointValue[] = [
   { target: 'Trunk (Hogu)', technique: 'Punch (Momtong Jireugi)', points: '1 Point', bonus: 'None', description: 'Impact with straight knuckle on the electronic trunk protector confirmed by judges/sensors.' },
   { target: 'Trunk (Hogu)', technique: 'Direct Foot Attack (Linear/Roundhouse)', points: '2 Points', bonus: 'None', description: 'Impact on electronic Hogu exceeding transmitter pressure threshold.' },
-  { target: 'Head (Helmet)', technique: 'Direct Foot Attack (Linear/Ax/Roundhouse)', points: '3 Points', bonus: 'None', description: 'Foot contact triggering electronic head sensor.' },
+  { target: 'Head (Helmet)', technique: 'Direct Foot Attack (Linear/Ax/Roundhouse)', points: '3 Points', bonus: 'None', description: 'A kick to the head with enough impact, registered by the electronic headgear.' },
   { target: 'Trunk (Hogu)', technique: 'Turning Kick (Back Kick / Dwichagi)', points: '4 Points', bonus: 'Doubled Base Score', description: 'Turning kick to trunk (2 base + 2 turning bonus). Must involve simultaneous head and shoulder rotation.' },
   { target: 'Head (Helmet)', technique: 'Turning Kick (360° / Spinning Hook Kick)', points: '6 Points', bonus: 'Doubled Base Score', description: 'Turning kick to head (3 base + 3 turning bonus). Must involve complete rotational execution.' },
   { target: 'Opponent Penalty', technique: 'Opponent Gam-jeom Infraction', points: '1 Point', bonus: '+1 to Opponent', description: 'Point awarded immediately to competitor whenever opponent incurs a Gam-jeom penalty.' },
@@ -51,7 +51,7 @@ export const kyorugiPointValues: KyorugiPointValue[] = [
 ]
 
 export const kyorugiGamjeomRules: KyorugiGamjeom[] = [
-  { code: 'GAM-01', infraction: 'Crossing the Boundary Line', penalty: '+1 Point to Opponent', explanation: 'Stepping one or both feet completely outside the 8x8m boundary line.' },
+  { code: 'GAM-01', infraction: 'Crossing the Boundary Line', penalty: '+1 Point to Opponent', explanation: 'Any part of a foot crosses the boundary line, unless a prohibited act by the opponent caused it.' },
   { code: 'GAM-02', infraction: 'Falling Down', penalty: '+1 Point to Opponent', explanation: 'Falling intentionally or unintentionally to evade an attack or reset combat distance.' },
   { code: 'GAM-03', infraction: 'Avoiding or Delaying Match', penalty: '+1 Point to Opponent', explanation: 'Stalling, turning back to retreat, pretending injury, or asking to stop match to adjust gear.' },
   { code: 'GAM-04', infraction: 'Grabbing, Holding, or Pushing', penalty: '+1 Point to Opponent', explanation: 'Continuous pushing, pushing opponent out of bounds, or pushing to impede kicking.' },

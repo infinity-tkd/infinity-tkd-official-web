@@ -96,7 +96,6 @@ export interface CompetitionRulesDictionary {
     lightingTitle: string
     lightingTraining: string
     tempTitle: string
-    humidityTitle: string
     officialsTitle: string
     officialsDesc: string
     refereeTitle: string
@@ -286,8 +285,8 @@ export interface CompetitionRulesDictionary {
 
 export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = {
   en: {
-    badgeAssembly: 'WT General Assembly Enforced',
-    badgeInForce: 'In Force as of January 1, 2026',
+    badgeAssembly: 'World Taekwondo rulebooks',
+    badgeInForce: 'Sparring rules in force since November 1, 2026',
     heroTitle: 'World Taekwondo Competition Rules & Regulations',
     heroSubtitle:
       'Authoritative rulebooks for Olympic Combat (WT Kyorugi), Technical Artistry (WT Poomsae), and Cultural Martial Arts (Hanmadang).',
@@ -312,9 +311,9 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       k1: 'Best-of-3 System',
       k1Val: '3x 2-min (0-0 reset)',
       k2: 'PSS Point Values',
-      k2Val: '1, 2, 3 pts (+2 turning)',
+      k2Val: '1, 2, 3 pts (turning kicks x2)',
       k3: 'Gam-Jeom Penalties',
-      k3Val: '+1 pt to opponent (5 = DSQ)',
+      k3Val: '+1 pt to opponent (5 = round lost)',
       k4: 'IVR Challenge',
       k4Val: '1 card per match',
       p1: 'Common Foundation',
@@ -349,7 +348,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
 
     overview: {
       govTitle: '1. General Governance, Purpose & Institutional Codes (Articles 1–2)',
-      govBadge: 'In Force as of June 1, 2026',
+      govBadge: 'In Force as of November 1, 2026',
       govDesc:
         'The official World Taekwondo (WT) Competition Rules & Interpretation establishes unified regulations governing all promoted, recognized, or sanctioned international Kyorugi and Team competitions.',
       standardTitle: 'Standardization:',
@@ -372,9 +371,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       lightingTitle: 'Broadcast Lighting:',
       lightingTraining: 'Training Lighting:',
       tempTitle: 'Venue Temperature:',
-      humidityTitle: 'Relative Humidity:',
-      officialsTitle: 'Competition Officials & Referee Deployment (Articles 14–16)',
-      officialsDesc: 'Standard ring staffing requires 1 Center Referee, 3 Corner Judges, 1 Technical Delegate, and 1 Review Jury.',
+      officialsTitle: 'Competition Officials & Referee Deployment (Article 20)',
+      officialsDesc: 'Each court has one referee and three, two or one corner judges. A review jury looks at the video requests, and the Technical Delegate is responsible for the whole event.',
       refereeTitle: 'Center Referee (CR):',
       refereeDesc: 'Controls the match inside the ring, enforces safety, gives verbal commands, issues Gam-jeoms, and declares the winner.',
       judgesTitle: 'Corner Judges (3x):',
@@ -388,13 +386,13 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     divisions: {
-      title: 'Competition Divisions & Weight Categories (Article 4)',
+      title: 'Competition Divisions & Weight Categories (Article 5)',
       sub: 'Olympic weight divisions, Senior World Championships, Junior, and Cadet height-weight system.',
       olympicMen: 'Olympic Men (4 Categories)',
       olympicWomen: 'Olympic Women (4 Categories)',
       worldSenior: 'World Senior Championships (8 Weight Divisions)',
       juniorTitle: 'Junior Championships (Ages 15–17)',
-      cadetTitle: 'Cadet Height-Weight Ratio Division Matrix (Article 4.3 & Annex II)',
+      cadetTitle: 'Cadet Height-Weight Ratio Division Matrix (Article 5)',
       cadetSub: 'Safety-first scientific matching based on height and BMI bounds for cadet athletes (12–14 years old).',
       btnCadetBoys: 'Cadet Boys (Male)',
       btnCadetGirls: 'Cadet Girls (Female)',
@@ -404,58 +402,56 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     scoring: {
-      pointsTitle: 'Scoring Targets, Valid Points Matrix & PSS Standards (Article 11)',
-      pointsSub: 'Electronic sensor scoring with Daedo Gen2 / KP&P systems confirmed at millisecond precision.',
+      pointsTitle: 'Scoring Targets, Valid Points Matrix & PSS Standards (Articles 12–13)',
+      pointsSub: 'The electronic protectors (Daedo, KPNP or WayChamp) register the kicks. Judges confirm punches and add the points for turning kicks.',
       colTarget: 'Target Zone',
       colTechnique: 'Technical Strike',
       colPoints: 'Point Award',
       colBonus: 'Technical Bonus',
       colDesc: 'Validation Rule',
-      bestOf3Title: 'Best-of-3 Rounds Match System (Article 10)',
+      bestOf3Title: 'Best-of-3 Rounds Match System (Article 7)',
       bestOf3Badge: '2026 Olympic Standard',
       bestOf3Desc:
         'Athletes contest three independent 2-minute rounds. The contestant who wins two (2) rounds wins the match immediately. Each round score resets to 0–0.',
       tieBreakTitle: 'Round Tie-Breaker Priority Hierarchy (When Tied at End of Round):',
-      tieBreak1: '1. Higher points scored by turning/spinning kicks.',
-      tieBreak2: '2. Higher point values achieved (Head kicks > Body kicks > Punches).',
-      tieBreak3: '3. Higher electronic impact sensor hit count registered.',
-      tieBreak4: '4. Lower number of Gam-jeoms incurred during that round.',
-      gamjeomTitle: 'Official Gam-Jeom Infractions & Penalties (Article 13)',
+      tieBreak1: '1. More points from turning or spinning kicks.',
+      tieBreak2: '2. The first to score through the electronic system. Points from a Gam-jeom do not count.',
+      tieBreak3: '3. More hits registered by the system that did not score.',
+      tieBreak4: '4. The first hit registered by the system. If that is equal too, the referee and judges decide.',
+      gamjeomTitle: 'Official Gam-Jeom Infractions & Penalties (Article 14)',
       gamjeomSub: 'All infractions award +1 point immediately to the opponent. Accumulating 5 Gam-jeoms loses the round.',
       colCode: 'Code',
       colInfraction: 'Prohibited Act',
       colPenalty: 'Penalty',
       colExplanation: 'Official Rule Specification',
       yellowCardTitle: 'Coach Disciplinary Action (Yellow Card Protocol)',
-      yellowCardDesc:
-        'Protesting referee decisions, entering the contest area without permission, or abusive conduct incurs an immediate Yellow Card (Gam-jeom +1 pt to opponent). Two yellow cards result in disqualification and venue expulsion.',
-      pointGapTitle: 'Point Gap & Round Termination (12-Point Gap Rule)',
-      pointGapDesc:
-        'In Cadet and Junior divisions, a 12-point differential at the end of the round terminates that round in favor of the leader (Point Gap does not apply in Senior Grand Prix or Olympic finals).',
+      yellowCardDesc: 'For serious misconduct, or when a coach or athlete keeps ignoring the referee, the referee can raise a yellow card. It asks the Competition Supervisory Board to look into the behaviour and decide on a sanction.',
+      pointGapTitle: 'Point Gap & Round Termination (15-Point Gap Rule)',
+      pointGapDesc: 'A lead of 15 points ends the round, and the leader wins it. The rule is not used in senior semi-finals and finals. Until the end of May 2026 the gap was 12 points.',
     },
 
     safety: {
-      equipmentTitle: 'Mandatory Protective Equipment Standards (Article 5)',
+      equipmentTitle: 'Mandatory Protective Equipment Standards (Article 4)',
       equipmentSub: 'All gear must be officially recognized by World Taekwondo (WT Approved label).',
       ivrTitle: 'Instant Video Replay (IVR) Protocol (Article 21)',
       ivrBadge: '1 Card Per Match',
-      ivrDesc:
-        'Each coach receives one (1) IVR quota card per match. If the review confirms the appeal, the card is retained; if rejected, the card is forfeited for the remainder of the match.',
+      ivrDesc: 'Each coach has one card per match and can ask about one action from the last five seconds. The card is kept if the request succeeds and lost if it does not. Since June 2026 there is also a technical card for clock errors, wrong scoreboard entries and equipment faults. A rejected technical request costs a Gam-jeom.',
       ivrAllowedTitle: 'Valid Challengeable Requests:',
       ivrAllowedItems: [
-        'Turning kick technical bonus points (+2 points)',
-        'Head kick contact validity on opponent or self',
-        'Gam-jeom penalty on opponent: Falling down, boundary line crossing, or attacking after Kal-yeo',
-        'Point cancellation for fouls committed immediately before scoring',
+        'Points for turning kicks (technical points)',
+        'A Gam-jeom for the opponent: falling down, crossing the boundary line, attacking after Kal-yeo or attacking a fallen athlete',
+        'Any Gam-jeom given to the coach’s own athlete',
+        'Points that should be cancelled because they followed a prohibited act',
+        'A head kick that did not score, only when electronic headgear is not worn',
       ],
       ivrForbiddenTitle: 'Non-Challengeable Requests:',
       ivrForbiddenItems: [
-        'Electronic PSS threshold impact validity (body kicks triggering transmitter)',
-        'Punch scoring confirmation or denial',
-        'Decisions regarding passive stalling or refusal to combat',
+        'Whether a kick to the trunk or head was strong enough for the electronic system',
+        'A head kick that did not score when electronic headgear is worn: only the referee can ask for this replay',
+        'Whether a punch was a point',
       ],
       simTitle: 'Team Combat Health Bar Simulator (150 HP System)',
-      simSub: 'Interactive simulation of the experimental World Taekwondo Team Combat health bar format.',
+      simSub: 'Try the health bar that World Taekwondo allows in team competitions (Article 22).',
       chungLabel: 'Chung (Blue Team)',
       hongLabel: 'Hong (Red Team)',
       btnPunch: 'Punch (-5 HP)',
@@ -470,7 +466,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       winnerChung: 'Chung (Blue) Wins Round!',
       winnerHong: 'Hong (Red) Wins Round!',
       matchTie: 'Round In Progress',
-      doctorTitle: 'Doctor Chair & Medical Protocol (Article 18)',
+      doctorTitle: 'Doctor Chair & Medical Protocol (Article 19)',
       doctorDesc:
         'Injured athletes are allotted 1 minute of medical evaluation (Kye-shi). Only official WT accredited physicians may administer treatment.',
     },
@@ -480,7 +476,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       sub: 'Step-by-step master tutorial for navigating an official WT competition from weigh-in to podium.',
       stage1Title: 'Stage 1: Official Weigh-In & ID Accreditation',
       stage1Desc:
-        'Occurs the day prior between 10:00–12:00. Bring your WT Global Athlete License (GAL), passport, and weigh in with official dobok pants/t-shirt (tolerance allowance according to regulations).',
+        'Takes place the day before. The organisers announce the time. Bring your WT Global Athlete License (GAL), passport, and weigh in with official dobok pants/t-shirt (tolerance allowance according to regulations).',
       stage2Title: 'Stage 2: Warm-Up Area & Inspection Desk',
       stage2Desc:
         'Arrive at the warm-up area 90 minutes before your match call. Complete PSS sensor pairing at the inspection desk 30 minutes prior. Tape, mouthguard, and groinguard must be inspected.',
@@ -504,7 +500,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeCommon: {
-      title: 'WT Poomsae Competition Common Standards (Articles 1–5)',
+      title: 'WT Poomsae Competition Common Standards (Articles 1–8)',
       sub: 'Standardized 10m x 10m competition arena, compulsory form selection, and international age brackets.',
       fopDesc: 'Competition arena is an elastic mat measuring 10m x 10m with an outer safety margin of at least 1m on all sides.',
       divisionsTitle: 'Official Poomsae Age Divisions',
@@ -520,7 +516,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeRecognized: {
-      title: 'Recognized Poomsae Scoring Standards (Articles 6–8)',
+      title: 'Recognized Poomsae Scoring Standards (Articles 15–16)',
       sub: 'Ten-point scoring system: Accuracy (4.0 points) + Presentation (6.0 points).',
       accuracyTitle: 'Accuracy Score (4.0 Points Base)',
       accuracySub: 'Penalties deducted in increments of -0.1 (Minor) and -0.3 (Major). Every mistake is deducted with no limit.',
@@ -577,8 +573,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
   },
 
   km: {
-    badgeAssembly: 'អនុវត្តជាផ្លូវការដោយមហាសន្និបាត WT',
-    badgeInForce: 'ចូលជាធរមានចាប់ពីថ្ងៃទី ១ ខែមករា ឆ្នាំ ២០២៦',
+    badgeAssembly: 'សៀវភៅច្បាប់ World Taekwondo',
+    badgeInForce: 'ច្បាប់ Kyorugi ចូលជាធរមានចាប់ពីថ្ងៃទី ១ ខែវិច្ឆិកា ឆ្នាំ ២០២៦',
     heroTitle: 'ច្បាប់ និងបទប្បញ្ញត្តិប្រកួត World Taekwondo',
     heroSubtitle:
       'សៀវភៅច្បាប់ស្តង់ដារផ្លូវការសម្រាប់ការប្រកួតកីឡាអូឡាំពិក (WT Kyorugi) មេគុនបច្ចេកទេស (WT Poomsae) និងមហោស្រពវប្បធម៌ក្បាច់គុន (Hanmadang)។',
@@ -603,7 +599,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       k1: 'ប្រព័ន្ធ ៣ ទឹក (Best of 3)',
       k1Val: '៣ ទឹក x ២ នាទី (កំណត់ឡើងវិញ ០-០)',
       k2: 'ពិន្ទុឧបករណ៍ PSS',
-      k2Val: '១, ២, ៣ ពិន្ទុ (+២ ពិន្ទុទាត់បង្វិល)',
+      k2Val: '១, ២, ៣ ពិន្ទុ (ទាត់បង្វិល x២)',
       k3: 'ការពិន័យ Gam-Jeom',
       k3Val: '+១ ពិន្ទុដល់គូប្រកួត (៥ = ចាញ់ទឹក)',
       k4: 'ការតវ៉ាវីដេអូ IVR',
@@ -640,7 +636,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
 
     overview: {
       govTitle: '១. ការគ្រប់គ្រងទូទៅ គោលបំណង និងក្រមស្ថាប័ន (មាត្រា ១–២)',
-      govBadge: 'ចូលជាធរមានចាប់ពីថ្ងៃទី ១ ខែមិថុនា ឆ្នាំ ២០២៦',
+      govBadge: 'ចូលជាធរមានចាប់ពីថ្ងៃទី ១ ខែវិច្ឆិកា ឆ្នាំ ២០២៦',
       govDesc:
         'ច្បាប់ និងការពន្យល់ផ្លូវការរបស់ World Taekwondo (WT) បង្កើតនូវបទប្បញ្ញត្តិឯកភាពគ្នាគ្រប់គ្រងរាល់ការប្រកួត Kyorugi អន្តរជាតិ និងការប្រកួតជាក្រុម។',
       standardTitle: 'ស្តង់ដារូបនីយកម្ម:',
@@ -663,9 +659,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       lightingTitle: 'ពន្លឺសម្រាប់ផ្សាយបន្តផ្ទាល់:',
       lightingTraining: 'ពន្លឺសម្រាប់ហ្វឹកហាត់:',
       tempTitle: 'សីតុណ្ហភាពក្នុងសាល:',
-      humidityTitle: 'សំណើមបរិយាកាស:',
-      officialsTitle: 'មន្ត្រីការប្រកួត និងការចាត់តាំងអាជ្ញាកណ្តាល (មាត្រា ១៤–១៦)',
-      officialsDesc: 'ការប្រកួតស្តង់ដារតម្រូវឱ្យមាន អាជ្ញាកណ្តាលកណ្តាល ១ រូប ចៅក្រមជ្រុង ៣ រូប ប្រតិភូបច្ចេកទេស ១ រូប និងគណៈវិនិច្ឆ័យពិនិត្យ ១ រូប។',
+      officialsTitle: 'មន្ត្រីការប្រកួត និងការចាត់តាំងអាជ្ញាកណ្តាល (មាត្រា ២០)',
+      officialsDesc: 'សង្វៀននីមួយៗមានអាជ្ញាកណ្តាល ១ រូប និងចៅក្រមជ្រុង ៣ រូប ២ រូប ឬ ១ រូប។ គណៈវិនិច្ឆ័យពិនិត្យជាអ្នកមើលវីដេអូឡើងវិញ ហើយប្រតិភូបច្ចេកទេសទទួលខុសត្រូវលើការប្រកួតទាំងមូល។',
       refereeTitle: 'អាជ្ញាកណ្តាលកណ្តាល (CR):',
       refereeDesc: 'គ្រប់គ្រងការប្រកួតលើសង្វៀន ការពារសុវត្ថិភាព ផ្តល់បញ្ជាសំឡេង ផ្តល់ការពិន័យ Gam-jeom និងប្រកាសអ្នកឈ្នះ។',
       judgesTitle: 'ចៅក្រមជ្រុង (៣ រូប):',
@@ -679,13 +674,13 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     divisions: {
-      title: 'កម្រិតអាយុ និងប្រភេទទម្ងន់ប្រកួត (មាត្រា ៤)',
+      title: 'កម្រិតអាយុ និងប្រភេទទម្ងន់ប្រកួត (មាត្រា ៥)',
       sub: 'ប្រភេទទម្ងន់អូឡាំពិក ជើងឯកពិភពលោកយុវជន និងប្រព័ន្ធសមាមាត្រកម្ពស់-ទម្ងន់ Cadet។',
       olympicMen: 'អូឡាំពិកបុរស (៤ ប្រភេទទម្ងន់)',
       olympicWomen: 'អូឡាំពិកនារី (៤ ប្រភេទទម្ងន់)',
       worldSenior: 'ជើងឯកពិភពលោកមនុស្សចាស់ (៨ ប្រភេទទម្ងន់)',
       juniorTitle: 'ជើងឯកយុវជន (អាយុ ១៥–១៧ ឆ្នាំ)',
-      cadetTitle: 'តារាងសមាមាត្រកម្ពស់-ទម្ងន់កុមារ Cadet (មាត្រា ៤.៣ & ឧបសម្ព័ន្ធ II)',
+      cadetTitle: 'តារាងសមាមាត្រកម្ពស់-ទម្ងន់កុមារ Cadet (មាត្រា ៥)',
       cadetSub: 'ការផ្គូផ្គងបែបវិទ្យាសាស្ត្រផ្អែកលើកម្ពស់ និងទម្ងន់ BMI ដើម្បីសុវត្ថិភាពអតិបរមាសម្រាប់កុមារ (១២–១៤ ឆ្នាំ)។',
       btnCadetBoys: 'កុមារា Cadet (ប្រុស)',
       btnCadetGirls: 'កុមារី Cadet (ស្រី)',
@@ -695,55 +690,53 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     scoring: {
-      pointsTitle: 'គោលដៅពិន្ទុ តារាងពិន្ទុត្រឹមត្រូវ & ស្តង់ដារ PSS (មាត្រា ១១)',
-      pointsSub: 'ការចាប់ពិន្ទុដោយឧបករណ៍ចាប់សញ្ញាអេឡិចត្រូនិក Daedo Gen2 / KP&P ក្នុងកម្រិតល្បឿនមិល្លីវិនាទី។',
+      pointsTitle: 'គោលដៅពិន្ទុ តារាងពិន្ទុត្រឹមត្រូវ & ស្តង់ដារ PSS (មាត្រា ១២–១៣)',
+      pointsSub: 'អាវ និងមួកការពារអេឡិចត្រូនិក (Daedo, KPNP ឬ WayChamp) ចាប់ពិន្ទុនៃការទាត់។ ចៅក្រមបញ្ជាក់ពិន្ទុម៉ាត់ និងបន្ថែមពិន្ទុនៃការទាត់បង្វិល។',
       colTarget: 'តំបន់គោលដៅ',
       colTechnique: 'ក្បាច់វាយប្រហារ',
       colPoints: 'ពិន្ទុទទួលបាន',
       colBonus: 'ពិន្ទុបន្ថែមបច្ចេកទេស',
       colDesc: 'លក្ខខណ្ឌវិនិច្ឆ័យ',
-      bestOf3Title: 'ប្រព័ន្ធប្រកួត ៣ ទឹក ឈ្នះ ២ ទឹក (មាត្រា ១០)',
+      bestOf3Title: 'ប្រព័ន្ធប្រកួត ៣ ទឹក ឈ្នះ ២ ទឹក (មាត្រា ៧)',
       bestOf3Badge: 'ស្តង់ដារអូឡាំពិក ២០២៦',
       bestOf3Desc:
         'កីឡាករប្រកួត ៣ ទឹកដាច់ដោយឡែកពីគ្នា (មួយទឹក ២ នាទី)។ អ្នកឈ្នះ ២ ទឹកមុន ឈ្នះការប្រកួតភ្លាមៗ។ រាល់ពេលចាប់ផ្តើមទឹកថ្មី ពិន្ទុត្រូវបានកំណត់ឡើងវិញ ០–០។',
       tieBreakTitle: 'លំដាប់អាទិភាពដោះស្រាយពេលពិន្ទុស្មើគ្នានៅចុងទឹក:',
-      tieBreak1: '១. ពិន្ទុខ្ពស់ជាងដែលរកបានពីការទាត់បង្វិលខ្លួន។',
-      tieBreak2: '២. តម្លៃពិន្ទុបច្ចេកទេសខ្ពស់ជាង (ទាត់ក្បាល > ទាត់ដងខ្លួន > ម៉ាត់)។',
-      tieBreak3: '៣. ចំនួនដងដែលឧបករណ៍ចាប់សញ្ញាអេឡិចត្រូនិកកត់ត្រាបានច្រើនជាង។',
-      tieBreak4: '៤. ចំនួនពិន័យ Gam-jeom តិចជាងនៅក្នុងទឹកនោះ។',
-      gamjeomTitle: 'កំហុសពិន័យផ្លូវការ Gam-Jeom (មាត្រា ១៣)',
+      tieBreak1: '១. ពិន្ទុច្រើនជាងពីការទាត់បង្វិលខ្លួន។',
+      tieBreak2: '២. អ្នកដែលរកបានពិន្ទុមុនគេតាមប្រព័ន្ធអេឡិចត្រូនិក (មិនរាប់ពិន្ទុពី Gam-jeom)។',
+      tieBreak3: '៣. ចំនួនដងច្រើនជាងដែលប្រព័ន្ធចាប់បាន តែមិនបានពិន្ទុ។',
+      tieBreak4: '៤. អ្នកដែលប្រព័ន្ធចាប់បានមុនគេ។ បើនៅតែស្មើគ្នា អាជ្ញាកណ្តាល និងចៅក្រមជាអ្នកសម្រេច។',
+      gamjeomTitle: 'កំហុសពិន័យផ្លូវការ Gam-Jeom (មាត្រា ១៤)',
       gamjeomSub: 'រាល់កំហុសទាំងអស់ផ្តល់ +១ ពិន្ទុភ្លាមៗដល់គូប្រកួត។ សន្សំ Gam-jeom គ្រប់ ៥ ដង នឹងចាញ់ទឹកនោះភ្លាម។',
       colCode: 'កូដ',
       colInfraction: 'ទង្វើហាមឃាត់',
       colPenalty: 'ការពិន័យ',
       colExplanation: 'ការពន្យល់លម្អិតនៃច្បាប់ផ្លូវការ',
       yellowCardTitle: 'វិន័យគ្រូបង្វឹក (ពិធីការកាតលឿង)',
-      yellowCardDesc:
-        'ការតវ៉ាការសម្រេចរបស់អាជ្ញាកណ្តាល ការចូលក្នុងសង្វៀនដោយគ្មានការអនុញ្ញាត ឬអាកប្បកិរិយាមិនសមរម្យ នឹងទទួលកាតលឿងភ្លាម (+១ ពិន្ទុដល់គូប្រកួត)។ កាតលឿង ២ ដង នឹងត្រូវបណ្តេញចេញពីសាលប្រកួត។',
-      pointGapTitle: 'គម្លាតពិន្ទុដាច់ & ការបញ្ចប់ទឹកមុន (ច្បាប់គម្លាត ១២ ពិន្ទុ)',
-      pointGapDesc:
-        'សម្រាប់កម្រិត Cadet និង Junior ប្រសិនបើមានគម្លាតពិន្ទុខុសគ្នា ១២ ពិន្ទុ ទឹកនោះនឹងត្រូវបញ្ចប់ភ្លាមៗដោយផ្តល់ជ័យជម្នះដល់អ្នកនាំមុខ (មិនអនុវត្តក្នុងកម្រិត Senior ឡើយ)។',
+      yellowCardDesc: 'ពេលមានអាកប្បកិរិយាធ្ងន់ធ្ងរ ឬគ្រូបង្វឹក ឬកីឡាករនៅតែមិនស្តាប់បញ្ជា អាជ្ញាកណ្តាលអាចលើកកាតលឿង។ កាតនេះស្នើឱ្យគណៈកម្មការត្រួតពិនិត្យការប្រកួតពិនិត្យមើល និងសម្រេចលើទណ្ឌកម្ម។',
+      pointGapTitle: 'គម្លាតពិន្ទុដាច់ & ការបញ្ចប់ទឹកមុន (ច្បាប់គម្លាត ១៥ ពិន្ទុ)',
+      pointGapDesc: 'ពេលមានគម្លាត ១៥ ពិន្ទុ ទឹកនោះត្រូវបញ្ចប់ ហើយអ្នកនាំមុខឈ្នះទឹកនោះ។ ច្បាប់នេះមិនប្រើក្នុងវគ្គពាក់កណ្តាលផ្តាច់ព្រ័ត្រ និងផ្តាច់ព្រ័ត្រកម្រិត Senior ឡើយ។ រហូតដល់ចុងខែឧសភា ២០២៦ គម្លាតនេះគឺ ១២ ពិន្ទុ។',
     },
 
     safety: {
-      equipmentTitle: 'ស្តង់ដារឧបករណ៍ការពារសុវត្ថិភាពជាកាតព្វកិច្ច (មាត្រា ៥)',
+      equipmentTitle: 'ស្តង់ដារឧបករណ៍ការពារសុវត្ថិភាពជាកាតព្វកិច្ច (មាត្រា ៤)',
       equipmentSub: 'ឧបករណ៍ទាំងអស់ត្រូវតែមានត្រាទទួលស្គាល់ជាផ្លូវការពី World Taekwondo (ស្លាក WT Approved)។',
       ivrTitle: 'ពិធីការត្រួតពិនិត្យវីដេអូឡើងវិញ IVR (មាត្រា ២១)',
       ivrBadge: '១ កាតក្នុងមួយប្រកួត',
-      ivrDesc:
-        'គ្រូបង្វឹកម្នាក់ៗទទួលបានកាតតវ៉ា IVR ចំនួនមួយ (១)។ ប្រសិនបើការតវ៉ាត្រឹមត្រូវ កាតនឹងត្រូវរក្សាទុកដដែល។ ប្រសិនបើការតវ៉ាមិនត្រឹមត្រូវ កាតនឹងត្រូវដកហូតរហូតដល់ចប់ការប្រកួត។',
+      ivrDesc: 'គ្រូបង្វឹកម្នាក់ៗមានកាតមួយក្នុងមួយប្រកួត ហើយអាចស្នើពិនិត្យសកម្មភាពតែមួយក្នុងរយៈពេល ៥ វិនាទីចុងក្រោយ។ បើសំណើត្រឹមត្រូវ កាតនៅដដែល។ បើមិនត្រឹមត្រូវ កាតត្រូវដកហូត។ ចាប់ពីខែមិថុនា ២០២៦ មានកាតបច្ចេកទេសមួយទៀត សម្រាប់កំហុសនាឡិកា ការបញ្ចូលពិន្ទុខុស និងបញ្ហាឧបករណ៍។ បើសំណើបច្ចេកទេសត្រូវបដិសេធ កីឡាករត្រូវពិន័យ Gam-jeom។',
       ivrAllowedTitle: 'ករណីដែលអាចស្នើសុំតវ៉ាបាន:',
       ivrAllowedItems: [
-        'ពិន្ទុបន្ថែមបច្ចេកទេសនៃការទាត់បង្វិល (+២ ពិន្ទុ)',
-        'ភាពត្រឹមត្រូវនៃការទាត់ប៉ះក្បាលលើគូប្រកួត ឬលើខ្លួនឯង',
-        'ការពិន័យ Gam-jeom លើគូប្រកួត: ការដួល ការចេញក្រៅខ្សែ ឬការវាយក្រោយ Kal-yeo',
-        'ការលុបពិន្ទុដែលរកបានភ្លាមៗក្រោយការប្រព្រឹត្តកំហុស',
+        'ពិន្ទុបច្ចេកទេសនៃការទាត់បង្វិល',
+        'Gam-jeom សម្រាប់គូប្រកួត: ការដួល ការចេញក្រៅខ្សែ ការវាយក្រោយ Kal-yeo ឬការវាយអ្នកដែលដួល',
+        'Gam-jeom ណាមួយដែលដាក់លើកីឡាកររបស់ខ្លួន',
+        'ពិន្ទុដែលគួរលុប ព្រោះរកបានក្រោយការប្រព្រឹត្តកំហុស',
+        'ការទាត់ក្បាលដែលមិនបានពិន្ទុ តែក្នុងករណីមិនប្រើមួកអេឡិចត្រូនិកប៉ុណ្ណោះ',
       ],
       ivrForbiddenTitle: 'ករណីដែលមិនអាចស្នើសុំតវ៉ាបាន:',
       ivrForbiddenItems: [
-        'កម្រិតកម្លាំងសំពាធនៃឧបករណ៍ចាប់សញ្ញា PSS (ការទាត់ត្រូវដែលបង្កើនពិន្ទុ)',
-        'ការបញ្ជាក់ ឬបដិសេធពិន្ទុម៉ាត់',
-        'ការសម្រេចចិត្តលើការគេចវេស ឬការស្ទាក់ស្ទើរមិនប្រកួត',
+        'ការទាត់ខ្លួន ឬក្បាលខ្លាំងគ្រប់គ្រាន់ ឬអត់ សម្រាប់ប្រព័ន្ធអេឡិចត្រូនិក',
+        'ការទាត់ក្បាលដែលមិនបានពិន្ទុ ពេលប្រើមួកអេឡិចត្រូនិក: មានតែអាជ្ញាកណ្តាលទេដែលអាចស្នើពិនិត្យ',
+        'ម៉ាត់បានពិន្ទុ ឬអត់',
       ],
       simTitle: 'ឧបករណ៍ពិសោធន៍កម្លាំងឈាមប្រយុទ្ធជាក្រុម (ប្រព័ន្ធ ១៥០ HP)',
       simSub: 'ការពិសោធន៍អន្តរកម្មនៃទម្រង់ប្រកួតជាក្រុមរបស់ World Taekwondo ដោយប្រើរបារកម្លាំងឈាម HP។',
@@ -761,7 +754,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       winnerChung: 'Chung (ខៀវ) ឈ្នះទឹកនេះ!',
       winnerHong: 'Hong (ក្រហម) ឈ្នះទឹកនេះ!',
       matchTie: 'ទឹកប្រកួតកំពុងដំណើរការ',
-      doctorTitle: 'កៅអីគ្រូពេទ្យ និងពិធីការវេជ្ជសាស្ត្រ (មាត្រា ១៨)',
+      doctorTitle: 'កៅអីគ្រូពេទ្យ និងពិធីការវេជ្ជសាស្ត្រ (មាត្រា ១៩)',
       doctorDesc:
         'កីឡាករដែលមានរបួសត្រូវបានអនុញ្ញាតឱ្យពិនិត្យសុខភាពរយៈពេល ១ នាទី (Kye-shi)។ មានតែគ្រូពេទ្យទទួលស្គាល់ដោយ WT ប៉ុណ្ណោះដែលអាចព្យាបាលបាន។',
     },
@@ -771,7 +764,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       sub: 'ការណែនាំជាជំហានៗដើម្បីត្រៀមខ្លួនសម្រាប់ការប្រកួតផ្លូវការរបស់ WT ចាប់ពីការថ្លឹងទម្ងន់រហូតដល់ការឡើងវេទិកាទទួលមេដាយ។',
       stage1Title: 'ដំណាក់កាលទី ១: ការថ្លឹងទម្ងន់ និងផ្ទៀងផ្ទាត់អត្តសញ្ញាណប័ណ្ណ',
       stage1Desc:
-        'ប្រព្រឹត្តទៅមួយថ្ងៃមុនការប្រកួត ចន្លោះម៉ោង ១០:០០–១២:០០។ ត្រូវយកប័ណ្ណអាជ្ញាប័ណ្ណកីឡាករ WT (GAL) លិខិតឆ្លងដែន និងស្លៀកខោអាវប្រកួត Dobok ផ្លូវការ។',
+        'ប្រព្រឹត្តទៅមួយថ្ងៃមុនការប្រកួត។ អ្នករៀបចំជាអ្នកប្រកាសម៉ោង។ ត្រូវយកប័ណ្ណអាជ្ញាប័ណ្ណកីឡាករ WT (GAL) លិខិតឆ្លងដែន និងស្លៀកខោអាវប្រកួត Dobok ផ្លូវការ។',
       stage2Title: 'ដំណាក់កាលទី ២: កន្លែងកម្តៅសាច់ដុំ & តុត្រួតពិនិត្យឧបករណ៍',
       stage2Desc:
         'មកដល់កន្លែងកម្តៅសាច់ដុំ ៩០ នាទីមុនពេលប្រកួត។ ភ្ជាប់ឧបករណ៍ចាប់សញ្ញា PSS នៅតុត្រួតពិនិត្យ ៣០ នាទីមុន។ ត្រូវត្រួតពិនិត្យឧបករណ៍ការពារធ្មេញ ប្រដាប់ការពារប្រដាប់ភេទ និងស្រោមជើង។',
@@ -795,7 +788,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeCommon: {
-      title: 'ស្តង់ដាររួមនៃការប្រកួត WT Poomsae (មាត្រា ១–៥)',
+      title: 'ស្តង់ដាររួមនៃការប្រកួត WT Poomsae (មាត្រា ១–៨)',
       sub: 'ទីលានប្រកួតស្តង់ដារ ១០ម x ១០ម ការចាប់ឆ្នោតទម្រង់មេគុន និងកម្រិតអាយុអន្តរជាតិ។',
       fopDesc: 'ទីលានប្រកួតគឺជាកម្រាលកៅស៊ូយឺតទំហំ ១០ម x ១០ម ដោយមានតំបន់សុវត្ថិភាពខាងក្រៅយ៉ាងតិច ១ម គ្រប់ជ្រុងទាំងអស់។',
       divisionsTitle: 'កម្រិតអាយុផ្លូវការនៃវិញ្ញាសា Poomsae',
@@ -811,7 +804,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeRecognized: {
-      title: 'ស្តង់ដារដាក់ពិន្ទុមេគុនទទួលស្គាល់ Recognized Poomsae (មាត្រា ៦–៨)',
+      title: 'ស្តង់ដារដាក់ពិន្ទុមេគុនទទួលស្គាល់ Recognized Poomsae (មាត្រា ១៥–១៦)',
       sub: 'ប្រព័ន្ធពិន្ទុ ១០ ពិន្ទុ: ភាពត្រឹមត្រូវ (៤.០ ពិន្ទុ) + ការសម្តែង (៦.០ ពិន្ទុ)។',
       accuracyTitle: 'ពិន្ទុភាពត្រឹមត្រូវ (មូលដ្ឋាន ៤.០ ពិន្ទុ)',
       accuracySub: 'កាត់ពិន្ទុម្តង -០.១ (កំហុសតូច) និង -០.៣ (កំហុសធំ)។ រាល់កំហុសទាំងអស់ត្រូវបានកាត់ដោយគ្មានដែនកំណត់។',
@@ -868,8 +861,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
   },
 
   zh: {
-    badgeAssembly: '世跆联大会正式核准执行',
-    badgeInForce: '自 2026 年 1 月 1 日起生效实施',
+    badgeAssembly: '世界跆拳道联盟规则',
+    badgeInForce: '竞技规则自 2026 年 11 月 1 日起施行',
     heroTitle: '世界跆拳道联盟官方竞赛规则与裁判指南',
     heroSubtitle:
       '涵盖奥运竞技对战 (WT Kyorugi)、公认与自选品势 (WT Poomsae) 以及世界汉玛当武道大会 (Hanmadang) 的权威法定竞赛标准规则库。',
@@ -894,7 +887,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       k1: '三局两胜制独立计分',
       k1Val: '3局 x 2分钟 (每局 0-0 独立结算)',
       k2: 'PSS 电子感应分值',
-      k2Val: '1, 2, 3 分 (+2 旋转动作加分)',
+      k2Val: '1, 2, 3 分 (旋转踢 x2)',
       k3: '犯规扣分 Gam-Jeom',
       k3Val: '判罚对方得 1 分 (单局累积 5 次判负)',
       k4: 'IVR 录像审议卡',
@@ -931,7 +924,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
 
     overview: {
       govTitle: '1. 竞赛通则、适用宗旨与法制规范 (第1–2条)',
-      govBadge: '自 2026 年 6 月 1 日起全面施行',
+      govBadge: '自 2026 年 11 月 1 日起施行',
       govDesc:
         '世界跆拳道联盟 (WT) 官方竞技竞赛规则及判例解释，是规范所有世跆联主办、认可或承认的国际竞技对抗赛与团体竞技赛事的唯一权威法定依据。',
       standardTitle: '统一标准化原则:',
@@ -954,9 +947,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       lightingTitle: '全球电视转播照明:',
       lightingTraining: '训练与副场地照明:',
       tempTitle: '场馆恒温标准:',
-      humidityTitle: '相对湿度标准:',
-      officialsTitle: '裁判员团队职能配置与执裁阵列 (第14–16条)',
-      officialsDesc: '国际标准单场地执裁团队配置包括 1 名主裁判 (CR)、3 名边裁判 (1st-3rd Corner Judges)、1 名技术代表及 1 名审议陪审官。',
+      officialsTitle: '裁判员团队职能配置与执裁阵列 (第20条)',
+      officialsDesc: '每个场地有 1 名主裁判和 3 名、2 名或 1 名边裁判。录像审议由审议陪审官负责，技术代表负责整个赛事。',
       refereeTitle: '场上主裁判 (Center Referee - CR):',
       refereeDesc: '全权掌控赛台进程，监督运动安全，下达韩语口令手势，宣告犯规扣分判罚并裁定最终胜负。',
       judgesTitle: '边裁判团队 (3名 Corner Judges):',
@@ -970,13 +962,13 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     divisions: {
-      title: '竞技竞赛组别与体重级别设定 (第4条)',
+      title: '竞技竞赛组别与体重级别设定 (第5条)',
       sub: '涵盖奥运会简化量级、世界锦标赛成年 8 个级别、青年锦标赛及少年组身高体重双维矩阵。',
       olympicMen: '男子奥运级别 (4 个量级)',
       olympicWomen: '女子奥运级别 (4 个量级)',
       worldSenior: '世锦赛成年组级别 (男女各 8 个体重级)',
       juniorTitle: '世锦赛青年组级别 (15–17 岁)',
-      cadetTitle: '少年组身高与体重指数双维矩阵 (第4.3条及附录 II)',
+      cadetTitle: '少年组身高与体重指数双维矩阵 (第5条)',
       cadetSub: '基于骨骼发育与 BMI 指数设立的少年选手 (12–14 岁) 安全竞技配对分级模型。',
       btnCadetBoys: '少年男子组 (Cadet Boys)',
       btnCadetGirls: '少年女子组 (Cadet Girls)',
@@ -986,55 +978,53 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     scoring: {
-      pointsTitle: '得分击打部位、有效分值矩阵与 PSS 感应阈值 (第11条)',
-      pointsSub: '采用 Daedo Gen2 / KP&P 最新无线发射感应系统，确保毫秒级客观电子计分。',
+      pointsTitle: '得分击打部位、有效分值矩阵与 PSS 感应阈值 (第12–13条)',
+      pointsSub: '电子护具（Daedo、KPNP 或 WayChamp）感应腿法得分；边裁确认拳法得分，并为旋转踢加分。',
       colTarget: '击打有效区域',
       colTechnique: '进攻腿法/拳法',
       colPoints: '获计分值',
       colBonus: '技术加分',
       colDesc: '电子裁判判定细则',
-      bestOf3Title: '三局两胜独立计分对抗机制 (第10条)',
+      bestOf3Title: '三局两胜独立计分对抗机制 (第7条)',
       bestOf3Badge: '2026 奥运核心法则',
       bestOf3Desc:
         '每场比赛采取三局独立结算制 (每局净打 2 分钟)。先赢下两 (2) 局的选手直接胜出。每一局结束时比分彻底清零，次局以 0–0 重新开局。',
       tieBreakTitle: '每局结束出现平分时的法定优势判定优先级 (Tie-Breaker):',
-      tieBreak1: '1. 旋转技术动作得分较高者获胜 (后踢、后旋等)。',
-      tieBreak2: '2. 高分值技术动作较多者获胜 (击头腿法 > 躯干腿法 > 冲拳)。',
-      tieBreak3: '3. 电子护具感应器记录的有效冲击碰撞次数较多者获胜。',
-      tieBreak4: '4. 该局比赛中被判罚扣分 (Gam-jeom) 较少者获胜。',
-      gamjeomTitle: '官方违规行为扣分判罚细则 Gam-Jeom (第13条)',
+      tieBreak1: '1. 旋转踢得分较多者获胜。',
+      tieBreak2: '2. 先通过电子系统得分者获胜（对方被判 Gam-jeom 所得的分不计）。',
+      tieBreak3: '3. 电子系统记录到、但未得分的击打次数较多者获胜。',
+      tieBreak4: '4. 电子系统最先记录到击打者获胜；仍相同时由主裁判和边裁决定。',
+      gamjeomTitle: '官方违规行为扣分判罚细则 Gam-Jeom (第14条)',
       gamjeomSub: '所有犯规均即刻判罚给对方直接增加 1 分。单局比赛中累计被扣满 5 次犯规者，该局直接判负。',
       colCode: '规则代码',
       colInfraction: '官方禁止行为',
       colPenalty: '判罚结果',
       colExplanation: '裁判法官方判定详解',
       yellowCardTitle: '教练员纪律处分 (黄牌警告机制)',
-      yellowCardDesc:
-        '抗议裁判判定、未获允许擅自进入比赛台或发表侮辱性言论，裁判将直接出示黄牌 (+1分给对方选手)。单场累积两张黄牌将被取消教练资格并驱逐出馆。',
-      pointGapTitle: '分差优势胜判定 (12分优势提前终结局)',
-      pointGapDesc:
-        '在少年组及青年组对抗中，若任一方在局内达到 12 分分差，主裁判将即刻终止本局并裁定领先方拿下该局 (成年组大奖赛及奥运决赛不适用优势胜)。',
+      yellowCardDesc: '出现严重不当行为，或教练、运动员一再不服从主裁判时，主裁判可出示黄牌，请竞赛监督委员会调查并决定处罚。',
+      pointGapTitle: '分差优势胜判定 (15分优势提前终结局)',
+      pointGapDesc: '一局内领先 15 分，该局即告结束，由领先方获胜。成年组半决赛和决赛不适用。2026 年 5 月底以前的分差为 12 分。',
     },
 
     safety: {
-      equipmentTitle: '运动员法定强制安全护具配置标准 (第5条)',
+      equipmentTitle: '运动员法定强制安全护具配置标准 (第4条)',
       equipmentSub: '所有穿戴护具必须具备世界跆拳道联盟官方认证标签 (WT Approved Logo)。',
       ivrTitle: '即时录像审议机制 IVR (第21条)',
       ivrBadge: '每场持有 1 张审议卡',
-      ivrDesc:
-        '每场比赛每位教练配备一 (1) 张专属 IVR 申诉卡。申诉成功则卡片予以退回保留；若申诉被仲裁委员会驳回，该卡片在后续局次中彻底作废。',
+      ivrDesc: '每位教练每场有一张申诉卡，可就最近 5 秒内的一个动作要求审议。申诉成功则保留卡片，失败则失去卡片。自 2026 年 6 月起另有一张技术卡，用于计时错误、记分录入错误和器材故障；技术申诉被驳回时，本方运动员被判一次 Gam-jeom。',
       ivrAllowedTitle: '允许提出录像审议的项目范围:',
       ivrAllowedItems: [
-        '旋转动作技术加分申请 (+2分)',
-        '击中对方头部或己方头部护具的实际接触真实性',
-        '对对方选手的犯规扣分申请: 倒地、出界或裁判喊停后击打',
-        '对方在犯规动作后随即得分的得分撤销申请',
+        '旋转踢的技术加分',
+        '对方应判的 Gam-jeom：倒地、出界、Kal-yeo 后攻击或攻击倒地者',
+        '己方运动员被判的任何 Gam-jeom',
+        '因犯规在先而应取消的得分',
+        '未得分的击头，仅限未使用电子头盔时',
       ],
       ivrForbiddenTitle: '严禁提出录像审议的项目:',
       ivrForbiddenItems: [
-        '电子护具感应击打力度达标与否 (由发射器自动测量)',
-        '冲拳是否有效击中的主观认定',
-        '关于选手消极消磨时间或拒绝进攻的主观判定',
+        '踢击躯干或头部的力度是否达到电子系统的标准',
+        '使用电子头盔时未得分的击头：只有主裁判可以要求审议',
+        '拳法是否得分',
       ],
       simTitle: '团体对抗生命血条模拟器 (150 HP 机制)',
       simSub: '世跆联先锋团体实战对抗赛游戏化血条规则互动演练平台。',
@@ -1052,7 +1042,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       winnerChung: '青方 (Chung) 终结对手拿下本局!',
       winnerHong: '红方 (Hong) 终结对手拿下本局!',
       matchTie: '对战交锋激烈进行中',
-      doctorTitle: '赛台随行医生与医疗伤停规程 (第18条)',
+      doctorTitle: '赛台随行医生与医疗伤停规程 (第19条)',
       doctorDesc:
         '运动员受伤后享有最多 1 分钟的赛台医疗评估时间 (Kye-shi)。仅限持有世跆联官方医疗认证资质的医师方可上台救治。',
     },
@@ -1062,7 +1052,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       sub: '从称重检录、电子护具配对到冠军领奖台的完整锦标赛通关流程。',
       stage1Title: '阶段 1: 官方精准称重与身份检录认证',
       stage1Desc:
-        '在赛前一日上午 10:00–12:00 进行。必须携带世跆联全球运动员执照 (GAL) 与护照，着标准道裤称量 (体重误差依规严格执行)。',
+        '在赛前一日进行，具体时间由组委会公布。必须携带世跆联全球运动员执照 (GAL) 与护照，着标准道裤称量 (体重误差依规严格执行)。',
       stage2Title: '阶段 2: 热身备战与检录处装备复核',
       stage2Desc:
         '提前 90 分钟抵达热身馆。赛前 30 分钟在检录台完成 PSS 感应脚套与护头无线信道配对，护齿、护裆及绷带须接受全面验核。',
@@ -1086,7 +1076,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeCommon: {
-      title: 'WT 公认品势竞赛通则与通用标准 (第1–5条)',
+      title: 'WT 公认品势竞赛通则与通用标准 (第1–8条)',
       sub: '涵盖 10m x 10m 标准比赛台搭建、各组别强制抽签品势池及国际赛事年龄划分。',
       fopDesc: '比赛台为高弹性专用软垫，规格为 10m x 10m，四周预留至少 1 米的外围安全缓冲区。',
       divisionsTitle: '官方品势竞赛年龄组别划分',
@@ -1102,7 +1092,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeRecognized: {
-      title: '公认品势准确度与表现力评分法则 (第6–8条)',
+      title: '公认品势准确度与表现力评分法则 (第15–16条)',
       sub: '十进制裁判打分体系：技术准确度 (4.0分) + 艺术表现力 (6.0分)。',
       accuracyTitle: '技术准确度得分 (基准 4.0 分)',
       accuracySub: '按微小错误 (-0.1分) 与严重错误 (-0.3分) 进行扣减。所有失误无次数上限累积扣除。',
@@ -1159,8 +1149,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
   },
 
   ko: {
-    badgeAssembly: '세계태권도연맹(WT) 총회 공인 시행',
-    badgeInForce: '2026년 1월 1일부 공식 발효 규정',
+    badgeAssembly: '세계태권도연맹(WT) 규칙',
+    badgeInForce: '겨루기 규칙 2026년 11월 1일 시행',
     heroTitle: '세계태권도연맹(WT) 공인 경기 규칙 및 해석서',
     heroSubtitle:
       '올림픽 공식 경기(겨루기), 고도의 기술적 예술성(공인/자유 품새), 세계 무도 문화 축제(한마당)의 권위 있는 표준 경기 규칙 라이브러리입니다.',
@@ -1185,9 +1175,9 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       k1: '3회전 2선승제',
       k1Val: '3라운드 x 2분 (매 라운드 0-0 리셋)',
       k2: 'PSS 전자호구 득점',
-      k2Val: '1, 2, 3점 (+2점 회전 기술 보너스)',
+      k2Val: '1, 2, 3점 (회전 발차기 x2)',
       k3: '감점(Gam-jeom) 벌칙',
-      k3Val: '상대방에게 +1점 부여 (5회 감점 시 패)',
+      k3Val: '상대방에게 +1점 부여 (감점 5회 시 해당 회전 패)',
       k4: '비디오 판독(IVR)',
       k4Val: '경기당 1장의 판독 청구 카드',
       p1: '공통 기반 규정',
@@ -1222,7 +1212,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
 
     overview: {
       govTitle: '1. 총칙, 목적 및 제도적 규범 (제1조–제2조)',
-      govBadge: '2026년 6월 1일부 전면 시행',
+      govBadge: '2026년 11월 1일 시행',
       govDesc:
         '세계태권도연맹(WT) 공인 경기 규칙 및 해석서는 연맹이 주최, 승인 또는 공인하는 모든 국제 겨루기 및 단체 겨루기 경기를 관할하는 유일한 공식 법규입니다.',
       standardTitle: '표준화 원칙:',
@@ -1245,9 +1235,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       lightingTitle: '국제 방송 중계 조도:',
       lightingTraining: '보조 및 훈련장 조도:',
       tempTitle: '경기장 내부 온도:',
-      humidityTitle: '경기장 상대 습도:',
-      officialsTitle: '경기 임원진 및 심판단 배정 체계 (제14조–제16조)',
-      officialsDesc: '공식 코트 심판진은 주심 1명, 부심 3명, 기술대표(TD) 1명, 소청심사위원으로 구성됩니다.',
+      officialsTitle: '경기 임원진 및 심판단 배정 체계 (제20조)',
+      officialsDesc: '코트마다 주심 1명과 부심 3명, 2명 또는 1명이 있습니다. 영상 판독은 소청심사위원이 맡고, 기술대표(TD)는 대회 전체를 책임집니다.',
       refereeTitle: '주심 (Center Referee - CR):',
       refereeDesc: '경기장 내부를 전담 통제하며, 선수 안전 보호, 구령 및 수신호 하달, 감점 선고 및 최종 승패를 선언합니다.',
       judgesTitle: '부심 (3명 Corner Judges):',
@@ -1261,13 +1250,13 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     divisions: {
-      title: '경기 체급 및 연령별 부별 구분 (제4조)',
+      title: '경기 체급 및 연령별 부별 구분 (제5조)',
       sub: '올림픽 축소 4체급, 세계선수권 8체급, 주니어 및 카뎃(유소년) 신장-체중 매트릭스.',
       olympicMen: '올림픽 남자 체급 (4체급)',
       olympicWomen: '올림픽 여자 체급 (4체급)',
       worldSenior: '세계선수권 시니어 체급 (남녀 각 8체급)',
       juniorTitle: '주니어 선수권 체급 (15–17세)',
-      cadetTitle: '카뎃(유소년) 신장 대비 체중 비율 부별 매트릭스 (제4.3조 & 부록 II)',
+      cadetTitle: '카뎃(유소년) 신장 대비 체중 비율 부별 매트릭스 (제5조)',
       cadetSub: '유소년 선수(12~14세)의 신체 성장과 BMI 지수를 고려한 과학적 안전 경기 매칭 모델입니다.',
       btnCadetBoys: '카뎃 남자부 (Cadet Boys)',
       btnCadetGirls: '카뎃 여자부 (Cadet Girls)',
@@ -1277,55 +1266,53 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     scoring: {
-      pointsTitle: '득점 부위, 유효 득점 배점 및 PSS 전자호구 기준 (제11조)',
-      pointsSub: '대도 Gen2 / KP&P 최신 센서 시스템을 통해 밀리초 단위의 객관적 압력 타격을 감지합니다.',
+      pointsTitle: '득점 부위, 유효 득점 배점 및 PSS 전자호구 기준 (제12·13조)',
+      pointsSub: '전자호구(대도, KPNP, WayChamp)가 발차기 득점을 감지하고, 부심은 주먹 득점을 확인하며 회전 기술 점수를 더합니다.',
       colTarget: '타격 허용 부위',
       colTechnique: '공격 기술 형태',
       colPoints: '공식 배점',
       colBonus: '기술 추가점',
       colDesc: '전자 판정 및 인정 기준',
-      bestOf3Title: '라운드제 3회전 2선승제 경기 방식 (제10조)',
+      bestOf3Title: '라운드제 3회전 2선승제 경기 방식 (제7조)',
       bestOf3Badge: '2026 올림픽 표준',
       bestOf3Desc:
         '각 라운드는 2분씩 3라운드로 진행되며, 2개 라운드를 먼저 획득한 선수가 최종 승리합니다. 매 라운드 종료 후 점수는 0–0으로 완전히 리셋됩니다.',
       tieBreakTitle: '라운드 종료 시 동점 발생 시 우세 판정 우선순위 (Tie-Breaker):',
-      tieBreak1: '1. 회전 발차기 기술로 획득한 득점이 높은 선수.',
-      tieBreak2: '2. 더 높은 배점의 기술로 득점한 선수 (머리 공격 > 몸통 공격 > 주먹 공격).',
-      tieBreak3: '3. 전자호구에 기록된 유효 타격 충격 횟수가 많은 선수.',
-      tieBreak4: '4. 해당 라운드에서 받은 감점(Gam-jeom) 횟수가 적은 선수.',
-      gamjeomTitle: '공식 금지행위 및 감점(Gam-Jeom) 벌칙 기준 (제13조)',
+      tieBreak1: '1. 회전 발차기로 얻은 점수가 더 많은 선수.',
+      tieBreak2: '2. 전자호구로 먼저 득점한 선수 (감점으로 얻은 점수는 제외).',
+      tieBreak3: '3. 득점으로 이어지지 않은 타격이 전자호구에 더 많이 기록된 선수.',
+      tieBreak4: '4. 전자호구에 먼저 타격이 기록된 선수. 이마저 같으면 주심과 부심이 결정합니다.',
+      gamjeomTitle: '공식 금지행위 및 감점(Gam-Jeom) 벌칙 기준 (제14조)',
       gamjeomSub: '모든 감점은 즉시 상대 선수에게 +1점이 부여됩니다. 한 라운드에서 감점 5회 누적 시 해당 라운드는 자동 패배 처리됩니다.',
       colCode: '규칙 코드',
       colInfraction: '금지 행위',
       colPenalty: '벌칙 선고',
       colExplanation: '공식 판례 해설 및 적용 기준',
       yellowCardTitle: '지도자(코치) 징계 기준 (옐로카드 제도)',
-      yellowCardDesc:
-        '심판 판정에 부당하게 항의하거나, 허가 없이 경기장에 난입하거나 비신사적 언행을 보일 시 옐로카드가 즉시 선고됩니다(상대 선수에게 +1점). 한 경기 2회 누적 시 즉각 퇴장 조치됩니다.',
-      pointGapTitle: '점수차 승리 규정 (12점차 라운드 종료제)',
-      pointGapDesc:
-        '카뎃 및 주니어 부문 경기 중 12점 이상의 점수차가 발생하면 주심이 경기를 중단하고 리드하는 선수에게 라운드 승리를 부여합니다(시니어 올림픽 결승 미적용).',
+      yellowCardDesc: '심한 부당 행위가 있거나 코치 또는 선수가 주심의 지시를 계속 따르지 않으면 주심이 옐로카드를 들 수 있습니다. 경기감독위원회에 조사와 징계 결정을 요청하는 절차입니다.',
+      pointGapTitle: '점수차 승리 규정 (15점차 라운드 종료제)',
+      pointGapDesc: '한 라운드에서 15점 차가 나면 그 라운드가 끝나고 앞선 선수가 승리합니다. 시니어 준결승과 결승에는 적용하지 않습니다. 2026년 5월 말까지는 12점 차였습니다.',
     },
 
     safety: {
-      equipmentTitle: '선수 공식 의무 공인 보호장구 착용 기준 (제5조)',
+      equipmentTitle: '선수 공식 의무 공인 보호장구 착용 기준 (제4조)',
       equipmentSub: '착용하는 모든 장구는 세계태권도연맹 공식 공인 마크(WT Approved)가 부착되어 있어야 합니다.',
       ivrTitle: '비디오 판독(IVR) 운영 규정 (제21조)',
       ivrBadge: '경기당 1장의 청구 카드',
-      ivrDesc:
-        '지도자는 경기당 1장의 비디오 판독 요청 카드를 부여받습니다. 판독 결과 정정 판정 시 카드는 유지되며, 기각될 경우 남은 경기 동안 카드는 회수됩니다.',
+      ivrDesc: '코치는 경기당 카드 1장을 가지며, 최근 5초 안의 한 가지 행위에 대해 판독을 요청할 수 있습니다. 받아들여지면 카드를 유지하고, 기각되면 잃습니다. 2026년 6월부터는 시간 오류, 점수 입력 오류, 장비 이상을 위한 기술 카드가 따로 있으며, 기각되면 선수에게 감점이 주어집니다.',
       ivrAllowedTitle: '비디오 판독 요청 가능 사안:',
       ivrAllowedItems: [
-        '회전 기술에 대한 기술 추가 득점 (+2점)',
-        '상대방 또는 본인 머리 공격의 유효 접촉 여부',
-        '상대방의 감점 행위: 넘어짐, 한계선 이탈, 갈려 후 타격',
-        '득점 직전에 발생한 반칙 행위로 인한 득점 무효화',
+        '회전 기술 점수',
+        '상대방의 감점: 넘어짐, 한계선 이탈, 갈려 후 공격, 넘어진 선수 공격',
+        '자기 선수에게 주어진 모든 감점',
+        '금지행위 뒤에 얻어 취소해야 할 점수',
+        '득점되지 않은 머리 공격 (전자헤드기어를 쓰지 않을 때만)',
       ],
       ivrForbiddenTitle: '비디오 판독 요청 불가 사안:',
       ivrForbiddenItems: [
-        '전자호구 강도 레벨 유효성 (충격치 도달 여부)',
-        '주먹 공격의 득점 인정 여부',
-        '소극적 경기 운영이나 지연 행위에 대한 주관적 판단',
+        '몸통이나 머리 공격의 강도가 전자호구 기준에 이르렀는지 여부',
+        '전자헤드기어를 쓸 때 득점되지 않은 머리 공격: 주심만 판독을 요청할 수 있음',
+        '주먹 공격의 득점 여부',
       ],
       simTitle: '태권도 파이팅 체력바 시뮬레이터 (150 HP 시스템)',
       simSub: 'WT 팀 대항전의 인터랙티브 게이밍 체력 게이지 감소 규칙을 체험할 수 있는 시뮬레이션입니다.',
@@ -1343,7 +1330,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       winnerChung: '청팀 (Chung) 라운드 KO 승리!',
       winnerHong: '홍팀 (Hong) 라운드 KO 승리!',
       matchTie: '라운드 교전 진행 중',
-      doctorTitle: '경기장 닥터 체어 및 응급 처치 규정 (제18조)',
+      doctorTitle: '경기장 닥터 체어 및 응급 처치 규정 (제19조)',
       doctorDesc:
         '부상 발생 시 1분간의 계시(Kye-shi) 시간이 부여되며, 공인된 WT 의무관만이 경기대 위에서 진료를 시행할 수 있습니다.',
     },
@@ -1353,7 +1340,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       sub: '계체량 통과부터 전자호구 페어링, 코트 입장 및 시상대 입상까지의 전 과정 가이드.',
       stage1Title: '1단계: 공식 계체 및 선수 ID 카드 검인',
       stage1Desc:
-        '경기 전날 10:00~12:00에 진행됩니다. WT 글로벌 라이선스(GAL)와 여권을 지참하고 공식 도복 바지를 착용하고 계체합니다.',
+        '경기 전날 진행되며, 시간은 조직위원회가 알립니다. WT 글로벌 라이선스(GAL)와 여권을 지참하고 공식 도복 바지를 착용하고 계체합니다.',
       stage2Title: '2단계: 워밍업존 및 검인대 장구 점검',
       stage2Desc:
         '경기 호출 90분 전 워밍업존에 입실합니다. 경기 30분 전 검인대에서 PSS 센서 양말과 헤드기어 무선 페어링 및 마우스피스를 검사받습니다.',
@@ -1377,7 +1364,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeCommon: {
-      title: 'WT 공인 품새 대회 공통 규정 (제1조–제5조)',
+      title: 'WT 공인 품새 대회 공통 규정 (제1조–제8조)',
       sub: '10m x 10m 표준 경기대 설치 기준, 연령별 지정 품새 추첨 풀 및 국제 경기 구분.',
       fopDesc: '경기대는 10m x 10m 크기의 탄성 매트로 시공되며 외곽에 1m 이상의 안전 완충 공간을 확보해야 합니다.',
       divisionsTitle: '공식 공인 품새 연령별 부별 구분',
@@ -1393,7 +1380,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     },
 
     poomsaeRecognized: {
-      title: '공인 품새 채점 기준: 정확성 및 연출성 (제6조–제8조)',
+      title: '공인 품새 채점 기준: 정확성 및 연출성 (제15조–제16조)',
       sub: '10.0 만점 채점 시스템: 정확도(4.0점) + 연출성(6.0점).',
       accuracyTitle: '정확도 채점 기준 (기본 4.0점 배점)',
       accuracySub: '경미한 결점(-0.1점)과 중대한 결점(-0.3점)으로 감점하며, 횟수 제한 없이 모든 오류가 누적 감점됩니다.',
@@ -1498,7 +1485,7 @@ export function getLocalizedKyorugiPointValues(lang: string): LocalizedPointValu
       return [
         { target: 'Trunk (Hogu)', technique: 'Punch (Momtong Jireugi)', points: '1 Point', bonus: 'None', description: 'Impact with straight knuckle on the electronic trunk protector confirmed by judges/sensors.' },
         { target: 'Trunk (Hogu)', technique: 'Direct Foot Attack (Linear/Roundhouse)', points: '2 Points', bonus: 'None', description: 'Impact on electronic Hogu exceeding transmitter pressure threshold.' },
-        { target: 'Head (Helmet)', technique: 'Direct Foot Attack (Linear/Ax/Roundhouse)', points: '3 Points', bonus: 'None', description: 'Foot contact triggering electronic head sensor.' },
+        { target: 'Head (Helmet)', technique: 'Direct Foot Attack (Linear/Ax/Roundhouse)', points: '3 Points', bonus: 'None', description: 'A kick to the head with enough impact, registered by the electronic headgear.' },
         { target: 'Trunk (Hogu)', technique: 'Turning Kick (Back Kick / Dwichagi)', points: '4 Points', bonus: 'Doubled Base Score', description: 'Turning kick to trunk (2 base + 2 turning bonus). Must involve simultaneous head and shoulder rotation.' },
         { target: 'Head (Helmet)', technique: 'Turning Kick (360° / Spinning Hook Kick)', points: '6 Points', bonus: 'Doubled Base Score', description: 'Turning kick to head (3 base + 3 turning bonus). Must involve complete rotational execution.' },
         { target: 'Opponent Penalty', technique: 'Opponent Gam-jeom Infraction', points: '1 Point', bonus: '+1 to Opponent', description: 'Point awarded immediately to competitor whenever opponent incurs a Gam-jeom penalty.' },
@@ -1518,7 +1505,7 @@ export function getLocalizedGamjeomRules(lang: string): LocalizedGamjeom[] {
   switch (lang) {
     case 'km':
       return [
-        { code: 'GAM-01', infraction: 'ចេញក្រៅខ្សែបន្ទាត់ព្រំដែន', penalty: '+១ ពិន្ទុដល់គូប្រកួត', explanation: 'បោះជំហានជើងម្ខាង ឬជើងទាំងពីរចេញក្រៅបន្ទាត់ព្រំដែន ៨x៨ម ទាំងស្រុង។' },
+        { code: 'GAM-01', infraction: 'ចេញក្រៅខ្សែបន្ទាត់ព្រំដែន', penalty: '+១ ពិន្ទុដល់គូប្រកួត', explanation: 'ផ្នែកណាមួយនៃជើងឆ្លងផុតខ្សែព្រំដែន លើកលែងតែបណ្តាលមកពីកំហុសរបស់គូប្រកួត។' },
         { code: 'GAM-02', infraction: 'ដួលលើកម្រាល', penalty: '+១ ពិន្ទុដល់គូប្រកួត', explanation: 'ដួលដោយចេតនា ឬអចេតនាដើម្បីគេចពីការវាយប្រហារ ឬកំណត់ចម្ងាយប្រកួតឡើងវិញ។' },
         { code: 'GAM-03', infraction: 'គេចវេស ឬពន្យារពេលប្រកួត', penalty: '+១ ពិន្ទុដល់គូប្រកួត', explanation: 'ការបង្អង់ពេល ដើរថយក្រោយគេចវេស ធ្វើពុតជារបួស ឬសុំផ្អាកប្រកួតដើម្បីរៀបចំសម្ភារៈ។' },
         { code: 'GAM-04', infraction: 'ចាប់ ឱប ឬរុញគូប្រកួត', penalty: '+១ ពិន្ទុដល់គូប្រកួត', explanation: 'ការរុញជាបន្តបន្ទាប់ រុញគូប្រកួតចេញក្រៅសង្វៀន ឬរុញដើម្បីរារាំងការទាត់។' },
@@ -1534,7 +1521,7 @@ export function getLocalizedGamjeomRules(lang: string): LocalizedGamjeom[] {
       ]
     case 'zh':
       return [
-        { code: 'GAM-01', infraction: '越出比赛区域边界线', penalty: '对方选手得 1 分', explanation: '一只脚或双脚完全踏出 8x8 米比赛边界警戒线之外。' },
+        { code: 'GAM-01', infraction: '越出比赛区域边界线', penalty: '对方选手得 1 分', explanation: '脚的任何部位越过边界线即判罚；因对方犯规而出界的除外。' },
         { code: 'GAM-02', infraction: '故意或非故意倒地', penalty: '对方选手得 1 分', explanation: '在无犯规接触的情况下故意或非故意倒地以规避击打或重置交战距离。' },
         { code: 'GAM-03', infraction: '消极逃避或拖延比赛', penalty: '对方选手得 1 分', explanation: '消极拖延时间、转身背对对手逃跑、假装受伤或请求暂停调整护具装备。' },
         { code: 'GAM-04', infraction: '抓抱、搂抱或推击对手', penalty: '对方选手得 1 分', explanation: '连续推人、将对手推出边界线外或在对手起腿时恶意推击阻碍出腿。' },
@@ -1550,7 +1537,7 @@ export function getLocalizedGamjeomRules(lang: string): LocalizedGamjeom[] {
       ]
     case 'ko':
       return [
-        { code: 'GAM-01', infraction: '한계선 밖으로 나가는 행위', penalty: '상대 선수에게 +1점 부여', explanation: '선수의 한 발 또는 양 발이 8x8m 경기지역 한계선 바깥 매트에 완전히 닿았을 때 선고.' },
+        { code: 'GAM-01', infraction: '한계선 밖으로 나가는 행위', penalty: '상대 선수에게 +1점 부여', explanation: '발의 어느 부분이라도 한계선을 넘으면 선고. 상대의 금지행위 때문에 넘은 경우는 제외.' },
         { code: 'GAM-02', infraction: '넘어지는 행위 (고의 및 과실)', penalty: '상대 선수에게 +1점 부여', explanation: '상대의 공격을 피하거나 거리를 재설정하기 위해 고의 또는 부주의로 바닥에 넘어지는 행위.' },
         { code: 'GAM-03', infraction: '경기를 회피하거나 지연시키는 행위', penalty: '상대 선수에게 +1점 부여', explanation: '소극적으로 등을 돌려 도망치거나, 부상을 가장하여 시간을 끌거나 장구 조정을 요구하는 행위.' },
         { code: 'GAM-04', infraction: '상대를 잡거나 끌어안거나 미는 행위', penalty: '상대 선수에게 +1점 부여', explanation: '상대를 계속 밀거나, 한계선 밖으로 밀어내거나 상대의 발차기를 방해하기 위해 미는 행위.' },
@@ -1566,7 +1553,7 @@ export function getLocalizedGamjeomRules(lang: string): LocalizedGamjeom[] {
       ]
     default:
       return [
-        { code: 'GAM-01', infraction: 'Crossing the Boundary Line', penalty: '+1 Point to Opponent', explanation: 'Stepping one or both feet completely outside the 8x8m boundary line.' },
+        { code: 'GAM-01', infraction: 'Crossing the Boundary Line', penalty: '+1 Point to Opponent', explanation: 'Any part of a foot crosses the boundary line, unless a prohibited act by the opponent caused it.' },
         { code: 'GAM-02', infraction: 'Falling Down', penalty: '+1 Point to Opponent', explanation: 'Falling intentionally or unintentionally to evade an attack or reset combat distance.' },
         { code: 'GAM-03', infraction: 'Avoiding or Delaying Match', penalty: '+1 Point to Opponent', explanation: 'Stalling, turning back to retreat, pretending injury, or asking to stop match to adjust gear.' },
         { code: 'GAM-04', infraction: 'Grabbing, Holding, or Pushing', penalty: '+1 Point to Opponent', explanation: 'Continuous pushing, pushing opponent out of bounds, or pushing to impede kicking.' },

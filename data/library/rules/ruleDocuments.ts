@@ -29,8 +29,8 @@ export const ruleDocuments: Record<RuleDocumentId, RuleDocument> = {
     title: 'World Taekwondo Kyorugi Competition Rules & Interpretation (2026 Edition)',
     koreanTitle: '세계태권도연맹 공인 겨루기 경기 규칙집',
     edition: 'Official WT 2026 Edition',
-    inForceDate: 'In Force as of January 1, 2026',
-    pages: 48,
+    inForceDate: 'In Force as of November 1, 2026',
+    pages: 78,
     file: undefined, // e.g. '/docs/world-taekwondo-kyorugi-rules-2026.pdf'
   },
   poomsae: {

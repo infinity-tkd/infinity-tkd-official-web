@@ -87,7 +87,7 @@ export function getLocalizedOfficials(lang: string): LocalizedOfficial[] {
         { title: '២. គ្រូបង្វឹក', role: 'ប្រឹក្សាយុទ្ធសាស្ត្រជ្រុង & IVR', description: 'ផ្តល់ការណែនាំយុទ្ធសាស្ត្រ ស្នើសុំកាតវីដេអូតវ៉ា IVR (១ កាត) ឬបោះកន្សែងសបញ្ឈប់ការប្រកួតដើម្បីសុវត្ថិភាពកីឡាករ។', color: 'text-blue-500' },
         { title: '៣. អាជ្ញាកណ្តាលកណ្តាល', role: 'អាជ្ញាធរពេញលេញលើសង្វៀន', description: 'គ្រប់គ្រងការប្រកួតទាំងស្រុង បញ្ជាដោយពាក្យកូរ៉េ (Kal-yeo / Kye-sok) ការពារសុវត្ថិភាព និងប្រកាសពិន័យ Gam-jeom។', color: 'text-amber-500' },
         { title: '៤. ចៅក្រមជ្រុង', role: 'ចៅក្រម ៣ រូប (កត់ត្រាពិន្ទុ)', description: 'កត់ត្រាពិន្ទុម៉ាត់ និងពិន្ទុបន្ថែមនៃការទាត់បង្វិលភ្លាមៗតាមរយៈឧបករណ៍ចុចពិន្ទុដៃ (២ ក្នុងចំណោម ៣ ត្រូវតែចុចព្រមគ្នា)។', color: 'text-purple-500' },
-        { title: '៥. មន្ត្រីតុបច្ចេកទេស', role: 'គណៈកម្មការត្រួតពិនិត្យការប្រកួត', description: 'មន្ត្រីជាន់ខ្ពស់ត្រួតពិនិត្យប្រព័ន្ធពិន្ទុអេឡិចត្រូនិក ផ្ទៀងផ្ទាត់ពិន្ទុបន្ថែមបច្ចេកទេស និងដោះស្រាយពាក្យបណ្តឹងតវ៉ាផ្លូវការ។', color: 'text-emerald-500' },
+        { title: '៥. មន្ត្រីតុបច្ចេកទេស', role: 'ជំនួយការបច្ចេកទេស និងអ្នកកត់ត្រា', description: 'ពិនិត្យថាពិន្ទុ ពិន័យ និងម៉ោងបង្ហាញត្រឹមត្រូវ កត់ត្រាទុក ហើយប្រាប់អាជ្ញាកណ្តាលភ្លាមៗ បើមានអ្វីខុស។', color: 'text-emerald-500' },
       ]
     case 'zh':
       return [
@@ -95,15 +95,15 @@ export function getLocalizedOfficials(lang: string): LocalizedOfficial[] {
         { title: '2. 临场教练员', role: '战术角指导与IVR申诉', description: '在回合休息时进行战术布置，拥有1次录像审议卡申诉权，可掷毛巾弃权确保选手安全。', color: 'text-blue-500' },
         { title: '3. 场上主裁判', role: '场地最高执裁权威', description: '全权掌控比赛节奏，运用标准韩语口令指令行动，坚决维护选手安全并判定扣分判罚。', color: 'text-amber-500' },
         { title: '4. 边线副裁判', role: '3位边裁判员实时判分', description: '通过手持打分控制器对有效拳击命中及旋转加分进行即时判定（须至少2人同步按键）。', color: 'text-purple-500' },
-        { title: '5. 记录台技术官员', role: '竞赛监督委员会 (CSB)', description: '高级技术官员监管电子打分系统，验证旋转加分合法性，并最终裁决官方申诉案件。', color: 'text-emerald-500' },
+        { title: '5. 记录台技术官员', role: '技术助理与记录员', description: '检查得分、判罚和时间是否显示正确并做记录，发现问题时立即告诉主裁判。', color: 'text-emerald-500' },
       ]
     case 'ko':
       return [
         { title: '1. 출전 선수', role: '청 (Chung) vs 홍 (Hong)', description: '도장 및 동호인 대회는 연령/급수별, 공식 엘리트 챔피언십은 엄격한 공인 체급별로 배정됩니다.', color: 'text-brand-red' },
-        { title: '2. 지도자 (코치)', role: '세컨 코치석 전술 지시 & IVR', description: '경기 중 전술 코칭, 라운드당 1회의 비디오 판독(IVR) 요청, 선수 보호를 위한 기권 수건 투척 권한 보유.', color: 'text-blue-500' },
+        { title: '2. 지도자 (코치)', role: '세컨 코치석 전술 지시 & IVR', description: '경기 중 전술 코칭, 경기당 1회의 비디오 판독(IVR) 요청, 선수 보호를 위한 기권 수건 투척 권한 보유.', color: 'text-blue-500' },
         { title: '3. 주심 (Center Referee)', role: '경기장 내 전권 지휘', description: '공식 한국어 구령(갈려/계속)으로 경기 진행을 총괄하며, 선수 안전 보호 및 감점 선고를 주관합니다.', color: 'text-amber-500' },
         { title: '4. 부심 (Corner Judges)', role: '3심제 실시간 채점', description: '무선 채점기를 통해 주먹 득점 및 회전 기술 보너스 포인트를 실시간으로 판정합니다 (2인 이상 동시 일치 시 인정).', color: 'text-purple-500' },
-        { title: '5. 경기감독관 및 기술임원', role: '기록 판정석 & CSB 위원회', description: '전자호구 채점 시스템 정상 작동 감독, 기술 점수 유효성 검증 및 공식 소청 사건을 심의·의결합니다.', color: 'text-emerald-500' },
+        { title: '5. 경기감독관 및 기술임원', role: '기술보조원과 기록원', description: '득점, 감점, 시간이 바르게 표시되는지 확인하고 기록하며, 잘못된 점이 있으면 바로 주심에게 알립니다.', color: 'text-emerald-500' },
       ]
     default:
       return [
@@ -111,7 +111,7 @@ export function getLocalizedOfficials(lang: string): LocalizedOfficial[] {
         { title: '2. Coaches', role: 'Corner Strategy & IVR Appeals', description: 'Provide tactical corner advice, request IVR video appeals (1 quota), or stop the match by throwing in the towel for safety.', color: 'text-blue-500' },
         { title: '3. Center Referee', role: 'Full Ring Authority', description: 'Full ring authority. Starts/stops match with Korean commands (Kal-yeo / Kye-sok), enforces safety, and declares Gam-jeom penalties.', color: 'text-amber-500' },
         { title: '4. Corner Judges', role: '3 Ring Judges (Scoring)', description: 'Award punch scores and technical turning kick bonuses via handheld electronic controllers (2 of 3 judges must confirm synchronously).', color: 'text-purple-500' },
-        { title: '5. Table Officials', role: 'Competition Supervisory Board', description: 'Supervise the electronic scoring system, validate technical bonus points, and resolve formal protests.', color: 'text-emerald-500' },
+        { title: '5. Table Officials', role: 'Technical Assistant & Recorder', description: 'Check that points, penalties and time are shown correctly, record them, and tell the referee at once when something is wrong.', color: 'text-emerald-500' },
       ]
   }
 }
@@ -356,7 +356,7 @@ export function getLocalizedKyorugiScenarios(lang: string): LocalizedMatchScenar
         { caseNum: 1, title: 'ករណីទី ១: ការទាត់ត្រូវស្របពេលដួល', scenario: 'កីឡាករទាត់ត្រូវក្បាល (៣ ពិន្ទុ) ប៉ុន្តែបាត់បង់លំនឹងដួលទៅលើកម្រាលភ្លាមៗក្រោយទាត់។', decision: 'ពិន្ទុទាត់ក្បាល ៣ ពិន្ទុត្រូវបានទទួលស្គាល់ + អាជ្ញាកណ្តាលពិន័យ Gam-jeom ដោយសារការដួល (+១ ពិន្ទុដល់គូប្រកួត)។ លទ្ធផលសុទ្ធ: +២ ពិន្ទុ។', points: '+3 Pts & Gam-jeom', color: 'text-brand-red' },
         { caseNum: 2, title: 'ករណីទី ២: ការទាត់ក្បាលបណ្តាលឱ្យគូប្រកួតដួល', scenario: 'កីឡាករទាត់ក្បាលយ៉ាងធ្ងន់ធ្ងរ ធ្វើឱ្យគូប្រកួតដួលរលំទៅលើកម្រាលព្រោះតែទម្ងន់ជើង។', decision: 'ពិន្ទុ ៣ ពិន្ទុត្រូវបានផ្តល់ជូន + អាជ្ញាកណ្តាលមិនពិន័យ Gam-jeom លើអ្នកដួលឡើយ ព្រោះការដួលបណ្តាលមកពីការរងការវាយប្រហារស្របច្បាប់។', points: '+3 Pts (No Gam-jeom)', color: 'text-blue-500' },
         { caseNum: 3, title: 'ករណីទី ៣: ការវាយប្រហារបាតជើងពេលតោងគាប', scenario: 'ក្នុងពេលតោងគាប កីឡាករលើកជើងកៀរយកបាតជើងទាត់អាវក្រោះ PSS របស់គូប្រកួត។', decision: 'ប្រសិនបើសេនស័រចាប់ពិន្ទុ ពិន្ទុត្រូវតែលុបចោល + អាជ្ញាកណ្តាលពិន័យ Gam-jeom ភ្លាមៗ (GAM-11: ការវាយបាតជើងពេលគាប)។', points: 'Point Annulled + Gam-jeom', color: 'text-amber-500' },
-        { caseNum: 4, title: 'ករណីទី ៤: ការតវ៉ា IVR លើការរាប់ពិន្ទុ Knockdown', scenario: 'អាជ្ញាកណ្តាលរាប់ ៨ លើកីឡាករដែលដួល តែគ្រូបង្វឹកលើកកាត IVR បញ្ជាក់ថាមិនមានការទាត់ត្រូវក្បាលឡើយ។', decision: 'គណៈវិនិច្ឆ័យ IVR ពិនិត្យឃើញថាមិនមានការប៉ះពាល់ក្បាលឡើយ: ការរាប់ត្រូវបានលុបចោល កាត IVR ត្រូវបានប្រគល់ជូនវិញ ហើយកីឡាករដែលដួលត្រូវបានពិន័យ Gam-jeom ដោយសារការដួល។', points: 'Count Revoked', color: 'text-purple-500' },
+        { caseNum: 4, title: 'ករណីទី ៤: ការរាប់ក្រោយការទាត់ក្បាលដែលមិនបានពិន្ទុ', scenario: 'កីឡាករម្នាក់ទ្រេតទ្រោតក្រោយត្រូវទាត់ក្បាលយ៉ាងខ្លាំង។ មួកអេឡិចត្រូនិកមិនបង្ហាញពិន្ទុ ហើយអាជ្ញាកណ្តាលចាប់ផ្តើមរាប់។', decision: 'ក្រោយពេលរាប់ អាជ្ញាកណ្តាលត្រូវស្នើពិនិត្យវីដេអូ។ គណៈវិនិច្ឆ័យវីដេអូសម្រេចថាការទាត់នោះបានពិន្ទុ ឬអត់។ ពេលប្រើមួកអេឡិចត្រូនិក គ្រូបង្វឹកមិនអាចស្នើពិនិត្យករណីនេះបានទេ។', points: 'អាជ្ញាកណ្តាលស្នើពិនិត្យ', color: 'text-purple-500' },
         { caseNum: 5, title: 'ករណីទី ៥: ការចេញក្រៅខ្សែក្នុង ១០ វិនាទីចុងក្រោយ', scenario: 'ក្នុងរយៈពេល ១០ វិនាទីចុងក្រោយ កីឡាករដែលកំពុងនាំមុខ ១ ពិន្ទុ បានថយចេញក្រៅខ្សែព្រំដែនដើម្បីគេចពីការវាយ។', decision: 'អាជ្ញាកណ្តាលពិន័យ Gam-jeom ដោយសារចេញក្រៅខ្សែ + តាមច្បាប់ពិសេស ១០ វិនាទីចុងក្រោយ គូប្រកួតទទួលបាន ២ ពិន្ទុភ្លាមៗ ធ្វើឱ្យលទ្ធផលត្រឡប់មកឈ្នះវិញ។', points: '+2 Pts (Final 10s)', color: 'text-emerald-500' },
       ]
     case 'zh':
@@ -364,7 +364,7 @@ export function getLocalizedKyorugiScenarios(lang: string): LocalizedMatchScenar
         { caseNum: 1, title: '案例 1: 得分与倒地同时发生', scenario: '选手踢中对手头部头盔触发3分，但在动作收尾惯性下失衡倒在比赛垫上。', decision: '头部有效击打3分确认有效 + 主裁判因其倒地判罚Gam-jeom（对手得1分）。净胜得分为 +2分。', points: '+3分 与 倒地Gam-jeom', color: 'text-brand-red' },
         { caseNum: 2, title: '案例 2: 因遭受合法重击而倒地', scenario: '防守选手头部遭受对手势大力沉的合法下劈击中，因巨大冲击力倒地。', decision: '进攻方合法获得3分。防守方因遭受合法有效击打倒地，不予判罚倒地Gam-jeom，主裁判立即执行读秒程序。', points: '+3分 (防守方不判罚)', color: 'text-blue-500' },
         { caseNum: 3, title: '案例 3: 缠抱中脚底违规踩蹭护具', scenario: '双方进入近身缠抱后，一名选手抬腿用脚底板连续摩擦蹭击对手电子躯干护具。', decision: '电子护具所记录的该次得分予以强制取消 + 主裁判判罚Gam-jeom（GAM-11违规条款）。', points: '得分取消 + Gam-jeom', color: 'text-amber-500' },
-        { caseNum: 4, title: '案例 4: IVR成功推翻读秒判罚', scenario: '主裁判对倒地选手执行读秒，防守方教练出示IVR卡申诉并未受到任何头部攻击。', decision: '录像审议证实无接触：撤销读秒程序，退还教练IVR卡，倒地选手因自身失衡假摔被判处Gam-jeom。', points: '读秒撤销 & 返还申诉卡', color: 'text-purple-500' },
+        { caseNum: 4, title: '案例 4: 击头未得分后的读秒', scenario: '运动员头部受到重击后站立不稳，电子头盔未显示得分，主裁判开始读秒。', decision: '读秒结束后，主裁判必须要求录像审议，由审议组决定该次击头是否得分。使用电子头盔时，教练不能就此要求审议。', points: '由主裁判要求审议', color: 'text-purple-500' },
         { caseNum: 5, title: '案例 5: 最后10秒出界消极处罚', scenario: '在第三局最后10秒内，领先1分的选手为拖延战术直接倒退跨出比赛区域界线。', decision: '依据最后10秒消极犯规特别规则，判处该选手Gam-jeom，且直接判给对手2分，比分瞬间反超。', points: '对手获判+2分', color: 'text-emerald-500' },
       ]
     case 'ko':
@@ -372,7 +372,7 @@ export function getLocalizedKyorugiScenarios(lang: string): LocalizedMatchScenar
         { caseNum: 1, title: '사례 1: 득점과 넘어짐이 동시 발생한 경우', scenario: '선수가 머리 공격에 성공하여 3점을 획득했으나, 타격 직후 중심을 잃고 매트에 넘어졌습니다.', decision: '유효 머리 득점 3점 인정 + 넘어지는 행위에 대해 주심이 감점 선고(상대에게 1점 부여). 최종 순득점 +2점.', points: '+3점 인정 및 감점 부과', color: 'text-brand-red' },
         { caseNum: 2, title: '사례 2: 상대의 적법한 충격으로 넘어진 경우', scenario: '선수가 상대의 강력한 유효 얼굴 공격을 받고 충격으로 인해 매트에 쓰러졌습니다.', decision: '공격자에게 3점 부여 + 피격 선수는 적법한 공격의 충격으로 넘어진 것이므로 감점이 부과되지 않으며 주심이 계적을 실시합니다.', points: '+3점 (피격자 감점 없음)', color: 'text-blue-500' },
         { caseNum: 3, title: '사례 3: 클린치 상태에서 발바닥 비정상 공격', scenario: '클린치 접전 중 선수가 발바닥으로 상대의 몸통 PSS를 비정상적으로 긁어 득점을 발생시켰습니다.', decision: '전광판 득점 즉시 무효 취소 + 클린치 발바닥 공격 반칙으로 감점(GAM-11) 선고.', points: '득점 무효 및 감점', color: 'text-amber-500' },
-        { caseNum: 4, title: '사례 4: IVR 판독으로 계적(카운트) 취소', scenario: '주심이 선수의 다운에 대해 카운트를 시작했으나, 코치가 비디오 판독을 신청하여 얼굴 타격이 없었음을 주장.', decision: '비디오 판독 결과 무접촉 확인: 카운트 판정 취소, 코치 소청 카드 반환, 선수는 단순 슬립 다운으로 감점 처리.', points: '카운트 판정 번복', color: 'text-purple-500' },
+        { caseNum: 4, title: '사례 4: 득점되지 않은 머리 공격 뒤의 계수', scenario: '선수가 강한 머리 공격을 받고 비틀거립니다. 전자헤드기어에는 득점이 표시되지 않았고, 주심이 계수를 시작합니다.', decision: '계수가 끝나면 주심은 반드시 비디오 판독을 요청해야 하며, 판독관이 득점 여부를 결정합니다. 전자헤드기어를 쓸 때는 코치가 이 판독을 요청할 수 없습니다.', points: '주심이 판독 요청', color: 'text-purple-500' },
         { caseNum: 5, title: '사례 5: 마지막 10초 장외 도피 행위', scenario: '마지막 10초 이내에 1점 차로 앞서던 선수가 시간 지연을 위해 뒤로 물러서며 한계선 밖으로 나갔습니다.', decision: '장외 감점 선고 + 10초 특별 규칙에 따라 상대방에게 즉시 2점이 부여되어 역전패가 성립됩니다.', points: '상대에게 +2점 부여', color: 'text-emerald-500' },
       ]
     default:
@@ -380,7 +380,7 @@ export function getLocalizedKyorugiScenarios(lang: string): LocalizedMatchScenar
         { caseNum: 1, title: 'Case 1: Point Scored Simultaneously with Falling', scenario: 'Athlete lands a 3-point head kick, but momentum causes them to fall to the mat immediately after.', decision: 'Head kick 3 points awarded + Gam-jeom assessed for falling (+1 pt to opponent). Net score: +2 pts.', points: '+3 Pts & Gam-jeom', color: 'text-brand-red' },
         { caseNum: 2, title: 'Case 2: Head Kick Causes Opponent to Fall', scenario: 'Athlete delivers a clean head kick; the impact causes the opponent to collapse to the mat.', decision: '3 points awarded to attacker + NO Gam-jeom for falling athlete (fall caused by legitimate strike).', points: '+3 Pts (No Gam-jeom)', color: 'text-blue-500' },
         { caseNum: 3, title: 'Case 3: Clinch Attack with Sole of Foot', scenario: 'During a tight clinch, an athlete lifts foot and scores on trunk PSS using the bottom/sole.', decision: 'Point cancelled immediately + Gam-jeom assessed (GAM-11 prohibited clinch act).', points: 'Point Annulled + Gam-jeom', color: 'text-amber-500' },
-        { caseNum: 4, title: 'Case 4: IVR Overturns Knockdown Count', scenario: 'Referee counts 8 on falling athlete; coach challenges head contact with IVR card.', decision: 'Review reveals no contact: Count cancelled, IVR card retained, falling athlete assessed Gam-jeom.', points: 'Count Revoked', color: 'text-purple-500' },
+        { caseNum: 4, title: 'Case 4: A Count After a Head Kick That Did Not Score', scenario: 'An athlete staggers after a strong head kick. The electronic headgear shows no score, and the referee starts to count.', decision: 'After the count the referee must ask for video replay, and the review jury decides whether the kick scores. With electronic headgear, the coach cannot ask for this replay.', points: 'Referee Asks for Replay', color: 'text-purple-500' },
         { caseNum: 5, title: 'Case 5: Final 10 Seconds Boundary Crossing', scenario: 'With 6 seconds left, leading fighter backs out of the ring to stall out the clock.', decision: 'Gam-jeom assessed + opponent awarded 2 points under Final 10s Rule, flipping match outcome.', points: '+2 Pts (Final 10s)', color: 'text-emerald-500' },
       ]
   }
@@ -732,7 +732,7 @@ export function getLocalizedProhibitedCategories(lang: string): LocalizedProhibi
   switch (lang) {
     case 'km':
       return [
-        { title: '១. ព្រំដែន & ការដួល:', description: 'ការចេញក្រៅបន្ទាត់ព្រំដែនដោយជើងមួយ ឬទាំងពីរ។ ការដួលលើកម្រាល (លើកលែងតែការដួលដែលបណ្តាលមកពីការរងការវាយប្រហារស្របច្បាប់ ឬកំហុសគូប្រកួត)។', color: 'text-brand-red' },
+        { title: '១. ព្រំដែន & ការដួល:', description: 'ផ្នែកណាមួយនៃជើងឆ្លងផុតខ្សែព្រំដែន។ ការដួល (លើកលែងតែការដួលដោយកំហុសគូប្រកួត ការប៉ះទង្គិចគ្នាដោយចៃដន្យ ឬការដួលក្រោយរកបានពិន្ទុពីការទាត់បង្វិល)។', color: 'text-brand-red' },
         { title: '២. ការគេចវេស & ពន្យារពេល:', description: 'ការថយក្រោយ ឬគេចចំហៀង ៣ ជំហានជាប់គ្នាដោយមិនប្រយុទ្ធ។ ការងាកខ្នងទាំងស្រុង។ ការស្ទាក់ស្ទើរក្រោយបញ្ជា "Gong-gyeok"។ ការក្លែងបន្លំរបួស។', color: 'text-blue-500' },
         { title: '៣. ការចាប់ & រុញខុសច្បាប់:', description: 'ការចាប់រាងកាយ ឯកសណ្ឋាន ឬឧបករណ៍ការពារ។ ការទាក់ជើង។ ការរុញគូប្រកួតចេញក្រៅបន្ទាត់ ឬរុញពេលគូប្រកួតកំពុងលោតទាត់លើអាកាស។', color: 'text-amber-500' },
         { title: '៤. ការលើកជើង & កាត់ស្ទាក់:', description: 'ការលើកជើងរារាំងការទាត់របស់គូប្រកួត។ ការទាត់ជើងគូប្រកួត។ ការលើកជើងលើអាកាសលើសពី ៣ វិនាទី។ ការទាត់ខ្យល់ ៣ ដងឡើងទៅដោយគ្មានគោលដៅ។', color: 'text-purple-500' },
@@ -741,7 +741,7 @@ export function getLocalizedProhibitedCategories(lang: string): LocalizedProhibi
       ]
     case 'zh':
       return [
-        { title: '1. 边界出界与倒地规避:', description: '一只脚或双脚完全踏出边界线。身体触垫倒地（特例：因遭受对手合法重击或对手犯规导致的倒地除外）。', color: 'text-brand-red' },
+        { title: '1. 边界出界与倒地规避:', description: '脚的任何部位越过边界线。倒地（对手犯规导致、双方意外相撞，或以旋转踢得分后倒地的除外）。', color: 'text-brand-red' },
         { title: '2. 消极防守与延误比赛:', description: '连续后退或横移3步以上不交战。完全转身背对对手。主裁判叫“Gong-gyeok(进攻)”后仍消极发呆。假装受伤拖延时间。', color: 'text-blue-500' },
         { title: '3. 抓抱与违规推人:', description: '抓抱对手身体、道服或护具。勾绊对手腿部。将对手推至界外，或在对手腾空踢击时实施推击。', color: 'text-amber-500' },
         { title: '4. 抬腿阻挡与截击拖延:', description: '抬腿阻挡对手合法踢击。踢击对手腿部。单腿悬空停留超过3秒。在空中空蹬3次以上无实质攻击意图。', color: 'text-purple-500' },
@@ -750,7 +750,7 @@ export function getLocalizedProhibitedCategories(lang: string): LocalizedProhibi
       ]
     case 'ko':
       return [
-        { title: '1. 한계선 이탈 및 넘어짐:', description: '한 발 또는 양 발이 한계선 밖으로 완전히 나가는 행위. 매트에 넘어지는 행위(단, 상대의 적법한 충격이나 반칙에 의한 넘어짐은 제외).', color: 'text-brand-red' },
+        { title: '1. 한계선 이탈 및 넘어짐:', description: '발의 어느 부분이라도 한계선을 넘는 행위. 넘어지는 행위(상대의 반칙, 우연한 충돌, 회전 발차기 득점 뒤의 넘어짐은 제외).', color: 'text-brand-red' },
         { title: '2. 경기 회피 및 시간 지연:', description: '공격 의사 없이 3보 이상 연속 후퇴 또는 측면 회피. 상대에게 완전히 등을 돌리는 행위. 공격(Gong-gyeok) 구령 후 지체. 부상 가장 시간 끌기.', color: 'text-blue-500' },
         { title: '3. 잡기 및 불법 밀기:', description: '상대의 신체, 도복, 보호장구를 잡는 행위. 다리 걸기. 상대를 한계선 밖으로 밀어내거나 상대가 공중 발차기 중일 때 미는 행위.', color: 'text-amber-500' },
         { title: '4. 다리 방어 및 컷트발 지연:', description: '상대의 발차기를 막기 위해 다리를 드는 행위. 상대 다리를 차는 행위. 허공에 발을 3초 이상 들고 있거나 허공에 3회 이상 헛발질하는 행위.', color: 'text-purple-500' },
@@ -759,7 +759,7 @@ export function getLocalizedProhibitedCategories(lang: string): LocalizedProhibi
       ]
     default:
       return [
-        { title: '1. Boundary & Falling:', description: 'Crossing boundary with one/both feet completely out. Falling on mat (Exemption: if directly caused by opponent\'s foul or legitimate strike).', color: 'text-brand-red' },
+        { title: '1. Boundary & Falling:', description: 'Crossing the boundary line with any part of a foot. Falling (except after a foul by the opponent, an accidental collision, or a turning kick that scored).', color: 'text-brand-red' },
         { title: '2. Passivity & Delay:', description: 'Moving 3 consecutive steps backward/sideways without engagement. Turning back completely. Stalling after "Gong-gyeok" (Fight). Feigning injury.', color: 'text-blue-500' },
         { title: '3. Grabbing & Illegal Pushing:', description: 'Grabbing body, dobok, or gear. Hooking leg. Pushing opponent out of boundary or while opponent is in mid-air executing a kick.', color: 'text-amber-500' },
         { title: '4. Leg Lifting & Cut-Kick Stalling:', description: 'Lifting leg to block incoming kick. Kicking opponent\'s leg. Holding leg in air >3 seconds. Pumping or kicking air 3+ times without target contact.', color: 'text-purple-500' },

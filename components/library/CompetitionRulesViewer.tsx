@@ -141,11 +141,11 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
               </div>
               <div className="flex justify-between items-center p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
                 <span className="text-zinc-600 dark:text-zinc-300">Turning Kick to Body</span>
-                <span className="font-bold text-brand-red">4 Points (+2 Bonus)</span>
+                <span className="font-bold text-brand-red">4 Points (Doubled)</span>
               </div>
               <div className="flex justify-between items-center p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
                 <span className="text-zinc-600 dark:text-zinc-300">Turning Kick to Head</span>
-                <span className="font-bold text-brand-red">5 Points (+2 Bonus)</span>
+                <span className="font-bold text-brand-red">6 Points (Doubled)</span>
               </div>
             </div>
           </div>
@@ -158,7 +158,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
             <ul className="space-y-1.5 text-[13px] text-zinc-600 dark:text-zinc-400">
               <li className="flex items-start gap-1.5">
                 <span className="text-zinc-500 font-bold">&bull;</span>
-                <span>Crossing boundary line with any foot.</span>
+                <span>Crossing the boundary line with any part of a foot.</span>
               </li>
               <li className="flex items-start gap-1.5">
                 <span className="text-zinc-500 font-bold">&bull;</span>
@@ -189,7 +189,7 @@ export function CompetitionRulesViewer({ onSelectRule }: CompetitionRulesViewerP
                 Matches are contested in <strong>3 independent 2-minute rounds</strong>. The first athlete to win 2 rounds claims victory immediately.
               </p>
               <div className="p-2.5 rounded-lg bg-zinc-500/10 border border-zinc-500/20 text-zinc-600 dark:text-zinc-400 text-xs">
-                <strong>IVR Video Card:</strong> Coach has 1 challenge card per match. Retained if successful; forfeited if overturned.
+                <strong>IVR Video Card:</strong> Each coach has 1 card per match. It is kept if the request succeeds and lost if it is rejected. With electronic headgear, only the referee can ask for a replay of a head kick.
               </div>
             </div>
           </div>

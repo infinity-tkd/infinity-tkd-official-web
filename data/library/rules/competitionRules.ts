@@ -21,14 +21,15 @@ export const competitionRulesItems: LibraryItem[] = [
     steps: [
       '1 Point — Valid Punch (Momtong Jireugi) directly impacting the trunk protector with full knuckle and balance.',
       '2 Points — Valid Direct Kick to the electronic trunk protector (Hogu) exceeding sensor impact threshold.',
-      '3 Points — Valid Direct Kick to the head protector (Helmet) triggered by electronic magnetic sensors or foot contact.',
-      '4 Points — Valid Turning/Spinning Kick to the trunk (Back Kick, Spinning Hook Kick) adding a +2 technical bonus.',
-      '5 Points — Valid Turning/Spinning Kick to the head (360 Hook Kick, Tornado Kick) adding a +2 technical bonus.',
+      '3 Points — Valid Direct Kick to the head with enough impact, registered by the electronic headgear, or by the judges when normal headgear is worn.',
+      '4 Points — Valid Turning/Spinning Kick to the trunk (Back Kick, Spinning Hook Kick): the 2 points of the kick are doubled.',
+      '6 Points — Valid Turning/Spinning Kick to the head (360 Hook Kick, Tornado Kick): the 3 points of the kick are doubled. Until the end of 2025 it was 5 points.',
     ],
     keyDetails: [
       'Best-of-3 Format: The athlete who wins 2 out of 3 two-minute rounds wins the match immediately.',
-      'Round Tie-Breaker Priority: (1) Higher technical turning kick points, (2) Higher impact sensor hits, (3) Lower number of Gam-jeoms, (4) Referee superiority decision.',
-      'Electronic PSS: Daedo Gen2 or KP&P sensor socks and chest guards ensure objective millisecond scoring.',
+      'Round Tie-Breaker Priority: (1) More points from turning kicks, (2) The first to score through the electronic system, not counting Gam-jeom points, (3) More registered hits that did not score, (4) The first registered hit, (5) Decision of the referee and judges.',
+      'Point Gap: A lead of 15 points ends the round. This is not used in senior semi-finals and finals. Until the end of May 2026 the gap was 12 points.',
+      'Electronic PSS: World Taekwondo recognises systems from Daedo, KPNP and WayChamp. The protectors register the kicks; judges confirm punches and add the points for turning.',
     ],
     commonMistakes: [
       'Believing total points accumulate across rounds; each round score resets to 0–0 at the start of the next round.',
@@ -41,11 +42,11 @@ export const competitionRulesItems: LibraryItem[] = [
       },
       zh: {
         name: '世界跆拳道竞技对战得分规则 (三局两胜制)',
-        summary: '世跆联 (WT) 官方最新竞技规则：三局两胜独立计分制、电子护具感应标准以及后旋击头高达5分的超高技战术价值体系。',
+        summary: '世跆联 (WT) 官方最新竞技规则：三局两胜独立计分制、电子护具感应标准以及后旋击头高达6分的超高技战术价值体系。',
       },
       ko: {
         name: 'WT 공인 겨루기 득점 규정 & 3회전 다득점 체계',
-        summary: '세계태권도연맹(WT) 공인 경기 규칙: 라운드별 3판 2선승제, 주먹 1점, 몸통 2점, 머리 3점, 회전 몸통 4점, 회전 머리 5점 규정입니다.',
+        summary: '세계태권도연맹(WT) 공인 경기 규칙: 라운드별 3판 2선승제, 주먹 1점, 몸통 2점, 머리 3점, 회전 몸통 4점, 회전 머리 6점 규정입니다.',
       },
     },
   },
@@ -66,14 +67,16 @@ export const competitionRulesItems: LibraryItem[] = [
       'A comprehensive guide to illegal acts resulting in Gam-Jeom penalties (awarding +1 point to opponent) and coach Instant Video Replay (IVR) card challenge procedures.',
     meaning: 'Ensuring fair play, safety, and eliminating stalling or ungentlemanly combat tactics.',
     steps: [
-      'Boundary Violations: Stepping one or both feet completely outside the 8x8m boundary line results in immediate Gam-Jeom.',
-      'Falling Down: Falling intentionally or unintentionally to avoid an opponent’s attack yields a Gam-Jeom unless caused by an illegal foul.',
+      'Boundary Violations: A Gam-Jeom is given as soon as any part of a foot crosses the boundary line, unless a prohibited act by the opponent caused it.',
+      'Falling Down: A fall gives a Gam-Jeom, unless a prohibited act by the opponent caused it, both athletes fell after an accidental collision, or the athlete fell after scoring with a turning kick.',
       'Clinching & Grabbing: Grabbing, holding, pushing an opponent, or lifting the leg for >3 seconds without kicking (Cut-kick stalling).',
       'Attacking Below the Belt: Kicking the groin or legs deliberately.',
       'Max Gam-Jeom Rule: If an athlete receives 5 Gam-Jeoms in a single round, the opponent automatically wins that round.',
     ],
     keyDetails: [
-      'Instant Video Replay (IVR): Each coach has 1 IVR challenge card per match to review head kicks, falls, out-of-bounds, or technical bonuses.',
+      'Instant Video Replay (IVR): Each coach has 1 card per match and can ask about one action from the last 5 seconds: a fall, the boundary line, an attack after Kal-yeo, points for turning, or a penalty against their own athlete.',
+      'Head Kicks: With electronic headgear, a coach cannot ask for a replay of a head kick that did not score. Only the referee can, after starting a count for a strong impact to the head.',
+      'Technical Card (since June 2026): A second card for clock errors, wrong scoreboard entries and equipment faults. If the jury finds no fault, the athlete gets a Gam-Jeom.',
       'If the coach’s IVR challenge is accepted by the review jury, the card is retained; if rejected, the card is forfeited for the remainder of the match.',
     ],
     commonMistakes: [

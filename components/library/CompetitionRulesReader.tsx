@@ -548,7 +548,7 @@ export function CompetitionRulesReader() {
                 </div>
 
                 {/* Environmental Technical Standards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                   <div className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-0.5">
                     <strong className="text-zinc-900 dark:text-white block font-bold">{ruleT.overview.lightingTitle}</strong>
                     <span className="text-zinc-500 text-xs">&ge; 1,600 lux on FOP</span>
@@ -560,10 +560,6 @@ export function CompetitionRulesReader() {
                   <div className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-0.5">
                     <strong className="text-zinc-900 dark:text-white block font-bold">{ruleT.overview.tempTitle}</strong>
                     <span className="text-zinc-500 text-xs">17°C to 24°C strictly</span>
-                  </div>
-                  <div className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-0.5">
-                    <strong className="text-zinc-900 dark:text-white block font-bold">{ruleT.overview.humidityTitle}</strong>
-                    <span className="text-zinc-500 text-xs">40% to 60%</span>
                   </div>
                 </div>
               </div>
@@ -995,7 +991,7 @@ export function CompetitionRulesReader() {
                       {ruleT.scoring.pointsTitle}
                     </h4>
                   </div>
-                  <span className="text-[11px] text-zinc-400 uppercase">Daedo &bull; KP&amp;P Electronic System</span>
+                  <span className="text-[11px] text-zinc-400 uppercase">Daedo &bull; KPNP &bull; WayChamp</span>
                 </div>
 
                 <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
@@ -1372,11 +1368,12 @@ export function CompetitionRulesReader() {
                       <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                         <td className="p-3 font-bold text-zinc-900 dark:text-white">Points</td>
                         <td className="p-3 text-zinc-600 dark:text-zinc-300">
-                          &bull; Valid head kick that did not register on electronic PSS<br />
-                          &bull; Technical turning bonus points (+2 pts) for head/trunk
+                          &bull; Points for turning kicks to the trunk or head<br />
+                          &bull; A head kick that did not score, only when electronic headgear is not worn
                         </td>
                         <td className="p-3 text-zinc-500">
-                          &bull; Body kicks registering on trunk PSS (sensor threshold is purely electronic)<br />
+                          &bull; Whether a kick was strong enough for the electronic system<br />
+                          &bull; A head kick that did not score with electronic headgear: only the referee can ask<br />
                           &bull; Punch points awarded or missed by corner judges
                         </td>
                       </tr>
@@ -1387,19 +1384,20 @@ export function CompetitionRulesReader() {
                           &bull; Opponent crossing boundary line<br />
                           &bull; Opponent attacking after <em>Kal-yeo</em><br />
                           &bull; Opponent attacking fallen competitor<br />
-                          &bull; Removal of incorrect Gam-Jeom issued to own athlete
+                          &bull; Any Gam-Jeom given to the coach&apos;s own athlete
                         </td>
                         <td className="p-3 text-zinc-500">
-                          &bull; Leg-lifting / cut-kick stalling<br />
-                          &bull; Pushing infractions (unless directly causing boundary exit)<br />
-                          &bull; Clinching / passivity penalties
+                          Other acts of the opponent, such as:<br />
+                          &bull; Lifting the leg to block or stall<br />
+                          &bull; Grabbing or pushing<br />
+                          &bull; Avoiding or delaying the match
                         </td>
                       </tr>
                       <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                         <td className="p-3 font-bold text-zinc-900 dark:text-white">Scoring system errors</td>
                         <td className="p-3 text-zinc-600 dark:text-zinc-300">
-                          &bull; Invalidation of points scored after a foul occurred<br />
-                          &bull; Clock/time-management glitches or mechanical PSS malfunction
+                          &bull; Points that should be cancelled because they followed a foul<br />
+                          &bull; With the technical card (since June 2026): clock errors, wrong scoreboard entries and equipment faults. A rejected request costs a Gam-Jeom
                         </td>
                         <td className="p-3 text-zinc-500">
                           &bull; Subjective referee warnings or positioning calls
@@ -1433,7 +1431,7 @@ export function CompetitionRulesReader() {
                     <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                       <span className="text-zinc-500 font-bold block text-[11px]">Step 4</span>
                       <span className="text-zinc-900 dark:text-white font-bold block text-xs">Video Review</span>
-                      <span className="text-zinc-500 text-[11px] block">3–4 angles, max 60 seconds</span>
+                      <span className="text-zinc-500 text-[11px] block">At least 3 cameras, answer within 30 seconds</span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                       <span className="text-zinc-500 font-bold block text-[11px]">Step 5</span>
@@ -1448,19 +1446,19 @@ export function CompetitionRulesReader() {
                   <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-1">
                     <strong className="text-brand-red block font-bold text-xs">Case 1: Prior Foul Invalidates Strike</strong>
                     <span className="text-zinc-500 text-[13px] leading-relaxed block">
-                      If athlete hits head kick but grabbed shoulder immediately prior &rarr; <strong>Head kick denied, Gam-Jeom for grabbing assessed, IVR card lost</strong>.
+                      If the referee gives a Gam-Jeom but forgets to cancel the points scored right after the foul, the coach can ask for a review &rarr; <strong>Points cancelled, card kept</strong>.
                     </span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-1">
-                    <strong className="text-zinc-500 block font-bold text-xs">Case 2: Strike Landed Out of Bounds</strong>
+                    <strong className="text-zinc-500 block font-bold text-xs">Case 2: A Count After a Head Kick</strong>
                     <span className="text-zinc-500 text-[13px] leading-relaxed block">
-                      If supporting foot stepped out before kick connects &rarr; <strong>Points erased, Gam-Jeom to kicker, challenging coach retains card</strong>.
+                      If the referee counts after a strong head kick that the headgear did not score &rarr; <strong>The referee must ask for the replay, and the review jury decides on the points</strong>.
                     </span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-1">
-                    <strong className="text-zinc-500 block font-bold text-xs">Case 3: Dual Action Appeal</strong>
+                    <strong className="text-zinc-500 block font-bold text-xs">Case 3: One Action Only</strong>
                     <span className="text-zinc-500 text-[13px] leading-relaxed block">
-                      If appealing both missed points and foul removal &rarr; <strong>Both must be validated to keep card</strong>; if either fails, card is forfeited.
+                      A request covers <strong>one action from the last five seconds</strong>. Once the card is raised it counts as used, unless the review gives the coach right.
                     </span>
                   </div>
                 </div>
