@@ -45,6 +45,9 @@ You save **straight to the main version of the website**. There is no second cop
 So a wrong edit can delay a change, but it cannot break the live website. To see what is happening, open the project
 on Vercel and look at **Deployments**: a green dot is live, a red one is a failed check with the reason.
 
+If your change is not in that list after ten minutes, Vercel did not notice it (this happened on 29 December 2026). Open
+**⋯** at the top of **Deployments**, choose **Create Deployment**, type `main` and confirm.
+
 ---
 
 ## What is in the menu
