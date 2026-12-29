@@ -336,7 +336,7 @@ export default function CommunityPage() {
 
                     {/* Card Footer */}
                     <div className="p-5 sm:p-6 pt-0 flex items-center justify-between border-t border-zinc-200/60 dark:border-zinc-800/60 mt-4 text-xs">
-                      <span className="text-zinc-400 font-medium">{coach.experience} Experience</span>
+                      <span className="text-zinc-500 font-medium">{coach.experience}</span>
                       <span className="font-bold text-brand-red flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         View Profile <ChevronRight className="w-3.5 h-3.5" />
                       </span>
@@ -580,27 +580,29 @@ export default function CommunityPage() {
             <div className="w-full md:w-7/12 p-6 sm:p-8 md:p-10 overflow-y-auto space-y-6 touch-scroll">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-brand-red block mb-1">
-                  {selectedCoach.division} • {selectedCoach.experience} Experience
+                  {[selectedCoach.division, selectedCoach.experience].filter(Boolean).join(' • ')}
                 </span>
                 <h4 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
                   {selectedCoach.role}
                 </h4>
               </div>
 
-              {/* Master Philosophy */}
-              <div className="p-4 sm:p-5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border-l-4 border-brand-red">
-                <div className="flex gap-2 items-start">
-                  <Quote className="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
-                  <p className="text-[13px] sm:text-sm text-zinc-700 dark:text-zinc-300 italic leading-relaxed">
-                    &ldquo;{selectedCoach.philosophy}&rdquo;
-                  </p>
+              {/* In their own words */}
+              {selectedCoach.philosophy && (
+                <div className="p-4 sm:p-5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border-l-4 border-brand-red">
+                  <div className="flex gap-2 items-start">
+                    <Quote className="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
+                    <p className="text-[13px] sm:text-sm text-zinc-700 dark:text-zinc-300 italic leading-relaxed">
+                      &ldquo;{selectedCoach.philosophy}&rdquo;
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Biography */}
               <div>
                 <h5 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">
-                  Biography &amp; Lineage
+                  Story
                 </h5>
                 <p className="text-[13px] sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
                   {selectedCoach.bio}
@@ -608,9 +610,9 @@ export default function CommunityPage() {
               </div>
 
               {/* Specialties */}
-              <div>
+              <div hidden={selectedCoach.specialties.length === 0}>
                 <h5 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">
-                  Core Coaching Specialties
+                  Teaches
                 </h5>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {selectedCoach.specialties.map((spec, i) => (
@@ -626,9 +628,9 @@ export default function CommunityPage() {
               </div>
 
               {/* Certifications */}
-              <div>
+              <div hidden={selectedCoach.certifications.length === 0}>
                 <h5 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">
-                  Accreditations &amp; Licenses
+                  Certificates
                 </h5>
                 <div className="flex flex-wrap gap-2">
                   {selectedCoach.certifications.map((cert, i) => (

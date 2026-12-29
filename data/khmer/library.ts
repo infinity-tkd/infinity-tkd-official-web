@@ -2,10 +2,7 @@
 
 export const LIBRARY_KM = {
   // The library's first page
-  'Showing below': 'កំពុងបង្ហាញខាងក្រោម',
-  'Filter list': 'ត្រងបញ្ជី',
-  'Open hub': 'បើកផ្នែកនេះ',
-  'Search curriculum encyclopedia': 'ស្វែងរកក្នុងបណ្ណាល័យ',
+  'Search the library': 'ស្វែងរកក្នុងបណ្ណាល័យ',
   'No Entries Found': 'រកមិនឃើញ',
   'No curriculum records match your query.': 'គ្មានមេរៀនណាត្រូវនឹងពាក្យដែលអ្នកស្វែងរកទេ។',
   'Reset Filters': 'សម្អាតការត្រង',

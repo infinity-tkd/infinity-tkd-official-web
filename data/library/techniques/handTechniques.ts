@@ -12,9 +12,9 @@ export const handTechniquesItems: LibraryItem[] = [
     beltLevel: 'Green Belt and Above',
     badgeColor: '#0042EA',
     strikingSurface: 'Outer edge / Blade of the open hand (Sonnal)',
-    targetArea: 'Mid-section defense and simultaneous solar-plexus guard',
+    targetArea: 'Mid-section defence and simultaneous solar-plexus guard',
     summary:
-      'A classic defensive posture in Back Stance (Dwit-koobi) using both open hands to deflect incoming kicks and strikes while guarding the heart.',
+      'A classic defensive posture in Back Stance (Dwit-kubi) using both open hands to deflect incoming kicks and strikes while guarding the heart.',
     steps: [
       'Chamber the lead hand near the rear ear palm facing inward.',
       'Chamber the rear hand at the chest palm facing outward.',

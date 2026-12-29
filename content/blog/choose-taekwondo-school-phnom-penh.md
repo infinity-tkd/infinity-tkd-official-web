@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [phnom penh, choosing a school, parents, safety, cost]
+cover: /photos/stadium-two-black-belts.jpg
+coverAlt: "Two black belts at the National Olympic Stadium in Phnom Penh: one kicks high, the other turns upside down in the air"
 related: [is-taekwondo-safe-for-kids, kukkiwon-certificate-cambodia, which-dojang]
 seoTitle: "Choosing a Taekwondo School in Phnom Penh: 10 Questions"
 ---

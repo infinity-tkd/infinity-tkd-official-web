@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Personal Development
 tags: [goals, school, habits, kids, belts]
+cover: /photos/belts-on-steps.jpg
+coverAlt: "A 3D picture of five steps going up, with a rolled belt on each: white, yellow, green, blue and black"
 related: [taekwondo-confidence, taekwondo-focus-school, practice-poomsae-at-home]
 seoTitle: "Goal Setting for Kids: The Belt Method"
 ---

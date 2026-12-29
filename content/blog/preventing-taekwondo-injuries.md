@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Training and Performance
 tags: [injuries, warm-up, knees, ankles, concussion]
+cover: /photos/stadium-flying-side-kick.jpg
+coverAlt: "A black belt in a flying side kick above the National Olympic Stadium in Phnom Penh at sunset"
 related: [taekwondo-stretching-routine, is-taekwondo-safe-for-kids, tricking-for-beginners]
 ---
 

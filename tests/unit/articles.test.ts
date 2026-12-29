@@ -11,9 +11,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import { findMarkdownLinks, readPost } from '@/lib/blogParse'
 import { plainText } from '@/lib/blogFaq'
 import { sourcesOf } from '@/lib/blogSources'
+import { splitBlocks } from '@/lib/blogBlocks'
+import { splitForInvitation } from '@/lib/blogInvitation'
+import { SITE_PHOTOS } from '@/data/sitePhotos'
 import { libraryCategoriesMeta, libraryItems } from '@/data/library'
 import { BRANCH_PAGES } from '@/data/branchPages'
-import { ARTICLE_PLATES } from '@/data/articlePlates'
 import { PROGRAM_IDS, programPath } from '@/data/programs'
 import { PILLARS } from '@/data/searchQuestions'
 
@@ -158,11 +160,25 @@ describe('the articles of the blog plan', () => {
     )
   })
 
-  it('show a photo, or a Korean word of their own', () => {
-    assert.deepEqual(problems(({ slug, post }) => !post.cover && !(slug in ARTICLE_PLATES) && 'no photo and no word'), [])
-    const plates = Object.values(ARTICLE_PLATES)
-    assert.equal(new Set(plates).size, plates.length, 'two articles share a word')
-    for (const word of plates) assert.match(word, /^[가-힣·]{2,4}$/)
+  it('each show a picture of their own, one the site has a description and a credit for', () => {
+    assert.deepEqual(problems(({ post }) => (!post.cover ? 'no picture' : !(post.cover.src in SITE_PHOTOS) && `${post.cover.src} is not in data/sitePhotos.ts`)), [])
+    const covers = written.map(({ post }) => post.cover?.src)
+    assert.equal(new Set(covers).size, covers.length, 'two articles share a picture')
+  })
+
+  it('offer the free class once on the way, not only at the end', () => {
+    assert.deepEqual(
+      problems(({ post }) => {
+        const [before, after] = splitForInvitation(post.content)
+        if (before + after !== post.content) return 'the text changed'
+        if (!after) return !/\]\(\/free-class\)/.test(post.content) && 'no way to the free class before the end'
+        return [
+          ...(!after.startsWith('## ') || after.startsWith('## Sources') ? [`cut at "${after.slice(0, 30)}"`] : []),
+          ...(splitBlocks(before).problems.length || splitBlocks(after).problems.length ? ['cut inside a block'] : []),
+        ]
+      }),
+      []
+    )
   })
 
   it('claim nothing the owner has not confirmed', () => {

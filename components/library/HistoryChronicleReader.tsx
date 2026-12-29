@@ -369,7 +369,7 @@ export function HistoryChronicleReader() {
                 <span className="text-[11px] text-zinc-400 uppercase block">Kukkiwon Standard</span>
                 <strong className="text-zinc-900 dark:text-white block">Standard V-Neck Dobok</strong>
                 <p className="text-zinc-500 leading-relaxed">
-                  White collar for Geup color belts; Red-and-black collar for junior Poom black belts under 15; Black collar for adult Dan ranks.
+                  White collar for Geup colour belts; Red-and-black collar for junior Poom black belts under 15; Black collar for adult Dan ranks.
                 </p>
               </div>
 
@@ -627,7 +627,7 @@ export function HistoryChronicleReader() {
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
-                <strong className="text-zinc-500 block mb-1">3. Gyeokpa (격파)</strong>
+                <strong className="text-zinc-500 block mb-1">3. Kyukpa (격파)</strong>
                 <p className="text-zinc-600 dark:text-zinc-400">
                   Power breaking, speed breaking, and high jumping kicks.
                 </p>

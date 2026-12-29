@@ -112,7 +112,7 @@ export const competitionRulesItems: LibraryItem[] = [
     meaning: 'Exact technique, in line with traditional Kukkiwon geometry.',
     steps: [
       '-0.1 Minor Deduction: Minor tremor of the hand/foot, incorrect fist angle, slight hesitation, or inaccurate chamber height.',
-      '-0.3 Major Deduction: Incorrect stance length (e.g. Ap-koobi shorter than 4.5 foot lengths), incorrect hand placement, or missed movement.',
+      '-0.3 Major Deduction: Incorrect stance length (e.g. Ap-kubi shorter than 4.5 foot lengths), incorrect hand placement, or missed movement.',
       'Side-by-Side Restart (-1.2 Points): Referees assess standard deductions plus two major deductions (-0.6 each / -1.2 total) for restarts.',
       'Origin/Ending Exemption: Deductions are no longer assessed for starting and ending on different spots on the mat.',
       'Lead Arm Accuracy Exemption: Missing lead arm trajectory is evaluated under Presentation rather than an Accuracy deduction.',

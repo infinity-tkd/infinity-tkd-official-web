@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { BRANCH_PAGES, type BranchPageId } from '@/data/branchPages'
+import { coachFaculty } from '@/data/coaches'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
 import { dojangBranches } from '@/data/locations'
 import { membership } from '@/data/pricing'
 import { BranchPageClient } from '@/components/locations/BranchPageClient'
 import { englishArticlePath } from '@/lib/khmerAddress'
+import { reviewHrefOf } from '@/lib/reviews'
 import { pageMetadata } from '@/lib/seo'
 import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/structuredData'
 
@@ -79,6 +81,8 @@ export default async function BranchPage({ params }: { params: Promise<{ branch:
         branchId={found.id}
         classesPerWeek={membership.classesPerWeek}
         firstClassHref={englishArticlePath(FIRST_CLASS_ARTICLE)}
+        team={coachFaculty}
+        reviewHref={reviewHrefOf(found.id)}
       />
     </>
   )

@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [bullying, safety, school, parents, self-defence]
+cover: /photos/belts-in-a-circle.jpg
+coverAlt: "A 3D picture of six rolled belts of different colours in a circle"
 related: [taekwondo-self-control, taekwondo-confidence, is-taekwondo-good-for-kids]
 seoTitle: "Martial Arts for Bullying: What They Can and Can't Do"
 ---

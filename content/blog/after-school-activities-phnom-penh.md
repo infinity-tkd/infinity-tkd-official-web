@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [after school, phnom penh, kids, activities, parents]
+cover: /photos/phnom-penh-riverside.jpg
+coverAlt: "The riverside walk in Phnom Penh, with palm trees and a bench under a cloudy sky"
 related: [kids-activities-phnom-penh, choose-taekwondo-school-phnom-penh, is-taekwondo-good-for-kids]
 seoTitle: "After-School Activities in Phnom Penh: A Parent's Guide"
 ---

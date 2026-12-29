@@ -23,7 +23,7 @@ import { newsItems } from '@/data/news'
 import { isThinCommunity, isThinNews } from '@/lib/indexing'
 import { THEME_COLOR } from '@/lib/themeColor'
 import { buildSiteJsonLd, jsonLdString } from '@/lib/structuredData'
-import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, SHARE_DESCRIPTION, SHARE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo'
+import { CORE_KEYWORDS, FACEBOOK_DOMAIN_VERIFICATION, GOOGLE_SITE_VERIFICATION, SHARE_DESCRIPTION, SHARE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo'
 import './globals.css'
 
 // Self-hosted at build time by next/font: no render-blocking third-party CSS, no layout shift.
@@ -54,7 +54,7 @@ export const viewport: Viewport = {
 
 const DEFAULT_TITLE = 'Infinity Taekwondo | Taekwondo Academy in Phnom Penh, Cambodia'
 const DEFAULT_DESCRIPTION =
-  'Infinity Taekwondo: Kukkiwon Taekwondo classes in Phnom Penh, Cambodia for kids, teens and adults. Poomsae, kicks, self-defense and black belt.'
+  'Infinity Taekwondo: Kukkiwon Taekwondo classes in Phnom Penh, Cambodia for kids, teens and adults. Poomsae, kicks, self-defence and black belt.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     'Taegeuk Poomsae',
     'Freestyle Poomsae',
     'Taekwondo kicks',
-    'Hosinsul self-defense',
+    'Hosinsul self-defence',
     'Martial arts Phnom Penh',
     'Kids martial arts Phnom Penh',
     'Olympic Stadium Taekwondo',
@@ -99,7 +99,10 @@ export const metadata: Metadata = {
     },
   },
   // Becomes <meta name="facebook-domain-verification" content="..."/> in the <head> of the static HTML (see lib/seo.ts).
-  verification: { other: { 'facebook-domain-verification': FACEBOOK_DOMAIN_VERIFICATION } },
+  verification: {
+    ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+    other: { 'facebook-domain-verification': FACEBOOK_DOMAIN_VERIFICATION },
+  },
   openGraph: {
     title: DEFAULT_TITLE,
     description: SHARE_DESCRIPTION,

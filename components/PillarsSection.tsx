@@ -1,7 +1,7 @@
 'use client'
 
 import type { ComponentType } from 'react'
-import { KickArt, ScoreArt, TrigramArt } from '@/components/home/PillarArt'
+import { KickArt, ScoreArt, TrigramArt } from '@/components/PillarArt'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useLanguage } from '@/context/LanguageContext'
 import type { Translations } from '@/data/translations'
@@ -35,7 +35,7 @@ export function PillarsSection() {
           title={t.pillars.title1}
           accent={t.pillars.title2}
           description={t.pillars.subtitle}
-          className="mb-12 sm:mb-16"
+          className="mb-8 sm:mb-12"
         />
 
         <ul className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">

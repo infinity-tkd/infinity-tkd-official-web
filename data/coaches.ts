@@ -1,5 +1,5 @@
 /**
- * The coaches and team (/community). The people themselves live in content/coaches.json, which the content editor
+ * The coaches and team (/community, /about and both dojang pages). The people themselves live in content/coaches.json, which the content editor
  * (/keystatic) saves; this module checks that file and hands the pages the same list as always.
  */
 import raw from '../content/coaches.json' with { type: 'json' }
@@ -13,12 +13,12 @@ export interface CoachProfile {
   role: string
   danRank: string
   division: 'The Dojang' | 'Taekwondo Science' | 'Executive'
-  experience: string
+  experience?: string
   bio: string
   image: string
   specialties: string[]
   certifications: string[]
-  philosophy: string
+  philosophy?: string
   socials: {
     instagram?: string
     facebook?: string
@@ -44,12 +44,12 @@ export const coachFaculty: CoachProfile[] = file('content/coaches.json', raw)
       role: coach.get('role').text(),
       danRank: coach.get('danRank').text(),
       division: coach.get('division').oneOf(COACH_DIVISIONS),
-      experience: coach.get('experience').text(),
+      experience: coach.get('experience').optionalText(),
       bio: coach.get('bio').text(),
       image: coach.get('image').text(),
       specialties: coach.get('specialties').textList(),
       certifications: coach.get('certifications').textList(),
-      philosophy: coach.get('philosophy').text(),
+      philosophy: coach.get('philosophy').optionalText(),
       socials: compact({
         instagram: socials.get('instagram').optionalText(),
         facebook: socials.get('facebook').optionalText(),

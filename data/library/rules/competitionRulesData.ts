@@ -5,7 +5,7 @@
  * Covers the 3 Master Categories:
  * 1. WT Kyorugi (Sparring, Electronic PSS, Best-of-3 Format, Gam-Jeom & IVR)
  * 2. WT Poomsae (Common Foundation, Single Elimination, Recognized Poomsae & Freestyle)
- * 3. Hanmadang (World Taekwondo Hanmadang Breaking, Special Kyokpa & Team Demo)
+ * 3. Hanmadang (World Taekwondo Hanmadang Breaking, Special Kyukpa & Team Demo)
  */
 
 // ==============================================================================
@@ -63,7 +63,7 @@ export const kyorugiGamjeomRules: KyorugiGamjeom[] = [
   { code: 'GAM-10', infraction: 'Attacking the Fallen Opponent', penalty: '+1 Point to Opponent', explanation: 'Striking an opponent whose body has touched the ground.' },
   { code: 'GAM-11', infraction: 'Clinch Attack to Trunk Side/Bottom', penalty: '+1 Point to Opponent', explanation: 'Attacking trunk PSS with the side or bottom of the foot while engaged in a clinch.' },
   { code: 'GAM-12', infraction: 'Clinch Attack to Back of Head PSS', penalty: '+1 Point to Opponent', explanation: 'Attacking the back of head PSS while engaged in a clinch.' },
-  { code: 'GAM-13', infraction: 'Misconduct of Contestant or Coach', penalty: '+1 Point to Opponent', explanation: 'Protesting officials, unsportsmanlike behavior, or unaccredited doctor in doctor chair.' },
+  { code: 'GAM-13', infraction: 'Misconduct of Contestant or Coach', penalty: '+1 Point to Opponent', explanation: 'Protesting officials, unsportsmanlike behaviour, or unaccredited doctor in doctor chair.' },
 ]
 
 export const cadetHeightWeightLimits: CadetHeightClass[] = [
@@ -98,7 +98,7 @@ export const kyorugiHealthBarActions: HealthBarScoringAction[] = [
   { action: 'Valid Turning Kick to Trunk', deduction: '-20 Points', description: 'Turning kick to trunk protector (doubled value).' },
   { action: 'Valid Turning Kick to Head', deduction: '-30 Points', description: 'Turning kick to head protector (doubled value).' },
   { action: 'Gam-jeom Infraction', deduction: '-5 Points', description: 'Penalty deduction assessed immediately to penalized team.' },
-  { action: 'Passive Behavior Penalty', deduction: 'Double Deduction (x2)', description: 'Passive behavior doubles all incoming damage for 10 seconds.' },
+  { action: 'Passive Behaviour Penalty', deduction: 'Double Deduction (x2)', description: 'Passive behaviour doubles all incoming damage for 10 seconds.' },
 ]
 
 // ==============================================================================
@@ -531,13 +531,13 @@ export interface HanmadangDivision {
 
 export const hanmadangEventsData: HanmadangDivision[] = [
   {
-    eventGroup: 'Power Breaking (Kyokpa)',
+    eventGroup: 'Power Breaking (Kyukpa)',
     koreanName: '위력격파',
     events: [
-      { name: 'Fist Breaking (Jumeok Kyokpa)', criteria: 'Maximum standard pine boards broken with single direct punch', apparatus: 'Standard 2.0cm wooden boards' },
-      { name: 'Knifehand Breaking (Sonnal Kyokpa)', criteria: 'Maximum standard pine boards broken with knifehand strike', apparatus: 'Standard 2.0cm wooden boards' },
-      { name: 'Side Kick Breaking (Yop Chagi Kyokpa)', criteria: 'Maximum boards broken with horizontal thrusting side kick', apparatus: 'Standard 2.0cm wooden boards' },
-      { name: 'Back Kick Breaking (Dwit Chagi Kyokpa)', criteria: 'Maximum boards broken with direct turning back kick', apparatus: 'Standard 2.0cm wooden boards' },
+      { name: 'Fist Breaking (Jumeok Kyukpa)', criteria: 'Maximum standard pine boards broken with single direct punch', apparatus: 'Standard 2.0cm wooden boards' },
+      { name: 'Knifehand Breaking (Sonnal Kyukpa)', criteria: 'Maximum standard pine boards broken with knifehand strike', apparatus: 'Standard 2.0cm wooden boards' },
+      { name: 'Side Kick Breaking (Yop Chagi Kyukpa)', criteria: 'Maximum boards broken with horizontal thrusting side kick', apparatus: 'Standard 2.0cm wooden boards' },
+      { name: 'Back Kick Breaking (Dwit Chagi Kyukpa)', criteria: 'Maximum boards broken with direct turning back kick', apparatus: 'Standard 2.0cm wooden boards' },
     ],
   },
   {

@@ -73,7 +73,7 @@ describe('photos', () => {
     for (const [src, { credit }] of Object.entries(SITE_PHOTOS)) {
       if (!credit) continue
       assert.ok(credit.author, src)
-      assert.match(credit.licence, /^(CC0|CC BY(-SA)? \d\.\d|Public domain)$/, src)
+      assert.match(credit.licence, /^(CC0|CC BY(-SA)? \d\.\d( [A-Z]{2})?|Public domain)$/, src)
       assert.match(credit.licenceUrl, /^https:\/\/creativecommons\.org\//, src)
       assert.match(credit.source, /^https:\/\//, src)
     }

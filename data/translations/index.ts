@@ -6,14 +6,15 @@ export interface LanguageOption {
   code: Language
   label: string
   nativeName: string
-  flag: string
+  /** What the language button says on a phone, where the full name does not fit. */
+  short: string
 }
 
 export const languages: LanguageOption[] = [
-  { code: 'en', label: 'English', nativeName: 'English', flag: '🇬🇧' },
-  { code: 'km', label: 'Khmer', nativeName: 'ភាសាខ្មែរ', flag: '🇰🇭' },
-  { code: 'zh', label: 'Chinese', nativeName: '中文', flag: '🇨🇳' },
-  { code: 'ko', label: 'Korean', nativeName: '한국어', flag: '🇰🇷' },
+  { code: 'en', label: 'English', nativeName: 'English', short: 'EN' },
+  { code: 'km', label: 'Khmer', nativeName: 'ភាសាខ្មែរ', short: 'ខ្មែរ' },
+  { code: 'zh', label: 'Chinese', nativeName: '中文', short: '中文' },
+  { code: 'ko', label: 'Korean', nativeName: '한국어', short: '한국어' },
 ]
 
 export type { Translations }

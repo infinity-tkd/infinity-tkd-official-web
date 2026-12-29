@@ -13,25 +13,25 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-brand-red/20 to-transparent',
     translations: {
       km: {
-        title: 'ទម្រង់ក្បាច់ Poomsae (Forms)',
-        subtitle: 'ទម្រង់ស្តង់ដារ Kukkiwon & ទស្សនវិជ្ជា Trigram',
-        description: 'គំរូចលនាការពារ និងវាយលុកស្តង់ដារ តំណាងឱ្យធាតុសកលបុរាណ ចាប់ពី Taegeuk 1 រហូតដល់ទម្រង់ខ្សែក្រវាត់ខ្មៅ Dan។',
+        title: 'Poomsae (មេគុន)',
+        subtitle: 'Taegeuk 1 ដល់ 8 និងមេគុនខ្សែក្រវាត់ខ្មៅ',
+        description: 'លំនាំចលនាដែលបានកំណត់ នៃការទប់ ការវាយ ការទាត់ និងជំហរ ចាប់ពី Taegeuk 1 សម្រាប់អ្នកចាប់ផ្តើមថ្មី រហូតដល់មេគុនកម្រិត Dan ខ្ពស់បំផុត។',
       },
       zh: {
-        title: '公认品势体系 (Poomsae)',
-        subtitle: '国技院官方标准品势与八卦哲学',
-        description: '系统化的攻防套路模式，象征古老宇宙万物法则，涵盖太极一章至黑带高段位品势。',
+        title: '品势 (Poomsae)',
+        subtitle: '太极一至八章与黑带品势',
+        description: '由格挡、击打、踢腿和步法组成的固定套路，从初学者的太极一章到最高段位的品势。',
       },
       ko: {
-        title: '공인 품새 (Poomsae)',
-        subtitle: '국기원 표준 공인 품새 및 팔괘 철학',
-        description: '태극 1장부터 유단자 고단 품새에 이르기까지 공방의 원리와 태극 사상을 집약한 표준 동작 체계입니다.',
+        title: '품새 (Poomsae)',
+        subtitle: '태극 1장부터 8장, 그리고 유단자 품새',
+        description: '막기, 치기, 차기, 서기를 정해진 순서로 이어 가는 동작입니다. 초보자의 태극 1장부터 고단자 품새까지 있습니다.',
       },
     },
   },
   {
     id: 'kicking-fundamentals',
-    title: 'Fundamental Kicking',
+    title: 'Basic kicks',
     koreanTitle: '기본 발차기',
     subtitle: 'The kicks every student learns first',
     description:
@@ -41,25 +41,25 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-amber-500/20 to-transparent',
     translations: {
       km: {
-        title: 'ក្បាច់ទាត់មូលដ្ឋាន',
-        subtitle: 'ការលើកជង្គង់ កម្លាំងត្រគាក & ភាពត្រឹមត្រូវ',
-        description: 'កម្លាំងស្នូលនៃតេក្វាន់ដូ: ទាត់ចំមុខ (Front Kick), ទាត់ផ្អៀង (Roundhouse), ទាត់ចំហៀង (Side Kick) និងទាត់សង្កត់ចុះ (Axe Kick)។',
+        title: 'ការទាត់មូលដ្ឋាន',
+        subtitle: 'ការទាត់ដែលសិស្សគ្រប់រូបរៀនមុនគេ',
+        description: 'ការទាត់ចំមុខ (Front Kick) Roundhouse ទាត់ចំហៀង (Side Kick) ទាត់សង្កត់ចុះ (Axe Kick) និងការទាត់ផ្សេងទៀតដែលជាមូលដ្ឋាននៃអ្វីៗទាំងអស់។',
       },
       zh: {
-        title: '基础腿法 (Fundamental Kicking)',
-        subtitle: '折叠收腿、送髋发力与直线精准打击',
-        description: '跆拳道的核心动力源泉：前踢 (Front Kick)、横踢 (Roundhouse Kick)、侧踢 (Side Kick) 以及下劈 (Axe Kick)。',
+        title: '基础腿法',
+        subtitle: '每位学员最先学的踢法',
+        description: '前踢、横踢、侧踢、下劈，以及其他一切动作所依赖的基本踢法。',
       },
       ko: {
-        title: '기본 발차기 (Fundamental Kicking)',
-        subtitle: '무릎 접기, 골반 회전 및 타격 정확도',
-        description: '태권도의 핵심 기본기: 앞차기, 돌려차기, 옆차기 및 내려차기의 완벽한 역학적 매커니즘을 학습합니다.',
+        title: '기본 발차기',
+        subtitle: '모든 수련생이 가장 먼저 배우는 발차기',
+        description: '앞차기, 돌려차기, 옆차기, 내려차기 등 다른 모든 기술의 바탕이 되는 발차기입니다.',
       },
     },
   },
   {
     id: 'kicking-advanced',
-    title: 'Advanced & Dynamic Kicking',
+    title: 'Advanced kicks',
     koreanTitle: '특수 및 회전 발차기',
     subtitle: 'Jumping, spinning and 540° kicks',
     description:
@@ -69,18 +69,18 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-emerald-500/20 to-transparent',
     translations: {
       km: {
-        title: 'ក្បាច់ទាត់កម្រិតខ្ពស់ & បង្វិលខ្លួន',
-        subtitle: 'Spinning Hooks, ទាត់ 540°, លោតទាត់ & ល្បិចបញ្ឆោត',
+        title: 'ការទាត់កម្រិតខ្ពស់',
+        subtitle: 'ការលោតទាត់ ការទាត់បង្វិល និងការទាត់ 540°',
         description: 'ការទាត់បង្វិលខ្លួន និងលោតទាត់ សម្រាប់ការបង្ហាញ Freestyle Poomsae និងការប្រកួត។',
       },
       zh: {
-        title: '进阶特技与高阶腿法',
-        subtitle: '后旋踢、540°旋风踢、跳跃快攻与虚晃战术',
+        title: '高级腿法',
+        subtitle: '跳踢、旋踢与 540° 踢',
         description: '用于示范、自由品势和比赛的旋转与腾空腿法。',
       },
       ko: {
-        title: '특수 및 회전 발차기 (Advanced Kicking)',
-        subtitle: '뒤후려차기, 540도, 뛰어차기 및 페인트 전술',
+        title: '고급 발차기',
+        subtitle: '뛰어차기, 회전 발차기, 540도 발차기',
         description: '시범, 자유품새, 겨루기에서 쓰는 회전 발차기와 뛰어차기입니다.',
       },
     },
@@ -97,19 +97,19 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-blue-600/20 to-transparent',
     translations: {
       km: {
-        title: 'ក្បាច់ដៃ និងការរារាំង',
-        subtitle: 'ការរារាំង កាំបិតដៃ កែងដៃ & ការដាល់',
-        description: 'ការរារាំងបែបបុរាណ កាំបិតដៃ ការវាយដោយខ្នងដៃ និងកម្លាំងកែងដៃក្នុងចម្ងាយជិត។',
+        title: 'បច្ចេកទេសដៃ',
+        subtitle: 'ការទប់ កាំបិតដៃ កែងដៃ និងការដាល់',
+        description: 'ការទប់ក្រោម កណ្តាល និងលើ កាំបិតដៃ ការដាល់ និងការវាយដោយកែងដៃ។',
       },
       zh: {
-        title: '手部攻防与格挡技术 (Hand Techniques)',
-        subtitle: '精准格挡、手刀防守、贯手、手肘发力与直拳',
-        description: '传统多平面防性格挡、手刀防守姿势、背刀击打以及近距离强力肘击发力机制。',
+        title: '手部技术',
+        subtitle: '格挡、手刀、肘击与冲拳',
+        description: '下段、中段与上段格挡，手刀防守，冲拳和肘击。',
       },
       ko: {
-        title: '손기술 및 막기 (Hand Techniques)',
-        subtitle: '정밀 막기, 손날 수비, 팔굽 치기 및 지르기',
-        description: '상단·중단·하단 막기 궤적, 손날 막기, 바탕손 치기 및 근접 팔굽 타격 메커니즘을 수련합니다.',
+        title: '손기술',
+        subtitle: '막기, 손날, 팔굽, 지르기',
+        description: '아래막기, 몸통막기, 얼굴막기, 손날막기, 지르기와 팔굽치기입니다.',
       },
     },
   },
@@ -125,25 +125,25 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-amber-800/20 to-transparent',
     translations: {
       km: {
-        title: 'ជំហរជើង (Seogi)',
-        subtitle: 'លំនឹងរាងកាយ កម្លាំងទប់ដី & ភាពរហ័សរហួន',
-        description: 'គ្រឹះនៃមេកានិចក្បាច់គុន: ជំហរដើរ (Ap-seogi), ជំហរវែង (Ap-koobi), ជំហរក្រោយ (Dwit-koobi) និងជំហរឆ្មា (Beom-seogi)។',
+        title: 'ជំហរ (Seogi)',
+        subtitle: 'ទម្ងន់ខ្លួនរបស់អ្នកនៅត្រង់ណា និងហេតុអ្វី',
+        description: 'អ្វីដែលបច្ចេកទេសផ្សេងទៀតទាំងអស់ពឹងផ្អែក៖ ជំហរដើរ (Ap-seogi) ជំហរវែង (Ap-kubi) ជំហរក្រោយ (Dwit-kubi) ជំហរខ្លា (Beom-seogi) និងជំហរក្រៀល (Hakdari-seogi)។',
       },
       zh: {
-        title: '步法与站姿体系 (Seogi)',
-        subtitle: '身体重心、地面反作用力与敏捷移动',
-        description: '一切武道力学基石：前行步 (Ap-seogi)、弓步 (Ap-koobi)、三七步/后弓步 (Dwit-koobi)、虎步/猫步 (Beom-seogi) 与鹤腿步 (Hakdari-seogi)。',
+        title: '步法 (Seogi)',
+        subtitle: '重心在哪里，为什么',
+        description: '其他所有技术的立足点：前行步 (Ap-seogi)、弓步 (Ap-kubi)、后弓步 (Dwit-kubi)、虎步 (Beom-seogi) 与鹤立步 (Hakdari-seogi)。',
       },
       ko: {
-        title: '기본 서기 자세 (Seogi)',
-        subtitle: '무게중심 제어, 지면 반발력 및 기동성',
-        description: '모든 무도 역학의 기초: 앞서기, 앞굽이, 뒷굽이, 범서기, 주춤서기 및 학다리서기를 체계적으로 학습합니다.',
+        title: '서기 (Seogi)',
+        subtitle: '무게중심이 어디에 있고, 왜 그런지',
+        description: '다른 모든 기술이 딛고 서는 자세입니다. 앞서기, 앞굽이, 뒷굽이, 범서기, 학다리서기.',
       },
     },
   },
   {
     id: 'hosinsul',
-    title: 'Hosinsul (Practical Self-Defense)',
+    title: 'Hosinsul (self-defence)',
     koreanTitle: '실전 호신술 및 관절기',
     subtitle: 'Escapes, joint locks and staying safe',
     description:
@@ -153,25 +153,25 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-emerald-600/20 to-transparent',
     translations: {
       km: {
-        title: 'Hosinsul (ការការពារខ្លួនជាក់ស្តែង)',
-        subtitle: 'ការដោះការចាប់កដៃ បត់សន្លាក់ ដោះការច្របាច់ក & ដកហូតអាវុធ',
-        description: 'ការការពារខ្លួនជាក់ស្តែងដោយប្រើកម្លាំងបង្វិលសន្លាក់ ការបង្វែរទិសដៅចម្ងាយជិត និងគោលការណ៍ច្បាប់ការពារខ្លួន។',
+        title: 'Hosinsul (ការការពារខ្លួន)',
+        subtitle: 'ការដោះខ្លួន ការចាក់សន្លាក់ និងការរក្សាសុវត្ថិភាព',
+        description: 'របៀបដោះខ្លួនពីការចាប់ គ្រប់គ្រងសន្លាក់ និងចាកចេញដោយសុវត្ថិភាព។ ការដើរចេញតែងតែមកមុនគេ។',
       },
       zh: {
         title: '护身术 (Hosinsul)',
-        subtitle: '解脱抓腕、关节反折锁固、摆脱锁喉与持械防卫制敌',
+        subtitle: '解脱、关节技与自我保护',
         description: '如何挣脱抓握、控制关节并安全离开。能走开时，先走开。',
       },
       ko: {
-        title: '실전 호신술 및 관절기 (Hosinsul)',
-        subtitle: '손목 빼기, 관절 꺾기, 목 조르기 탈출 및 무기 방어술',
-        description: '인체 역학적 지렛대 원리를 활용한 실전 호신술: 손목·옷깃 잡힘 탈출, 관절 꺾기 제압 및 위기 상황 대처 요령을 수련합니다.',
+        title: '호신술 (Hosinsul)',
+        subtitle: '빠져나오기, 관절 꺾기, 안전하게 피하기',
+        description: '잡혔을 때 빠져나오고, 관절을 제어하고, 안전하게 자리를 피하는 방법입니다. 피할 수 있으면 먼저 피합니다.',
       },
     },
   },
   {
     id: 'tricking-acrobatics',
-    title: 'Acrobatics & Tricking',
+    title: 'Tricking',
     koreanTitle: '마샬아츠 트릭킹',
     subtitle: 'Flips and twists for freestyle poomsae',
     description:
@@ -181,8 +181,8 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-purple-600/20 to-transparent',
     translations: {
       km: {
-        title: 'កាយសម្ព័ន្ធ & Tricking',
-        subtitle: 'ការបង្វិលលើអាកាស Corkscrews, B-Twists & ការបំបែកក្តារ',
+        title: 'Tricking',
+        subtitle: 'ការហក់ និងការបង្វិលខ្លួន សម្រាប់ Freestyle Poomsae',
         description: 'ការទាត់តេក្វាន់ដូរួមជាមួយការបង្វិលខ្លួន និងការហោះ សម្រាប់ Freestyle Poomsae និងការបង្ហាញ។',
       },
       zh: {
@@ -191,15 +191,15 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
         description: '跆拳道腿法与空翻、转体相结合，用于自由品势与示范表演。',
       },
       ko: {
-        title: '마샬아츠 트릭킹 & 아크로바틱',
-        subtitle: '공중 회전, 코크스크류, B-트위스트 및 고난도 시범 격파',
+        title: '트릭킹',
+        subtitle: '자유품새를 위한 공중제비와 비틀기',
         description: '태권도 발차기에 공중 회전과 트위스트를 더한 기술로, 자유품새와 시범에서 사용합니다.',
       },
     },
   },
   {
     id: 'history',
-    title: 'History & Heritage',
+    title: 'History',
     koreanTitle: '태권도 역사 & 국기원 유산',
     subtitle: 'From old Korea to the Olympic Games',
     description:
@@ -209,25 +209,25 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-red-600/20 to-transparent',
     translations: {
       km: {
-        title: 'ប្រវត្តិសាស្ត្រ & កេរ្តិ៍ដំណែល',
-        subtitle: 'ឫសគល់បុរាណ សាលាទាំង ៩ & យុគសម័យអូឡាំពិកពិភពលោក',
-        description: 'កាលប្បវត្តិពេញលេញនៃតេក្វាន់ដូចាប់ពីគំនូរផ្នូរសម័យបុរាណ រហូតដល់ការបង្កើត Kukkiwon ឆ្នាំ ១៩៧២ និងឋានៈមេដាយអូឡាំពិក។',
+        title: 'ប្រវត្តិតេក្វាន់ដូ',
+        subtitle: 'ពីកូរ៉េសម័យបុរាណ ដល់កីឡាអូឡាំពិក',
+        description: 'របៀបដែលតេក្វាន់ដូរីកចម្រើន៖ ក្បាច់គុនកូរ៉េបុរាណ សាលាដំបូងៗ (Kwan) Kukkiwon ក្នុងឆ្នាំ ១៩៧២ និងកីឡាអូឡាំពិក។',
       },
       zh: {
-        title: '历史沿革与国技院遗存 (History & Heritage)',
-        subtitle: '千载古武传承、九大古流派与奥运全球化历程',
+        title: '跆拳道历史',
+        subtitle: '从古代朝鲜到奥运会',
         description: '跆拳道的发展：古代朝鲜武艺、最早的道馆（馆）、1972年的国技院，以及奥运会。',
       },
       ko: {
-        title: '태권도 역사 및 국기원 유산 (History & Heritage)',
-        subtitle: '고대 무예 기원, 기간 9대 관 및 올림픽 정식 종목 도약',
-        description: '고구려 고분 벽화 수박희부터 1972년 세계태권도본부 국기원 창설과 올림픽 정식 종목 채택에 이르는 공식 역사 기록입니다.',
+        title: '태권도 역사',
+        subtitle: '옛 한국 무예에서 올림픽까지',
+        description: '태권도가 걸어온 길입니다. 옛 한국 무예, 처음 생긴 관, 1972년 국기원, 그리고 올림픽.',
       },
     },
   },
   {
     id: 'competition-rules',
-    title: 'Competition Rules (Kyorugi & Poomsae)',
+    title: 'Competition rules',
     koreanTitle: '세계연맹 공인 경기 규칙',
     subtitle: 'How points and penalties work',
     description:
@@ -237,19 +237,19 @@ export const libraryCategoriesMeta: LibraryCategoryMeta[] = [
     bgGradient: 'from-blue-600/20 to-transparent',
     translations: {
       km: {
-        title: 'ច្បាប់ប្រកួត (Kyorugi & Poomsae)',
-        subtitle: 'World Kyorugi (៣ ទឹក), Gam-Jeom & ស្តង់ដារពិន្ទុ Poomsae',
-        description: 'សៀវភៅច្បាប់ប្រកួតផ្លូវការរបស់ World Taekwondo: ពិន្ទុ ១-៥, ឧបករណ៍ចាប់សញ្ញាអេឡិចត្រូនិក, ការពិន័យ Gam-jeom, វីដេអូ IVR និងការកាត់ពិន្ទុ Poomsae។',
+        title: 'ច្បាប់ប្រកួត',
+        subtitle: 'របៀបរាប់ពិន្ទុ និងការពិន័យ',
+        description: 'ច្បាប់ប្រកួតរបស់ World Taekwondo ជាពាក្យសាមញ្ញ៖ ពិន្ទុ ការពិន័យ ការពិនិត្យវីដេអូ និងរបៀបដាក់ពិន្ទុ Poomsae។',
       },
       zh: {
-        title: '世界大赛竞技与品势规则 (Competition Rules)',
-        subtitle: 'WT 公认竞技三局两胜制、电子护具、犯规扣分与品势扣分法则',
-        description: '世界跆拳道联盟官方规则全书：1-5分击打计分标准、电子感应阈值、审议申诉卡 (IVR) 及公认品势 4.0/6.0 裁判评分扣分细则。',
+        title: '比赛规则',
+        subtitle: '得分与判罚怎么算',
+        description: '用简单的话解释世界跆拳道联盟的比赛规则：得分、判罚、录像审议，以及品势如何评分。',
       },
       ko: {
-        title: '공인 경기 규칙 (겨루기 & 품새)',
-        subtitle: 'WT 공인 3회전 득점제, 감점 규정, 비디오 판독(IVR) 및 품새 채점 기준',
-        description: '세계태권도연맹(WT) 공인 경기 규칙: 타격별 1~5점 배점, 전자호구 감응도, 감점 처리, 비디오 판독 규정 및 공인품새 감점 기준집입니다.',
+        title: '경기 규칙',
+        subtitle: '점수와 감점은 어떻게 매기나',
+        description: '세계태권도연맹 경기 규칙을 쉬운 말로 풀었습니다. 득점, 감점, 비디오 판독, 품새 채점 방법.',
       },
     },
   },

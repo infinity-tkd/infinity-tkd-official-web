@@ -270,7 +270,7 @@ export default function AchievementsPage() {
         </section>
       )}
 
-      {/* View Switcher Bar (12px radius). Shown only when there are student medalists to switch to. */}
+      {/* View Switcher Bar (12px radius). Shown only when there are student medallists to switch to. */}
       {allStudentCompetitors.length > 0 && (
         <section className="container mx-auto px-4 sm:px-6 mb-8 max-w-4xl">
           <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 p-1.5 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 max-w-lg mx-auto">
@@ -295,7 +295,7 @@ export default function AchievementsPage() {
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
-              <Users className="w-3.5 h-3.5" /> {say('Student Medalists')} ({allStudentCompetitors.length})
+              <Users className="w-3.5 h-3.5" /> {say('Student Medallists')} ({allStudentCompetitors.length})
             </button>
           </div>
         </section>
@@ -322,7 +322,7 @@ export default function AchievementsPage() {
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
                 {selectedView === 'students' ? (
                   <>
-                    {say('Student')} <span className="text-brand-red">{say('Medalist Roster')}</span>
+                    {say('Student')} <span className="text-brand-red">{say('Medallist Roster')}</span>
                   </>
                 ) : (
                   <>
@@ -332,7 +332,7 @@ export default function AchievementsPage() {
               </h2>
               <p className="text-xs text-zinc-500 uppercase tracking-wider mt-0.5">
                 {selectedView === 'students'
-                  ? `${say('Student Medalists')}: ${filteredStudentCompetitors.length}`
+                  ? `${say('Student Medallists')}: ${filteredStudentCompetitors.length}`
                   : say('Choose a result to see the details')}
               </p>
             </div>
@@ -478,7 +478,7 @@ export default function AchievementsPage() {
                               </div>
 
                               <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red bg-brand-red/10 px-2 py-0.5 rounded-lg shrink-0">
-                                {record.studentCompetitors.length} Medalists
+                                {record.studentCompetitors.length} Medallists
                               </span>
                             </div>
                           )}
@@ -721,7 +721,7 @@ export default function AchievementsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-brand-red" /> {say('Participating Student Competitors & Medalists')}
+                      <Users className="w-3.5 h-3.5 text-brand-red" /> {say('Participating Student Competitors & Medallists')}
                     </h4>
                     <span className="text-[11px] text-zinc-400">
                       {selectedTrophy.studentCompetitors.length} Fielded Athletes

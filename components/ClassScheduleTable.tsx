@@ -13,6 +13,7 @@ import { TIMETABLE_KM } from '@/data/khmer/academy'
 import { useKhmerWords } from '@/lib/useKhmer'
 import { dojangBranches, type DayOfWeek } from '@/data/locations'
 import { freeClassHref, startOfClass } from '@/lib/freeClass'
+import { readableTime } from '@/lib/classTime'
 
 /** The timetable names the dojang in the "room" of a class. */
 const branchIdOf = (room: string) => dojangBranches.find((branch) => room.startsWith(branch.name))?.id
@@ -143,7 +144,7 @@ export function ClassScheduleTable() {
                     <div className="space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400">
                       <div className="flex items-center gap-2">
                         <Clock className="w-3.5 h-3.5 text-brand-red shrink-0" />
-                        <span className="font-semibold text-zinc-800 dark:text-zinc-200">{slot.time}</span>
+                        <span className="font-semibold text-zinc-800 dark:text-zinc-200">{readableTime(slot.time)}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <User className="w-3.5 h-3.5 text-zinc-400 shrink-0" />

@@ -582,7 +582,7 @@ export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }:
           >
             <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="mx-auto block w-full max-w-[520px]" aria-hidden="true">
               {/* Clock directions */}
-              <g fill="#71717a" fontSize="9" fontWeight="600" textAnchor="middle">
+              <g fill="#a1a1aa" fontSize="12" fontWeight="600" textAnchor="middle">
                 <text x={VIEW_W / 2} y="20">12</text>
                 <text x={VIEW_W - 16} y={VIEW_H / 2 + 3}>3</text>
                 <text x={VIEW_W / 2} y={VIEW_H - 8}>6</text>
@@ -627,7 +627,7 @@ export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }:
 
               {/* Start point */}
               <rect x={walkthrough.start.x - 7} y={walkthrough.start.y - 7} width="14" height="14" rx="3" fill="#18181b" stroke="#52525b" />
-              <text x={walkthrough.start.x - 14} y={walkthrough.start.y + 24} fill="#a1a1aa" fontSize="9" fontWeight="600">
+              <text x={walkthrough.start.x - 14} y={walkthrough.start.y + 24} fill="#a1a1aa" fontSize="12" fontWeight="600">
                 Start
               </text>
 
@@ -642,7 +642,7 @@ export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }:
                 >
                   <g data-badge={i}>
                     <circle cx={badgeSpots[i].x} cy={badgeSpots[i].y} r="8" fill={step.kihap ? '#EF2F38' : '#27272a'} />
-                    <text x={badgeSpots[i].x} y={badgeSpots[i].y + 3} textAnchor="middle" fill="#fafafa" fontSize="8" fontWeight="700">
+                    <text x={badgeSpots[i].x} y={badgeSpots[i].y + 3.5} textAnchor="middle" fill="#fafafa" fontSize="10" fontWeight="700">
                       {i + 1}
                     </text>
                   </g>
@@ -870,7 +870,7 @@ export default function PoomsaeWalkthrough({ formName, stepTexts, walkthrough }:
                     >
                       {stepNumber}
                     </span>
-                    <span className={cn('line-clamp-2 text-[13px] leading-snug', hidden && 'italic text-zinc-600')}>
+                    <span className={cn('text-[13px] leading-snug', hidden && 'italic text-zinc-600')}>
                       {hidden ? 'Hidden until you answer' : text}
                     </span>
                   </button>

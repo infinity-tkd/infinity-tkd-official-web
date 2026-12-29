@@ -11,6 +11,7 @@ import {
   Sparkles,
   Search,
   RotateCcw,
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   XCircle,
@@ -41,6 +42,7 @@ import {
   RuleCard,
   HosinsulCard,
 } from '@/components/library/TechniqueDisciplineCards'
+import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { khmerDigits } from '@/components/seo/localized'
@@ -91,7 +93,7 @@ interface LibraryHubClientProps {
   items: LibraryItem[]
 }
 
-/** The library hub UI: discipline tiles, search and the full technique encyclopedia. */
+/** The Library's front page: the nine topics, and a list of every technique for a search or on request. */
 export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps) {
   const { t, language, localizeList } = useLanguage()
   const say = useKhmer(LIBRARY_KM)
@@ -100,6 +102,19 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
   const [selectedDifficulty, setSelectedDifficulty] = React.useState<DifficultyLevel | 'all'>('all')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
   const searchBox = useEarlySearch(setSearchQuery)
+  // All 85 cards made the page 34 screens long on a phone, so they wait until someone searches or asks for them.
+  const [showAll, setShowAll] = React.useState(false)
+  const listOpen = showAll || searchQuery.trim() !== ''
+  const topRef = React.useRef<HTMLElement>(null)
+  const openList = (open: boolean) => {
+    setShowAll(open)
+    if (!open) {
+      setSearchQuery('')
+      setSelectedCategory('all')
+      setSelectedDifficulty('all')
+    }
+    topRef.current?.scrollIntoView({ block: 'start' })
+  }
   const [activeItem, setActiveItem] = React.useState<LibraryItem | null>(null)
   const itemDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(activeItem), itemDialogRef)
@@ -223,125 +238,98 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
           </p>
         </div>
 
-        {/* -------------------------------------------------------------------- */}
-        {/* 9 REARRANGED DISCIPLINE TILES (14px radius, compact) */}
-        {/* -------------------------------------------------------------------- */}
-        <section className="mb-12 sm:mb-16">
-          <div className="flex items-center justify-between gap-4 mb-4">
-            <div>
-              <span className="type-kicker mb-1 block text-brand-red">
-                {t.library.disciplinesBadge.replace('{n}', language === 'km' ? khmerDigits(localizedCategories.length) : String(localizedCategories.length))}
-              </span>
-              <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                {t.library.disciplinesTitle}
-              </h2>
-            </div>
-            <span className="type-meta">{language === 'km' ? `${khmerDigits(libraryItems.length)} មេរៀន` : `${libraryItems.length} techniques documented`}</span>
+        {/* Searching, or "Show all", puts the list of techniques in the place of the topics. */}
+        <section ref={topRef} aria-label={t.nav.library} className="mb-20 scroll-mt-4">
+          <div className="relative mx-auto mb-8 max-w-xl sm:mb-10">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" aria-hidden="true" />
+            <input
+              ref={searchBox}
+              type="text"
+              placeholder={t.library.searchPlaceholder}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label={say('Search the library')}
+              className="min-h-[52px] w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-11 pr-4 text-base transition-colors focus:border-brand-red focus:outline-none dark:border-zinc-800 dark:bg-zinc-900"
+            />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-            {localizedCategories.map((cat) => {
-              const Icon = iconMap[cat.iconName] || BookOpen
-              const isSelected = selectedCategory === cat.id
-              const count = libraryItems.filter((i) => i.category === cat.id).length
-              const toggle = () => setSelectedCategory(isSelected ? 'all' : cat.id)
-
-              return (
-                <div
-                  key={cat.id}
-                  onClick={toggle}
-                  className={`group relative flex h-full cursor-pointer flex-col justify-between rounded-2xl border bg-white p-4 text-zinc-900 transition-[border-color,transform] duration-300 ease-out-expo sm:p-5 dark:bg-zinc-900/40 dark:text-white ${
-                    isSelected
-                      ? 'border-brand-red'
-                      : 'border-zinc-200 hover:-translate-y-0.5 hover:border-zinc-300 motion-reduce:hover:translate-y-0 dark:border-zinc-800 dark:hover:border-zinc-700'
-                  }`}
-                >
-                  <div>
-                    <div className="mb-4 flex items-center justify-between gap-2">
-                      <span className="rounded-xl bg-zinc-100 p-2.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="type-meta">
-                        {language === 'km' ? `${khmerDigits(count)} មេរៀន` : `${count} ${count === 1 ? 'entry' : 'entries'}`}
-                      </span>
-                    </div>
-
-                    <span className="type-hangul mb-0.5 block text-zinc-500">{cat.koreanTitle}</span>
-                    <h3 className="text-base font-black uppercase tracking-tight">
-                      {/* Real control for keyboard / screen readers; the tile handles mouse clicks. */}
-                      <button
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          toggle()
-                        }}
-                        className="text-left uppercase focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+          {!listOpen && (
+            <>
+              <h2 className="mb-4 text-lg font-black uppercase tracking-tight text-zinc-900 sm:text-xl dark:text-white">{t.library.disciplinesTitle}</h2>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+                {localizedCategories.map((cat) => {
+                  const Icon = iconMap[cat.iconName] || BookOpen
+                  return (
+                    <li key={cat.id}>
+                      <Link
+                        href={`/library/${cat.id}`}
+                        className="group flex h-full items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-4 transition-colors touch-press hover:border-zinc-400 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-600"
                       >
-                        {cat.title}
-                      </button>
-                    </h3>
-                    <p className="type-body-sm mt-1.5 line-clamp-2">{cat.description}</p>
-                  </div>
+                        <span className="rounded-xl bg-zinc-100 p-2.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-base font-bold leading-snug text-zinc-900 dark:text-white">{cat.title}</span>
+                          <span className="mt-1 block text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{cat.subtitle}</span>
+                        </span>
+                        <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+              <div className="mt-6 flex justify-center">
+                <button type="button" onClick={() => openList(true)} className={buttonStyles({ variant: 'outline', size: 'lg' })}>
+                  {t.library.showAll.replace('{n}', language === 'km' ? khmerDigits(libraryItems.length) : String(libraryItems.length))}
+                </button>
+              </div>
+            </>
+          )}
 
-                  <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs font-semibold dark:border-zinc-800/80">
-                    <span className={isSelected ? 'text-brand-red' : 'text-zinc-500 dark:text-zinc-400'}>
-                      {isSelected ? say('Showing below') : say('Filter list')}
-                    </span>
-                    <Link
-                      href={`/library/${cat.id}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex min-h-[32px] coarse:min-h-[44px] items-center gap-1 text-brand-red transition-opacity hover:opacity-80"
-                    >
-                      {say('Open hub')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* -------------------------------------------------------------------- */}
-        {/* TECHNIQUE ENCYCLOPEDIA & COMPACT CARDS GRID */}
-        {/* -------------------------------------------------------------------- */}
-        <section className="mb-20">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-200 dark:border-zinc-800">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                {t.library.encyclopediaTitle1} <span className="text-brand-red">{t.library.encyclopediaTitle2}</span>
-              </h2>
-              <p className="type-meta mt-1">
-                {language === 'km'
-                  ? `បង្ហាញ ${khmerDigits(filteredItems.length)} ក្នុងចំណោម ${khmerDigits(libraryItems.length)} មេរៀន`
-                  : `Showing ${filteredItems.length} of ${libraryItems.length} techniques`}
-              </p>
+          {listOpen && (
+          <>
+          <div className="mb-6 flex flex-col gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
+                  {t.library.encyclopediaTitle1} <span className="text-brand-red">{t.library.encyclopediaTitle2}</span>
+                </h2>
+                <p className="type-meta mt-1" role="status">
+                  {language === 'km'
+                    ? `បង្ហាញ ${khmerDigits(filteredItems.length)} ក្នុងចំណោម ${khmerDigits(libraryItems.length)} មេរៀន`
+                    : `Showing ${filteredItems.length} of ${libraryItems.length} techniques`}
+                </p>
+              </div>
+              <button type="button" onClick={() => openList(false)} className={buttonStyles({ variant: 'outline', size: 'sm' })}>
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> {t.library.backToTopics}
+              </button>
             </div>
 
-            {/* Controls: Search, Category & Difficulty Pills */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              {/* Search Box */}
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
-                <input
-                  ref={searchBox}
-                  type="text"
-                  placeholder={t.library.searchPlaceholder}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label={say('Search curriculum encyclopedia')}
-                  className="w-full sm:w-56 pl-9 pr-3 py-2 text-base lg:text-sm min-h-[44px] rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-brand-red transition-colors"
-                />
-              </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <label className="flex items-center gap-3 text-sm font-semibold text-zinc-600 dark:text-zinc-400">
+                {t.library.topicLabel}
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value as LibraryCategory | 'all')}
+                  className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white px-3 text-base text-zinc-900 focus:border-brand-red focus:outline-none sm:w-64 sm:flex-none lg:text-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
+                >
+                  <option value="all">{t.library.everyTopic}</option>
+                  {localizedCategories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-              {/* Difficulty Filter Dropdown / Pills */}
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1.5">
                 {(['all', 'Beginner', 'Intermediate', 'Advanced', 'Elite'] as const).map((diff) => (
                   <button
                     key={diff}
+                    type="button"
                     onClick={() => setSelectedDifficulty(diff)}
                     aria-pressed={selectedDifficulty === diff}
-                    className={`type-label min-h-[36px] rounded-lg border px-3 py-1.5 transition-colors duration-200 cursor-pointer ${
+                    className={`type-label min-h-[36px] coarse:min-h-[44px] rounded-lg border px-3 py-1.5 transition-colors duration-200 cursor-pointer ${
                       selectedDifficulty === diff
                         ? 'border-brand-red bg-brand-red text-white'
                         : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
@@ -386,6 +374,8 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
                 <RotateCcw className="w-3.5 h-3.5" /> {say('Reset Filters')}
               </button>
             </div>
+          )}
+          </>
           )}
         </section>
       </div>

@@ -1311,14 +1311,14 @@ export function CompetitionRulesReader() {
 
                   <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
                     <strong className="text-brand-red block font-bold text-xs uppercase">
-                      Grounds for Disqualification for Unsportsmanlike Behavior (DQB)
+                      Grounds for Disqualification for Unsportsmanlike Behaviour (DQB)
                     </strong>
                     <ul className="space-y-1 text-zinc-600 dark:text-zinc-400 text-[13px] list-disc pl-4 leading-relaxed">
                       <li><strong>Physical Assault / Violence:</strong> Attempting to strike or push match officials or corner staff.</li>
                       <li><strong>Electronic PSS Tampering:</strong> Jamming, shielding, or tampering with transmitters/sensors.</li>
                       <li><strong>Field-of-Play Invasion:</strong> Stepping onto contest mat during active combat to disrupt scoring.</li>
                       <li><strong>Collusion / Match Fixing:</strong> Explicit attempts to influence outcomes through illicit deals.</li>
-                      <li><strong>Gross Misconduct:</strong> Severe discriminatory, racist, or abusive behavior in venue.</li>
+                      <li><strong>Gross Misconduct:</strong> Severe discriminatory, racist, or abusive behaviour in venue.</li>
                     </ul>
                   </div>
                 </div>
@@ -1936,7 +1936,7 @@ export function CompetitionRulesReader() {
                 <div className="flex items-center gap-2">
                   <Shield className="w-5 h-5 text-brand-red" />
                   <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
-                    Personal Hygiene, Jewelry &amp; Hair Accessories Regulations
+                    Personal Hygiene, Jewellery &amp; Hair Accessories Regulations
                   </h4>
                 </div>
 
@@ -1953,14 +1953,14 @@ export function CompetitionRulesReader() {
                     </ul>
                   </div>
 
-                  {/* Jewelry & Headwear */}
+                  {/* Jewellery & Headwear */}
                   <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
                     <strong className="text-zinc-900 dark:text-white block font-bold uppercase">
-                      2. Jewelry &amp; Head Coverings
+                      2. Jewellery &amp; Head Coverings
                     </strong>
                     <ul className="space-y-1 text-zinc-600 dark:text-zinc-400 list-disc pl-4">
-                      <li>The <strong>ONLY jewelry permitted are earrings flush to the ear</strong>.</li>
-                      <li>No other jewelry or piercings may be worn on the field of play.</li>
+                      <li>The <strong>ONLY jewellery permitted are earrings flush to the ear</strong>.</li>
+                      <li>No other jewellery or piercings may be worn on the field of play.</li>
                       <li>Inspection desk may request earring removal if safety concerns arise.</li>
                       <li>No hats or head items permitted except for <strong>religious coverings</strong>.</li>
                     </ul>

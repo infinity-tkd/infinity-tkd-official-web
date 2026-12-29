@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [shy, confidence, kids, parents, first class]
+cover: /photos/one-white-belt.jpg
+coverAlt: "A 3D picture of one small white belt, rolled up, on a large empty mat"
 related: [what-to-expect-at-your-first-taekwondo-class, taekwondo-confidence, best-age-to-start-taekwondo]
 seoTitle: "Taekwondo for Shy Kids: How to Help Them Start"
 ---

@@ -25,7 +25,7 @@ export const historyTimelineData: TimelineMilestone[] = [
     koreanTitle: '고조선 & 고대 생존 무예의 기원',
     keyFigures: 'Ancient Tribal Leaders, Frontier Cadets',
     summary:
-      'In ancient times, children and adults were actively encouraged to learn bare-handed martial arts because combat techniques were essential for individual survival, hunting, and tribal community defense.',
+      'In ancient times, children and adults were actively encouraged to learn bare-handed martial arts because combat techniques were essential for individual survival, hunting, and tribal community defence.',
     details: [
       'Martial arts served as a primary means of personal social advancement and national tribal survival.',
       'Ritual martial tournaments were held during agricultural festivals such as Yeonggo and Dongmaeng.',
@@ -46,7 +46,7 @@ export const historyTimelineData: TimelineMilestone[] = [
     details: [
       'Murals in the Myung-Chong (Muyongchong) royal tomb depict two martial artists sparring in upright stances.',
       'Warriors studied classical literature, history, ethics, and martial combat simultaneously.',
-      'Subak served as the primary physical training foundation for northern frontier defense.',
+      'Subak served as the primary physical training foundation for northern frontier defence.',
     ],
     tagColor: '#EF2F38',
   },
@@ -85,7 +85,7 @@ export const historyTimelineData: TimelineMilestone[] = [
       'Subak proficiency was mandatory for all royal bodyguard cadets protecting the king.',
       'King Uijong and King Myeongjong hosted national tournaments in palace courtyards.',
       'Distinguished martial artists were promoted directly to general and minister officer ranks.',
-      'Widely practiced not only by palace soldiers, but also celebrated as athletic folk games among the public.',
+      'Widely practised not only by palace soldiers, but also celebrated as athletic folk games among the public.',
     ],
     tagColor: '#09BB00',
   },
@@ -140,7 +140,7 @@ export const historyTimelineData: TimelineMilestone[] = [
     koreanTitle: '광복 후 기간 5대 관(五大館) 개원 & 택견 발차기 융합',
     keyFigures: '5 Kwan Founders (Chung Do Kwan, Song Moo Kwan, Moo Duk Kwan, Chang Moo Kwan, Jidokwan)',
     summary:
-      'Immediately after the 1945 liberation, returning Korean masters opened the Five Kwans in Seoul. As years progressed, new techniques centered on dynamic Taekkyeon-inspired kicks established unique Korean characteristics.',
+      'Immediately after the 1945 liberation, returning Korean masters opened the Five Kwans in Seoul. As years progressed, new techniques centred on dynamic Taekkyeon-inspired kicks established unique Korean characteristics.',
     details: [
       'Original Five Kwans: Chung Do Kwan, Song Moo Kwan, Moo Duk Kwan, Chang Moo Kwan, Jidokwan.',
       'Developed high-velocity jumping and spinning kicks distinct from rigid Japanese karate.',
@@ -196,7 +196,7 @@ export const historyTimelineData: TimelineMilestone[] = [
     koreanTitle: '국제 사범 파견 & 미주·유럽·아시아 글로벌 보급',
     keyFigures: 'Korean Master Pioneers (Jhoon Rhee, Lee Chong-woo, Nam Tae-hi, etc.)',
     summary:
-      'During the 1960s, master demonstration teams traveled across Asia, Europe, and the United States, dispatching resident Korean grandmasters to open dojangs globally.',
+      'During the 1960s, master demonstration teams travelled across Asia, Europe, and the United States, dispatching resident Korean grandmasters to open dojangs globally.',
     details: [
       'Dispatched pioneering instructors across North America, Europe, Southeast Asia, and Africa.',
       'Introduced chest protectors (Hogu) and safety equipment for fast, dynamic sparring.',
@@ -314,8 +314,8 @@ export const historyTimelineData: TimelineMilestone[] = [
       'The National Assembly of the Republic of Korea enacted a landmark statutory law formally and legally declaring Taekwondo as the sovereign National Martial Art (Kukki Taekwondo) of Korea.',
     details: [
       'Article 3-2 of the Taekwondo Promotion Act was amended to permanently codify state preservation and support.',
-      'Affirmed Taekwondo as a global martial sport for self-defense, health, mental training, and lifetime success.',
-      'Practiced by over 100 million people across 213 Member National Associations worldwide.',
+      'Affirmed Taekwondo as a global martial sport for self-defence, health, mental training, and lifetime success.',
+      'Practised by over 100 million people across 213 Member National Associations worldwide.',
     ],
     tagColor: '#EF2F38',
   },

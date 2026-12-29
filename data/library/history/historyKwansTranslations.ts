@@ -549,7 +549,7 @@ export function getLocalizedKwans(lang: string): LocalizedKwanItem[] {
           location: 'Seoul',
           kwanNumber: 8,
           lineageRoot: 'YMCA Kwon Bop Bu / Chang Moo Kwan lineage',
-          characteristics: 'Practical self-defense applications, rapid forward blitz combinations, and rigorous moral character requirements.',
+          characteristics: 'Practical self-defence applications, rapid forward blitz combinations, and rigorous moral character requirements.',
           prominentMasters: ['Hong Jong-pyo', 'Park Chul-hee', 'Lee Kum-hong'],
           historicalLegacy: 'Established by senior disciples of the early Chang Moo Kwan. Master Lee Kum-hong later served as Secretary-General of World Taekwondo (WT) through multiple Olympic Games.',
         },

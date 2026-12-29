@@ -32,6 +32,7 @@ import {
   Footprints,
   Volume2,
 } from 'lucide-react'
+import { labelled } from '@/lib/labelled'
 import { getSafeVideoEmbedUrl } from '@/lib/videoHelper'
 import { BlackBeltStripesBadge } from '@/components/library/BlackBeltStripesBadge'
 import {
@@ -371,6 +372,7 @@ export function TechniqueDetailClient({
 
             {/* Visualizer Interactive Floor Plan */}
             <WangFloorPlanVisualizer
+              language={language}
               trigramLines={item.taegeukPhilosophy.trigramLines}
               wangFloorPlanLines={item.taegeukPhilosophy.wangFloorPlanLines}
               formName={item.name}
@@ -449,16 +451,14 @@ export function TechniqueDetailClient({
                   <Flame className="w-4 h-4" /> {say('8 WT Performance Principles & Criteria')}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  {item.taegeukPhilosophy.executionPrinciples.map((principle, idx) => (
+                  {item.taegeukPhilosophy.executionPrinciples.map(labelled).map(({ label, text }, idx) => (
                     <div
                       key={idx}
                       className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 space-y-1"
                     >
-                      <span className="font-bold text-zinc-900 dark:text-white block">
-                        {principle.split(':')[0]}
-                      </span>
+                      {label && <span className="font-bold text-zinc-900 dark:text-white block">{label}</span>}
                       <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                        {principle.split(':')[1]}
+                        {text}
                       </p>
                     </div>
                   ))}
@@ -831,7 +831,8 @@ export function TechniqueDetailClient({
         </div>
 
         {/* Dynamic Step / Timeline / Rules Breakdown Section (14px radius) */}
-        {item.steps && item.steps.length > 0 && (
+        {/* A form with a walkthrough already lists its movements there, once. */}
+        {!walkthrough && item.steps && item.steps.length > 0 && (
           <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-10 mb-10">
             <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight mb-6 flex items-center gap-2 text-zinc-900 dark:text-white">
               <StepIcon className="w-5 h-5 text-brand-red" /> {stepSectionTitle}

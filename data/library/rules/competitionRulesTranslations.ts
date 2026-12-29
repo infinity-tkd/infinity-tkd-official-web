@@ -327,7 +327,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       p4Val: 'Tech 6.0 (Skills #1-6) + Pres 4.0',
       h1: 'Power Breaking',
       h1Val: 'Fist, Knifehand, Side, Back',
-      h2: 'Special Kyokpa',
+      h2: 'Special Kyukpa',
       h2Val: 'High Jump, Long Jump, Spins',
       h3: 'Creative & Demo',
       h3Val: 'Creative Poomsae & Team Demo',
@@ -561,8 +561,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
 
     hanmadang: {
       title: 'World Taekwondo Hanmadang International Regulations',
-      sub: 'The global celebration of Taekwondo martial arts culture: Power Breaking, Special Kyokpa, and Team Demos.',
-      powerBreakingTitle: 'Power Breaking (Kyokpa) Standards',
+      sub: 'The global celebration of Taekwondo martial arts culture: Power Breaking, Special Kyukpa, and Team Demos.',
+      powerBreakingTitle: 'Power Breaking (Kyukpa) Standards',
       specialKyokpaTitle: 'Special High Jump & Long Distance Breaking',
       creativeTitle: 'Creative Poomsae & All-Around Team Demonstration',
     },
@@ -618,7 +618,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       p4Val: 'បច្ចេកទេស ៦.០ (ជំនាញ ១-៦) + សម្តែង ៤.០',
       h1: 'ការបំបែកកម្លាំង',
       h1Val: 'ម៉ាត់, បាតដៃកាំបិត, ទាត់ចំហៀង, ទាត់បកក្រោយ',
-      h2: 'ការបំបែកពិសេស Kyokpa',
+      h2: 'ការបំបែកពិសេស Kyukpa',
       h2Val: 'លោតខ្ពស់, លោតឆ្ងាយ, បង្វិល',
       h3: 'មេគុនច្នៃប្រឌិត & សម្តែង',
       h3Val: 'Poomsae ច្នៃប្រឌិត & សម្តែងជាក្រុម',
@@ -853,8 +853,8 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
     hanmadang: {
       title: 'បទប្បញ្ញត្តិអន្តរជាតិ World Taekwondo Hanmadang',
       sub: 'ការអបអរសាទរវប្បធម៌ក្បាច់គុនតេក្វាន់ដូពិភពលោក: ការបំបែកកម្លាំង ការបំបែកពិសេស និងការសម្តែងជាក្រុម។',
-      powerBreakingTitle: 'ស្តង់ដារការបំបែកកម្លាំង (Power Breaking Kyokpa)',
-      specialKyokpaTitle: 'ការបំបែកលោតខ្ពស់ & លោតចម្ងាយឆ្ងាយ (Special Kyokpa)',
+      powerBreakingTitle: 'ស្តង់ដារការបំបែកកម្លាំង (Power Breaking Kyukpa)',
+      specialKyokpaTitle: 'ការបំបែកលោតខ្ពស់ & លោតចម្ងាយឆ្ងាយ (Special Kyukpa)',
       creativeTitle: 'មេគុនច្នៃប្រឌិត & ការសម្តែងក្បាច់គុនជាក្រុម (All-Around Team Demo)',
     },
 
@@ -1145,7 +1145,7 @@ export const competitionRulesI18n: Record<string, CompetitionRulesDictionary> = 
       title: '世界跆拳道汉玛当 (Hanmadang) 国际大会竞技规则',
       sub: '全球跆拳道武道文化的巅峰盛会：威力击破、高空特技击破与全能团体武道示范。',
       powerBreakingTitle: '传统威力击破技术规范 (Power Breaking)',
-      specialKyokpaTitle: '高空跳跃与超远距离特技击破 (Special Kyokpa)',
+      specialKyokpaTitle: '高空跳跃与超远距离特技击破 (Special Kyukpa)',
       creativeTitle: '创意品势与全能团体武道演武示范 (All-Around Team Demo)',
     },
 
@@ -1578,7 +1578,7 @@ export function getLocalizedGamjeomRules(lang: string): LocalizedGamjeom[] {
         { code: 'GAM-10', infraction: 'Attacking the Fallen Opponent', penalty: '+1 Point to Opponent', explanation: 'Striking an opponent whose body has touched the ground.' },
         { code: 'GAM-11', infraction: 'Clinch Attack to Trunk Side/Bottom', penalty: '+1 Point to Opponent', explanation: 'Attacking trunk PSS with the side or bottom of the foot while engaged in a clinch.' },
         { code: 'GAM-12', infraction: 'Clinch Attack to Back of Head PSS', penalty: '+1 Point to Opponent', explanation: 'Attacking the back of head PSS while engaged in a clinch.' },
-        { code: 'GAM-13', infraction: 'Misconduct of Contestant or Coach', penalty: '+1 Point to Opponent', explanation: 'Protesting officials, unsportsmanlike behavior, or unaccredited doctor in doctor chair.' },
+        { code: 'GAM-13', infraction: 'Misconduct of Contestant or Coach', penalty: '+1 Point to Opponent', explanation: 'Protesting officials, unsportsmanlike behaviour, or unaccredited doctor in doctor chair.' },
       ]
   }
 }

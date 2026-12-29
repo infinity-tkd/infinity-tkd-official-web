@@ -111,9 +111,9 @@ export default function BlogIndexPage() {
             <CtaBanner
               eyebrow={say('Train with us')}
               title={say('Ready to step on the mat?')}
-              description={say('Book a free trial class at either of our Phnom Penh dojangs and meet the coaching team.')}
+              description={say('Your first class is free, at either of our Phnom Penh dojangs.')}
               href="/free-class"
-              label={say('Book a free trial')}
+              label={say('Book a free class')}
             />
           </div>
         </div>

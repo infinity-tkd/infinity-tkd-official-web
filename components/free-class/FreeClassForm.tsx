@@ -13,6 +13,7 @@ import { branchPagePath } from '@/data/branchPages'
 import { FREE_CLASS_COPY } from '@/data/freeClassCopy'
 import { HEARD_FROM, HEARD_QUESTION } from '@/data/heardFrom'
 import { KIDS_CLASS_TIMES, dojangBranches } from '@/data/locations'
+import { readableTime } from '@/lib/classTime'
 import { useEarlyForm } from '@/lib/earlyTyping'
 import {
   NO_NOTE,
@@ -132,7 +133,7 @@ export function FreeClassForm() {
   // A day or time that the chosen dojang does not have counts as "not chosen", on the screen and in what is sent.
   const choice = validChoice(form)
   const slots = choice.day ? classSlots(choice.branch, choice.day, choice.age) : []
-  const slotLabel = (slot: string) => (KIDS_CLASS_TIMES.includes(slot) ? `${slot} (${t.schedule.kidsClass})` : slot)
+  const slotLabel = (slot: string) => (KIDS_CLASS_TIMES.includes(slot) ? `${readableTime(slot)} (${t.schedule.kidsClass})` : readableTime(slot))
 
   const set = (field: keyof typeof EMPTY_FORM) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { value } = event.target
@@ -144,7 +145,7 @@ export function FreeClassForm() {
     age: choice.age ? copy.ages[choice.age as StudentAgeId] : '...',
     branch: branchName ? shortBranchName(branchName) : copy.notSure,
     when: choice.day
-      ? `${t.schedule.days[choice.day as keyof typeof t.schedule.days]}, ${choice.time || copy.anyTime}`
+      ? `${t.schedule.days[choice.day as keyof typeof t.schedule.days]}, ${readableTime(choice.time) || copy.anyTime}`
       : copy.anyDay,
   })
 

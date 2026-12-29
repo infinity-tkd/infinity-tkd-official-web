@@ -6,6 +6,8 @@ updated: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [kids, parents, benefits, research, fitness]
+cover: /photos/folded-uniform-white-belt.jpg
+coverAlt: "A 3D picture of a folded white uniform tied with a white belt"
 featured: true
 related: [best-age-to-start-taekwondo, is-taekwondo-safe-for-kids, taekwondo-focus-school]
 seoTitle: "Is Taekwondo Good for Kids? What Research Shows"
@@ -61,7 +63,7 @@ Skip the first class when you judge, because everything is new. After about eigh
 
 Three yeses are a good sign. If the third answer is no, talk to the coach before you change the sport.
 
-At Infinity children can start [from age 4](/programs/kids-taekwondo), in groups by age. Classes last 90 to 120 minutes, two a week. The [first class is free](/free-class), so you can see how your child takes to it before paying anything.
+At Infinity children can start [from age 4](/programs/kids-taekwondo). Classes last 90 to 120 minutes, two a week. The [first class is free](/free-class), so you can see how your child takes to it before paying anything.
 
 {% faq question="Is Taekwondo or football better for my child?" %}
 We know of no study that shows one is better. Football gives more running and teamwork; Taekwondo gives more balance, flexibility and work on one's own goals. The better one is the one your child will still want to do in March.

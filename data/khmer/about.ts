@@ -94,6 +94,14 @@ export const ABOUT_KM = {
 
   // Our journey
   'Our story': 'រឿងរបស់យើង',
+  'Our founders': 'ស្ថាបនិករបស់យើង',
+  'In May 2023 they won bronze for Cambodia in freestyle poomsae at the SEA Games in Phnom Penh. On 16 August 2025 they opened Infinity Taekwondo in the same city.':
+    'នៅខែឧសភា ឆ្នាំ ២០២៣ ពួកគាត់បានឈ្នះមេដាយសំរិទ្ធសម្រាប់កម្ពុជា ក្នុង Freestyle Poomsae នៅស៊ីហ្គេមក្នុងរាជធានីភ្នំពេញ។ នៅថ្ងៃទី ១៦ ខែសីហា ឆ្នាំ ២០២៥ ពួកគាត់បានបើក អុីនហ្វីនីធី តេក្វាន់ដូ នៅទីក្រុងដដែល។',
+  'They teach traditional Kukkiwon Taekwondo and freestyle poomsae, from age 4 upwards, and want to help 1,000 students in Cambodia reach a black belt by 2030.':
+    'ពួកគាត់បង្រៀនតេក្វាន់ដូប្រពៃណី Kukkiwon និង Freestyle Poomsae ចាប់ពីអាយុ ៤ ឆ្នាំឡើងទៅ ហើយចង់ជួយសិស្ស ១,០០០ នាក់នៅកម្ពុជាឱ្យទទួលបានខ្សែក្រវាត់ខ្មៅត្រឹមឆ្នាំ ២០៣០។',
+  'Founder & CEO': 'ស្ថាបនិក និងនាយកប្រតិបត្តិ',
+  'Co-Founder & Coach, 3rd Dan': 'សហស្ថាបនិក និងគ្រូបង្វឹក កម្រិត ៣ ដាន់',
+  'Why we founded the school': 'ហេតុអ្វីយើងបង្កើតសាលានេះ (ភាសាអង់គ្លេស)',
   'The journey of': 'ដំណើររបស់',
   'Infinity Taekwondo': 'អុីនហ្វីនីធី តេក្វាន់ដូ',
   'From the SEA Games podium in 2023 to two dojangs in Phnom Penh, and the goals ahead.':
@@ -122,8 +130,6 @@ export const ABOUT_KM = {
 
   // The team dialog (shown once a profile is added)
   'Our team': 'ក្រុមរបស់យើង',
-  'Close dialog': 'បិទ',
-  'Credentials & Dan Ranks': 'វិញ្ញាបនបត្រ និងកម្រិត Dan',
   'Contact Dojang': 'ទាក់ទងដូជាំង',
 
   // Partners and the closing invitation
@@ -133,11 +139,10 @@ export const ABOUT_KM = {
   'The Taekwondo organisations we follow, and the people who work with us.': 'អង្គការតេក្វាន់ដូដែលយើងធ្វើតាម និងអ្នកដែលធ្វើការជាមួយយើង។',
   'See all partners': 'មើលដៃគូទាំងអស់',
   View: 'មើល',
-  'Free trial': 'រៀនសាកល្បងឥតគិតថ្លៃ',
+  'Free class': 'ថ្នាក់ឥតគិតថ្លៃ',
   'Come and try a class': 'សូមមកសាកល្បងមួយថ្នាក់',
   'Train at our Kouk Khleang headquarters or our Olympic Stadium branch with SEA Games medallists Keo Moni and Chon Sovan.':
     'ហ្វឹកហាត់នៅទីស្នាក់ការកណ្តាលគោកឃ្លាង ឬសាខាពហុកីឡដ្ឋានជាតិអូឡាំពិក ជាមួយអ្នកឈ្នះមេដាយស៊ីហ្គេម Keo Moni និង Chon Sovan។',
-  'Book Free Trial': 'ចុះឈ្មោះរៀនសាកល្បង',
   'View Dojang Branches': 'មើលសាខារបស់យើង',
 } as const
 

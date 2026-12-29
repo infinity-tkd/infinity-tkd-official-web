@@ -645,7 +645,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
                 <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950/20 border border-zinc-200 dark:border-zinc-800/60">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
-                    Partner Behavior Mode
+                    Partner Behaviour Mode
                   </span>
                   <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
                     {activeSafetyTier.resistanceDesc}
@@ -835,7 +835,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                aria-label="Search self-defense techniques"
+                aria-label="Search self-defence techniques"
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl text-base lg:text-sm min-h-[44px] bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-brand-red dark:text-white placeholder:text-zinc-400"
               />
             </div>
@@ -932,7 +932,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
           {filteredItems.length === 0 && (
             <div className="p-12 text-center rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
               <Shield className="w-10 h-10 text-zinc-400 mx-auto mb-3 opacity-40" />
-              <p className="text-sm text-zinc-500">No self-defense techniques match your filter query.</p>
+              <p className="text-sm text-zinc-500">No self-defence techniques match your filter query.</p>
             </div>
           )}
         </div>
@@ -1394,7 +1394,7 @@ export function HosinsulMasterExplorer({ items }: HosinsulMasterExplorerProps) {
             </div>
           </div>
 
-          {/* The 4-Stage Legal Self-Defense Framework */}
+          {/* The 4-Stage Legal Self-Defence Framework */}
           <div className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
             <h3 className="text-xl font-black text-zinc-900 dark:text-white uppercase tracking-tight mb-6">
               {vitalPointsGuide.legalFramework.title}

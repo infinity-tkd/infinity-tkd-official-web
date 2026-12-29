@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Training and Performance
 tags: [stretching, flexibility, beginners, warm-up]
+cover: /photos/high-kick-on-the-stairs.jpg
+coverAlt: "A black belt on a long outdoor staircase, leaning back with one leg straight up"
 related: [how-to-kick-higher, preventing-taekwondo-injuries, taekwondo-workout-at-home]
 seoTitle: "10-Minute Taekwondo Stretching Routine"
 ---

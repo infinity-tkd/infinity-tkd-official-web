@@ -3,7 +3,6 @@ import { ArrowRight, Clock } from 'lucide-react'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { cn } from '@/lib/utils'
 import { KhmerText } from '@/components/ui/KhmerText'
-import { ARTICLE_PLATES } from '@/data/articlePlates'
 import { BLOG_KM } from '@/data/khmer/blog'
 import { formatPostDate, type BlogPostMeta } from '@/lib/blog'
 import { khmerText, khmerWords } from '@/lib/khmerText'
@@ -24,7 +23,7 @@ interface PostCardProps {
 
 function CoverImage({ post, priority, sizes }: { post: BlogPostMeta; priority?: boolean; sizes: string }) {
   if (!post.cover) {
-    // No cover photo: the Korean word for the article's subject, so text-only posts still look intentional.
+    // An article added before its photo: the Korean word for Taekwondo, so the card still looks intentional.
     return (
       <div
         aria-hidden="true"
@@ -32,7 +31,7 @@ function CoverImage({ post, priority, sizes }: { post: BlogPostMeta; priority?: 
       >
         {/* A faint watermark: CSS-generated, so it is decoration rather than text to read. */}
         <span
-          data-glyph={ARTICLE_PLATES[post.slug] ?? '태권도'}
+          data-glyph="태권도"
           className="select-none text-6xl sm:text-7xl font-black tracking-tighter text-zinc-300 dark:text-zinc-800 before:content-[attr(data-glyph)]"
         />
       </div>

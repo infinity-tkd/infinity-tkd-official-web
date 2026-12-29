@@ -14,7 +14,7 @@ const NO_PERSONAL_DETAILS = [/\bAge\s*\d/i, /\baged?\s+\d/i, /Training since/i, 
 const spotlights = contentList('students', 'spotlights').length
 const promotions = contentList('students', 'promotions').length
 const coaches = contentList('coaches', 'coaches').length
-const medalists = contentList('achievements', 'records').filter((record) => Array.isArray(record.competitors) && record.competitors.length > 0).length
+const medallists = contentList('achievements', 'records').filter((record) => Array.isArray(record.competitors) && record.competitors.length > 0).length
 
 test.describe('/community: student spotlights', () => {
   test.skip(spotlights === 0, 'no student spotlight is published yet')
@@ -91,7 +91,7 @@ test.describe('/community: with nobody to show yet', () => {
     await page.goto('/community')
     await expect(page.getByRole('heading', { level: 2, name: 'Profiles coming soon' })).toBeVisible()
     await expect(page.locator('main').getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about')
-    await expect(page.locator('main').getByRole('link', { name: /Book Free Trial/i })).toHaveAttribute('href', '/free-class')
+    await expect(page.locator('main').getByRole('link', { name: 'Book a free class' })).toHaveAttribute('href', '/free-class')
 
     // Nothing to filter or switch between, and no person's picture of any kind.
     await expect(page.getByLabel(/Search (coaches|students)/)).toHaveCount(0)
@@ -118,13 +118,13 @@ test.describe('/community: with nobody to show yet', () => {
   }
 })
 
-test.describe('/achievements: medalists', () => {
-  test.skip(medalists === 0, 'no student medalist is published yet')
+test.describe('/achievements: medallists', () => {
+  test.skip(medallists === 0, 'no student medallist is published yet')
 
   test('show a name, belt, medal and result, and the profile shows no age', async ({ page }) => {
     await setPrefs(page)
     await page.goto('/achievements')
-    await page.getByRole('button', { name: /Student Medalists/ }).click()
+    await page.getByRole('button', { name: /Student Medallists/ }).click()
     const first = page.locator('[role="button"]', { hasText: /Gold|Silver|Bronze|Special Honor|Finalist/ }).first()
     await first.scrollIntoViewIfNeeded()
     await first.click()
@@ -137,13 +137,13 @@ test.describe('/achievements: medalists', () => {
   })
 })
 
-test.describe('/achievements: with no student medalists yet', () => {
-  test.skip(medalists > 0, 'the page has student medalists to show')
+test.describe('/achievements: with no student medallists yet', () => {
+  test.skip(medallists > 0, 'the page has student medallists to show')
 
-  test('has no student-medalists switch, because there is nothing to switch to', async ({ page }) => {
+  test('has no student-medallists switch, because there is nothing to switch to', async ({ page }) => {
     await setPrefs(page)
     await page.goto('/achievements')
-    await expect(page.getByRole('button', { name: /Student Medalists/ })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Student Medallists/ })).toHaveCount(0)
     await expect(page.locator('main [role="button"]').first()).toBeVisible()
   })
 })

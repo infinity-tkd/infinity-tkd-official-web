@@ -1,0 +1,84 @@
+{
+  "/pricing": {
+    "file": "/share/prices-1.jpg",
+    "photo": "/photos/folded-uniform-white-belt.jpg",
+    "at": "50% 50%",
+    "headline": [
+      "Start for $79,",
+      "with uniform and",
+      "first month."
+    ],
+    "khmer": "ចាប់ផ្តើមត្រឹម $79 រួមមានឯកសណ្ឋានពណ៌ស និងខែដំបូង",
+    "shows": "a folded white uniform tied with a white belt",
+    "price": 79
+  },
+  "/free-class": {
+    "file": "/share/free-class-1.jpg",
+    "photo": "/photos/high-kick-at-sunset.jpg",
+    "at": "50% 50%",
+    "headline": [
+      "Your first class",
+      "is free."
+    ],
+    "khmer": "ថ្នាក់ដំបូងមិនគិតថ្លៃ ចាប់ពីអាយុ ៤ ឆ្នាំ",
+    "shows": "a black belt kicking high in the air at sunset"
+  },
+  "/programs/kids-taekwondo": {
+    "file": "/share/kids-1.jpg",
+    "photo": "/photos/white-belts-in-four-sizes.jpg",
+    "at": "100% 50%",
+    "headline": [
+      "Taekwondo",
+      "for kids,",
+      "from age 4."
+    ],
+    "khmer": "តេក្វាន់ដូសម្រាប់កុមារ ចាប់ពីអាយុ ៤ ឆ្នាំ",
+    "shows": "four rolled white belts, from small to large"
+  },
+  "/programs/teen-taekwondo": {
+    "file": "/share/teens-1.jpg",
+    "photo": "/photos/flying-kick-at-a-board.jpg",
+    "at": "40% 45%",
+    "headline": [
+      "Taekwondo",
+      "for teens,",
+      "12 to 17."
+    ],
+    "khmer": "តេក្វាន់ដូសម្រាប់យុវវ័យអាយុ ១២ ដល់ ១៧ ឆ្នាំ",
+    "shows": "a black belt kicking up at a wooden board"
+  },
+  "/programs/adult-taekwondo": {
+    "file": "/share/adults-1.jpg",
+    "photo": "/photos/four-black-belts.jpg",
+    "at": "50% 40%",
+    "headline": [
+      "Taekwondo",
+      "for adults."
+    ],
+    "khmer": "តេក្វាន់ដូសម្រាប់មនុស្សពេញវ័យ",
+    "shows": "four black belts"
+  },
+  "/locations/olympic-stadium": {
+    "file": "/share/olympic-stadium-1.jpg",
+    "photo": "/photos/stadium-two-black-belts.jpg",
+    "at": "50% 50%",
+    "headline": [
+      "Our dojang at",
+      "Olympic Stadium."
+    ],
+    "khmer": "តេក្វាន់ដូនៅពហុកីឡដ្ឋានជាតិអូឡាំពិក",
+    "shows": "two black belts in the air at the stadium"
+  },
+  "/locations/kouk-khleang-sen-sok": {
+    "file": "/share/kouk-khleang-1.jpg",
+    "photo": "/photos/kouk-khleang-board-kick.jpg",
+    "at": "55% 50%",
+    "headline": [
+      "Our dojang in",
+      "Kouk Khleang,",
+      "Sen Sok."
+    ],
+    "khmer": "តេក្វាន់ដូនៅសែនសុខ (គោកឃ្លាង)",
+    "shows": "a black belt kicking a wooden board inside the hall"
+  }
+}

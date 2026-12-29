@@ -146,7 +146,7 @@ export function ProgramPathfinder() {
         division: 'Taekwondo',
         level: 'White belt and above (ages 4-11)',
         description: 'Basic stances, blocks and kicks taught through games, with the first Taegeuk poomsae and good manners in class.',
-        pathway: 'Start with a free trial class',
+        pathway: 'Start with a free class',
       }
     }
     if (goal === 'tricking') {
@@ -155,7 +155,7 @@ export function ProgramPathfinder() {
         division: 'Taekwondo',
         level: 'Green belt and above',
         description: 'Jumping, spinning and acrobatic kicks, learned one step at a time and put together to music.',
-        pathway: experience === 'beginner' ? 'Begin with the basics, then join from green belt' : 'Show us your kicks at a free trial class',
+        pathway: experience === 'beginner' ? 'Begin with the basics, then join from green belt' : 'Show us your kicks at a free class',
       }
     }
     if (goal === 'strength') {
@@ -164,7 +164,7 @@ export function ProgramPathfinder() {
         division: 'Taekwondo Science',
         level: 'All levels',
         description: 'Body-weight training for stronger legs, hips and core, and the flexibility to kick higher without straining.',
-        pathway: 'Start with a free trial class',
+        pathway: 'Start with a free class',
       }
     }
     if (goal === 'compete') {
@@ -173,7 +173,7 @@ export function ProgramPathfinder() {
         division: 'Elite performance',
         level: 'By selection',
         description: 'Recognized poomsae, freestyle poomsae and demonstration for students who want to compete in Cambodia and abroad.',
-        pathway: experience === 'beginner' ? 'Begin with the basics and talk to your coach about competing' : 'Meet the coaches at a free trial class',
+        pathway: experience === 'beginner' ? 'Begin with the basics and talk to your coach about competing' : 'Meet the coaches at a free class',
       }
     }
     return {
@@ -181,7 +181,7 @@ export function ProgramPathfinder() {
       division: 'Taekwondo',
       level: 'All levels',
       description: 'Our core belt programme: basic movements, etiquette and the recognized poomsae, from Taegeuk 1 to the black belt forms.',
-      pathway: 'Start with a free trial class',
+      pathway: 'Start with a free class',
     }
   }
 

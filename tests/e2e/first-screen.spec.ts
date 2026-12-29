@@ -20,7 +20,7 @@ for (const [size, viewport] of Object.entries({ 'a small phone': { width: 375, h
     await setPrefs(page)
     await page.goto('/')
     await expect(page.getByText('A little courage. Infinite possibilities.').first()).toBeInViewport()
-    const trial = page.locator('main').getByRole('link', { name: 'Try a free class' }).first()
+    const trial = page.locator('main').getByRole('link', { name: 'Book a free class' }).first()
     await expect(trial).toBeInViewport({ ratio: 1 })
     await expect(trial).toHaveAttribute('href', FREE_TRIAL)
     const offer = page.locator('main').getByRole('link', { name: prices.offerOpen ? `Start for ${start}` : 'See prices', exact: true }).first()

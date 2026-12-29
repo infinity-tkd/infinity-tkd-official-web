@@ -12,12 +12,9 @@ import {
   ServerCrash,
   Clock,
   Hammer,
-  HelpCircle,
   ArrowRight,
-  Sparkles,
-  MapPin,
 } from 'lucide-react'
-import { InfinityLogo } from './InfinityLogo'
+import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
 import { SITE_KM } from '@/data/khmer/site'
 import { useKhmer } from '@/lib/useKhmer'
@@ -209,22 +206,14 @@ export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorSc
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center bg-white dark:bg-black text-zinc-900 dark:text-white px-4 py-20 relative overflow-hidden font-sans selection:bg-brand-red selection:text-white transition-colors duration-500">
-      {/* Background Ambient Glow */}
-
-      {/* Giant Watermark Error Code */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[26vw] font-black text-black/[0.03] dark:text-white/[0.03] select-none pointer-events-none uppercase tracking-tighter whitespace-nowrap z-0">
-        {config.code}
-      </div>
-
       <div className="container mx-auto max-w-2xl text-center relative z-10">
-        {/* Animated Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-red/30 bg-brand-red/10 text-brand-red text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-md">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl border border-brand-red/30 bg-brand-red/10 text-brand-red text-xs font-bold uppercase tracking-widest mb-6">
           <Icon className="w-4 h-4" /> {displayBadge}
         </div>
 
         {/* Large Code & Title */}
         <div className="mb-6">
-          <span className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-brand-red block leading-none drop-shadow-sm">
+          <span className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-brand-red block leading-none">
             {config.code}
           </span>
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-zinc-900 dark:text-white mt-3">
@@ -242,14 +231,14 @@ export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorSc
           {reset ? (
             <button
               onClick={() => reset()}
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-red text-white font-bold uppercase tracking-widest text-xs hover:bg-zinc-900 transition-all flex items-center justify-center gap-2 touch-press cursor-pointer"
+              className={buttonStyles({ size: 'lg', className: 'w-full sm:w-auto' })}
             >
               <RotateCcw className="w-4 h-4" /> {say('Try Again')}
             </button>
           ) : (
             <Link
               href="/"
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-red text-white font-bold uppercase tracking-widest text-xs hover:bg-zinc-900 dark:hover:bg-white dark:hover:text-black transition-all flex items-center justify-center gap-2 touch-press"
+              className={buttonStyles({ size: 'lg', className: 'w-full sm:w-auto' })}
             >
               <Home className="w-4 h-4" /> {say('Return to Homepage')}
             </Link>
@@ -257,7 +246,7 @@ export function ErrorScreen({ code, customTitle, customMessage, reset }: ErrorSc
 
           <Link
             href="/academy"
-            className="w-full sm:w-auto px-8 py-4 rounded-full border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white font-bold uppercase tracking-widest text-xs hover:border-brand-red hover:text-brand-red transition-all flex items-center justify-center gap-2 touch-press"
+            className={buttonStyles({ variant: 'outline', size: 'lg', className: 'w-full sm:w-auto' })}
           >
             {say('See our classes')} <ArrowRight className="w-4 h-4" />
           </Link>

@@ -34,9 +34,9 @@ const WANG_I18N: Record<string, {
   dir3: string
   dir9: string
   dir6: string
-  line1Top: (yang: boolean) => string
-  line2Mid: (yang: boolean) => string
-  line3Bot: (yang: boolean) => string
+  line1Top: string
+  line2Mid: string
+  line3Bot: string
   originJoonbi: string
   solidYang: string
   brokenUm: string
@@ -49,20 +49,20 @@ const WANG_I18N: Record<string, {
   leftDir: string
 }> = {
   en: {
-    characterWangFloor: 'Character 王 Floor',
+    characterWangFloor: 'Floor pattern 王',
     dir12: '12:00 (Front)',
     dir3: '3:00 (R)',
     dir9: '9:00 (L)',
     dir6: '6:00 (Rear)',
-    line1Top: (y) => `Line 1 (Top / Heaven): ${y ? 'Yang —– (Advances)' : 'Um – – (In Place/Turn)'}`,
-    line2Mid: (y) => `Line 2 (Middle / Man): ${y ? 'Yang —– (Advances)' : 'Um – – (In Place/Turn)'}`,
-    line3Bot: (y) => `Line 3 (Bottom / Earth): ${y ? 'Yang —– (Advances)' : 'Um – – (In Place/Turn)'}`,
+    line1Top: 'Top (heaven)',
+    line2Mid: 'Middle (man)',
+    line3Bot: 'Bottom (earth)',
     originJoonbi: 'Origin (Joonbi)',
-    solidYang: 'Solid Yang (Advances)',
-    brokenUm: 'Broken Um (Stationary / Pivot)',
-    clockVector: '4-Point Clock Vector',
+    solidYang: 'Solid (yang): step forward',
+    brokenUm: 'Broken (um): stay or turn',
+    clockVector: 'Clock directions',
     facing: 'Facing',
-    trajectory: 'Standardized Trajectory:',
+    trajectory: 'Path on the floor:',
     frontDir: 'Front (전방)',
     rightDir: 'Right (우측)',
     rearDir: 'Rear (후방)',
@@ -74,9 +74,9 @@ const WANG_I18N: Record<string, {
     dir3: '3:00 (ស្តាំ)',
     dir9: '9:00 (ឆ្វេង)',
     dir6: '6:00 (ក្រោយ)',
-    line1Top: (y) => `ខ្សែ ១ (លើ/មេឃ)៖ ${y ? 'Yang —– (បោះជំហាន)' : 'Um – – (នៅនឹងកន្លែង/បង្វិល)'}`,
-    line2Mid: (y) => `ខ្សែ ២ (កណ្តាល/មនុស្ស)៖ ${y ? 'Yang —– (បោះជំហាន)' : 'Um – – (នៅនឹងកន្លែង/បង្វិល)'}`,
-    line3Bot: (y) => `ខ្សែ ៣ (ក្រោម/ដី)៖ ${y ? 'Yang —– (បោះជំហាន)' : 'Um – – (នៅនឹងកន្លែង/បង្វិល)'}`,
+    line1Top: 'លើ (មេឃ)',
+    line2Mid: 'កណ្តាល (មនុស្ស)',
+    line3Bot: 'ក្រោម (ដី)',
     originJoonbi: 'ចំណុចដើម (Joonbi)',
     solidYang: 'បន្ទាត់រឹង Yang (បោះជំហាន)',
     brokenUm: 'បន្ទាត់ដាច់ Um (នៅនឹងកន្លែង / បង្វិល)',
@@ -94,9 +94,9 @@ const WANG_I18N: Record<string, {
     dir3: '3:00 (右侧)',
     dir9: '9:00 (左侧)',
     dir6: '6:00 (正后)',
-    line1Top: (y) => `第一线 (上/天爻)：${y ? '阳爻 —– (前进步法)' : '阴爻 – – (原地/旋转)'}`,
-    line2Mid: (y) => `第二线 (中/人爻)：${y ? '阳爻 —– (前进步法)' : '阴爻 – – (原地/旋转)'}`,
-    line3Bot: (y) => `第三线 (下/地爻)：${y ? '阳爻 —– (前进步法)' : '阴爻 – – (原地/旋转)'}`,
+    line1Top: '上 (天爻)',
+    line2Mid: '中 (人爻)',
+    line3Bot: '下 (地爻)',
     originJoonbi: '原点 (准备 / Joonbi)',
     solidYang: '连贯阳爻 (前进步法)',
     brokenUm: '断裂阴爻 (原地守势 / 转身)',
@@ -114,9 +114,9 @@ const WANG_I18N: Record<string, {
     dir3: '3:00 (우측)',
     dir9: '9:00 (좌측)',
     dir6: '6:00 (후방)',
-    line1Top: (y) => `1선 (상효 / 하늘)：${y ? '양효 —– (전진 보법)' : '음효 – – (제자리/방향전환)'}`,
-    line2Mid: (y) => `2선 (중효 / 사람)：${y ? '양효 —– (전진 보법)' : '음효 – – (제자리/방향전환)'}`,
-    line3Bot: (y) => `3선 (하효 / 땅)：${y ? '양효 —– (전진 보법)' : '음효 – – (제자리/방향전환)'}`,
+    line1Top: '상효 (하늘)',
+    line2Mid: '중효 (사람)',
+    line3Bot: '하효 (땅)',
     originJoonbi: '원점 (준비선 / Joonbi)',
     solidYang: '양효 (전진 보법)',
     brokenUm: '음효 (제자리 / 방향전환)',
@@ -151,11 +151,31 @@ export function WangFloorPlanVisualizer({
 }: WangFloorPlanVisualizerProps) {
   const t = WANG_I18N[language] || WANG_I18N.en
   const [hoveredLine, setHoveredLine] = React.useState<1 | 2 | 3 | null>(null)
-  const activeHighlight = selectedLine ?? hoveredLine
+  // A tap or a key press on a line keeps its explanation open, here or in the parent when it listens.
+  const [pickedLine, setPickedLine] = React.useState<1 | 2 | 3 | null>(null)
+  const chosen = onSelectLine ? selectedLine : pickedLine
+  const activeHighlight = hoveredLine ?? chosen
+  const choose = (line: 1 | 2 | 3) => (onSelectLine ?? setPickedLine)(chosen === line ? null : line)
 
   const isLine1Yang = wangFloorPlanLines?.line1Top?.isYang ?? trigramLines[0]
   const isLine2Yang = wangFloorPlanLines?.line2Middle?.isYang ?? trigramLines[1]
   const isLine3Yang = wangFloorPlanLines?.line3Bottom?.isYang ?? trigramLines[2]
+
+  const floorLines = [
+    { line: 1, label: t.line1Top, yang: isLine1Yang },
+    { line: 2, label: t.line2Mid, yang: isLine2Yang },
+    { line: 3, label: t.line3Bot, yang: isLine3Yang },
+  ] as const
+  /** "9:00 (L)" on two short rows, so it stays beside the lines instead of running off the drawing. */
+  const sideLabel = (x: number, label: string) => (
+    <text x={x} y="82" textAnchor="middle" fill="#a1a1aa" fontSize="13" fontWeight="600">
+      {label.split(' ').map((part, i) => (
+        <tspan key={part} x={x} dy={i === 0 ? 0 : 16}>
+          {part}
+        </tspan>
+      ))}
+    </text>
+  )
 
   return (
     <div className={`space-y-3 ${compact ? 'text-xs' : 'text-sm'}`}>
@@ -186,229 +206,79 @@ export function WangFloorPlanVisualizer({
           )}
         </div>
 
-        {/* SVG Wang Floor Pattern */}
-        <div className="relative w-full max-w-[340px] aspect-[4/3] flex items-center justify-center select-none z-10 my-1">
-          <svg
-            viewBox="0 0 340 240"
-            className="w-full h-full drop-shadow-md"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* Background Grid Lines (Subtle) */}
-            <line x1="40" y1="45" x2="300" y2="45" stroke="#27272a" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1="40" y1="115" x2="300" y2="115" stroke="#27272a" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1="40" y1="185" x2="300" y2="185" stroke="#27272a" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1="170" y1="20" x2="170" y2="225" stroke="#27272a" strokeWidth="1" strokeDasharray="3 3" />
+        {/* The 王 pattern. Its lines are numbered here and named in the list below, at a size a phone can show. */}
+        <svg viewBox="0 0 340 252" className="z-10 my-1 block w-full max-w-[340px] select-none" aria-hidden="true">
+          <line x1="170" y1="24" x2="170" y2="205" stroke="#3f3f46" strokeWidth="1" strokeDasharray="3 3" />
+          <text x="170" y="16" textAnchor="middle" fill="#a1a1aa" fontSize="13" fontWeight="600">
+            {t.dir12}
+          </text>
+          {sideLabel(316, t.dir3)}
+          {sideLabel(24, t.dir9)}
+          <text x="170" y="246" textAnchor="middle" fill="#a1a1aa" fontSize="13" fontWeight="600">
+            {t.dir6}
+          </text>
 
-            {/* Direction Labels around Floor */}
-            <text x="170" y="16" textAnchor="middle" fill="#71717a" fontSize="10" fontFamily="monospace" fontWeight="bold">
-              {t.dir12}
-            </text>
-            <text x="325" y="120" textAnchor="middle" fill="#71717a" fontSize="10" fontFamily="monospace" fontWeight="bold">
-              {t.dir3}
-            </text>
-            <text x="15" y="120" textAnchor="middle" fill="#71717a" fontSize="10" fontFamily="monospace" fontWeight="bold">
-              {t.dir9}
-            </text>
-            <text x="170" y="235" textAnchor="middle" fill="#71717a" fontSize="10" fontFamily="monospace" fontWeight="bold">
-              {t.dir6}
-            </text>
+          {/* The spine that joins the three lines */}
+          <rect x="164" y="45" width="12" height="140" rx="3" fill="#52525b" opacity="0.65" />
+          <path d="M170 60 L166 70 L174 70 Z" fill="#a1a1aa" opacity="0.6" />
+          <path d="M170 170 L166 160 L174 160 Z" fill="#a1a1aa" opacity="0.6" />
 
-            {/* Central Vertical Spine (connecting all horizontal bars) */}
-            <rect
-              x="164"
-              y="45"
-              width="12"
-              height="140"
-              rx="3"
-              fill="#52525b"
-              opacity="0.65"
-            />
-            {/* Vertical Flow Arrows */}
-            <path d="M170 55 L166 65 L174 65 Z" fill="#a1a1aa" opacity="0.6" />
-            <path d="M170 175 L166 165 L174 165 Z" fill="#a1a1aa" opacity="0.6" />
+          {floorLines.map(({ line, yang }) => {
+            const y = 38 + (line - 1) * 70
+            const active = activeHighlight === line
+            const bar = { y, height: 14, rx: 4, fill: active ? '#EF2F38' : yang ? '#10b981' : '#3b82f6', className: 'transition-colors duration-200' }
+            return (
+              <g key={line} className="cursor-pointer" onMouseEnter={() => setHoveredLine(line)} onMouseLeave={() => setHoveredLine(null)} onClick={() => choose(line)}>
+                {/* A wider area than the bar itself, for a finger */}
+                <rect x="50" y={y - 15} width="240" height="44" fill="transparent" />
+                {yang ? (
+                  <rect x="50" width="240" {...bar} />
+                ) : (
+                  <>
+                    <rect x="50" width="105" {...bar} />
+                    <rect x="185" width="105" {...bar} />
+                  </>
+                )}
+                <text x="60" y={y - 6} textAnchor="middle" fill={active ? '#f87171' : '#e4e4e7'} fontSize="14" fontWeight="700">
+                  {line}
+                </text>
+              </g>
+            )
+          })}
 
-            {/* ============================================================ */}
-            {/* LINE 1 (TOP / HEAVEN / 3:00 <-> 9:00)                         */}
-            {/* ============================================================ */}
-            <g
-              className="cursor-pointer transition-all"
-              onMouseEnter={() => setHoveredLine(1)}
-              onMouseLeave={() => setHoveredLine(null)}
-              onClick={() => onSelectLine?.(selectedLine === 1 ? null : 1)}
-            >
-              {isLine1Yang ? (
-                // Solid Yang Line (advances)
-                <rect
-                  x="50"
-                  y="38"
-                  width="240"
-                  height="14"
-                  rx="4"
-                  fill={activeHighlight === 1 ? '#EF2F38' : '#10b981'}
-                  className="transition-colors duration-200"
-                />
-              ) : (
-                // Broken Um Line (does not advance)
-                <>
-                  <rect
-                    x="50"
-                    y="38"
-                    width="105"
-                    height="14"
-                    rx="4"
-                    fill={activeHighlight === 1 ? '#EF2F38' : '#3b82f6'}
-                    className="transition-colors duration-200"
-                  />
-                  <rect
-                    x="185"
-                    y="38"
-                    width="105"
-                    height="14"
-                    rx="4"
-                    fill={activeHighlight === 1 ? '#EF2F38' : '#3b82f6'}
-                    className="transition-colors duration-200"
-                  />
-                </>
-              )}
-              {/* Badge Label */}
-              <text
-                x="55"
-                y="32"
-                fill={activeHighlight === 1 ? '#f87171' : '#a1a1aa'}
-                fontSize="9"
-                fontFamily="monospace"
-                fontWeight="bold"
+          {/* Where the form starts */}
+          <circle cx="170" cy="207" r="5" fill="#EF2F38" />
+          <text x="170" y="228" textAnchor="middle" fill="#f87171" fontSize="13" fontWeight="600">
+            {t.originJoonbi}
+          </text>
+        </svg>
+
+        <ul className="z-10 mt-2 w-full space-y-1 border-t border-zinc-800/80 pt-3">
+          {floorLines.map(({ line, label, yang }) => (
+            <li key={line}>
+              <button
+                type="button"
+                onClick={() => choose(line)}
+                onMouseEnter={() => setHoveredLine(line)}
+                onMouseLeave={() => setHoveredLine(null)}
+                aria-pressed={chosen === line}
+                className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] transition-colors ${
+                  activeHighlight === line ? 'bg-white/10' : 'hover:bg-white/5'
+                }`}
               >
-                {t.line1Top(isLine1Yang)}
-              </text>
-            </g>
-
-            {/* ============================================================ */}
-            {/* LINE 2 (MIDDLE / MAN / 12:00 AXIS & FLANKS)                   */}
-            {/* ============================================================ */}
-            <g
-              className="cursor-pointer transition-all"
-              onMouseEnter={() => setHoveredLine(2)}
-              onMouseLeave={() => setHoveredLine(null)}
-              onClick={() => onSelectLine?.(selectedLine === 2 ? null : 2)}
-            >
-              {isLine2Yang ? (
-                <rect
-                  x="50"
-                  y="108"
-                  width="240"
-                  height="14"
-                  rx="4"
-                  fill={activeHighlight === 2 ? '#EF2F38' : '#10b981'}
-                  className="transition-colors duration-200"
-                />
-              ) : (
-                <>
-                  <rect
-                    x="50"
-                    y="108"
-                    width="105"
-                    height="14"
-                    rx="4"
-                    fill={activeHighlight === 2 ? '#EF2F38' : '#3b82f6'}
-                    className="transition-colors duration-200"
-                  />
-                  <rect
-                    x="185"
-                    y="108"
-                    width="105"
-                    height="14"
-                    rx="4"
-                    fill={activeHighlight === 2 ? '#EF2F38' : '#3b82f6'}
-                    className="transition-colors duration-200"
-                  />
-                </>
-              )}
-              <text
-                x="55"
-                y="102"
-                fill={activeHighlight === 2 ? '#f87171' : '#a1a1aa'}
-                fontSize="9"
-                fontFamily="monospace"
-                fontWeight="bold"
-              >
-                {t.line2Mid(isLine2Yang)}
-              </text>
-            </g>
-
-            {/* ============================================================ */}
-            {/* LINE 3 (BOTTOM / EARTH / 9:00 <-> 3:00)                       */}
-            {/* ============================================================ */}
-            <g
-              className="cursor-pointer transition-all"
-              onMouseEnter={() => setHoveredLine(3)}
-              onMouseLeave={() => setHoveredLine(null)}
-              onClick={() => onSelectLine?.(selectedLine === 3 ? null : 3)}
-            >
-              {isLine3Yang ? (
-                <rect
-                  x="50"
-                  y="178"
-                  width="240"
-                  height="14"
-                  rx="4"
-                  fill={activeHighlight === 3 ? '#EF2F38' : '#10b981'}
-                  className="transition-colors duration-200"
-                />
-              ) : (
-                <>
-                  <rect
-                    x="50"
-                    y="178"
-                    width="105"
-                    height="14"
-                    rx="4"
-                    fill={activeHighlight === 3 ? '#EF2F38' : '#3b82f6'}
-                    className="transition-colors duration-200"
-                  />
-                  <rect
-                    x="185"
-                    y="178"
-                    width="105"
-                    height="14"
-                    rx="4"
-                    fill={activeHighlight === 3 ? '#EF2F38' : '#3b82f6'}
-                    className="transition-colors duration-200"
-                  />
-                </>
-              )}
-              <text
-                x="55"
-                y="172"
-                fill={activeHighlight === 3 ? '#f87171' : '#a1a1aa'}
-                fontSize="9"
-                fontFamily="monospace"
-                fontWeight="bold"
-              >
-                {t.line3Bot(isLine3Yang)}
-              </text>
-            </g>
-
-            {/* Origin Stance Marker (Center Base) */}
-            <circle cx="170" cy="205" r="5" fill="#EF2F38" />
-            <text x="170" y="218" textAnchor="middle" fill="#EF2F38" fontSize="8" fontFamily="monospace" fontWeight="bold">
-              {t.originJoonbi}
-            </text>
-          </svg>
-        </div>
-
-        {/* Legend */}
-        <div className="flex items-center justify-center gap-2 sm:gap-4 pt-2 border-t border-zinc-800/80 w-full text-[11px] text-zinc-400 flex-wrap">
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="w-3.5 h-1.5 rounded-sm bg-emerald-500" />
-            <span>{t.solidYang}</span>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-sm bg-blue-500" />
-            <span className="w-1.5 h-1.5 rounded-sm bg-blue-500" />
-            <span>{t.brokenUm}</span>
-          </div>
-        </div>
+                <span className="w-4 shrink-0 text-center font-bold tabular-nums text-white">{line}</span>
+                <span className={`flex w-7 shrink-0 gap-1 ${yang ? 'text-emerald-500' : 'text-blue-500'}`} aria-hidden="true">
+                  <span className="h-1.5 flex-1 rounded-sm bg-current" />
+                  {!yang && <span className="h-1.5 flex-1 rounded-sm bg-current" />}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-zinc-100">{label}</span>
+                  <span className="block text-zinc-400">{yang ? t.solidYang : t.brokenUm}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Explanatory Callout when a line is hovered or selected */}
@@ -478,11 +348,11 @@ export function ClockCompassDial({
 }) {
   const t = WANG_I18N[language] || WANG_I18N.en
   const directions = [
-    { hour: '12:00', label: t.frontDir, x: 60, y: 16, anchor: 'middle' },
-    { hour: '3:00', label: t.rightDir, x: 105, y: 64, anchor: 'end' },
-    { hour: '6:00', label: t.rearDir, x: 60, y: 110, anchor: 'middle' },
-    { hour: '9:00', label: t.leftDir, x: 15, y: 64, anchor: 'start' },
-  ]
+    { hour: '12:00', x: 60, y: 5, anchor: 'middle' },
+    { hour: '3:00', x: 114, y: 64, anchor: 'start' },
+    { hour: '6:00', x: 60, y: 123, anchor: 'middle' },
+    { hour: '9:00', x: 6, y: 64, anchor: 'end' },
+  ] as const
 
   return (
     <div className={`p-4 rounded-xl bg-zinc-950 border border-zinc-800 text-white ${compact ? 'text-xs' : 'text-sm'} space-y-2`}>
@@ -499,7 +369,7 @@ export function ClockCompassDial({
       </div>
 
       <div className="flex items-center justify-center py-2">
-        <svg viewBox="0 0 120 120" className="w-28 h-28 select-none">
+        <svg viewBox="-22 -8 164 136" className="w-52 max-w-full select-none">
           {/* Compass Rings */}
           <circle cx="60" cy="60" r="50" fill="none" stroke="#27272a" strokeWidth="1.5" />
           <circle cx="60" cy="60" r="42" fill="none" stroke="#3f3f46" strokeWidth="1" strokeDasharray="2 2" />
@@ -524,10 +394,9 @@ export function ClockCompassDial({
                 <text
                   x={d.x}
                   y={d.y}
-                  textAnchor={d.anchor as any}
+                  textAnchor={d.anchor}
                   fill={isCurrent ? '#EF2F38' : '#a1a1aa'}
-                  fontSize="8"
-                  fontFamily="monospace"
+                  fontSize="10"
                   fontWeight="bold"
                 >
                   {d.hour}

@@ -436,7 +436,7 @@ export function getLocalizedFiveVirtues(lang: string): LocalizedVirtue[] {
           hanja: '禮儀',
           romanized: 'Yeui',
           englishMeaning: 'Humility & Mutual Respect',
-          definition: 'Practicing humility (lowering oneself) and respect (elevating others) simultaneously—manifested through sincere decorum toward instructors, peers, and opponents.',
+          definition: 'Practising humility (lowering oneself) and respect (elevating others) simultaneously—manifested through sincere decorum toward instructors, peers, and opponents.',
           guidelineForAction: 'Bow sincerely upon entering and leaving the dojang, respect referees and opponents win or lose.',
           youthCharacterFocus: 'Teaches deep respect for parents, educators, civil discourse, and polite daily habits.',
           badgeColor: '#0042EA',
@@ -702,7 +702,7 @@ export function getLocalizedFiveTenets(lang: string): LocalizedTenet[] {
           englishMeaning: 'Moral Conscience & Honesty',
           shortDefinition: 'Knowing right from wrong and having the conscience to feel shame when at fault.',
           deepExplanation: 'Integrity requires absolute honesty with oneself and others. A martial artist with integrity refuses to compromise truth, inflate ranks, cheat during sparring, or deceive fellow human beings.',
-          dojangApplication: 'Admitting when a point is scored against you, practicing honest grading, and refusing to cut corners on techniques.',
+          dojangApplication: 'Admitting when a point is scored against you, practising honest grading, and refusing to cut corners on techniques.',
           lifeApplication: 'Living with an upright moral compass, fulfilling promises, refusing corrupt shortcuts, and standing for truth.',
           badgeColor: '#A05B00',
         },
@@ -715,7 +715,7 @@ export function getLocalizedFiveTenets(lang: string): LocalizedTenet[] {
           englishMeaning: 'Patience & Stoic Endurance',
           shortDefinition: 'Overcoming exhaustion, pain, failure, and adversity without yielding.',
           deepExplanation: 'True mastery is not born from innate genius, but from steady, daily repetition through years of physical fatigue, injury, and setbacks. Patience and endurance transform ordinary effort into invincible spirit.',
-          dojangApplication: 'Pushing through the final reps of conditioning, practicing a difficult jump kick hundreds of times until perfected.',
+          dojangApplication: 'Pushing through the final reps of conditioning, practising a difficult jump kick hundreds of times until perfected.',
           lifeApplication: 'Enduring academic, professional, or financial hardships with calm determination and steady long-term focus.',
           badgeColor: '#09BB00',
         },
@@ -760,7 +760,7 @@ export function getLocalizedTaekwondoNature(lang: string): LocalizedTaekwondoNat
         koreanDefinition: '태권도는 호신(護身)과 자아실현(自我實現)을 목적으로 다양한 발차기를 특성으로 하는 맨손 공방의 무도 스포츠이다.',
         dualPurposes: [
           {
-            title: 'ការការពារខ្លួន (Self-Defense / 護身 - Hosinsul)',
+            title: 'ការការពារខ្លួន (Self-Defence / 護身 - Hosinsul)',
             description: 'ការការពារអាយុជីវិត រូបរាងកាយ និងសេចក្តីថ្លៃថ្នូរពីការឈ្លានពានរាងកាយដោយអយុត្តិធម៌ តាមរយៈការឆ្លុះបញ្ចាំងរហ័ស ការគ្រប់គ្រងចម្ងាយ និងការវាយបកយ៉ាងម៉ឺងម៉ាត់។',
           },
           {
@@ -818,7 +818,7 @@ export function getLocalizedTaekwondoNature(lang: string): LocalizedTaekwondoNat
         koreanDefinition: '태권도는 호신(護身)과 자아실현(自我實現)을 목적으로 다양한 발차기를 특성으로 하는 맨손 공방의 무도 스포츠이다.',
         dualPurposes: [
           {
-            title: '防身自卫 (Self-Defense / 護身 - Hosinsul)',
+            title: '防身自卫 (Self-Defence / 護身 - Hosinsul)',
             description: '通过条件反射般的敏锐直觉、出神入化的距离把控与雷霆万钧的防守反击，在突发暴行面前誓死捍卫自身生命安全、肉体完整与神圣人格尊严。',
           },
           {
@@ -876,7 +876,7 @@ export function getLocalizedTaekwondoNature(lang: string): LocalizedTaekwondoNat
         koreanDefinition: '태권도는 호신(護身)과 자아실현(自我實現)을 목적으로 다양한 발차기를 특성으로 하는 맨손 공방의 무도 스포츠이다.',
         dualPurposes: [
           {
-            title: '호신 (護身 - Self-Defense)',
+            title: '호신 (護身 - Self-Defence)',
             description: '체득된 반사 신경과 거리 조절, 결정적인 반격을 통해 부당한 신체적 공격으로부터 자신의 생명과 신체적 안전, 인간적 존엄성을 보호합니다.',
           },
           {
@@ -930,11 +930,11 @@ export function getLocalizedTaekwondoNature(lang: string): LocalizedTaekwondoNat
       }
     default:
       return {
-        definition: 'Taekwondo is a martial art sport that trains practitioners to execute bare-handed defense and attack techniques characterized by diverse kicks for the dual purposes of Self-Defense and Self-Realization.',
+        definition: 'Taekwondo is a martial art sport that trains practitioners to execute bare-handed defence and attack techniques characterized by diverse kicks for the dual purposes of Self-Defence and Self-Realization.',
         koreanDefinition: '태권도는 호신(護身)과 자아실현(自我實現)을 목적으로 다양한 발차기를 특성으로 하는 맨손 공방의 무도 스포츠이다.',
         dualPurposes: [
           {
-            title: 'Self-Defense (호신 / 護身 - Hosinsul)',
+            title: 'Self-Defence (호신 / 護身 - Hosinsul)',
             description: 'Protecting one’s life, bodily integrity, and dignity from unjust physical aggression through mastered reflex, distance management, and decisive counter-striking.',
           },
           {
@@ -1099,13 +1099,13 @@ export function getLocalizedSesokOgye(lang: string): LocalizedSesokOgyeItem[] {
           commandment: '사군이충 (事君以忠)',
           romanized: 'Sa-gun-i-chung',
           english: 'Loyalty to Country & Sovereign',
-          description: 'Devoting one’s strength to the protection, freedom, and honor of one’s nation and community.',
+          description: 'Devoting one’s strength to the protection, freedom, and honour of one’s nation and community.',
         },
         {
           commandment: '사친이효 (事親以孝)',
           romanized: 'Sa-chin-i-hyo',
-          english: 'Filial Piety & Honor to Parents',
-          description: 'Honoring one’s parents and ancestors through upright conduct, gratitude, and moral family duty.',
+          english: 'Filial Piety & Honour to Parents',
+          description: 'Honouring one’s parents and ancestors through upright conduct, gratitude, and moral family duty.',
         },
         {
           commandment: '교우이신 (交友以信)',
@@ -1117,7 +1117,7 @@ export function getLocalizedSesokOgye(lang: string): LocalizedSesokOgyeItem[] {
           commandment: '임전무퇴 (臨戰無退)',
           romanized: 'Im-jeon-mu-toe',
           english: 'Never Retreat in Battle',
-          description: 'Facing adversity, defense of justice, or combat with resolute courage without cowardly retreat.',
+          description: 'Facing adversity, defence of justice, or combat with resolute courage without cowardly retreat.',
         },
         {
           commandment: '살생유택 (殺生有擇)',
@@ -1151,7 +1151,7 @@ export function getLocalizedTheoryOfPower(lang: string): LocalizedPowerFactor[] 
         {
           factor: 'លំនឹងរាងកាយ (Equilibrium)',
           korean: '균형 (Gyunhyeong)',
-          principle: 'ចំណុចកណ្តាលទំនាញឌីណាមិក (Dynamic Center of Gravity)',
+          principle: 'ចំណុចកណ្តាលទំនាញឌីណាមិក (Dynamic Centre of Gravity)',
           explanation: 'ការរក្សាលំនឹង និងជំហររឹងមាំធានាថាមិនមានថាមពល kinetic ណាមួយត្រូវបាត់បង់ដោយសារការរង្គោះរង្គើរាងកាយឡើយ ដែលអនុញ្ញាតឱ្យទម្ងន់រាងកាយ ១០០% បញ្ជូនទៅកាន់គោលដៅ។',
         },
         {
@@ -1268,7 +1268,7 @@ export function getLocalizedTheoryOfPower(lang: string): LocalizedPowerFactor[] 
         {
           factor: 'Equilibrium',
           korean: '균형 (Gyunhyeong)',
-          principle: 'Dynamic Center of Gravity',
+          principle: 'Dynamic Centre of Gravity',
           explanation: 'Maintaining balance and upright posture ensures that zero kinetic energy is lost to body wobbling, allowing 100% of body mass to transfer directly into the target.',
         },
         {

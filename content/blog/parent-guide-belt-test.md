@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [belt test, grading, parents, kids, poom]
+cover: /photos/belts-in-a-row.jpg
+coverAlt: "A 3D picture of seven rolled belts in a row: white, yellow, green, blue, brown, red and black"
 related: [inside-grading-day, failing-a-belt-test, how-long-to-get-black-belt]
 seoTitle: "Taekwondo Belt Test: A Parent's Guide"
 ---

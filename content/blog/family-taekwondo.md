@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Children and Family
 tags: [family, parents, kids, adults]
+cover: /photos/three-belts.jpg
+coverAlt: "A 3D picture of three rolled belts of three sizes: a large black one, a red one and a small white one"
 related: [starting-taekwondo-as-an-adult, is-taekwondo-good-for-kids, kids-activities-phnom-penh]
 seoTitle: "Family Taekwondo: Can Parents and Kids Train?"
 ---
@@ -43,7 +45,7 @@ Watch the weight difference in partner drills. Hold pads for each other by all m
 
 ## How it works at Infinity
 
-We do not have a separate family class at the moment. Each person joins with their own [membership](/pricing), and groups are formed by age and belt.
+We do not have a separate family class at the moment. Each person joins with their own [membership](/pricing).
 
 The simplest way for a parent and child to train at the same hour is a class that is open to all ages. At Kouk Khleang, the 7:00 and 3:30 classes from Tuesday to Friday are for children only, so choose one of the others, such as 6:00 in the evening, or come at the weekend. The [Olympic Stadium class](/locations/olympic-stadium) on Saturday and Sunday mornings is open to all ages too.
 

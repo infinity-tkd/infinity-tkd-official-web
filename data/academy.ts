@@ -122,7 +122,7 @@ export const academyCourses: AcademyCourse[] = [
     id: 'hosinsul-breaking',
     division: 'taekwondo',
     title: 'Hosinsul Self-Defence & Board Breaking',
-    subtitle: 'Kukkiwon hosinsul (호신술) and kyokpa (격파)',
+    subtitle: 'Kukkiwon hosinsul (호신술) and kyukpa (격파)',
     level: 'All Levels',
     beltRequirement: 'White belt and above',
     plate: '호신술 격파',
@@ -139,7 +139,7 @@ export const academyCourses: AcademyCourse[] = [
     translations: {
       km: {
         title: 'Hosinsul ការការពារខ្លួន & ការបំបែកក្តារ',
-        subtitle: 'Hosinsul (호신술) និង Kyokpa (격파) តាម Kukkiwon',
+        subtitle: 'Hosinsul (호신술) និង Kyukpa (격파) តាម Kukkiwon',
         description: 'ការការពារខ្លួនជាក់ស្តែងតាម Kukkiwon និងការបំបែកក្តារ។ រៀនដោះខ្លួនពីការចាប់ ការច្របាច់ក និងការវាយ ដោយប្រើការដោះ ការចាក់សោសន្លាក់ និងការទម្លាក់ បន្ទាប់មកបង្កើនភាពត្រឹមត្រូវ និងកម្លាំង ដោយបំបែកក្តារមួយសន្លឹក រួចច្រើនសន្លឹកជាប់គ្នា។',
         level: 'គ្រប់កម្រិត',
         beltRequirement: 'ចាប់ពីខ្សែក្រវាត់ស',

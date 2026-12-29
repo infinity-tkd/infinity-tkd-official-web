@@ -27,7 +27,6 @@ const UI = {
     fullSyllabus: 'The full syllabus for every age group',
     where: 'Where to train',
     whereIntro: 'Classes run at two dojangs in Phnom Penh. Each dojang page has its address, map and timetable.',
-    bookTrial: 'Book a free trial',
     minutes: 'Class length',
     startFor: 'Start for {registration}',
     viewDojang: 'View Details',
@@ -38,7 +37,6 @@ const UI = {
     fullSyllabus: 'កម្មវិធីសិក្សាពេញលេញសម្រាប់គ្រប់ក្រុមអាយុ',
     where: 'កន្លែងហាត់',
     whereIntro: 'មានថ្នាក់នៅដូជាំង (Dojang) ពីរនៅភ្នំពេញ។ ទំព័រដូជាំងនីមួយៗមានអាសយដ្ឋាន ផែនទី និងកាលវិភាគ។',
-    bookTrial: 'ចុះឈ្មោះរៀនសាកល្បង',
     minutes: 'រយៈពេលថ្នាក់',
     startFor: 'ចាប់ផ្តើមត្រឹម {registration}',
     viewDojang: 'មើលព័ត៌មានលម្អិត',
@@ -64,7 +62,7 @@ interface ProgramPageClientProps {
 }
 
 /**
- * One program page (kids, adults). The page says who the classes are for and what is taught, shows the age groups from
+ * One programme page (kids, teenagers, adults). The page says who the classes are for and what is taught, shows the age groups from
  * the academy's own data, when each dojang has classes for them, what it costs to start, and links to the pages that hold
  * the rest: every price, safety, what the first class is like. Khmer is written; Chinese and Korean visitors read the English, marked as English.
  */
@@ -91,7 +89,7 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks, p
       >
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <Link href={trialHref} className={buttonStyles({ variant: 'primary', size: 'lg' })}>
-            {ui.bookTrial} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span lang={contentLang && language}>{t.nav.bookTrial}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link href="/pricing" className={buttonStyles({ variant: 'outline', size: 'lg' })}>
             {prices.offerOpen ? fill(ui.startFor, { registration: dollars(prices.registration.now) }) : ui.prices}
@@ -204,7 +202,7 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks, p
 
         <QuestionLinks links={questionLinks} />
 
-        <CtaBanner title={say(program.cta.title)} description={say(program.cta.text)} href={trialHref} label={ui.bookTrial} />
+        <CtaBanner title={say(program.cta.title)} description={say(program.cta.text)} href={trialHref} label={<span lang={contentLang && language}>{t.nav.bookTrial}</span>} />
       </div>
     </div>
   )

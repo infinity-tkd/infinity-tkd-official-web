@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Taekwondo Education
 tags: [poom, dan, black belt, kids, kukkiwon]
+cover: /photos/poom-belt-and-black-belt.jpg
+coverAlt: "A 3D picture of two rolled belts: one half red and half black, one all black"
 related: [how-long-to-get-black-belt, kukkiwon-certificate-cambodia, taekwondo-belt-system-explained]
 ---
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { libraryCategoriesMeta } from '../../data/library/categories'
 import { poomsaeItems } from '../../data/library/poomsae/poomsae'
 import { setPrefs, trackErrors } from './helpers'
 
@@ -86,11 +87,26 @@ test.describe('the Library front page', () => {
 
   const lesson = poomsaeItems[0]
   const card = (page: Page) => page.getByRole('button', { name: `Quick view: ${lesson.name}` })
+  /** The page starts with the nine topics; the cards of single techniques come with "Show all" or a search. */
+  const openList = async (page: Page) => {
+    await expect(card(page)).toHaveCount(0)
+    await expect(async () => {
+      await page.getByRole('button', { name: /^Show all \d+ techniques$/ }).tap({ timeout: 2000 })
+      await expect(card(page)).toBeVisible({ timeout: 1500 })
+    }).toPass({ timeout: 20_000 })
+  }
+
+  test('starts with the nine topics, each a link to its own page', async ({ page }) => {
+    await setPrefs(page)
+    await page.goto('/library')
+    for (const { id } of libraryCategoriesMeta) await expect(page.locator(`main a[href="/library/${id}"]`).first(), id).toBeVisible()
+  })
 
   test('fetches the whole lesson when its card is opened, not before', async ({ page }) => {
     const errors = trackErrors(page)
     await setPrefs(page)
     await page.goto('/library')
+    await openList(page)
     await card(page).scrollIntoViewIfNeeded()
     await page.waitForTimeout(500)
     const texts = await page.evaluate(async () => {
@@ -110,6 +126,7 @@ test.describe('the Library front page', () => {
   test('without a connection a card still opens, with the way to its lesson', async ({ page }) => {
     await setPrefs(page)
     await page.goto('/library')
+    await openList(page)
     await card(page).scrollIntoViewIfNeeded()
     await page.route('**/_next/static/**/*.js*', (route) => route.abort())
     await card(page).tap()
@@ -123,7 +140,7 @@ test.describe('the Library front page', () => {
     await setPrefs(page)
     await page.goto('/library')
     // Words from a detail that the card itself does not show.
-    await page.getByRole('textbox', { name: 'Search curriculum encyclopedia' }).fill(lesson.keyDetails[0].slice(0, 40))
+    await page.getByRole('textbox', { name: 'Search the library' }).fill(lesson.keyDetails[0].slice(0, 40))
     await expect(card(page)).toBeVisible()
     await expect(page.getByRole('button', { name: /^Quick view/ }), 'the other lessons are gone').toHaveCount(1)
   })

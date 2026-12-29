@@ -1,0 +1,12 @@
+{
+  "kouk-khleang": {
+    "branch": "kouk-khleang-branch",
+    "page": "/locations/kouk-khleang-sen-sok",
+    "google": ""
+  },
+  "olympic": {
+    "branch": "olympic-branch",
+    "page": "/locations/olympic-stadium",
+    "google": ""
+  }
+}

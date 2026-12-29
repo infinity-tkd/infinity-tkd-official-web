@@ -436,6 +436,236 @@ export const SITE_PHOTOS: Record<string, SitePhoto> = {
       source: 'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Taekwondo_Namsan_15_(7628123862).jpg',
     },
   },
+  // For the articles that had no picture (2026-12-29): the owner's photos in landscape, three outside photos, and 3D
+  // pictures made in Blender. Those show things, never a student, and their description says that they are 3D.
+  '/photos/side-kick-silhouette.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A black belt in silhouette holds a side kick with the leg almost straight up',
+      km: 'ស្រមោលខ្សែក្រវាត់ខ្មៅម្នាក់កំពុងទប់ការទាត់ចំហៀង ជើងលើកស្ទើរតែត្រង់ទៅលើ',
+      zh: '一名黑带的剪影，保持侧踢姿势，腿几乎笔直向上',
+      ko: '다리를 거의 수직으로 든 채 옆차기를 멈추고 있는 유단자의 실루엣',
+    },
+  },
+  '/photos/high-kick-on-the-stairs.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A black belt on a long outdoor staircase, leaning back with one leg straight up',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់នៅលើជណ្តើរវែងខាងក្រៅ ផ្អៀងខ្លួនទៅក្រោយ ហើយលើកជើងម្ខាងត្រង់ទៅលើ',
+      zh: '一名黑带站在室外长台阶上，身体后仰，一条腿笔直向上',
+      ko: '긴 야외 계단에서 몸을 뒤로 젖히고 한쪽 다리를 곧게 올린 유단자',
+    },
+  },
+  '/photos/eyes-on-the-board.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'A black belt keeps their eyes on the board above while one foot travels towards it',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់សម្លឹងត្រង់ទៅក្តារខាងលើ ខណៈជើងរបស់គាត់កំពុងទៅរកវា',
+      zh: '一名黑带紧盯上方的木板，脚正踢向它',
+      ko: '유단자가 위쪽 송판을 똑바로 바라보며 발을 뻗는 모습',
+    },
+  },
+  '/photos/phnom-penh-riverside.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'The riverside walk in Phnom Penh, with palm trees and a bench under a cloudy sky',
+      km: 'ផ្លូវដើរមាត់ទន្លេនៅភ្នំពេញ មានដើមត្នោត និងកៅអីអង្គុយ ក្រោមមេឃមានពពក',
+      zh: '金边河滨步道，阴天下的棕榈树和长椅',
+      ko: '흐린 하늘 아래 야자수와 벤치가 있는 프놈펜 강변 산책로',
+    },
+    credit: {
+      author: 'Christophe95',
+      licence: 'CC BY-SA 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      source: 'https://commons.wikimedia.org/wiki/File:Riverside_Park,_Phnom_Penh_2.jpg',
+    },
+  },
+  '/photos/royal-palace-park.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'The wide lawn in front of the Royal Palace in Phnom Penh on a sunny day',
+      km: 'ទីធ្លាស្មៅធំទូលាយនៅមុខព្រះបរមរាជវាំង ភ្នំពេញ ក្នុងថ្ងៃមានពន្លឺថ្ងៃ',
+      zh: '晴天里金边王宫前的宽阔草坪',
+      ko: '맑은 날 프놈펜 왕궁 앞의 넓은 잔디밭',
+    },
+    credit: {
+      author: 'Radosław Botev',
+      licence: 'CC BY 3.0 PL',
+      licenceUrl: 'https://creativecommons.org/licenses/by/3.0/pl/deed.en',
+      source: 'https://commons.wikimedia.org/wiki/File:Royal_Palace_Park,_Phnom_Penh_(1).jpg',
+    },
+  },
+  '/photos/hunminjeongeum.jpg': {
+    width: 1920,
+    height: 1080,
+    alt: {
+      en: 'An open page of the book from 1446 that explains the Korean alphabet, with the first letters in large print',
+      km: 'ទំព័របើកចំហនៃសៀវភៅឆ្នាំ ១៤៤៦ ដែលពន្យល់អំពីអក្សរកូរ៉េ មានតួអក្សរដំបូងៗជាអក្សរធំ',
+      zh: '1446年讲解韩文字母的古书翻开的一页，最初的字母以大字印出',
+      ko: '1446년에 한글을 풀이한 책의 펼친 면, 첫 글자들이 크게 인쇄되어 있다',
+    },
+    credit: {
+      author: 'Government of Joseon',
+      licence: 'Public domain',
+      licenceUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      source: 'https://commons.wikimedia.org/wiki/File:Hunminjeongeum_Haerye_03.jpg',
+    },
+  },
+  '/photos/belts-in-a-row.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of seven rolled belts in a row: white, yellow, green, blue, brown, red and black',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់មូរចំនួនប្រាំពីរដាក់ជាជួរ៖ ស លឿង បៃតង ខៀវ ត្នោត ក្រហម និងខ្មៅ',
+      zh: '三维图：七条卷好的腰带排成一排：白、黄、绿、蓝、棕、红、黑',
+      ko: '3D 이미지: 나란히 놓인 말아 둔 띠 일곱 개: 흰, 노란, 초록, 파란, 갈색, 빨간, 검은 띠',
+    },
+  },
+  '/photos/poom-belt-and-black-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of two rolled belts: one half red and half black, one all black',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់មូរពីរ៖ មួយពាក់កណ្តាលក្រហមពាក់កណ្តាលខ្មៅ មួយទៀតខ្មៅទាំងមូល',
+      zh: '三维图：两条卷好的腰带：一条半红半黑，一条全黑',
+      ko: '3D 이미지: 말아 둔 띠 두 개: 하나는 빨강과 검정이 반반, 하나는 모두 검정',
+    },
+  },
+  '/photos/one-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of one small white belt, rolled up, on a large empty mat',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់សតូចមួយមូររួច នៅលើកម្រាលធំទទេ',
+      zh: '三维图：一条卷好的小白带，放在宽阔的空垫子上',
+      ko: '3D 이미지: 넓고 빈 매트 위에 놓인 작은 흰 띠 하나',
+    },
+  },
+  '/photos/three-belts.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of three rolled belts of three sizes: a large black one, a red one and a small white one',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់មូរបីមានទំហំខុសគ្នា៖ ខ្មៅធំ ក្រហម និងសតូច',
+      zh: '三维图：三条大小不同的卷好的腰带：大的黑带、红带和小的白带',
+      ko: '3D 이미지: 크기가 다른 말아 둔 띠 세 개: 큰 검은 띠, 빨간 띠, 작은 흰 띠',
+    },
+  },
+  '/photos/white-belts-in-four-sizes.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of four rolled white belts, from small to large',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់សមូរចំនួនបួន ពីតូចទៅធំ',
+      zh: '三维图：四条卷好的白带，由小到大',
+      ko: '3D 이미지: 작은 것부터 큰 것까지 말아 둔 흰 띠 네 개',
+    },
+  },
+  '/photos/white-belt-and-black-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a rolled white belt in front, and a black belt further back',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់សមូរនៅខាងមុខ និងខ្សែក្រវាត់ខ្មៅនៅឆ្ងាយទៅក្រោយ',
+      zh: '三维图：前面是一条卷好的白带，远处是一条黑带',
+      ko: '3D 이미지: 앞쪽에 말아 둔 흰 띠, 뒤쪽에 검은 띠',
+    },
+  },
+  '/photos/belts-in-a-circle.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of six rolled belts of different colours in a circle',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់មូរចំនួនប្រាំមួយពណ៌ខុសគ្នា ដាក់ជារង្វង់',
+      zh: '三维图：六条不同颜色的卷好的腰带围成一圈',
+      ko: '3D 이미지: 둥글게 놓인 서로 다른 색의 말아 둔 띠 여섯 개',
+    },
+  },
+  '/photos/five-boards.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of five wooden boards standing side by side on a mat',
+      km: 'រូបភាព 3D នៃក្តារឈើប្រាំផ្ទាំងឈរជាជួរនៅលើកម្រាល',
+      zh: '三维图：五块木板并排立在垫子上',
+      ko: '3D 이미지: 매트 위에 나란히 세운 송판 다섯 장',
+    },
+  },
+  '/photos/folded-uniform-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a folded white uniform tied with a white belt',
+      km: 'រូបភាព 3D នៃឯកសណ្ឋានសបត់រួច ចងដោយខ្សែក្រវាត់ស',
+      zh: '三维图：叠好的白色道服，用白带系好',
+      ko: '3D 이미지: 흰 띠로 묶어 접어 둔 흰 도복',
+    },
+  },
+  '/photos/folded-uniform-black-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a folded white uniform tied with a black belt',
+      km: 'រូបភាព 3D នៃឯកសណ្ឋានសបត់រួច ចងដោយខ្សែក្រវាត់ខ្មៅ',
+      zh: '三维图：叠好的白色道服，用黑带系好',
+      ko: '3D 이미지: 검은 띠로 묶어 접어 둔 흰 도복',
+    },
+  },
+  '/photos/uniform-bottle-towel.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a folded uniform, a red water bottle and a rolled grey towel',
+      km: 'រូបភាព 3D នៃឯកសណ្ឋានបត់រួច ដបទឹកពណ៌ក្រហម និងកន្សែងពណ៌ប្រផេះមូរ',
+      zh: '三维图：叠好的道服、红色水瓶和卷好的灰色毛巾',
+      ko: '3D 이미지: 접어 둔 도복, 빨간 물병, 말아 둔 회색 수건',
+    },
+  },
+  '/photos/stacked-mats.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of five thick training mats in blue and red, with a white belt on top',
+      km: 'រូបភាព 3D នៃកម្រាលហ្វឹកហាត់ក្រាស់ប្រាំផ្ទាំងពណ៌ខៀវ និងក្រហមដាក់លើគ្នា មានខ្សែក្រវាត់សនៅខាងលើ',
+      zh: '三维图：五块蓝红相间的厚训练垫叠在一起，上面放着一条白带',
+      ko: '3D 이미지: 파랑과 빨강의 두꺼운 훈련 매트 다섯 장, 맨 위에 흰 띠',
+    },
+  },
+  '/photos/belts-on-steps.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of five steps going up, with a rolled belt on each: white, yellow, green, blue and black',
+      km: 'រូបភាព 3D នៃជណ្តើរប្រាំកាំឡើងទៅលើ កាំនីមួយៗមានខ្សែក្រវាត់មូរ៖ ស លឿង បៃតង ខៀវ និងខ្មៅ',
+      zh: '三维图：五级向上的台阶，每级放一条卷好的腰带：白、黄、绿、蓝、黑',
+      ko: '3D 이미지: 위로 올라가는 다섯 계단에 하나씩 놓인 띠: 흰, 노란, 초록, 파란, 검은 띠',
+    },
+  },
+  '/photos/unbroken-board.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a wooden board that has not been broken, beside a white belt',
+      km: 'រូបភាព 3D នៃក្តារឈើមួយដែលមិនទាន់បាក់ នៅក្បែរខ្សែក្រវាត់ស',
+      zh: '三维图：一块没有被踢破的木板，旁边是一条白带',
+      ko: '3D 이미지: 아직 깨지지 않은 송판과 그 옆의 흰 띠',
+    },
+  },
+  '/photos/practice-mat-at-home.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a red mat on a wooden floor, with a rolled white belt on it',
+      km: 'រូបភាព 3D នៃកម្រាលក្រហមមួយនៅលើកម្រាលឈើ មានខ្សែក្រវាត់សមូរនៅលើ',
+      zh: '三维图：木地板上的一块红色垫子，上面放着卷好的白带',
+      ko: '3D 이미지: 나무 바닥 위의 빨간 매트와 그 위에 말아 둔 흰 띠',
+    },
+  },
 }
 
 /** What we know about a photo, or undefined for a picture that is not in public/photos. */

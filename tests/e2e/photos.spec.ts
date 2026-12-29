@@ -16,7 +16,7 @@ const SCREENS = [
   { name: 'MacBook', width: 1440, height: 900, deviceScaleFactor: 2 },
   { name: 'big screen', width: 1920, height: 1080, deviceScaleFactor: 1 },
 ]
-const PAGES = ['/', '/about', '/academy', '/free-class', '/locations', '/programs/adult-taekwondo', '/blog', '/blog/how-to-kick-higher']
+const PAGES = ['/', '/about', '/academy', '/free-class', '/locations', '/programs/adult-taekwondo', '/programs/teen-taekwondo', '/locations/olympic-stadium', '/blog', '/blog/how-to-kick-higher']
 
 for (const { name, width, height, deviceScaleFactor } of SCREENS) {
   test(`photos have enough dots on a ${name}`, async ({ browser }) => {

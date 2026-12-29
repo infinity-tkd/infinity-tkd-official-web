@@ -517,7 +517,7 @@ export function getLocalizedOrganizations(lang: string): LocalizedOrgItem[] {
             '2024–2032: Confirmed core Olympic sport through Paris 2024, LA 2028, and Brisbane 2032.',
           ],
           strengths: [
-            'Universal global reach: Gold medalists from every populated continent.',
+            'Universal global reach: Gold medallists from every populated continent.',
             'Electronic sensor scoring (PSS) providing objective and transparent refereeing.',
             'Full Olympic and Paralympic medal integration with equal gender parity.',
           ],
@@ -537,7 +537,7 @@ export function getLocalizedOrganizations(lang: string): LocalizedOrgItem[] {
           summary: 'The World Taekwondo Headquarters and sole legitimate institution authorized for global Dan/Poom rank certification, martial arts research, and grandmaster licensing.',
           governanceRole: 'Issues official Kukkiwon Dan certificates, operates the World Taekwondo Academy (WTA), licenses international masters, and hosts the World Taekwondo Hanmadang.',
           sparringRules: {
-            format: 'Traditional martial sparring, grading evaluations & self-defense testing',
+            format: 'Traditional martial sparring, grading evaluations & self-defence testing',
             contactLevel: 'Full-contact or controlled testing depending on Dan rank',
             protectiveGear: 'Traditional tie-on Hogu, Headgear, Forearm/Shin guards, Groin guard',
             headPunches: false,

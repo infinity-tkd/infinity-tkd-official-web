@@ -11,6 +11,7 @@ import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ChevronRight, Clock, UserRound } from 'lucide-react'
 import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'
+import { ArticleInvitation } from '@/components/blog/ArticleInvitation'
 import { PostBody } from '@/components/blog/PostBody'
 import { ShareButtons } from '@/components/blog/ShareButtons'
 import { TableOfContents } from '@/components/blog/TableOfContents'
@@ -18,6 +19,8 @@ import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
+import { SITE_PHOTOS } from '@/data/sitePhotos'
+import { splitForInvitation } from '@/lib/blogInvitation'
 import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { siteSettings } from '@/config/siteSettings'
 import { KHMER_ARTICLE_TEXT as TEXT } from '@/data/khmerArticle'
@@ -122,6 +125,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
 
   const hasToc = english.tableOfContents === 'hide' ? false : post.headings.length >= (english.tableOfContents === 'show' ? 1 : 3)
   const caption = post.coverCaption ?? english.cover?.caption
+  const [opening, rest] = splitForInvitation(content)
 
   return (
     // The article is Khmer whatever language the menus are set to.
@@ -180,7 +184,7 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
               <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-900">
                 <OptimizedImage
                   src={english.cover.src}
-                  alt={post.coverAlt ?? post.title}
+                  alt={post.coverAlt ?? SITE_PHOTOS[english.cover.src]?.alt.km ?? post.title}
                   fill
                   priority
                   sizes="(min-width: 1024px) 1024px, 100vw"
@@ -212,7 +216,13 @@ export default async function KhmerBlogPostPage({ params }: KhmerBlogPostPagePro
             )}
 
             <div className={hasToc ? 'lg:col-start-1 lg:row-start-1 min-w-0' : 'lg:col-span-2 max-w-3xl min-w-0'}>
-              <PostBody lang="km">{content}</PostBody>
+              <PostBody lang="km">{opening}</PostBody>
+              {rest && (
+                <>
+                  <ArticleInvitation text={TEXT.invitation.short} label={TEXT.invitation.button} />
+                  <PostBody lang="km">{rest}</PostBody>
+                </>
+              )}
 
               <QuestionLinks links={related} lang="km" className="mt-10" />
 

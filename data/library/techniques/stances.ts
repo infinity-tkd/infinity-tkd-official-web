@@ -6,14 +6,14 @@ export const stancesItems: LibraryItem[] = [
     slug: 'back-stance-dwit-koobi',
     name: 'Back Stance',
     koreanName: '뒷굽이',
-    romanized: 'Dwit-koobi',
+    romanized: 'Dwit-kubi',
     category: 'stances',
     difficulty: 'Beginner',
     beltLevel: 'Green Belt and Above',
     badgeColor: '#A05B00',
     weightDistribution: '70% Rear Leg / 30% Front Leg',
     summary:
-      'A defensive stance configured like an L-shape, pulling your center of mass away from oncoming strikes while priming the front leg for counter-kicks.',
+      'A defensive stance configured like an L-shape, pulling your centre of mass away from oncoming strikes while priming the front leg for counter-kicks.',
     steps: [
       'Form an exact 90-degree angle with your feet (L-shape).',
       'Position feet approximately 2 to 2.5 foot-lengths apart.',
@@ -51,7 +51,7 @@ export const stancesItems: LibraryItem[] = [
     ],
     keyDetails: [
       'Front foot carries zero weight—it can be snapped into a front kick with zero delay.',
-      'Sink the center of gravity low with the rear knee deeply bent.',
+      'Sink the centre of gravity low with the rear knee deeply bent.',
     ],
     commonMistakes: [
       'Resting full weight on the front foot.',
@@ -63,7 +63,7 @@ export const stancesItems: LibraryItem[] = [
     slug: 'forward-long-stance-ap-koobi',
     name: 'Forward Long Stance',
     koreanName: '앞굽이',
-    romanized: 'Ap-koobi',
+    romanized: 'Ap-kubi',
     category: 'stances',
     difficulty: 'Beginner',
     beltLevel: 'White Belt and Above',

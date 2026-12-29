@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Taekwondo Education
 tags: [korean, vocabulary, commands, counting, hangul]
+cover: /photos/hunminjeongeum.jpg
+coverAlt: "An open page of the book from 1446 that explains the Korean alphabet, with the first letters in large print"
 related: [taekwondo-etiquette, what-to-expect-at-your-first-taekwondo-class, inside-grading-day]
 seoTitle: "50 Taekwondo Korean Terms, With Hangul and Meaning"
 ---

@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Personal Development
 tags: [self-control, red belt, kids, tenets]
+cover: /photos/side-kick-silhouette.jpg
+coverAlt: "A black belt in silhouette holds a side kick with the leg almost straight up"
 related: [taekwondo-discipline, taekwondo-tenets-for-kids, taekwondo-focus-school]
 ---
 

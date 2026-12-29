@@ -797,7 +797,7 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
           title: 'Gojoseon & Ancient Bare-Handed Survival Combat',
           koreanTitle: '고조선 & 고대 생존 무예의 기원',
           keyFigures: 'Ancient Tribal Leaders, Frontier Cadets',
-          summary: 'In ancient times, children and adults were actively encouraged to learn bare-handed martial arts because combat techniques were essential for individual survival, hunting, and tribal community defense.',
+          summary: 'In ancient times, children and adults were actively encouraged to learn bare-handed martial arts because combat techniques were essential for individual survival, hunting, and tribal community defence.',
           details: [
             'Martial arts served as a primary means of personal social advancement and national tribal survival.',
             'Ritual martial tournaments were held during agricultural festivals such as Yeonggo and Dongmaeng.',
@@ -817,7 +817,7 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
           details: [
             'Murals in the Myung-Chong (Muyongchong) royal tomb depict two martial artists sparring in upright stances.',
             'Warriors studied classical literature, history, ethics, and martial combat simultaneously.',
-            'Subak served as the primary physical training foundation for northern frontier defense.',
+            'Subak served as the primary physical training foundation for northern frontier defence.',
           ],
           tagColor: '#EF2F38',
         },
@@ -850,7 +850,7 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
             'Subak proficiency was mandatory for all royal bodyguard cadets protecting the king.',
             'King Uijong and King Myeongjong hosted national tournaments in palace courtyards.',
             'Distinguished martial artists were promoted directly to general and minister officer ranks.',
-            'Widely practiced not only by palace soldiers, but also celebrated as athletic folk games among the public.',
+            'Widely practised not only by palace soldiers, but also celebrated as athletic folk games among the public.',
           ],
           tagColor: '#09BB00',
         },
@@ -912,7 +912,7 @@ export function getLocalizedTimelineMilestones(lang: string): LocalizedTimelineI
           keyFigures: 'General Choi Hong-hi, Naming Committee Board',
           summary: 'On April 11, 1955, a formal assembly of military leaders, kwan masters, and prominent scholars officially approved the unified name "Taekwondo" (Tae: kick/smash with foot; Kwon: fist/strike; Do: art/way of life).',
           details: [
-            'The word "Tae" (跆) linked the art directly to ancient Taekkyeon while honoring kicking supremacy.',
+            'The word "Tae" (跆) linked the art directly to ancient Taekkyeon while honouring kicking supremacy.',
             'President Syngman Rhee bestowed executive calligraphy endorsing unified military and civil training.',
             'Began the systemic phase-out of foreign terms like Tang Soo Do, Kong Soo Do, and Kwon Bop.',
           ],

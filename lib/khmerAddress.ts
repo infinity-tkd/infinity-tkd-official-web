@@ -28,6 +28,7 @@ export const KHMER_PAGES = [
   '/pricing',
   '/programs/adult-taekwondo',
   '/programs/kids-taekwondo',
+  '/programs/teen-taekwondo',
   // The policies
   '/anti-doping',
   '/equality',

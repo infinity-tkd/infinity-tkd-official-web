@@ -24,9 +24,11 @@ function TaegeukFloorArt() {
 export function DojangSection() {
   const { t } = useLanguage()
 
-  const highlights = [
-    { title: t.dojang.poomsaeTitle, description: t.dojang.poomsaeDesc },
-    { title: t.dojang.trickingTitle, description: t.dojang.trickingDesc },
+  // The three pillars in a line each; the Academy page explains them (components/PillarsSection.tsx).
+  const pillars = [
+    { title: t.pillars.p1Title, description: t.pillars.p1Subtitle },
+    { title: t.pillars.p2Title, description: t.pillars.p2Subtitle },
+    { title: t.pillars.p3Title, description: t.pillars.p3Subtitle },
   ]
 
   return (
@@ -43,11 +45,11 @@ export function DojangSection() {
               description={t.dojang.desc}
             />
 
-            <dl className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {highlights.map((item) => (
+            <dl className="mt-6 grid grid-cols-1 gap-4 sm:mt-8">
+              {pillars.map((item) => (
                 <div key={item.title} className="border-l-2 border-zinc-200 pl-4 dark:border-zinc-800">
                   <dt className="text-base font-bold text-zinc-900 sm:text-lg dark:text-white">{item.title}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{item.description}</dd>
+                  <dd className="mt-0.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{item.description}</dd>
                 </div>
               ))}
             </dl>
@@ -62,7 +64,7 @@ export function DojangSection() {
           </div>
 
           <div className="order-1 space-y-3 md:order-2">
-            <div className="aspect-[5/6] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-square">
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 md:aspect-square">
               <PhotoOrPlate
                 src="/photos/flying-kick-at-a-board.jpg"
                 alt=""

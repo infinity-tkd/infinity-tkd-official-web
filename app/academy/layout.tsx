@@ -5,9 +5,9 @@ import { academyCourses } from '@/data/academy'
 export const metadata = pageMetadata({
   title: 'Taekwondo Classes for Kids, Teens & Adults',
   description:
-    'Taekwondo classes at Infinity Taekwondo, Phnom Penh: Kukkiwon Poomsae, freestyle, self-defense, competition teams and private coaching for all ages.',
+    'Taekwondo classes at Infinity Taekwondo, Phnom Penh: Kukkiwon Poomsae, freestyle, self-defence, competition teams and private coaching for all ages.',
   path: '/academy',
-  keywords: ['Taekwondo classes Phnom Penh', 'Taekwondo for kids Phnom Penh', 'Taekwondo for adults', 'Poomsae classes', 'Freestyle Poomsae', 'Taekwondo tricking', 'Hosinsul self-defense'],
+  keywords: ['Taekwondo classes Phnom Penh', 'Taekwondo for kids Phnom Penh', 'Taekwondo for adults', 'Poomsae classes', 'Freestyle Poomsae', 'Taekwondo tricking', 'Hosinsul self-defence'],
 })
 
 export default function AcademyLayout({ children }: { children: React.ReactNode }) {

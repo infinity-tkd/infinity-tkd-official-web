@@ -13,7 +13,6 @@ import path from 'node:path'
 import { coachFaculty } from '@/data/coaches'
 import { athleteSpotlights } from '@/data/students'
 import { achievementMetrics, tournamentAchievements } from '@/data/achievements'
-import { teamMembers } from '@/data/team'
 import { testimonials } from '@/data/testimonials'
 import { en } from '@/data/translations/en'
 import { km } from '@/data/translations/km'
@@ -73,7 +72,6 @@ describe('sample content stays off the site', () => {
     const people = [
       ...coachFaculty.map((coach) => ({ who: `coach ${coach.name}`, image: coach.image })),
       ...athleteSpotlights.map((student) => ({ who: `student ${student.name}`, image: student.image })),
-      ...teamMembers.map((member) => ({ who: `team member ${member.name}`, image: member.image })),
       ...testimonials.map((quote) => ({ who: `quote from ${quote.name}`, image: quote.avatar })),
       ...tournamentAchievements.flatMap((record) =>
         (record.studentCompetitors ?? []).map((student) => ({ who: `${record.tournament}: ${student.name}`, image: student.image }))

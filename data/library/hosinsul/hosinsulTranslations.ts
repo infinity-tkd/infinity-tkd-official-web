@@ -439,7 +439,7 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
       }
     default:
       return {
-        title: 'Hosinsul: The Essence & Philosophy of Taekwondo Self-Defense',
+        title: 'What hosinsul is for',
         koreanTitle: '호신술의 본질과 기본 원리 (Philosophy & Core Essence)',
         etymology: {
           title: 'The Etymology of "HOSINSUL" (호신술 / 護身術)',
@@ -450,21 +450,21 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
               hangul: '호 (Ho)',
               romanized: 'Ho',
               meaning: 'To Protect & Guard',
-              description: 'Protecting oneself, innocent lives, and societal peace with zero aggressive malice or offensive intent.',
+              description: 'You protect yourself or someone else. You never attack.',
             },
             {
               hanja: '身',
               hangul: '신 (Sin)',
               romanized: 'Sin',
               meaning: 'The Body & Life',
-              description: 'Preserving physical bodily integrity, mental sovereignty, and personal dignity against hostile violence.',
+              description: 'You keep your body, your calm and your dignity when someone is violent.',
             },
             {
               hanja: '術',
               hangul: '술 (Sul)',
               romanized: 'Sul',
               meaning: 'The Technique & Science',
-              description: 'Applying biomechanics, leverage physics, and anatomical fulcrums rather than relying on raw brute muscular force.',
+              description: 'You use leverage and good position, so a smaller person can get free from a stronger one.',
             },
           ],
         },
@@ -472,50 +472,50 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
           title: 'The Theory of "Ilgyeok Pilsal" (One Decisive Blow / 一擊必殺)',
           koreanTerm: '일격필살 (One Decisive Effort)',
           hanja: '一擊必殺',
-          concept: 'In real-world self-defense encounters, a Taekwondo practitioner must operate on the principle that ONE strike or ONE effort must be sufficient to neutralize, disarm, or incapacitate the assailant.',
+          concept: 'In real-world self-defence encounters, a Taekwondo practitioner must operate on the principle that ONE strike or ONE effort must be sufficient to neutralize, disarm, or incapacitate the assailant.',
           description:
             'Unlike sport sparring governed by safety pads, referee stops, and scoring rounds, real violence permits no second chances. Achieving this level of destructive focus, control and accuracy takes years of steady practice.',
           pillars: [
             {
               title: 'Accuracy',
-              desc: 'Targeting vulnerable anatomical weak points and nerve clusters (Kupso) at once under extreme adrenaline surge.',
+              desc: 'Aiming at a weak point (kupso), even when you are frightened.',
             },
             {
-              title: 'Explosive Kinetic Delivery (Maximum Power)',
-              desc: 'Unifying core rotational momentum, diaphragmatic breath expulsion, and total body mass into a single strike.',
+              title: 'Power',
+              desc: 'Turning the hips, breathing out and putting the whole body into one strike.',
             },
             {
-              title: 'Immediate Resolution (No Hesitation)',
-              desc: 'Reacting with steady certainty to eliminate the threat before secondary attacks can be mobilized.',
+              title: 'No hesitation',
+              desc: 'Acting once and clearly, so there is no second attack.',
             },
           ],
         },
         fourPillars: {
-          title: 'The 4 Technical Pillars of Hosinsul',
+          title: 'The four parts of hosinsul',
           summary: 'Hosinsul encompasses a comprehensive spectrum of physical problem-solving across all combat situations:',
           pillars: [
             {
               name: 'Break-Outs & Escapes (Ppaegi)',
               koreanName: '빼기 기술',
-              desc: 'Escaping wrist, lapel, and body grips by exploiting thumb gaps, rotational torque, and core displacement.',
+              desc: 'Getting free when someone holds your wrist, collar or body, by turning towards the gap at the thumb.',
               techniques: ['Nulleo-ppaegi', 'Teureo-ppaegi', 'Hwidulleo-ppaegi'],
             },
             {
               name: 'Joint Locks & Hyperextension (Kkeokgi)',
               koreanName: '꺾기 기술',
-              desc: 'Subduing assailants by pressing or twisting the wrists, elbows, shoulders, or knees past physiological range.',
+              desc: 'Controlling someone by pressing or turning a wrist, elbow, shoulder or knee.',
               techniques: ['Nulleo-kkeokgi', 'Biteureo-kkeokgi'],
             },
             {
               name: 'Takedowns & Sweeps (Neomgigi)',
               koreanName: '넘기기 기술',
-              desc: 'Downing an opponent by lifting them with spring-like waist power or sweeping their ankles and knee joints.',
+              desc: 'Taking someone off balance with the hips, or by sweeping the foot.',
               techniques: ['Deureo-neomgigi', 'Georeo-neomgigi'],
             },
             {
-              name: 'Weapons Defense & Vital Pressure Points',
+              name: 'Weapons Defence & Vital Pressure Points',
               koreanName: '무기 방어 & 급소 치기',
-              desc: 'Neutralizing knives, clubs, and blunt weapons, and using pressure points.',
+              desc: 'What to do about a knife or a stick. Getting away comes first.',
               techniques: ['Mugi-hosinsul', 'Kupso-chigi'],
             },
           ],
@@ -524,11 +524,11 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
           title: 'The Taekwondo & Hapkido Connection',
           koreanTitle: '태권도와 합기도의 역사적·기술적 연계',
           summary:
-            'Hapkido is another world-renowned Korean martial art, and many self-defense aspects of Taekwondo share deep technical lineage and shared biomechanical DNA with Hapkido.',
+            'Hapkido is another world-renowned Korean martial art, and many self-defence aspects of Taekwondo share deep technical lineage and shared biomechanical DNA with Hapkido.',
           points: [
             {
               title: 'Shared Lineage in Korean Grappling',
-              desc: 'Both arts draw from traditional Korean wrestling (Ssireum), Taekkyeon joint traps, Subak, and Aiki-jujutsu leverage principles.',
+              desc: 'Both arts borrow from older Korean and Japanese arts, such as ssireum (wrestling), taekkyeon and jujutsu.',
             },
             {
               title: 'Combination of Hard & Soft Forces',
@@ -536,7 +536,7 @@ export function getHosinsulFoundations(lang: string): HosinsulFoundationsData {
             },
             {
               title: 'Hundreds of Counter-Attack Combinations',
-              desc: 'Practitioners combine basic blocks and strikes with joint manipulation to create endless counter-offensive solutions.',
+              desc: 'Students join basic blocks and strikes with joint locks, so one block can lead to many answers.',
             },
           ],
         },
@@ -776,7 +776,7 @@ export function getHardVsSoftData(lang: string): HardVsSoftData {
       }
     default:
       return {
-        title: 'Tactical Retaliation: Linear (Hard) vs Circular (Soft) Techniques',
+        title: 'Hard and soft techniques',
         koreanTitle: '직선적 강술(剛術)과 원형적 유술(柔術)의 비교',
         summary: 'In Taekwondo Hosinsul, counter-offensive retaliations are bifurcated into two foundational doctrines depending on combat distance and threat severity:',
         linearHard: {
@@ -809,7 +809,7 @@ export function getHardVsSoftData(lang: string): HardVsSoftData {
             },
           ],
           multipleAttackerDoctrine: {
-            title: 'Multiple Attacker Survival Doctrine',
+            title: 'More than one attacker',
             rule: 'Assailants must be neutralized with a single strike (One-Blow Incapacitation).',
             tactics: [
               'Incapacitating one attacker with a single decisive blow reduces the numerical odds instantly.',
@@ -828,7 +828,7 @@ export function getHardVsSoftData(lang: string): HardVsSoftData {
           principles: [
             {
               name: 'Circle Principle (Won / 圓)',
-              desc: 'Dissipating linear force by guiding it along an elliptical or circular arc.',
+              desc: 'Leading a straight attack past you in a circle.',
             },
             {
               name: 'Flow Principle (Ryu / 流)',
@@ -839,7 +839,7 @@ export function getHardVsSoftData(lang: string): HardVsSoftData {
               desc: 'Combining your mass with the opponent’s momentum to strip their balance.',
             },
           ],
-          subdualBenefit: 'Subdues the attacker cleanly, avoiding severe permanent injury—critical for legal self-defense proportionality and civilian law.',
+          subdualBenefit: 'Subdues the attacker cleanly, avoiding severe permanent injury—critical for legal self-defence proportionality and civilian law.',
         },
         comparisonMatrix: [
           { dimension: 'Primary Objective', linearHard: 'Incapacitation via ballistic shock', circularSoft: 'Control and submission via joint leverage' },
@@ -942,7 +942,7 @@ export function getVitalPointsGuide(lang: string): VitalPointsGuideData {
           stages: [
             { step: 1, title: 'ការដឹងខ្លួន & ជៀសវាង (Awareness)', desc: 'ជៀសវាងតំបន់គ្រោះថ្នាក់ និងរក្សាការប្រុងប្រយ័ត្នដើម្បីកុំឱ្យធ្លាក់ក្នុងអន្ទាក់។' },
             { step: 2, title: 'ការសម្របសម្រួល & ពាក្យសំដី (De-escalation)', desc: 'ព្យាយាមប្រើពាក្យសំដីដើម្បីបន្ធូរបន្ថយកំហឹង និងបង្កើតគម្លាតសុវត្ថិភាព។' },
-            { step: 3, title: 'ការការពារសមស្រប (Proportional Defense)', desc: 'ប្រើកម្លាំងត្រឹមតែកម្រិតដែលអាចបញ្ឈប់ការវាយប្រហារប៉ុណ្ណោះ មិនត្រូវវាយបន្ថែមពេលគេឈប់។' },
+            { step: 3, title: 'ការការពារសមស្រប (Proportional Defence)', desc: 'ប្រើកម្លាំងត្រឹមតែកម្រិតដែលអាចបញ្ឈប់ការវាយប្រហារប៉ុណ្ណោះ មិនត្រូវវាយបន្ថែមពេលគេឈប់។' },
             { step: 4, title: 'ការដកថយ & រាយការណ៍ (Disengage & Report)', desc: 'រត់គេចទៅកន្លែងមានសុវត្ថិភាពភ្លាមៗ ហើយទាក់ទងសមត្ថកិច្ចដើម្បីរាយការណ៍ហេតុការណ៍។' },
           ],
         },
@@ -1129,7 +1129,7 @@ export function getVitalPointsGuide(lang: string): VitalPointsGuideData {
       }
     default:
       return {
-        title: 'Kupso: Anatomical Vital Pressure Points & Legal Self-Defense',
+        title: 'Kupso: weak points of the body, and the law',
         koreanTitle: '인체 주요 급소(急所)와 정당방위 법률 가이드',
         summary: 'Kupso (Vital Pressure Points) represent specific anatomical junctions where nerves, major blood vessels, and internal organs lack heavy skeletal protection. Striking these points neutralizes hostile attackers with minimal physical effort.',
         legalWarning: 'Legal Compliance Warning: Pressure point trauma carries potential for severe biological harm. Under civilized legal systems, force must remain strictly proportional to the threat. Cease all counter-force the instant the threat is stopped.',
@@ -1208,7 +1208,7 @@ export function getVitalPointsGuide(lang: string): VitalPointsGuideData {
           },
         ],
         legalFramework: {
-          title: 'The 4-Stage Legal Self-Defense Framework',
+          title: 'Four steps that keep you within the law',
           stages: [
             { step: 1, title: 'Tactical Awareness & Evasion', desc: 'Scan surroundings, avoid isolated danger zones, and exit pre-emptively.' },
             { step: 2, title: 'Verbal De-escalation & Boundary', desc: 'Display open palms forward, create 2m space, and clearly communicate non-hostility.' },
@@ -1238,7 +1238,7 @@ export const hosinsulI18n = {
     filterLocks: 'Joint Locks (Kkeokgi)',
     filterThrows: 'Takedowns & Sweeps (Neomgigi)',
     filterScenarios: 'Situations',
-    filterWeapons: 'Weapon Defense (Mugi)',
+    filterWeapons: 'Weapon Defence (Mugi)',
     searchPlaceholder: 'Search Hosinsul techniques by name, target, or Korean term...',
     techniqueDetails: 'Technique Details',
     closeModal: 'Close',

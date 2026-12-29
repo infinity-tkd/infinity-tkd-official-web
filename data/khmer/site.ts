@@ -20,7 +20,8 @@ export const SITE_KM = {
 
   // The line under each menu entry (config/navigation.ts)
   'Courses, belts and the class timetable': 'វគ្គសិក្សា ខ្សែក្រវាត់ និងកាលវិភាគ',
-  'Classes for children, by age group': 'ថ្នាក់សម្រាប់កុមារ តាមក្រុមអាយុ',
+  'Classes for children from age 4': 'ថ្នាក់សម្រាប់កុមារ ចាប់ពីអាយុ ៤ ឆ្នាំ',
+  'Classes for ages 12 to 17': 'ថ្នាក់សម្រាប់អាយុ ១២ ដល់ ១៧ ឆ្នាំ',
   'Adult classes, beginners welcome': 'ថ្នាក់មនុស្សពេញវ័យ ស្វាគមន៍អ្នកចាប់ផ្តើមដំបូង',
   'White belt to 2nd Dan: forms and training at every rank': 'ពីខ្សែក្រវាត់សដល់ Dan ទី ២៖ Poomsae និងការហ្វឹកហាត់គ្រប់កម្រិត',
   'Share an idea and plan it with a coach': 'ចែករំលែកគំនិត ហើយរៀបចំផែនការជាមួយគ្រូ',

@@ -5,6 +5,8 @@ date: 2026-12-23
 author: Infinity Taekwondo
 category: Personal Development
 tags: [focus, attention, school, research, kids]
+cover: /photos/eyes-on-the-board.jpg
+coverAlt: "A black belt keeps their eyes on the board above while one foot travels towards it"
 related: [goal-setting-with-belts, taekwondo-self-control, is-taekwondo-good-for-kids]
 ---
 
