@@ -116,15 +116,15 @@ export function KickingMasterExplorer({ items }: KickingMasterExplorerProps) {
           className="w-full p-6 sm:p-7 flex items-center justify-between gap-4 text-left transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
         >
           <div className="flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-brand-red text-white shadow-sm">
+            <span className="shrink-0 p-2 rounded-xl bg-brand-red text-white shadow-sm">
               <Compass className="w-5 h-5" />
             </span>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="mb-1 flex flex-col items-start sm:mb-0 sm:flex-row sm:items-center sm:gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-brand-red">
                   {overview.koreanTitle}
                 </span>
-                <span className="text-zinc-400 text-xs">&bull;</span>
+                <span aria-hidden="true" className="text-zinc-400 text-xs max-sm:hidden">&bull;</span>
                 <span className="text-[11px] text-zinc-500 uppercase">
                   {t.philosophyGuide}
                 </span>

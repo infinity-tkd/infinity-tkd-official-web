@@ -158,7 +158,7 @@ export function TechniqueDetailClient({
         </div>
 
         {/* Hero Banner (14px radius) */}
-        <div className="p-8 sm:p-12 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl mb-10 relative overflow-hidden">
+        <div className="p-5 sm:p-12 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl mb-10 relative overflow-hidden">
           {/* The form's floor-pattern glyph as a faint watermark: CSS-generated, so it is decoration, not text. */}
           {isPoomsae && item.diagramSymbol && (
             <div
@@ -209,7 +209,8 @@ export function TechniqueDetailClient({
             <span className="text-sm font-bold text-brand-red block mb-1">
               {item.koreanName} ({item.romanized})
             </span>
-            <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4 text-zinc-900 dark:text-white">
+            {/* The size follows the screen on phones, so a long word such as "Historiographical" stays inside the card. */}
+            <h1 className="text-[clamp(1.25rem,6.6vw,1.75rem)] leading-[1.2] sm:text-5xl font-black uppercase tracking-tight mb-4 break-words text-zinc-900 dark:text-white">
               {item.name}
             </h1>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 font-light leading-relaxed max-w-2xl">
@@ -1022,7 +1023,7 @@ export function TechniqueDetailClient({
             <span className="text-xs font-bold uppercase tracking-widest text-brand-red block">
               {t.library.inPersonMastery}
             </span>
-            <h3 className="text-2xl font-black uppercase">
+            <h3 className="text-[clamp(1.125rem,6vw,1.5rem)] leading-tight font-black uppercase break-words">
               {t.library.readyToExplore} {item.name.replace(/\?$/, '')}?
             </h3>
             <p className="text-[13px] sm:text-sm text-zinc-400 leading-relaxed">

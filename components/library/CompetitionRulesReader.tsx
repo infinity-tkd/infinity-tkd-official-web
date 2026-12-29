@@ -202,14 +202,14 @@ export function CompetitionRulesReader() {
             type="button"
             aria-pressed={masterCategory === 'kyorugi'}
             onClick={() => setMasterCategory('kyorugi')}
-            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
+            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
               masterCategory === 'kyorugi'
                 ? 'bg-brand-600 text-white border-brand-600'
                 : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-brand-red/50'
             }`}
           >
-            <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-lg ${masterCategory === 'kyorugi' ? 'bg-white/20 text-white' : 'bg-brand-red/10 text-brand-red'}`}>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className={`shrink-0 p-2.5 rounded-lg ${masterCategory === 'kyorugi' ? 'bg-white/20 text-white' : 'bg-brand-red/10 text-brand-red'}`}>
                 <Zap className="w-5 h-5" />
               </div>
               <div>
@@ -225,14 +225,14 @@ export function CompetitionRulesReader() {
             type="button"
             aria-pressed={masterCategory === 'poomsae'}
             onClick={() => setMasterCategory('poomsae')}
-            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
+            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
               masterCategory === 'poomsae'
                 ? 'bg-zinc-900 text-white dark:bg-white dark:text-black border-zinc-900 dark:border-white shadow-xl'
                 : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-700'
             }`}
           >
-            <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-lg ${masterCategory === 'poomsae' ? 'bg-zinc-800 text-white dark:bg-zinc-200 dark:text-black' : 'bg-zinc-500/10 text-zinc-500'}`}>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className={`shrink-0 p-2.5 rounded-lg ${masterCategory === 'poomsae' ? 'bg-zinc-800 text-white dark:bg-zinc-200 dark:text-black' : 'bg-zinc-500/10 text-zinc-500'}`}>
                 <Award className="w-5 h-5" />
               </div>
               <div>
@@ -248,14 +248,14 @@ export function CompetitionRulesReader() {
             type="button"
             aria-pressed={masterCategory === 'hanmadang'}
             onClick={() => setMasterCategory('hanmadang')}
-            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
+            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
               masterCategory === 'hanmadang'
                 ? 'bg-zinc-600 text-white border-zinc-600 shadow-xl'
                 : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500/50'
             }`}
           >
-            <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-lg ${masterCategory === 'hanmadang' ? 'bg-white/20 text-white' : 'bg-zinc-500/10 text-zinc-500'}`}>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className={`shrink-0 p-2.5 rounded-lg ${masterCategory === 'hanmadang' ? 'bg-white/20 text-white' : 'bg-zinc-500/10 text-zinc-500'}`}>
                 <Flame className="w-5 h-5" />
               </div>
               <div>
@@ -275,7 +275,7 @@ export function CompetitionRulesReader() {
       {/* ==================================================================== */}
       {viewStyle === 'mindmap' && (
         <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-6 animate-fade-in">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <div className="flex items-center gap-2">
               <Network className="w-5 h-5 text-brand-red" />
               <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
@@ -374,11 +374,11 @@ export function CompetitionRulesReader() {
       {masterCategory === 'kyorugi' && (
         <div className="space-y-6 animate-fade-in">
           {/* KYORUGI SUB-SWITCHER BAR */}
-          <div className="p-2 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-1.5">
+          <div className="p-2 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5">
             <button
               onClick={() => setKyorugiSubCategory('overview')}
               aria-pressed={kyorugiSubCategory === 'overview'}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 kyorugiSubCategory === 'overview'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -391,7 +391,7 @@ export function CompetitionRulesReader() {
             <button
               onClick={() => setKyorugiSubCategory('divisions')}
               aria-pressed={kyorugiSubCategory === 'divisions'}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 kyorugiSubCategory === 'divisions'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -404,7 +404,7 @@ export function CompetitionRulesReader() {
             <button
               onClick={() => setKyorugiSubCategory('scoring')}
               aria-pressed={kyorugiSubCategory === 'scoring'}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 kyorugiSubCategory === 'scoring'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -417,7 +417,7 @@ export function CompetitionRulesReader() {
             <button
               onClick={() => setKyorugiSubCategory('safety')}
               aria-pressed={kyorugiSubCategory === 'safety'}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 kyorugiSubCategory === 'safety'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -430,7 +430,7 @@ export function CompetitionRulesReader() {
             <button
               onClick={() => setKyorugiSubCategory('guide')}
               aria-pressed={kyorugiSubCategory === 'guide'}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 kyorugiSubCategory === 'guide'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -448,9 +448,9 @@ export function CompetitionRulesReader() {
             <div className="space-y-6 animate-fade-in">
               {/* General Governance Card */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-brand-red" />
+                    <span className="w-2 h-2 shrink-0 rounded-full bg-brand-red" />
                     <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       {ruleT.overview.govTitle}
                     </h3>
@@ -511,19 +511,19 @@ export function CompetitionRulesReader() {
                     </span>
                   </div>
 
-                  <div className="relative mx-auto max-w-lg h-64 sm:h-72 rounded-2xl bg-zinc-900 border-2 border-dashed border-zinc-700 p-3 flex flex-col justify-between items-center">
+                  <div className="relative mx-auto max-w-lg h-72 rounded-2xl bg-zinc-900 border-2 border-dashed border-zinc-700 p-3 flex flex-col justify-between items-center">
                     {/* 60cm Alert Area Band */}
                     <div className="w-full h-full rounded-xl bg-zinc-500/15 border-4 border-zinc-500/60 p-3 flex flex-col justify-between items-center relative">
-                      <div className="w-full flex justify-between items-center text-[11px] text-zinc-400">
+                      <div className="w-full flex flex-wrap justify-between items-center gap-y-1 text-[11px] text-zinc-400">
                         <span>{ruleT.overview.boundaryLine}</span>
-                        <span className="px-2 py-0.5 rounded bg-zinc-500/20 border border-zinc-500/40 text-[11px] font-bold">
+                        <span className="max-sm:order-first max-sm:basis-full text-center px-2 py-0.5 rounded bg-zinc-500/20 border border-zinc-500/40 text-[11px] font-bold">
                           {ruleT.overview.alertBand}
                         </span>
                         <span>{ruleT.overview.boundaryLine}</span>
                       </div>
 
                       {/* Inner Contest Area */}
-                      <div className="w-4/5 h-3/5 rounded-lg bg-zinc-950/90 border border-zinc-700 flex flex-col items-center justify-center space-y-1 text-center p-2">
+                      <div className="w-4/5 h-1/2 sm:h-3/5 rounded-lg bg-zinc-950/90 border border-zinc-700 flex flex-col items-center justify-center space-y-1 text-center p-2">
                         <span className="text-xs font-black text-white">
                           {ruleT.overview.contestArea}
                         </span>
@@ -532,9 +532,9 @@ export function CompetitionRulesReader() {
                         </span>
                       </div>
 
-                      <div className="w-full flex justify-between items-center text-[11px] text-zinc-400">
+                      <div className="w-full flex flex-wrap justify-between items-center gap-y-1 text-[11px] text-zinc-400">
                         <span>{ruleT.overview.coachStation}</span>
-                        <span className="text-zinc-500 text-[11px]">{ruleT.overview.noTapeNote}</span>
+                        <span className="max-sm:order-last max-sm:basis-full text-center text-zinc-500 text-[11px]">{ruleT.overview.noTapeNote}</span>
                         <span>{ruleT.overview.coachStation}</span>
                       </div>
                     </div>
@@ -568,7 +568,7 @@ export function CompetitionRulesReader() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Athlete Eligibility */}
                 <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       {eligibilityAndGear.eligibilityTitle}
                     </h4>
@@ -583,7 +583,7 @@ export function CompetitionRulesReader() {
 
                 {/* Uniform & Safety Equipment */}
                 <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       {eligibilityAndGear.gearTitle}
                     </h4>
@@ -616,7 +616,7 @@ export function CompetitionRulesReader() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   {/* Octagon Shape */}
                   <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <strong className="text-brand-red uppercase font-bold text-xs">{ringDynamics.octagonTitle}</strong>
                       <span className="px-2 py-0.5 rounded bg-brand-red/10 text-brand-red text-[11px] font-bold">{ringDynamics.octagonSubtitle}</span>
                     </div>
@@ -632,7 +632,7 @@ export function CompetitionRulesReader() {
 
                   {/* Square Shape */}
                   <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <strong className="text-zinc-500 uppercase font-bold text-xs">{ringDynamics.squareTitle}</strong>
                       <span className="px-2 py-0.5 rounded bg-zinc-500/10 text-zinc-500 text-[11px] font-bold">{ringDynamics.squareSubtitle}</span>
                     </div>
@@ -650,7 +650,7 @@ export function CompetitionRulesReader() {
 
               {/* FIELD OFFICIALS & MATCH PERSONNEL ROLES */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-zinc-500" />
                     <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
@@ -984,9 +984,9 @@ export function CompetitionRulesReader() {
 
               {/* Point Scoring Values Matrix Table with Scoring Mechanisms */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-brand-red" />
+                    <span className="w-2 h-2 shrink-0 rounded-full bg-brand-red" />
                     <h4 className="text-base sm:text-lg font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       {ruleT.scoring.pointsTitle}
                     </h4>
@@ -1079,7 +1079,7 @@ export function CompetitionRulesReader() {
                 </div>
 
                 <div className="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <span className="text-xs font-bold uppercase text-zinc-500 block">
                       {ruleT.scoring.gamjeomTitle}
                     </span>
@@ -1137,7 +1137,7 @@ export function CompetitionRulesReader() {
             <div className="space-y-6 animate-fade-in">
               {/* Concussion Safety & Mandatory Suspensions */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex items-center gap-2">
                     <Shield className="w-5 h-5 text-brand-red" />
                     <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
@@ -1465,7 +1465,7 @@ export function CompetitionRulesReader() {
 
                 {/* Technical Review Card (Hardware Appeals) */}
                 <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2 text-xs">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <h5 className="text-xs font-black uppercase text-zinc-900 dark:text-white">
                       Technical Review Card (Hardware &amp; System Glitch Appeals)
                     </h5>
@@ -1612,7 +1612,7 @@ export function CompetitionRulesReader() {
             <div className="space-y-6 animate-fade-in">
               {/* Header Hero Card */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-zinc-500" />
                     <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
@@ -1663,7 +1663,7 @@ export function CompetitionRulesReader() {
 
               {/* Common Beginner Mistakes & Tactical Fixes */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="w-5 h-5 text-zinc-500" />
                     <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
@@ -1722,7 +1722,7 @@ export function CompetitionRulesReader() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   {kyorugiScenarios.map((sc, idx) => (
                     <div key={idx} className={`p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2 ${idx === 4 ? 'md:col-span-2' : ''}`}>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         <strong className="font-bold text-xs uppercase text-zinc-900 dark:text-white">{sc.title}</strong>
                         <span className="px-2 py-0.5 rounded bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 text-[11px] font-bold">
                           {sc.points}
@@ -1750,11 +1750,11 @@ export function CompetitionRulesReader() {
         <div className="space-y-6 animate-fade-in">
           
           {/* POOMSAE SUB-SWITCHER BAR */}
-          <div className="p-2 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-1.5">
+          <div className="p-2 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5">
             <button
               onClick={() => setPoomsaeSubCategory('common')}
               aria-pressed={poomsaeSubCategory === 'common'}
-              className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 poomsaeSubCategory === 'common'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -1767,7 +1767,7 @@ export function CompetitionRulesReader() {
             <button
               onClick={() => setPoomsaeSubCategory('recognized')}
               aria-pressed={poomsaeSubCategory === 'recognized'}
-              className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 poomsaeSubCategory === 'recognized'
                   ? 'bg-white dark:bg-zinc-900 text-brand-red border border-zinc-200 dark:border-zinc-800 font-black'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -1780,7 +1780,7 @@ export function CompetitionRulesReader() {
             <button
               onClick={() => setPoomsaeSubCategory('freestyle')}
               aria-pressed={poomsaeSubCategory === 'freestyle'}
-              className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
+              className={`min-h-[44px] sm:flex-auto lg:flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-start text-left sm:justify-center sm:text-center gap-2 [&>svg]:shrink-0 ${
                 poomsaeSubCategory === 'freestyle'
                   ? 'bg-white dark:bg-zinc-900 text-zinc-500 border border-zinc-200 dark:border-zinc-800 font-black'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
@@ -1798,9 +1798,9 @@ export function CompetitionRulesReader() {
             <div className="space-y-6 animate-fade-in">
               {/* REGULATORY GOVERNANCE, SCOPE & ANTI-DOPING COMPLIANCE */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-zinc-500" />
+                    <span className="w-2 h-2 shrink-0 rounded-full bg-zinc-500" />
                     <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       1. Regulatory Governance, Scope &amp; Medical Control
                     </h3>
@@ -2217,7 +2217,7 @@ export function CompetitionRulesReader() {
               {/* Age Divisions & Compulsory Pools */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       {ruleT.poomsaeCommon.divisionsTitle}
                     </h4>
@@ -2274,7 +2274,7 @@ export function CompetitionRulesReader() {
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-brand-red" />
+                    <span className="w-2 h-2 shrink-0 rounded-full bg-brand-red" />
                     <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       {ruleT.poomsaeRecognized.title}
                     </h3>
@@ -2438,7 +2438,7 @@ export function CompetitionRulesReader() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {recognizedAccuracyDeductions.map((ded) => (
                     <div key={ded.id} className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         <span className="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-brand-red/10 text-brand-red border border-brand-red/20">
                           {ded.deduction}
                         </span>
@@ -2467,7 +2467,7 @@ export function CompetitionRulesReader() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {/* Speed and Power */}
                   <div className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <span className="text-xs font-black text-zinc-900 dark:text-white">1. Speed &amp; Power</span>
                       <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-500">0.5 – 2.0 pts</span>
                     </div>
@@ -2489,7 +2489,7 @@ export function CompetitionRulesReader() {
 
                   {/* Rhythm and Tempo */}
                   <div className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <span className="text-xs font-black text-zinc-900 dark:text-white">2. Rhythm &amp; Tempo</span>
                       <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-500">0.5 – 2.0 pts</span>
                     </div>
@@ -2511,7 +2511,7 @@ export function CompetitionRulesReader() {
 
                   {/* Expression of Energy & Volume */}
                   <div className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <span className="text-xs font-black text-zinc-900 dark:text-white">3. Energy &amp; Volume</span>
                       <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-500/10 text-zinc-500">0.5 – 2.0 pts</span>
                     </div>
@@ -2972,7 +2972,7 @@ export function CompetitionRulesReader() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   {poomsaeCases.map((pc, idx) => (
                     <div key={idx} className={`p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2 ${idx === 4 ? 'md:col-span-2' : ''}`}>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         <strong className="font-bold text-xs uppercase text-zinc-900 dark:text-white">{pc.title}</strong>
                         <span className="px-2 py-0.5 rounded bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 text-[11px] font-bold">
                           {pc.penalty}
@@ -3001,7 +3001,7 @@ export function CompetitionRulesReader() {
             <div className="space-y-6 animate-fade-in">
               {/* Technical 6.0 + Presentation 4.0 Grid */}
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h3 className="text-lg sm:text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                     {ruleT.poomsaeFreestyle.title}
                   </h3>
@@ -3165,7 +3165,7 @@ export function CompetitionRulesReader() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Board Breaking (Mixed Team Only) */}
                 <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                       {ruleT.poomsaeFreestyle.breakingTitle}
                     </h4>
