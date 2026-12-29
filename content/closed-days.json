@@ -18,6 +18,25 @@
           "reason": "새해 첫날"
         }
       ]
+    },
+    {
+      "date": "2027-01-07",
+      "branch": "kouk-khleang-branch",
+      "reason": "public holiday",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ថ្ងៃឈប់សម្រាកបុណ្យជាតិ"
+        },
+        {
+          "language": "zh",
+          "reason": "公共假期"
+        },
+        {
+          "language": "ko",
+          "reason": "공휴일"
+        }
+      ]
     }
   ]
 }
