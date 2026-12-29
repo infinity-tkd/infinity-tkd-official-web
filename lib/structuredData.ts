@@ -14,13 +14,23 @@ const SITE_URL = siteSettings.brand.canonicalDomain
 const ORG_ID = `${SITE_URL}/#organization`
 const PRIMARY_PHONE = '+855 12 220 124' // E.164-style form of siteSettings.contact.hotlinePhone
 
+/**
+ * Cambodia's six-digit postal codes, one per sangkat, as listed on cambodiapostalcode.com, which names the ministry's Prakas
+ * No. 77 of 30 December 2025 as its source (looked up on 29 December 2026; the Prakas itself was not read).
+ * Google Maps shows 120806 for Kouk Khleang too. For the stadium it still shows 12253, the older code of the same sangkat.
+ */
+const POSTAL_CODES = {
+  'kouk-khleang-branch': '120806', // Sangkat Kouk Khleang
+  'olympic-branch': '120307', // Sangkat Veal Vong
+} as const
+
 /** The headquarters (Kouk Khleang), also the organization's own address. */
 const HQ_ADDRESS = {
   '@type': 'PostalAddress',
   streetAddress: 'Kouk Khleang, Sen Sok',
   addressLocality: 'Phnom Penh',
   addressRegion: 'Khan Sen Sok',
-  postalCode: '120803',
+  postalCode: POSTAL_CODES['kouk-khleang-branch'],
   addressCountry: 'KH',
 }
 
@@ -139,7 +149,7 @@ export function buildSiteJsonLd() {
           streetAddress: 'National Olympic Stadium Complex, Charles de Gaulle Blvd',
           addressLocality: 'Phnom Penh',
           addressRegion: 'Khan 7 Makara',
-          postalCode: '120301',
+          postalCode: POSTAL_CODES['olympic-branch'],
           addressCountry: 'KH',
         },
         geo: { '@type': 'GeoCoordinates', ...MAP_PINS['olympic-branch'] },
