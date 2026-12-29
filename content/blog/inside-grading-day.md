@@ -2,7 +2,7 @@
 title: "Inside a Grading Day at Infinity"
 description: "What a Taekwondo grading day at Infinity asks for: the form, kicks and boards for every belt, a four-week plan, and how the black belt test differs."
 date: 2026-12-23
-updated: 2026-12-29
+updated: 2026-12-30
 author: Infinity Taekwondo
 category: Brand and Community
 tags: [grading, belt test, taegeuk, board breaking]
@@ -31,11 +31,13 @@ The [belt journey](/belt-journey) has the full list for each rank, with the plan
 
 Your coach decides when you are ready. The times on the belt page are a plan, and missed weeks or a shaky form can push a test back. If you have to wait, ask which one thing is missing and work on that first.
 
-A colour belt test has its own fee, which is not part of the monthly price. Ask at the school for the current amount before you sign up for a date.
+The monthly price does not include a colour belt test. Ask us for the current amount before you sign up for a date.
 
 ## Four weeks before
 
 Most people who stumble in a form know it well. They know it on an ordinary Thursday, with the coach counting. On the day the room is quiet and nobody counts, so practise for the quiet room.
+
+Research points the same way. A [review of 14 studies](https://shura.shu.ac.uk/25578/2/PressureTrainingForPerformanceDomains.pdf), ten of them in sport, compared people who had practised under some pressure with people who had practised without it. When it counted, the first group did better. Being filmed can be enough. In a golf experiment, beginners whose putting was [filmed for a teacher](https://www.apa.org/pubs/journals/releases/xge-1304701.pdf) kept their level in the final test, and two other groups got worse. Most of these people were adults, so go gently with a child.
 
 **Week 1.** Walk through your form slowly, without kicks, and say each stance under your breath. Mark the two places where you hesitate.
 
@@ -69,6 +71,14 @@ If you lose your place, stop, breathe and carry on from the last movement you ar
 
 ![A black belt in the air kicks towards a board that a partner holds](/photos/kick-towards-a-held-board.jpg)
 
+### Nerves
+
+They are normal, and experience does not remove them. In Italy researchers followed six judo students with an average age of 76 through a [real black belt exam](https://pmc.ncbi.nlm.nih.gov/articles/PMC11598781/). They were more anxious before it than before the practice exam, all six passed, and they gave the day nine out of ten for enjoyment.
+
+Two small things have been tested. In a school experiment, 122 children did a timed maths test, and those who [took deep breaths first](https://pubmed.ncbi.nlm.nih.gov/27666392/) felt calmer and scored better. And a [review from Vienna](https://www.eurekalert.org/news-releases/934597) with 800 athletes found that a short routine just before the start helps, however simple it is. Yours could be: bow, one slow breath, look at the front, say the name of the form.
+
+Once you have begun, do not check every step in your head. Think of the next direction.
+
 ### Kicks and self-defence
 
 Every level has its own kick, from the front kick at white belt to the jumping side kick at red. Practise it on both sides, and spend more time on the bad one. Bring the knee up first and pull the foot back after the kick, because a kick that falls to the floor looks unfinished however high it was.
@@ -79,7 +89,7 @@ Blue belts also learn to get out of a choke and a bear hug.
 
 Listen for where to stand and where to look. Measure the distance once, slowly, with your foot or hand. Then go through the board, to a point well behind it.
 
-Missing is common. Beginners slow down just before they touch the wood, which hurts more than kicking properly. If the board is still in one piece, take a breath, measure again and use the same technique. Changing to another kick out of panic rarely helps. The article on [board breaking](/blog/board-breaking-kyukpa) explains what the wood is doing.
+Missing is common. Beginners slow down just before they touch the wood, which hurts more than kicking properly. If the board is still in one piece, take a breath, measure again and use the same technique. Changing to another kick out of panic rarely helps. Why wood splits along the grain is in the article on [board breaking](/blog/board-breaking-kyukpa).
 
 ### Korean words and the five tenets
 
@@ -96,9 +106,9 @@ Eat normally the evening before, go through the form twice, and go to bed.
 
 ## The black belt test is different
 
-For 1st Dan or 1st Poom we no longer set the content. Kukkiwon's [rules of 2026](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) do. A candidate for 1st Dan performs Taegeuk 8 and one form drawn by lot from the first seven, along with basic movements and sparring. For 1st Poom, both forms are drawn, from all eight. Each part is marked out of 100, and 60 is a pass.
+For 1st Dan or 1st Poom we no longer set the content. Kukkiwon's [rules of 2026](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) do. A candidate for 1st Dan is tested in basic movements, in sparring and in two forms, Taegeuk 8 and one drawn from the first seven. For 1st Poom, both forms are drawn, from all eight. Each part is marked out of 100, and 60 is a pass.
 
-Two things in there surprise people. Board breaking is not in Kukkiwon's standard test until 4th Dan, while we include it from white belt. And sparring is in the test, although we have no sparring programme. Our coaches give candidates extra sparring practice in the months before, so nobody meets it for the first time on the day. There is more in [how the Kukkiwon test works](/blog/kukkiwon-black-belt-test).
+Two things in there surprise people. Board breaking is not in Kukkiwon's standard test until 4th Dan, while we include it from white belt. And sparring is in the test, although we have no sparring programme. We practise the sparring part with candidates well before the date, so nobody meets it for the first time on the day. There is more in [how the Kukkiwon test works](/blog/kukkiwon-black-belt-test).
 
 Federations may ask for more. In Britain the national test for 1st Dan also has [one-step sparring, self-defence and two breaks](https://www.britishtaekwondo.org.uk/wp-content/uploads/2026/02/National-Dan-Grading-Entry-Pack-2026.pdf).
 
@@ -108,7 +118,7 @@ You keep your belt. Ask what to work on, write it down before you leave the buil
 
 ## For parents
 
-Your child will look at you after every part. Try to have the same face for the good ones and the bad ones. Ask about it when they have eaten. The [guide to belt tests](/blog/parent-guide-belt-test) has more, including what to say in the car.
+Your child will look at you after every part. Try to have the same face for the good ones and the bad ones. Ask about it when they have eaten. "You will pass, I'm sure" can weigh on a child who is not sure at all. "I like watching you" is lighter to carry. The [guide to belt tests](/blog/parent-guide-belt-test) has more, including what to say in the car.
 
 {% faq question="How often are belt tests held?" %}
 There is no fixed number of weeks that suits everybody. The plan on the [belt journey](/belt-journey) page counts in months from the first class, and your coach tells you when you are ready.
@@ -121,4 +131,9 @@ A board break is part of the test at every level here, starting with one board a
 ## Sources
 
 - [Rules of the promotion test](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072), Kukkiwon, June 2026 (in Korean)
+- [Pressure training for performance domains](https://shura.shu.ac.uk/25578/2/PressureTrainingForPerformanceDomains.pdf), Low and others, Sport, Exercise, and Performance Psychology, 2021
+- [On the fragility of skilled performance](https://www.apa.org/pubs/journals/releases/xge-1304701.pdf), Beilock and Carr, Journal of Experimental Psychology: General, 2001
+- [Stress in a judo black belt exam](https://pmc.ncbi.nlm.nih.gov/articles/PMC11598781/), Ciaccioni and others, Sports, 2024
+- [Deep breaths before a maths test](https://pubmed.ncbi.nlm.nih.gov/27666392/), Khng, Cognition and Emotion, 2017
+- [Routines before the start](https://www.eurekalert.org/news-releases/934597), University of Vienna, 2021
 - [National Dan grading entry pack](https://www.britishtaekwondo.org.uk/wp-content/uploads/2026/02/National-Dan-Grading-Entry-Pack-2026.pdf), British Taekwondo, 2026

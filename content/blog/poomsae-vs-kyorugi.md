@@ -71,7 +71,7 @@ Infinity teaches the poomsae side: recognised forms, New poomsae and freestyle, 
 To see where you would begin, open [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) or [book a free class](/free-class).
 
 {% faq question="Do I need sparring for a black belt?" %}
-Kukkiwon's standard test for 1st Dan includes it. At Infinity candidates get extra sparring practice in the months before. More about the day itself is in the article on the [Kukkiwon black belt test](/blog/kukkiwon-black-belt-test).
+Kukkiwon's standard test for 1st Dan includes it. At Infinity candidates train that part with a coach before they go. More about the day itself is in the article on the [Kukkiwon black belt test](/blog/kukkiwon-black-belt-test).
 {% /faq %}
 
 {% faq question="Is poomsae the same as kata?" %}

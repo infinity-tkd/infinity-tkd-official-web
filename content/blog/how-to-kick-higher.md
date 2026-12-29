@@ -59,7 +59,7 @@ So let the hip roll over and let your upper body lean away from the kick. Many b
 
 ## Six drills
 
-Warm up for five minutes first. Do them slowly, because speed hides the weak spot.
+Warm up for five minutes first. Do them slowly, because speed hides the weak spot. If you want to know [how fast a kick can be](/blog/how-fast-is-a-taekwondo-kick), that is another story.
 
 **1. Slow chambers.** Stand tall and lift one knee to your chest without leaning back. Hold for three seconds, then lower it for three. Ten on each side. Hold a wall if you wobble, and take the hand away after two weeks.
 

@@ -83,7 +83,7 @@ Some come back at fourteen, and some at thirty.
 
 ## The practical side at Infinity
 
-A monthly membership can be cancelled with 30 days' notice before the next payment, or paused for up to 60 days a year for an injury, illness or travel. Months paid in advance are not refunded. So if your child has doubts, stay with paying month by month, even though paying for six or twelve months adds free ones. The details are on the [prices page](/pricing).
+Nothing has to be decided in a hurry. An injury, an illness or a long trip can be covered by a pause, up to 60 days in a year, and a monthly membership ends when you tell us 30 days before the next payment. Months paid in advance are not refunded. So if your child has doubts, stay with paying month by month, even though paying for six or twelve months adds free ones. The details are on the [prices page](/pricing).
 
 {% faq question="Should I force my child to go?" %}
 For one class on a lazy day, a friendly push is fine, and most children are glad afterwards. If you have to push every time for a month, something is wrong, and it is time to find out what.

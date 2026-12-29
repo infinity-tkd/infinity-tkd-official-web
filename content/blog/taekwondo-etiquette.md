@@ -23,7 +23,7 @@ At competitions somebody has written it down. World Taekwondo's [competition rul
 
 Visitors sometimes read worship into the bow. In Korea it is what a handshake is elsewhere. People [bow slightly](https://www.army.mil/article/22549/discover_korea_why_do_koreans_bow), about 15 degrees, with a thank-you or an "excuse me", and lower, about 30, at a formal first meeting.
 
-Cambodian students need little explanation. You put your palms together in a sampeah, higher for a monk or a grandparent than for a friend. A Taekwondo bow does the same job without the hands.
+Cambodian students need little explanation. You put your palms together in a sampeah, higher for a monk or a grandparent than for a friend. A Taekwondo bow does the same job without the hands. The two gestures have [more in common](/blog/bow-and-sampeah) than most people know.
 
 If your family's beliefs make bowing uncomfortable, tell the coach before class. The bow is meant as a greeting, and there are other ways to show respect.
 

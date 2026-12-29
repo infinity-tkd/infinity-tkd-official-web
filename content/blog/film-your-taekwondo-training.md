@@ -74,7 +74,7 @@ They can still be useful. An app that counts repetitions or puts two videos side
 
 ## Watches and sensors
 
-A sports watch gives you a rough idea of effort. In a test of [four wrist devices](https://www.mdpi.com/2306-5354/10/2/254) all of them were close to the truth at an easy pace, and two drifted off when the athletes worked hard. Taekwondo is hard work with waving arms, so do not worry about one strange number.
+A sports watch gives you a rough idea of effort. In a test of [four wrist devices](https://www.mdpi.com/2306-5354/10/2/254) all of them were close to the truth at an easy pace, and two drifted off when the athletes worked hard. Taekwondo is hard work with waving arms, so do not worry about one strange number. We have collected what [heart rate and smartwatches](/blog/smartwatch-heart-rate-taekwondo) can tell you, and how laboratories measure [the speed of a kick](/blog/how-fast-is-a-taekwondo-kick).
 
 Sensors that measure the speed or force of a kick exist for clubs and laboratories. Out of 234 reports on combat sports, [one in five](https://www.mdpi.com/2075-4663/14/12/581) had tested its measurements well. You do not need them to get better.
 

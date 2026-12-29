@@ -37,7 +37,7 @@ In the dojang it looks like this: "Coach, I only did eight."
 
 **At home:** let them see you struggle. Open the difficult jar slowly, and mutter. Even [babies of 15 months](https://pubmed.ncbi.nlm.nih.gov/28935806/) tried harder with a toy after watching an adult work at something and succeed.
 
-Then keep your hands to yourself. When adults took over a hard puzzle, four and five-year-olds [gave up sooner on the next one](https://pubmed.ncbi.nlm.nih.gov/33484166/).
+Then keep your hands to yourself. Four and five-year-olds whose adult solved a hard puzzle for them [tried for less time](https://pubmed.ncbi.nlm.nih.gov/33484166/) when they got a new one.
 
 There is a trick for small children. Those who pretended to be [Batman](https://pubmed.ncbi.nlm.nih.gov/27982409/) stayed longest with a boring task, so a hero may be allowed to do the last ten kicks.
 

@@ -598,7 +598,7 @@ export const hosinsulItems: LibraryItem[] = [
     badgeColor: '#EF2F38',
     summary:
       'Advanced tactical protocols for redirecting knife slashes/thrusts and blunt club strikes. Employs 45-degree off-line evasion, two-on-one wrist clamping, extreme wrist flexion disarms, and tactical disengagement.',
-    meaning: 'Controlling a serious threat with minimal risk and maximum distance awareness.',
+    meaning: 'A partner drill about distance, control and getting away. It is not a plan for a real knife.',
     strikingSurface: 'Two-on-One Clamping Vice & Push Kick',
     targetArea: 'Radial/Ulnar Wrist Joint, Eyes, Triceps Tendon',
     terminology: [
@@ -619,7 +619,7 @@ export const hosinsulItems: LibraryItem[] = [
       'Disengage & Push Kick: Kick their lead knee or hip to create a 3-meter safety barrier and evacuate immediately.',
     ],
     keyDetails: [
-      'Wrist Flexion Mechanics: Severe wrist flexion causes involuntary opening of the fingers due to tenodesis effect, stripping the weapon automatically.',
+      'Wrist Flexion Mechanics: Strong wrist flexion weakens the grip (tenodesis effect). It works in a drill with a partner who cooperates; a person who resists may keep hold of the weapon.',
       'Two-on-one control eliminates the danger of the attacker switching the knife to their free hand.',
     ],
     commonMistakes: [
@@ -629,7 +629,7 @@ export const hosinsulItems: LibraryItem[] = [
     translations: {
       km: {
         name: 'ការទប់ទល់ និងដកហូតអាវុធ (Mugi-Hosinsul)',
-        summary: 'បច្ចេកទេសគេចចេញពីគន្លងកាំបិត ចាប់កដៃដោយដៃទាំងពីរ (2-on-1) និងបត់កដៃដើម្បីដកហូតអាវុធប្រកបដោយសុវត្ថិភាព។',
+        summary: 'បច្ចេកទេសគេចចេញពីគន្លងកាំបិត ចាប់កដៃដោយដៃទាំងពីរ (2-on-1) និងបត់កដៃដើម្បីដកហូតអាវុធ។',
       },
       zh: {
         name: '持械防卫与空手夺白刃 (Mugi-Hosinsul)',

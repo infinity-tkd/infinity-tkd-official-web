@@ -7,11 +7,11 @@ category: Children and Family
 tags: [checklist, uniform, dobok, kids, parents]
 cover: /photos/uniform-bottle-towel.jpg
 coverAlt: "A 3D picture of a folded uniform, a red water bottle and a rolled grey towel"
-related: [what-to-expect-at-your-first-taekwondo-class, taekwondo-etiquette, training-in-hot-weather]
+related: [what-to-eat-before-taekwondo, dobok-buying-guide, training-in-hot-weather]
 seoTitle: "What to Bring to Taekwondo Class: Parent Checklist"
 ---
 
-For a normal Taekwondo class, pack a full water bottle, a small towel, flip-flops for walking to the mat, and the uniform and belt if your child has one. For a trial class, a T-shirt and loose trousers are enough. Leave jewellery at home, tie long hair back, and check fingernails and toenails the night before.
+For a normal Taekwondo class, pack a full water bottle, a small towel, flip-flops for walking to the mat, and the uniform and belt if your child has one. For a trial class your child can wear any T-shirt with loose trousers. Leave jewellery at home, tie long hair back, and check fingernails and toenails the night before.
 
 ## The bag
 

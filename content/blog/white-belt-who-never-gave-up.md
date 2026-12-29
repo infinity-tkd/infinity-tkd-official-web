@@ -7,7 +7,7 @@ category: Personal Development
 tags: [perseverance, cambodia, athletes, sea games]
 cover: /photos/white-belt-and-black-belt.jpg
 coverAlt: "A 3D picture of a rolled white belt in front, and a black belt further back"
-related: [taekwondo-in-cambodia, failing-a-belt-test, how-long-to-get-black-belt]
+related: [talent-in-taekwondo, failing-a-belt-test, how-long-to-get-black-belt]
 seoTitle: "Taekwondo Perseverance: Four Cambodian Athletes Who Came Back"
 ---
 

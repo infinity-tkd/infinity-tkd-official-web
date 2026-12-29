@@ -42,7 +42,7 @@ The complex is big, with several gates. Before your first visit, ask us on [012 
 ## Questions people ask before choosing
 
 {% faq question="Do both branches teach the same thing?" %}
-Yes. Both follow the Kukkiwon curriculum and the same belt syllabus, from white belt up. What we teach, and what we leave out, is in the [story of the school](/blog/why-we-founded-infinity-taekwondo).
+Yes. Both follow the Kukkiwon curriculum and the same belt syllabus, from white belt up. The [story of the school](/blog/why-we-founded-infinity-taekwondo) says which kinds of Taekwondo you will find here and which you will not.
 {% /faq %}
 
 {% faq question="Which branch is better for a child under seven?" %}

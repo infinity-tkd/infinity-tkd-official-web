@@ -34,7 +34,7 @@ Cambodia's [Law on Education](https://cdc.gov.kh/wp-content/uploads/2022/04/LAW-
 
 ### 3. Do you have written child protection rules?
 
-[World Taekwondo has a policy](https://newzealandtaekwondo.co.nz/s/WT_Safeguarding_Policy.pdf) and encourages national bodies to write their own. A club should be able to show you a page that says how coaches behave, how they contact children, and whom to tell. Look for three things on it: no private messages between a coach and a child, no coach alone with a child behind a closed door, and a name and number for complaints.
+[World Taekwondo has a policy](https://newzealandtaekwondo.co.nz/s/WT_Safeguarding_Policy.pdf) and encourages national bodies to write their own. A club should be able to show you a page that says how coaches behave, how they contact children, and whom to tell. Look for three things on it: no private messages between a coach and a child, no lessons for one child in a closed room, and a name and number for complaints.
 
 Ask whether the coaches' backgrounds were checked. The Ministry of Justice [issues criminal record certificates](https://www.safeguardis.org/articles/safeguarding-international-schools-cambodia), and people apply for their own in person, so a school can ask anybody it hires to bring one. The NSPCC has [five more questions](https://sport.nspcc.org.uk/resource-library/publications/5-questions-to-ask-your-childs-sports-club) of this kind for every sports club.
 
@@ -126,7 +126,7 @@ You should put the same questions to us.
 - Our rules for coaches, including discipline, messages and photographs, are on the [safeguarding page](/safeguarding).
 - Who teaches here is on the [coaches page](/community).
 - We teach the Kukkiwon curriculum and have no sparring programme.
-- [Prices](/pricing) are public, and prepaid months are not refunded. You can stop with 30 days' notice, or pause for up to 60 days a year.
+- [Prices](/pricing) are public, and prepaid months are not refunded. Stopping takes 30 days' notice, and a pause can last 60 days in a year.
 - We have [two branches](/blog/which-dojang), in Sen Sok and at the Olympic Stadium, and the [first class is free](/free-class).
 - We opened in August 2025, so we cannot show you the record of a school that has been here for twenty years.
 

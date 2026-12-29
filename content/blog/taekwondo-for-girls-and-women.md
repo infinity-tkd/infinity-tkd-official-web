@@ -59,7 +59,7 @@ If she still wants to stop, our article on [children who want to quit](/blog/whe
 
 In partner drills you may hold a pad for a man, or he for you. Coaches sometimes correct a foot, an elbow or a shoulder with a hand.
 
-At Infinity a coach explains the correction and shows it first. You may say no, and so may your daughter, and then the coach uses words only. No coach is alone with a child behind a closed door, and no coach sends private messages to anybody under 18. All of this is written down on our [safeguarding page](/safeguarding), and it is fair to ask any other school for the same.
+At Infinity a coach explains the correction and shows it first. You may say no, and so may your daughter, and then the coach uses words only. A coach never trains a single child behind a closed door and never sends private messages to anybody under 18. All of this is written down on our [safeguarding page](/safeguarding), and it is fair to ask any other school for the same.
 
 ## Self-defence without big promises
 
@@ -71,7 +71,7 @@ Nobody can promise that this will stop a stronger attacker. The plan is always t
 
 ## Starting as an adult
 
-You do not need to be fit or flexible, and you do not need a friend to come with you, though it helps. Classes here run in the morning, afternoon and evening from Tuesday to Sunday, and the oldest group on our list is 50 and over, without jumps.
+Strength and flexibility come with the training. You do not need a friend to come with you either, though it helps. Classes here run in the morning, afternoon and evening from Tuesday to Sunday, and the oldest group on our list is 50 and over, without jumps.
 
 The first weeks are about standing, bowing, a front kick and the order of [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang). Our guide for [adult beginners](/blog/starting-taekwondo-as-an-adult) tells you what your legs will say about it.
 

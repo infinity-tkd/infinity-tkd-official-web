@@ -40,7 +40,7 @@ Nearly every beginner makes the same mistakes, so you can look for them yourself
 - **Pointed toes.** A front kick lands on the ball of the foot. Pull the toes back, or the pad will bend them for you.
 - **A foot that falls.** After the kick, bend the knee again and only then put the foot down. If you cannot stop there for a second, you are kicking too hard.
 - **Leaning back to get higher.** Kick at knee height with a straight back. Height comes later, from the hips.
-- **Holding your breath.** The shout, *kihap*, solves this, because nobody can shout and hold their breath at the same time.
+- **Holding your breath.** The shout, [*kihap*](/blog/why-we-shout-kihap), solves this, because nobody can shout and hold their breath at the same time.
 - **Fists that wander.** While one hand punches, the other has a place on the hip.
 
 After a month of two classes a week you have had about eight lessons. You will not look like the people on the poster. You should know what to do when the coach says *junbi*, get through the first lines of a form without copying your neighbour, and be less sore than you were in week one.

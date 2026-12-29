@@ -7,7 +7,7 @@ category: Personal Development
 tags: [taekwondo philosophy, geukgi, hongik, perseverance, daily practice]
 cover: /photos/flying-kick-after-sunset.jpg
 coverAlt: A black belt in a flying kick against a dark red evening sky over Phnom Penh
-related: [why-we-founded-infinity-taekwondo, taekwondo-tenets-for-kids, white-belt-who-never-gave-up]
+related: [why-we-founded-infinity-taekwondo, taekwondo-tenets-for-kids, taekwondo-philosophy-books]
 seoTitle: "Taekwondo as a Way of Life: What the Do Means"
 ---
 
@@ -67,7 +67,7 @@ People sometimes hear this and feel tired. It can also be a relief, because with
 
 Never giving up is good advice about a goal and poor advice about a knee. If a joint is swollen, or if pain changes the way you walk, stop and have it looked at. You can still come to class, sit at the side and learn a form with your eyes. More about that is in our article on [preventing injuries](/blog/preventing-taekwondo-injuries).
 
-Life will get in the way as well. There will be exams, a new job, a baby, a month when you simply do not come. The hard part is coming back, because it is embarrassing to have lost the thread. Come to one class, and expect your legs to complain. A membership here can be paused for up to 60 days a year for an injury, illness or travel.
+Life will get in the way as well. There will be exams, a new job, a baby, a month when you simply do not come. The hard part is coming back, because it is embarrassing to have lost the thread. Come to one class, and expect your legs to complain. Members here who are injured, ill or travelling can stop the clock for as many as 60 days in a year.
 
 ## Ten minutes of an ordinary day
 
