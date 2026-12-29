@@ -242,9 +242,12 @@ test.describe('windows that open over the page', () => {
         const main = page.locator('main')
         const button = main.locator('button, [role="button"]').filter({ hasText: opener }).last()
         const dialog = page.locator(DIALOG)
-        // Again if the page's script had not started yet.
+        // Again if the page's script had not started yet. "Show all" is gone once it has done its work.
         await expect(async () => {
-          for (const step of steps) await main.getByRole('button', { name: step }).first().click({ timeout: 2000 })
+          for (const step of steps) {
+            const control = main.getByRole('button', { name: step }).first()
+            if (await control.isVisible()) await control.click({ timeout: 2000 })
+          }
           await button.click({ timeout: 2000 })
           await expect(dialog).toBeVisible({ timeout: 1000 })
         }).toPass({ timeout: 20_000 })
