@@ -3,7 +3,7 @@ import { describe, it } from 'node:test'
 import { closedDays, readClosedDays } from '@/data/closedDays'
 import { dojangBranches } from '@/data/locations'
 import { loadTranslations } from '@/data/translations'
-import { CLOSED_WORDS, addDays, closedAhead, closedNext, dayInWords, todayInPhnomPenh, weekdayOf, type ClosedDay } from '@/lib/closedDays'
+import { CLOSED_WORDS, addDays, closedAhead, closedNext, closedSoon, dayInWords, todayInPhnomPenh, weekdayOf, type ClosedDay } from '@/lib/closedDays'
 import { CLOSED_DAY_PLACES } from '@/lib/content/options'
 import { fill } from '@/lib/membership'
 
@@ -30,6 +30,14 @@ describe('closed days', () => {
     assert.deepEqual(closedAhead([newYear], '2027-01-02', HQ), [])
     assert.deepEqual(closedAhead([newYear], '2026-12-29', OLYMPIC), [])
     assert.deepEqual(closedAhead([{ ...newYear, branch: 'all' }], '2026-12-29', OLYMPIC).length, 1)
+  })
+
+  it('are said under the timetable from a month before, not a year of them', () => {
+    const nextNewYearsEve = { ...newYear, date: '2027-12-31' }
+    assert.deepEqual(closedSoon([newYear, nextNewYearsEve], '2026-12-29'), [newYear])
+    assert.deepEqual(closedSoon([newYear], '2026-12-02'), [newYear])
+    assert.deepEqual(closedSoon([newYear], '2026-12-01'), [])
+    assert.deepEqual(closedSoon([newYear], '2027-01-02'), [])
   })
 
   it('tell somebody who picks Friday which Friday has a class', () => {

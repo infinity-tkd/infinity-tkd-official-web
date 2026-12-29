@@ -188,13 +188,15 @@ interface BranchPageProps {
   firstClassHref: string
   /** The holidays and other days without classes that are still to come (content/closed-days.json). */
   closed: ClosedDay[]
+  /** The day the page was built, YYYY-MM-DD in Phnom Penh. */
+  builtOn: string
   /** The coaches in the editor; none yet hides the section. */
   team: CoachProfile[]
   /** "/review/olympic" once this dojang's Google review link is known (data/reviewLinks.json). */
   reviewHref?: string
 }
 
-export function BranchPageClient({ branchId, classesPerWeek, firstClassHref, closed, team, reviewHref }: BranchPageProps) {
+export function BranchPageClient({ branchId, classesPerWeek, firstClassHref, closed, builtOn, team, reviewHref }: BranchPageProps) {
   const { t, language, localizeList } = useLanguage()
   const copy = COPY[language]
   const page = copy.pages[branchId]
@@ -255,7 +257,7 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref, clo
               </li>
             ))}
           </ul>
-          <ClosedDaysNotice days={closed} />
+          <ClosedDaysNotice days={closed} builtOn={builtOn} />
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
             {visit.basics.map((fact) => (
               <li key={fact} className="flex items-center gap-2">

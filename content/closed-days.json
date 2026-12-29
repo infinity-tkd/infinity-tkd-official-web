@@ -56,6 +56,196 @@
           "reason": "공휴일"
         }
       ]
+    },
+    {
+      "date": "2027-04-14",
+      "branch": "kouk-khleang-branch",
+      "reason": "Khmer New Year",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ពិធីបុណ្យចូលឆ្នាំថ្មី ប្រពៃណីជាតិ"
+        },
+        {
+          "language": "zh",
+          "reason": "高棉新年"
+        },
+        {
+          "language": "ko",
+          "reason": "크메르 새해"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-15",
+      "branch": "kouk-khleang-branch",
+      "reason": "Khmer New Year",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ពិធីបុណ្យចូលឆ្នាំថ្មី ប្រពៃណីជាតិ"
+        },
+        {
+          "language": "zh",
+          "reason": "高棉新年"
+        },
+        {
+          "language": "ko",
+          "reason": "크메르 새해"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-16",
+      "branch": "kouk-khleang-branch",
+      "reason": "Khmer New Year",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ពិធីបុណ្យចូលឆ្នាំថ្មី ប្រពៃណីជាតិ"
+        },
+        {
+          "language": "zh",
+          "reason": "高棉新年"
+        },
+        {
+          "language": "ko",
+          "reason": "크메르 새해"
+        }
+      ]
+    },
+    {
+      "date": "2027-09-29",
+      "branch": "kouk-khleang-branch",
+      "reason": "Pchum Ben",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ពិធីបុណ្យភ្ជុំបិណ្ឌ"
+        },
+        {
+          "language": "zh",
+          "reason": "亡人节"
+        },
+        {
+          "language": "ko",
+          "reason": "프춤번"
+        }
+      ]
+    },
+    {
+      "date": "2027-09-30",
+      "branch": "kouk-khleang-branch",
+      "reason": "Pchum Ben",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ពិធីបុណ្យភ្ជុំបិណ្ឌ"
+        },
+        {
+          "language": "zh",
+          "reason": "亡人节"
+        },
+        {
+          "language": "ko",
+          "reason": "프춤번"
+        }
+      ]
+    },
+    {
+      "date": "2027-10-01",
+      "branch": "kouk-khleang-branch",
+      "reason": "Pchum Ben",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ពិធីបុណ្យភ្ជុំបិណ្ឌ"
+        },
+        {
+          "language": "zh",
+          "reason": "亡人节"
+        },
+        {
+          "language": "ko",
+          "reason": "프춤번"
+        }
+      ]
+    },
+    {
+      "date": "2027-11-12",
+      "branch": "kouk-khleang-branch",
+      "reason": "Water Festival",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ព្រះរាជពិធីបុណ្យអុំទូក"
+        },
+        {
+          "language": "zh",
+          "reason": "送水节"
+        },
+        {
+          "language": "ko",
+          "reason": "물 축제"
+        }
+      ]
+    },
+    {
+      "date": "2027-11-13",
+      "branch": "all",
+      "reason": "Water Festival",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ព្រះរាជពិធីបុណ្យអុំទូក"
+        },
+        {
+          "language": "zh",
+          "reason": "送水节"
+        },
+        {
+          "language": "ko",
+          "reason": "물 축제"
+        }
+      ]
+    },
+    {
+      "date": "2027-11-14",
+      "branch": "all",
+      "reason": "Water Festival",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ព្រះរាជពិធីបុណ្យអុំទូក"
+        },
+        {
+          "language": "zh",
+          "reason": "送水节"
+        },
+        {
+          "language": "ko",
+          "reason": "물 축제"
+        }
+      ]
+    },
+    {
+      "date": "2027-12-31",
+      "branch": "kouk-khleang-branch",
+      "reason": "New Year holiday",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ឈប់សម្រាកចូលឆ្នាំសកល"
+        },
+        {
+          "language": "zh",
+          "reason": "新年假期"
+        },
+        {
+          "language": "ko",
+          "reason": "새해 연휴"
+        }
+      ]
     }
   ]
 }

@@ -18,12 +18,18 @@ test.describe('a day without classes', () => {
   const dojang = next && dojangBranches.find((branch) => next.branch === 'all' || branch.id === next.branch)!
   const [, , dayOfMonth] = next ? next.date.split('-').map(Number) : []
 
-  test('the dojang page says it, and stops the day after', async ({ page }) => {
+  test('the dojang page says it from a month before, and stops the day after', async ({ page }) => {
     await setPrefs(page)
     const notice = page.locator('main li').filter({ hasText: `Closed on ${weekdayOf(next.date)} ${dayOfMonth} ` })
+    await page.clock.setFixedTime(new Date(`${addDays(next.date, -2)}T05:00:00Z`))
     await page.goto(branchPagePath(dojang.id))
     await expect(notice).toBeVisible()
     await expect(notice).toContainText(next.reason.en)
+
+    // Holidays are entered for the whole year. Too early to tell, and the notice names no year.
+    await page.clock.setFixedTime(new Date(`${addDays(next.date, -40)}T05:00:00Z`))
+    await page.reload()
+    await expect(notice).toHaveCount(0)
 
     // The page was built before that day. A visitor who opens it the day after must not read old news.
     await page.clock.setFixedTime(new Date(`${addDays(next.date, 1)}T05:00:00Z`))

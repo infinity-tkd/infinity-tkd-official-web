@@ -43,6 +43,7 @@ export default async function KhmerBranchPage({ params }: Props) {
         classesPerWeek={membership.classesPerWeek}
         firstClassHref={inKhmer ? khmerArticlePath(FIRST_CLASS_ARTICLE) : englishArticlePath(FIRST_CLASS_ARTICLE)}
         closed={closedAhead(closedDays, todayInPhnomPenh(), found.id)}
+        builtOn={todayInPhnomPenh()}
         team={coachFaculty}
         reviewHref={reviewHrefOf(found.id)}
       />

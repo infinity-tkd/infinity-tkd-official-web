@@ -324,9 +324,9 @@ One item per class: **Day**, **Time** (write it like `4:30 PM - 5:30 PM`), **Cla
 ### Closed days
 
 One item per day: **Date**, **Which dojang** and **Why** (a few words, like *New Year's Day*). For a holiday of several days
-add each day. The dojang page then says it under the timetable, and the booking form tells a parent who picks that weekday
-which date has a class again. A day that is over disappears by itself. Please change it on Google Maps too: the website
-cannot do that for you.
+add each day. You can enter a whole year at once: the dojang page says each day under the timetable from a month before, and
+the booking form tells a parent who picks that weekday which date has a class again. A day that is over disappears by
+itself. Please change it on Google Maps too: the website cannot do that for you.
 
 ### Prices and new student offer
 
