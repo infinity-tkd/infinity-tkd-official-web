@@ -118,6 +118,8 @@ That depends on where you start, how old you are and how your hips are built. Th
 Yes, though more slowly than a child of nine. Strength in the hip grows at any age, and it is usually what adults lack. Our article for [adult beginners](/blog/starting-taekwondo-as-an-adult) has the first weeks.
 {% /faq %}
 
+To see whether it works, [film the same kick](/blog/film-your-taekwondo-training) once a month from the same place.
+
 ## Sources
 
 - [Strength and stretch interventions for active range of motion](https://pubmed.ncbi.nlm.nih.gov/23439346/), Wyon, Smith and Koutedakis, 2013

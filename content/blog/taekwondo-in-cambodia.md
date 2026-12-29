@@ -32,7 +32,7 @@ By 2009 the federation counted [30 clubs and more than 5,000 members](https://re
 
 ## The Sorn sisters
 
-Only two Cambodians have ever competed in Taekwondo at the Olympic Games, and they are [sisters](https://www.olympedia.org/countries/CAM/sports/TKW). Sorn Davin fought in London in 2012 and Sorn Seavmey in Rio in 2016. Each carried the flag, and each is listed as equal eleventh. So the country's whole Olympic record in this sport was made by women, and we have an article on [Taekwondo for girls and women](/blog/taekwondo-for-girls-and-women) for anybody who wants to follow them.
+Only two Cambodians have ever competed in Taekwondo at the Olympic Games, and they are [sisters](https://www.olympedia.org/countries/CAM/sports/TKW). Sorn Davin fought in London in 2012, [a match lost by one point](/blog/electronic-scoring-in-taekwondo), and Sorn Seavmey in Rio in 2016. Each carried the flag, and each is listed as equal eleventh. So the country's whole Olympic record in this sport was made by women, and we have an article on [Taekwondo for girls and women](/blog/taekwondo-for-girls-and-women) for anybody who wants to follow them.
 
 Between those two Games came the best-known day in the sport's history here. On 3 October 2014, in Incheon, Sorn Seavmey beat Fatemeh Rouhani of Iran [7 to 4 in the final](https://en.wikipedia.org/wiki/Taekwondo_at_the_2014_Asian_Games_%E2%80%93_Women%27s_73_kg) of the 73 kg class. Cambodia had won Asian Games medals before, in 1962 and 1970. This was its [first gold](https://oca.asia/news/3982-cambodias-incheon-asian-games-hero-wins-fourth-taekwondo-gold-at-sea-games.html).
 
@@ -56,6 +56,8 @@ There are no Cambodian results from the next SEA Games, held in Thailand in Dece
 ## Where things stand at the end of 2026
 
 At the Asian Games in Japan this autumn Cambodia entered [two Taekwondo athletes](https://en.wikipedia.org/wiki/Cambodia_at_the_2026_Asian_Games), Va Mithona and Julie Mam, and did not win a Taekwondo medal.
+
+Two weeks later Phnom Penh hosted an international cup in [virtual Taekwondo](/blog/virtual-taekwondo), the version with headsets and no contact, and Cambodia won twelve medals in it.
 
 At home the sport looks busy. In January 2026 an open tournament at the Olympic Stadium drew [560 athletes from six countries](https://akp.gov.kh/post/detail/358710), and the National Olympic Committee counted [34 Cambodian clubs](https://olympiccambodia.com/page/news/2026-01-11-09-19-47) among them. The federation's president at that event was [Hang Chuon Naron](https://olympiccambodia.com/page/news/2026-01-09-09-11-34), the education minister, who already held the post [in 2018](http://www.worldtaekwondo.org/news/NS/view?nid=117897).
 

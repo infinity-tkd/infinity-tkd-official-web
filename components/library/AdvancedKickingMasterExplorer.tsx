@@ -162,15 +162,15 @@ export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterEx
           className="w-full p-6 sm:p-7 flex items-center justify-between gap-4 text-left transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
         >
           <div className="flex items-center gap-3">
-            <span className="p-2.5 rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+            <span className="shrink-0 p-2.5 rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
               <Wind className="w-5 h-5" />
             </span>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="mb-1 flex flex-col items-start sm:mb-0 sm:flex-row sm:items-center sm:gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
                   {overview.koreanTitle}
                 </span>
-                <span className="text-zinc-400 text-xs">&bull;</span>
+                <span aria-hidden="true" className="text-zinc-400 text-xs max-sm:hidden">&bull;</span>
                 <span className="text-[11px] text-zinc-500 uppercase">
                   {t.philosophyGuide}
                 </span>

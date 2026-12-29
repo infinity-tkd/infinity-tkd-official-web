@@ -51,7 +51,7 @@ A parent cannot type a number into a public page. Kukkiwon says [privacy law pre
 
 - log in to tkdcon.net in front of you and open the record
 - order the 5 USD confirmation document
-- open the QR code in the [Kukkiwon Digital ID](https://tkdcon.net/portalk/issu/svc/digitalIdGuide.do), which a second phone can scan. The app is new (May 2026), so let the holder try it first, and use one of the other two ways if it does not work here.
+- open the QR code in the [Kukkiwon Digital ID](https://tkdcon.net/portalk/issu/svc/digitalIdGuide.do), which a second phone can scan. The app is new (May 2026), so let the holder try it first, and use one of the other two ways if it does not work here. We have a separate guide to [how the app works](/blog/kukkiwon-digital-id).
 
 It is a normal thing to ask of any teacher, and there is a reason to do it. In May 2026 Kukkiwon [warned masters about certificates that imitate its own](https://tkdcon.net/en/portale/support/notice/selectNoticeDetail.do?searchBbscttSn=879). A school's own diploma is fine, and many schools give one for coloured belts. It becomes a problem when someone sells it as a Kukkiwon Dan.
 

@@ -63,6 +63,7 @@ If your change is not in that list after ten minutes, Vercel did not notice it (
 | **Memberships and classes > Prices and new student offer** | Registration and monthly prices, the new student offer, free months, questions | Memberships page (`/pricing`), home page, search engines |
 | **Memberships and classes > Age groups and class types** | The age groups (Little Tigers, Cadets...) and class types | Academy page |
 | **Memberships and classes > Class schedule** | The weekly timetable | Academy page |
+| **Memberships and classes > Closed days** | Holidays and other days without classes | Dojang pages, booking form, search engines |
 
 Some pages show a **list** (for example the coaches). To change the list:
 
@@ -319,6 +320,13 @@ the website. The **ID** is made from the name: do not change it after it is publ
 
 One item per class: **Day**, **Time** (write it like `4:30 PM - 5:30 PM`), **Class name**, **Programme**, **Level**,
 **Belts**, **Instructor** and **Room**. The order in the editor does not matter: the website sorts by day and time.
+
+### Closed days
+
+One item per day: **Date**, **Which dojang** and **Why** (a few words, like *New Year's Day*). For a holiday of several days
+add each day. The dojang page then says it under the timetable, and the booking form tells a parent who picks that weekday
+which date has a class again. A day that is over disappears by itself. Please change it on Google Maps too: the website
+cannot do that for you.
 
 ### Prices and new student offer
 

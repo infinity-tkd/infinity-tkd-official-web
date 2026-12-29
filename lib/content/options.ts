@@ -8,6 +8,14 @@
 
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const
 
+/** Where a closed day counts. The ids are the ones in data/locations.ts. */
+export const CLOSED_DAY_PLACES = ['all', 'kouk-khleang-branch', 'olympic-branch'] as const
+export const CLOSED_DAY_PLACE_LABELS: Record<(typeof CLOSED_DAY_PLACES)[number], string> = {
+  all: 'Both dojangs',
+  'kouk-khleang-branch': 'Kouk Khleang',
+  'olympic-branch': 'Olympic Stadium',
+}
+
 /** Programme types in the weekly timetable. */
 export const SCHEDULE_DIVISIONS = ['taekwondo', 'science'] as const
 export const SCHEDULE_DIVISION_LABELS: Record<(typeof SCHEDULE_DIVISIONS)[number], string> = {

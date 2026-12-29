@@ -17,6 +17,7 @@ export function BlogSearch() {
   const [failed, setFailed] = React.useState(false)
   const box = useEarlySearch(setQuery)
   const asked = React.useRef(false)
+  const results = React.useRef<HTMLUListElement>(null)
 
   const load = React.useCallback(async () => {
     if (asked.current) return
@@ -39,6 +40,13 @@ export function BlogSearch() {
 
   const found = React.useMemo(() => (articles && wanted ? searchArticles(articles, wanted) : []), [articles, wanted])
 
+  // Enter, or the Search key of a phone, goes to the first result: the phone's keyboard closes and no longer covers the
+  // list. Safari needs it too, because its Tab key skips links. While a Chinese or Korean word is being put together, Enter
+  // only finishes that word.
+  const toResults = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' && !event.nativeEvent.isComposing) results.current?.querySelector('a')?.focus()
+  }
+
   return (
     <search className="block max-w-xl">
       <div className="relative">
@@ -49,6 +57,7 @@ export function BlogSearch() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => void load()}
+          onKeyDown={toResults}
           aria-label={say('Search the articles')}
           placeholder={say('Search the articles')}
           autoComplete="off"
@@ -57,7 +66,7 @@ export function BlogSearch() {
         />
       </div>
       {found.length > 0 && (
-        <ul className="mt-3 divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        <ul ref={results} className="mt-3 divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
           {found.map((article) => (
             <li key={article.slug}>
               <Link href={`/blog/${article.slug}`} className="block px-4 py-3 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900">

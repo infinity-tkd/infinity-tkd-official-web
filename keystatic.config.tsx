@@ -3,6 +3,7 @@ import { achievements } from '@/lib/keystatic/achievements'
 import { ageGroups } from '@/lib/keystatic/ageGroups'
 import { posts } from '@/lib/keystatic/blog'
 import { postsKm } from '@/lib/keystatic/blogKm'
+import { closedDays } from '@/lib/keystatic/closedDays'
 import { coaches } from '@/lib/keystatic/coaches'
 import { news } from '@/lib/keystatic/news'
 import { pricing } from '@/lib/keystatic/pricing'
@@ -35,9 +36,9 @@ export default config({
     navigation: {
       Writing: ['posts', 'postsKm', 'news'],
       People: ['coaches', 'students', 'achievements'],
-      'Memberships and classes': ['pricing', 'ageGroups', 'schedule'],
+      'Memberships and classes': ['pricing', 'ageGroups', 'schedule', 'closedDays'],
     },
   },
   collections: { posts, postsKm },
-  singletons: { news, coaches, students, achievements, schedule, pricing, ageGroups },
+  singletons: { news, coaches, students, achievements, schedule, closedDays, pricing, ageGroups },
 })

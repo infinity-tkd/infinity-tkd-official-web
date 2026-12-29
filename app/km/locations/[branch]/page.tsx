@@ -3,9 +3,11 @@ import { notFound } from 'next/navigation'
 import { BranchPageClient } from '@/components/locations/BranchPageClient'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { BRANCH_PAGES, type BranchPageId } from '@/data/branchPages'
+import { closedDays } from '@/data/closedDays'
 import { coachFaculty } from '@/data/coaches'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
 import { membership } from '@/data/pricing'
+import { closedAhead, todayInPhnomPenh } from '@/lib/closedDays'
 import { englishArticlePath, hasKhmerPage, khmerArticlePath } from '@/lib/khmerAddress'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
 import { getKhmerPosts } from '@/lib/khmerPosts'
@@ -40,6 +42,7 @@ export default async function KhmerBranchPage({ params }: Props) {
         branchId={found.id}
         classesPerWeek={membership.classesPerWeek}
         firstClassHref={inKhmer ? khmerArticlePath(FIRST_CLASS_ARTICLE) : englishArticlePath(FIRST_CLASS_ARTICLE)}
+        closed={closedAhead(closedDays, todayInPhnomPenh(), found.id)}
         team={coachFaculty}
         reviewHref={reviewHrefOf(found.id)}
       />

@@ -11,8 +11,10 @@ import { libraryCategoriesMeta } from '@/data/library/categories'
 import { MESSAGING_LINKS } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { sitePhoto } from '@/data/sitePhotos'
+import type { ClosedDay } from '@/lib/closedDays'
 import { fill } from '@/lib/membership'
 import { freeClassHref } from '@/lib/freeClass'
+import { ClosedDaysNotice } from '@/components/locations/ClosedDaysNotice'
 import { TeamCards } from '@/components/team/TeamCards'
 import { ClassTime } from '@/components/ui/ClassTime'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
@@ -149,13 +151,29 @@ const textLinkClass =
   'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-zinc-900 transition-colors hover:text-brand-red dark:text-white'
 
 /** Short notes in two columns, each under a thin line. */
+/** iPhones only call a number that is a link, so {phone} in a sentence becomes one. */
+function WithPhone({ text, words }: { text: string; words: Record<string, string | number> }) {
+  const phone = String(words.phone)
+  const parts = fill(text, { ...words, phone: '{phone}' }).split('{phone}')
+  return parts.map((part, index) => (
+    <React.Fragment key={index}>
+      {index > 0 && (
+        <a href={`tel:${phone.replace(/\s+/g, '')}`} className="whitespace-nowrap font-semibold text-zinc-900 underline underline-offset-2 hover:text-brand-red dark:text-white">
+          {phone}
+        </a>
+      )}
+      {part}
+    </React.Fragment>
+  ))
+}
+
 function NoteList({ notes, words }: { notes: VisitNote[]; words: Record<string, string | number> }) {
   return (
     <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
       {notes.map((note) => (
         <div key={note.title} className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
           <dt className="text-sm font-bold text-zinc-900 dark:text-white">{note.title}</dt>
-          <dd className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{fill(note.text, words)}</dd>
+          <dd className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"><WithPhone text={note.text} words={words} /></dd>
         </div>
       ))}
     </dl>
@@ -168,13 +186,15 @@ interface BranchPageProps {
   classesPerWeek: number
   /** The article about a first class: its Khmer version on a Khmer address, once that is published. */
   firstClassHref: string
+  /** The holidays and other days without classes that are still to come (content/closed-days.json). */
+  closed: ClosedDay[]
   /** The coaches in the editor; none yet hides the section. */
   team: CoachProfile[]
   /** "/review/olympic" once this dojang's Google review link is known (data/reviewLinks.json). */
   reviewHref?: string
 }
 
-export function BranchPageClient({ branchId, classesPerWeek, firstClassHref, team, reviewHref }: BranchPageProps) {
+export function BranchPageClient({ branchId, classesPerWeek, firstClassHref, closed, team, reviewHref }: BranchPageProps) {
   const { t, language, localizeList } = useLanguage()
   const copy = COPY[language]
   const page = copy.pages[branchId]
@@ -235,6 +255,7 @@ export function BranchPageClient({ branchId, classesPerWeek, firstClassHref, tea
               </li>
             ))}
           </ul>
+          <ClosedDaysNotice days={closed} />
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
             {visit.basics.map((fact) => (
               <li key={fact} className="flex items-center gap-2">

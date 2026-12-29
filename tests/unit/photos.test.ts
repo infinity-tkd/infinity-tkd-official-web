@@ -76,10 +76,12 @@ describe('photos', () => {
     const onPages = SHOWN.filter((line) => !/^(content\/blog|data\/(sitePhotos|articlePhotos)\.ts|data\/sharePictures\.json)/.test(line))
       .flatMap((line) => line.match(/\/photos\/[\w-]+\.\w+/g) ?? [])
     assert.deepEqual([...new Set(onPages)].filter((src) => !(src in SITE_PHOTOS)), [])
-    const inTheBrowser = shownLines(['app', 'components', 'context', 'lib']).filter((line) => /data\/articlePhotos/.test(line) && !/^(app\/(km\/)?blog\/\[slug\]\/page|components\/blog\/MarkdownContent)\.tsx/.test(line))
+    const inTheBrowser = shownLines(['app', 'components', 'context', 'lib']).filter((line) => /data\/articlePhotos/.test(line) && !/^(app\/(km\/)?blog\/\[slug\]\/page|components\/blog\/MarkdownContent)\.tsx|^lib\/articleShare\.ts/.test(line))
     assert.deepEqual(inTheBrowser, [])
     // The two files that draw an article stay on the server, or every reader would download the list.
     for (const file of ['components/blog/MarkdownContent.tsx', 'components/blog/PostBody.tsx']) assert.doesNotMatch(readFileSync(file, 'utf8'), /use client/, file)
+    // The picture of a shared article is chosen on the server too: that file also reads the articles themselves.
+    assert.match(readFileSync('lib/articleShare.ts', 'utf8'), /from '@\/lib\/blog'/)
   })
 
   it('from outside name the author, the licence and the source', () => {

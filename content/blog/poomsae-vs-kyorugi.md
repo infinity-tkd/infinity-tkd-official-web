@@ -60,7 +60,7 @@ The rules changed three times in 2026, so check the date on anything you read. T
 
 The rulebook says "turning kick" for the last two and means a kick with a turn of the head and shoulders, such as a back kick. A plain roundhouse scores 2 or 3. The spinning head kick was worth 5 until the end of 2025, and you will still find that number in many places.
 
-Many events use the best of three rounds, so a fight can be over after two. Sensors in the vest, headgear and socks register kicks. Punches and the bonus for spinning are still decided by people with buttons.
+Many events use the best of three rounds, so a fight can be over after two. [Sensors in the vest, headgear and socks](/blog/electronic-scoring-in-taekwondo) register kicks. Punches and the bonus for spinning are still decided by people with buttons.
 
 Every penalty gives a point to the other side, or two for stepping out, falling or running away in the last ten seconds of a round. In a best of three match, five penalties in one round lose that round.
 

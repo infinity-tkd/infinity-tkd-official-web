@@ -8,7 +8,10 @@ import { BLOG_KM } from '@/data/khmer/blog'
 import { khmerText, khmerWords } from '@/lib/khmerText'
 import { getAllPostMetas, getCategories, getPostsByCategory } from '@/lib/blog'
 import { isThinCategory } from '@/lib/indexing'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageTrail } from '@/lib/pageTrail'
 import { pageMetadata, snippet } from '@/lib/seo'
+import { buildCollectionJsonLd } from '@/lib/structuredData'
 import { newestThenPlan } from '@/lib/blogOrder'
 import { pillarByCategory } from '@/data/searchQuestions'
 
@@ -55,6 +58,17 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
 
   return (
     <div className="bg-white dark:bg-black text-zinc-900 dark:text-white">
+      <JsonLd
+        data={[
+          pageTrail('/blog', { name: category.name, path: `/blog/category/${slug}` }),
+          buildCollectionJsonLd({
+            name: category.name,
+            description: pillar?.description ?? `Infinity Taekwondo articles about ${category.name.toLowerCase()}.`,
+            path: `/blog/category/${slug}`,
+            items: posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })),
+          }),
+        ]}
+      />
       <PageHero
         eyebrow={khmerText(BLOG_KM)('Blog')}
         eyebrowIcon={Newspaper}

@@ -37,7 +37,7 @@ The stadium branch meets on Saturday and Sunday mornings. It suits people who li
 
 You will also be training at one of the best-known buildings in the city. Vann Molyvann designed the National Sports Complex, and it [opened on 12 November 1964](https://journals.openedition.org/abe/11019). It was meant for the regional games of 1963, which were [cancelled](https://mplus.org.hk/en/collection/objects/model-national-sports-complex-19621964-phnom-penh-cambodia-2020329), and earth dug from the wet ground was shaped into the stands. Despite the name, it has never held an Olympic Games. In 2024 the outdoor stadium was [given 25,000 new seats](https://cambodianess.com/article/olympic-stadium-gets-seat-upgrade-for-fifa-standard-matches).
 
-The complex is big, with several gates. Before your first visit, ask us on 012 220 124 which gate is closest. The [Olympic Stadium page](/locations/olympic-stadium) has the map pin.
+The complex is big, with several gates. Before your first visit, ask us on [012 220 124](tel:012220124) which gate is closest. The [Olympic Stadium page](/locations/olympic-stadium) has the map pin.
 
 ## Questions people ask before choosing
 

@@ -118,6 +118,8 @@ Not as a beginner with us. Sparring comes up in the months before the [Kukkiwon 
 
 Try one class before you buy anything. A T-shirt and loose trousers are enough. In Phnom Penh you can [book a free first class](/free-class) with us at Kouk Khleang, from Tuesday to Sunday, or at the National Olympic Stadium at the weekend. Bring water, and cut your toenails.
 
+For what is new in the sport, read [the technology news of 2026](/blog/taekwondo-technology-2026).
+
 ## Sources
 
 - [Rules of Promotion Test](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072), Kukkiwon (in Korean), June 2026

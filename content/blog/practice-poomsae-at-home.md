@@ -53,7 +53,7 @@ Filming yourself is less magical than people say. Young gymnasts in [one small s
 
 ## One correction at a time
 
-After the film, write down three faults and cross out two. Work on what is left for the whole week.
+After the film, write down three faults and cross out two. If you are not sure what to look for, use the short lists in [how to film your training](/blog/film-your-taekwondo-training). Work on what is left for the whole week.
 
 If you cannot decide, take this order: first the direction of the turns, then the stances, then the height of the blocks, then the speed. A form with wrong turns is another form. Speed comes last, since it hides all the others.
 

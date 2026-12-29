@@ -1,4 +1,4 @@
-import CollaborationsPage from '@/app/collaborations/page'
+import { CollaborationsPage } from '@/components/collaborations/CollaborationsPage'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
 

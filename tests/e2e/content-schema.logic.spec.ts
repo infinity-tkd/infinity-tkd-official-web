@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { achievements } from '@/lib/keystatic/achievements'
+import { closedDays } from '@/lib/keystatic/closedDays'
 import { permissionToPublish } from '@/lib/keystatic/fields'
 import { news } from '@/lib/keystatic/news'
 import { pricing } from '@/lib/keystatic/pricing'
@@ -89,6 +90,12 @@ test.describe('news', () => {
     expect(() => announcement.text.validate('x'.repeat(401))).toThrow()
     expect(() => announcement.text.validate('x'.repeat(400))).not.toThrow()
   })
+})
+
+test('a closed day is a date, a dojang, a reason and translations, and cannot be saved without a reason', () => {
+  expect(itemFields(closedDays.schema, 'days')).toEqual(['date', 'branch', 'reason', 'translations'])
+  const day = (closedDays.schema.days as unknown as { element: { fields: Record<string, { validate(value: string): unknown }> } }).element.fields
+  expect(() => day.reason.validate('')).toThrow()
 })
 
 test.describe('prices', () => {

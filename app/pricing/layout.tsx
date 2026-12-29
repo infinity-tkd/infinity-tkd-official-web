@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageTrail } from '@/lib/pageTrail'
 import { pageMetadata } from '@/lib/seo'
 import { getAnswerEntry } from '@/lib/answers'
 import { dollars, membershipPrices } from '@/lib/membership'
@@ -28,6 +30,7 @@ export default function PricingLayout({ children }: { children: React.ReactNode 
 
   return (
     <>
+      <JsonLd data={[pageTrail('/pricing')]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(buildMembershipJsonLd(prices)) }} />
       {children}

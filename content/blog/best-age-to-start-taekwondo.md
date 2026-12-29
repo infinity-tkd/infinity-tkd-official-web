@@ -59,7 +59,7 @@ There are numbers behind this. Researchers tested [115 Taekwondo children aged a
 
 ## If your child is 12 or older
 
-The hard part is embarrassment. Being the only white belt in a row of small children is no fun, so ask which class has other teenagers. Here ages 12 to 17 train as Juniors and Teens, and the kids' classes stop at 11.
+The hard part is embarrassment. Being the only white belt in a row of small children is no fun, so ask which class has other teenagers. Here [ages 12 to 17](/programs/teen-taekwondo) train as Juniors and Teens, and the kids' classes stop at 11.
 
 A teenager who grows quickly may also turn clumsy for a while. The Academy points out that a growth spurt can upset balance and coordination, and that this is sometimes mistaken for a lack of talent or effort. Slow kicks, held for two seconds, are good work for those months.
 

@@ -1,4 +1,4 @@
-import AboutPage from '@/app/about/page'
+import AboutPage from '@/components/about/AboutPage'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
 

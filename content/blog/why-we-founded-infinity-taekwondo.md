@@ -88,6 +88,8 @@ Maybe you practise in a bedroom or a park, and you are where we once were. Come 
 
 If you have never kicked anything in your life, come too. Our slogan is "A little courage. Infinite possibilities." You need most of the courage for the first five minutes.
 
+You can meet the people who teach today on the [coaches page](/community). If you hold a Dan and would like to teach with us, there is a page for [coaching jobs](/join-team).
+
 ## Sources
 
 - [Freestyle introduced at the 7th World Poomsae Championships](https://www.nbc1tv.com/mobile/article.html?no=6424), NBC-1TV, December 2012 (in Korean)

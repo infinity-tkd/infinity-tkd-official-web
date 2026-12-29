@@ -6,6 +6,9 @@
 import { siteSettings } from '@/config/siteSettings'
 import { dojangBranches } from '@/data/locations'
 import { BRANCH_PAGES } from '@/data/branchPages'
+import { closedDays } from '@/data/closedDays'
+import type { CoachProfile } from '@/data/coaches'
+import { closedAhead, todayInPhnomPenh } from '@/lib/closedDays'
 import { openingHoursFor } from '@/lib/openingHours'
 import type { MembershipPrices } from '@/lib/membership'
 import { SHARE_IMAGE } from '@/lib/seo'
@@ -44,11 +47,21 @@ export const MAP_PINS = {
   'olympic-branch': { latitude: 11.5562607, longitude: 104.9115537 },
 } as const
 
-/** Opening hours from a branch's class timetable in data/locations.ts (see lib/openingHours.ts). */
+/**
+ * Opening hours from a branch's class timetable in data/locations.ts (see lib/openingHours.ts), and the days it is closed
+ * (content/closed-days.json) the way Google asks for them: that date, from 00:00 to 00:00.
+ */
 function branchHours(id: string) {
   const branch = dojangBranches.find((b) => b.id === id)
   if (!branch) throw new Error(`data/locations.ts has no branch "${id}"`)
-  return openingHoursFor(branch)
+  const closed = closedAhead(closedDays, todayInPhnomPenh(), id).map(({ date }) => ({
+    '@type': 'OpeningHoursSpecification',
+    opens: '00:00',
+    closes: '00:00',
+    validFrom: date,
+    validThrough: date,
+  }))
+  return [...openingHoursFor(branch), ...closed]
 }
 
 /**
@@ -408,6 +421,36 @@ export function buildCourseJsonLd({ name, description, path, audience }: CourseJ
     about: { '@type': 'Thing', name: 'Taekwondo' },
     audience: { '@type': 'Audience', audienceType: audience },
     provider: { '@type': 'Organization', '@id': ORG_ID, name: 'Infinity Taekwondo', url: SITE_URL },
+  }
+}
+
+/** The founders have an entry in the site-wide graph; a coach who is a founder is the same person there. */
+const FOUNDER_IDS = ['keo-moni', 'chon-sovan']
+
+/** The coaches as the page shows them (/community): name, work, rank and photo, only what is written there. */
+export function buildTeamJsonLd(coaches: Pick<CoachProfile, 'id' | 'name' | 'role' | 'danRank' | 'image'>[], path = '/community') {
+  const url = absolute(path)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${url}#coaches`,
+    name: 'Coaches of Infinity Taekwondo',
+    numberOfItems: coaches.length,
+    itemListElement: coaches.map((coach, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Person',
+        '@id': FOUNDER_IDS.includes(coach.id) ? `${SITE_URL}/#${coach.id}` : `${url}#${coach.id}`,
+        name: coach.name,
+        jobTitle: coach.role,
+        image: absolute(coach.image),
+        worksFor: { '@id': ORG_ID },
+        ...(coach.danRank
+          ? { hasCredential: { '@type': 'EducationalOccupationalCredential', name: `Taekwondo black belt, ${coach.danRank}`, credentialCategory: 'Taekwondo rank' } }
+          : {}),
+      },
+    })),
   }
 }
 

@@ -1,7 +1,10 @@
 import { coachFaculty } from '@/data/coaches'
 import { athleteSpotlights } from '@/data/students'
 import { isThinCommunity } from '@/lib/indexing'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageTrail } from '@/lib/pageTrail'
 import { pageMetadata } from '@/lib/seo'
+import { buildTeamJsonLd } from '@/lib/structuredData'
 
 // While no coach or student profile is on the page it says so, and search engines are asked not to list it (lib/indexing.ts).
 const noProfilesYet = isThinCommunity(coachFaculty.length + athleteSpotlights.length)
@@ -20,5 +23,10 @@ export const metadata = pageMetadata({
 })
 
 export default function CommunityLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <>
+      <JsonLd data={[pageTrail('/community'), ...(coachFaculty.length > 0 ? [buildTeamJsonLd(coachFaculty)] : [])]} />
+      {children}
+    </>
+  )
 }

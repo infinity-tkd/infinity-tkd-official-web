@@ -83,7 +83,7 @@ describe('sample content stays off the site', () => {
   })
 
   it('has no stock photo standing in for a person in the pages that list people', () => {
-    for (const file of ['app/achievements/page.tsx', 'app/community/page.tsx', 'app/about/page.tsx', 'components/TestimonialsSection.tsx']) {
+    for (const file of ['app/achievements/page.tsx', 'app/community/page.tsx', 'components/about/AboutPage.tsx', 'components/TestimonialsSection.tsx']) {
       assert.ok(!STOCK_PHOTO_HOSTS.test(readFileSync(file, 'utf8')), `${file} falls back to a stock photo`)
     }
   })

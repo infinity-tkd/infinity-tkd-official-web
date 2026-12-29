@@ -11,6 +11,7 @@ import { DOJANG_VISIT } from '@/data/dojangVisit'
 import { FREE_CLASS_COPY } from '@/data/freeClassCopy'
 import { membership } from '@/data/pricing'
 import { sitePhoto } from '@/data/sitePhotos'
+import type { ClosedDay } from '@/lib/closedDays'
 import { fill } from '@/lib/membership'
 import { dojangBranches } from '@/data/locations'
 
@@ -22,6 +23,8 @@ const textLinkClass =
 const BELT = '/photos/white-belt-infinity.jpg'
 
 interface FreeClassPageProps {
+  /** The holidays and other days without classes that are still to come (content/closed-days.json). */
+  closed: ClosedDay[]
   /** The article about a first class: its Khmer version on the Khmer address, once that is published. */
   firstClassHref: string
 }
@@ -30,7 +33,7 @@ interface FreeClassPageProps {
  * Where every "free class" button leads. The form comes first; beside it (below it on a phone) is what a beginner wants
  * to know before saying yes: what will happen, how long it takes, and that nothing has to be decided that day.
  */
-export function FreeClassPage({ firstClassHref }: FreeClassPageProps) {
+export function FreeClassPage({ closed, firstClassHref }: FreeClassPageProps) {
   const { language } = useLanguage()
   const copy = FREE_CLASS_COPY[language]
   const visit = DOJANG_VISIT[language]
@@ -55,7 +58,7 @@ export function FreeClassPage({ firstClassHref }: FreeClassPageProps) {
             <h2 id="your-booking" className={`${headingClass} mb-6`}>
               {copy.formTitle}
             </h2>
-            <FreeClassForm />
+            <FreeClassForm closed={closed} />
           </section>
 
           <section aria-labelledby="first-class">
