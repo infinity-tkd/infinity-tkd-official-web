@@ -10,7 +10,9 @@ test.describe('search on /blog', () => {
     await box.fill('tie belt')
     const result = page.getByRole('search').getByRole('link', { name: /How to Tie a Taekwondo Belt/ })
     await expect(result).toBeVisible()
-    await box.press('Tab')
+    // Enter goes to the first result, also in Safari, where Tab skips links.
+    await box.press('Enter')
+    await expect(page.getByRole('search').getByRole('link').first()).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/blog\/[a-z-]+$/)
     expect(errors, errors.join('\n')).toEqual([])
