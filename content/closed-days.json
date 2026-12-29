@@ -1,6 +1,25 @@
 {
   "days": [
     {
+      "date": "2026-12-31",
+      "branch": "kouk-khleang-branch",
+      "reason": "New Year holiday",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ឈប់សម្រាកចូលឆ្នាំសកល"
+        },
+        {
+          "language": "zh",
+          "reason": "新年假期"
+        },
+        {
+          "language": "ko",
+          "reason": "새해 연휴"
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "branch": "kouk-khleang-branch",
       "reason": "New Year’s Day",
