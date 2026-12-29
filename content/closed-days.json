@@ -39,21 +39,59 @@
       ]
     },
     {
-      "date": "2027-01-07",
+      "date": "2027-02-05",
       "branch": "kouk-khleang-branch",
-      "reason": "public holiday",
+      "reason": "Chinese New Year",
       "translations": [
         {
           "language": "km",
-          "reason": "ថ្ងៃឈប់សម្រាកបុណ្យជាតិ"
+          "reason": "ចូលឆ្នាំចិន"
         },
         {
           "language": "zh",
-          "reason": "公共假期"
+          "reason": "春节"
         },
         {
           "language": "ko",
-          "reason": "공휴일"
+          "reason": "춘절"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-06",
+      "branch": "all",
+      "reason": "Chinese New Year",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ចូលឆ្នាំចិន"
+        },
+        {
+          "language": "zh",
+          "reason": "春节"
+        },
+        {
+          "language": "ko",
+          "reason": "춘절"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-07",
+      "branch": "all",
+      "reason": "Chinese New Year",
+      "translations": [
+        {
+          "language": "km",
+          "reason": "ចូលឆ្នាំចិន"
+        },
+        {
+          "language": "zh",
+          "reason": "春节"
+        },
+        {
+          "language": "ko",
+          "reason": "춘절"
         }
       ]
     },
