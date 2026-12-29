@@ -16,9 +16,10 @@ export const FACEBOOK_DOMAIN_VERIFICATION = 'ce5dnik4kqve4obcjmdvw3ghpu6z8s'
 
 /**
  * Google Search Console's code for this website: the `content` of the "HTML tag" it offers to prove who owns the site.
- * Empty until the owner has it; then every page carries the tag. Public by design, not a secret.
+ * Every page carries the tag. Keep it: Google looks again from time to time, and without the tag the owner loses access
+ * to the numbers. Public by design, not a secret.
  */
-export const GOOGLE_SITE_VERIFICATION: string = ''
+export const GOOGLE_SITE_VERIFICATION: string = 'xJ2BeydPLOrK-JqwAzVgcU_jefMRmrJ-OXW3sx6QUXA'
 
 /**
  * The picture Telegram, Facebook, Messenger, WhatsApp and X show when a link is shared (Open Graph):
