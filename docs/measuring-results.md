@@ -28,17 +28,34 @@ this to visitors. If you add another tool later, change that page first.
 Until it is switched on, the website works as always and nothing is counted. The code is in
 `components/VisitCounter.tsx`; it runs only on the live website.
 
-## 2. Google Search Console (once)
+## 2. Google Search Console
 
-1. Open <https://search.google.com/search-console> with the academy's Google account.
-2. Choose **Domain** and type `infinitytkd.asia`.
-3. Google shows a short text that starts with `google-site-verification=`. Add it at the company where the domain is
-   registered, in the DNS settings, as a new **TXT record** for the domain itself. Do not change or delete the other
-   records there.
-4. Go back to Search Console and click **Verify**. It can take a few hours to work.
-5. Open **Sitemaps**, type `https://www.infinitytkd.asia/sitemap.xml` and click **Submit**.
+Set up on 29 December 2026 for `https://www.infinitytkd.asia/`. The proof that the website is ours is a code in the
+website itself (`GOOGLE_SITE_VERIFICATION` in `lib/seo.ts`). **Do not remove it**, or the numbers stop.
 
-The first numbers appear after a few days.
+Open <https://search.google.com/search-console> and sign in with the Google account that set it up. The first numbers appear
+after a few days, and numbers for a new website start small.
+
+**Where to look**
+
+| Page | What it tells you | What to do with it |
+| --- | --- | --- |
+| **Performance** | **Queries**: what people typed. **Pages**: what they saw. **Clicks**: how many came. **Position**: 1 is the top | A question with many impressions and few clicks: that page needs a better title or answer |
+| **Pages** (under Indexing) | How many of our pages Google keeps, and why it left some out | "Crawled" or "Discovered, currently not indexed" is normal for a new website. Look again after a few weeks |
+| **Sitemaps** | If Google can read our list of pages | It should say **Success** |
+| **Manual actions** and **Security issues** | If Google found something bad | Both should say that no issues were found. If not, ask for help the same day |
+
+**After publishing an important new page:** paste its full address in the search bar at the top, press Enter, and click
+**Request indexing**. Google allows only a few of these a day. All other pages are found through the sitemap by themselves.
+
+**To let somebody else see the numbers:** **Settings > Users and permissions > Add user**. Choose **Restricted**, which can look
+but not change anything.
+
+**The registration form and the portals** have their own addresses and are not part of this. They do not need to be found in
+Google.
+
+If the set-up is ever lost: add `https://www.infinitytkd.asia/` as a **URL prefix**, choose **HTML tag**, put the new code in
+`lib/seo.ts`, publish, click **Verify**, and then submit `sitemap.xml` under **Sitemaps**.
 
 ## 3. Tag the links in your advertisements
 
