@@ -645,6 +645,186 @@ export const ARTICLE_PHOTOS: Record<string, SitePhoto> = {
       ko: '3D 이미지: 화면에 단순한 흰색 카드가 보이는 휴대전화가 말아 둔 검은 띠 옆에 놓인 모습',
     },
   },
+  '/photos/open-door-and-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a rolled white belt in a dark room with a red door that stands open to the light',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់សដែលមូររួច ក្នុងបន្ទប់ងងឹត មានទ្វារក្រហមបើកទៅរកពន្លឺ',
+      zh: '三维图：昏暗的房间里放着一条卷好的白带，一扇红门敞开，门外透着光',
+      ko: '3D 이미지: 어두운 방에 말아 둔 흰 띠가 있고, 빨간 문이 빛을 향해 열려 있는 모습',
+    },
+  },
+  '/photos/height-ruler-and-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a wooden height ruler with a red marker, next to a rolled white belt',
+      km: 'រូបភាព 3D នៃបន្ទាត់ឈើសម្រាប់វាស់កម្ពស់ មានសញ្ញាក្រហម នៅក្បែរខ្សែក្រវាត់សដែលមូររួច',
+      zh: '三维图：带红色标记的木制身高尺，旁边是一条卷好的白带',
+      ko: '3D 이미지: 빨간 표시가 달린 나무 키재기 자와 그 옆에 말아 둔 흰 띠',
+    },
+  },
+  '/photos/sound-wave-and-black-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a sound wave made of white slats with one tall red beat, behind a rolled black belt',
+      km: 'រូបភាព 3D នៃរលកសំឡេងធ្វើពីបន្ទះស មានចង្វាក់ក្រហមមួយខ្ពស់ជាងគេ នៅពីក្រោយខ្សែក្រវាត់ខ្មៅដែលមូររួច',
+      zh: '三维图：由白色竖条组成的声波，其中一个红色节拍最高，前面放着一条卷好的黑带',
+      ko: '3D 이미지: 흰색 막대로 된 음파에 빨간 박자 하나가 높이 솟아 있고, 앞에 말아 둔 검은 띠가 놓인 모습',
+    },
+  },
+  '/photos/floor-spots-one-red.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of five round floor markers in a curve, four white and one red, with a rolled white belt',
+      km: 'រូបភាព 3D នៃសញ្ញាមូលប្រាំលើកម្រាលតម្រៀបជាខ្សែកោង សបួន និងក្រហមមួយ ជាមួយខ្សែក្រវាត់សដែលមូររួច',
+      zh: '三维图：五个圆形地面标记排成弧线，四白一红，旁边是一条卷好的白带',
+      ko: '3D 이미지: 둥근 바닥 표시 다섯 개가 곡선으로 놓여 있고, 넷은 흰색 하나는 빨간색이며, 말아 둔 흰 띠가 함께 있는 모습',
+    },
+  },
+  '/photos/ear-defenders-and-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of red ear defenders on a dark floor, next to a rolled white belt',
+      km: 'រូបភាព 3D នៃកាសការពារត្រចៀកពណ៌ក្រហមលើកម្រាលងងឹត នៅក្បែរខ្សែក្រវាត់សដែលមូររួច',
+      zh: '三维图：深色地面上的红色隔音耳罩，旁边是一条卷好的白带',
+      ko: '3D 이미지: 어두운 바닥에 놓인 빨간 귀마개와 그 옆에 말아 둔 흰 띠',
+    },
+  },
+  '/photos/rice-bananas-and-water.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a bowl of rice, two bananas and a red water bottle on a dark floor',
+      km: 'រូបភាព 3D នៃចានបាយមួយ ចេកពីរផ្លែ និងដបទឹកពណ៌ក្រហមលើកម្រាលងងឹត',
+      zh: '三维图：深色地面上的一碗米饭、两根香蕉和一个红色水瓶',
+      ko: '3D 이미지: 어두운 바닥 위의 밥 한 그릇, 바나나 두 개, 빨간 물병',
+    },
+  },
+  '/photos/belt-in-the-mirror.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a rolled white belt in front of a tall mirror that shows its reflection',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់សដែលមូររួច នៅមុខកញ្ចក់ខ្ពស់ដែលឆ្លុះឃើញស្រមោលរបស់វា',
+      zh: '三维图：一条卷好的白带放在高镜子前，镜中映出它的倒影',
+      ko: '3D 이미지: 긴 거울 앞에 놓인 말아 둔 흰 띠와 거울에 비친 모습',
+    },
+  },
+  '/photos/scale-and-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a rolled white belt on a grey bathroom scale with a blank red display',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់សដែលមូររួច ដាក់លើជញ្ជីងពណ៌ប្រផេះដែលអេក្រង់ក្រហមគ្មានលេខ',
+      zh: '三维图：灰色体重秤上放着一条卷好的白带，红色显示屏上没有数字',
+      ko: '3D 이미지: 숫자가 없는 빨간 화면의 회색 체중계 위에 말아 둔 흰 띠가 놓인 모습',
+    },
+  },
+  '/photos/three-uniform-sizes.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of three folded white uniforms, small, medium and large, tied with their belts',
+      km: 'រូបភាព 3D នៃឯកសណ្ឋានសបីកញ្ចប់បត់រួច តូច មធ្យម និងធំ ចងដោយខ្សែក្រវាត់',
+      zh: '三维图：三套叠好的白色道服，分为小、中、大号，用腰带系着',
+      ko: '3D 이미지: 띠로 묶어 개어 놓은 작은, 중간, 큰 크기의 흰 도복 세 벌',
+    },
+  },
+  '/photos/bare-foot-kick.jpg': {
+    width: 1600,
+    height: 1067,
+    alt: {
+      en: 'A black belt kicks in the air with bare feet, one foot close to the camera',
+      km: 'ខ្សែក្រវាត់ខ្មៅម្នាក់ទាត់ក្នុងអាកាសដោយជើងទទេ ជើងម្ខាងនៅជិតកាមេរ៉ា',
+      zh: '一名黑带赤脚在空中踢腿，一只脚靠近镜头',
+      ko: '유단자가 맨발로 공중에서 차는 모습, 한쪽 발이 카메라 가까이에 있음',
+    },
+  },
+  '/photos/kick-past-the-target.jpg': {
+    width: 1600,
+    height: 1065,
+    alt: {
+      en: 'An athlete kicks so fast that the yellow target and the leg look blurred in the photo',
+      km: 'អត្តពលិកម្នាក់ទាត់លឿនខ្លាំង រហូតដល់គោលដៅពណ៌លឿង និងជើងមើលទៅព្រាលក្នុងរូបថត',
+      zh: '一名运动员踢得很快，照片中黄色的靶子和腿都显得模糊',
+      ko: '선수가 매우 빠르게 차서 사진 속 노란 표적과 다리가 흐릿하게 보이는 모습',
+    },
+  },
+  '/photos/heart-rate-watch.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a smartwatch with a red heartbeat line on its screen, next to a rolled black belt',
+      km: 'រូបភាព 3D នៃនាឡិកាវៃឆ្លាតដែលបង្ហាញខ្សែចង្វាក់បេះដូងពណ៌ក្រហម នៅក្បែរខ្សែក្រវាត់ខ្មៅដែលមូររួច',
+      zh: '三维图：智能手表屏幕上显示红色心跳线，旁边是一条卷好的黑带',
+      ko: '3D 이미지: 화면에 빨간 심장 박동 선이 보이는 스마트워치와 그 옆에 말아 둔 검은 띠',
+    },
+  },
+  '/photos/laptop-with-kick-figure.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a laptop that shows the joints of a kicking figure, next to a rolled black belt',
+      km: 'រូបភាព 3D នៃកុំព្យូទ័រយួរដៃដែលបង្ហាញសន្លាក់របស់រូបមនុស្សកំពុងទាត់ នៅក្បែរខ្សែក្រវាត់ខ្មៅដែលមូររួច',
+      zh: '三维图：笔记本电脑屏幕上显示踢腿人形的各个关节，旁边是一条卷好的黑带',
+      ko: '3D 이미지: 발차기하는 사람의 관절이 화면에 표시된 노트북과 그 옆에 말아 둔 검은 띠',
+    },
+  },
+  '/photos/lotus-bud-and-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a pink lotus bud lying next to a rolled white belt',
+      km: 'រូបភាព 3D នៃក្រពុំផ្កាឈូកពណ៌ផ្កាឈូក ដាក់ក្បែរខ្សែក្រវាត់សដែលមូររួច',
+      zh: '三维图：一朵粉色荷花花苞，旁边放着一条卷好的白带',
+      ko: '3D 이미지: 분홍색 연꽃 봉오리와 그 옆에 놓인 말아 둔 흰 띠',
+    },
+  },
+  '/photos/rings-around-a-red-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a rolled red belt with rings that spread around it like sound',
+      km: 'រូបភាព 3D នៃខ្សែក្រវាត់ក្រហមដែលមូររួច មានរង្វង់រាលដាលជុំវិញដូចសំឡេង',
+      zh: '三维图：一条卷好的红带，周围的圆环像声音一样向外扩散',
+      ko: '3D 이미지: 말아 둔 빨간 띠를 중심으로 고리가 소리처럼 퍼져 나가는 모습',
+    },
+  },
+  '/photos/hundred-training-days.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a hundred small tiles in rows, a few of them missing and the last one red',
+      km: 'រូបភាព 3D នៃបន្ទះតូចមួយរយតម្រៀបជាជួរ ខ្វះខ្លះៗ ហើយបន្ទះចុងក្រោយពណ៌ក្រហម',
+      zh: '三维图：一百块小方块排成几行，缺了几块，最后一块是红色',
+      ko: '3D 이미지: 작은 조각 백 개가 줄지어 있고, 몇 개는 빠져 있으며 마지막 하나는 빨간색인 모습',
+    },
+  },
+  '/photos/medal-and-white-belt.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of a gold medal with a red ribbon, lying next to a rolled white belt',
+      km: 'រូបភាព 3D នៃមេដាយមាសមានខ្សែបូក្រហម ដាក់ក្បែរខ្សែក្រវាត់សដែលមូររួច',
+      zh: '三维图：一枚系着红色绶带的金牌，旁边放着一条卷好的白带',
+      ko: '3D 이미지: 빨간 리본이 달린 금메달과 그 옆에 놓인 말아 둔 흰 띠',
+    },
+  },
+  '/photos/books-and-belt-bookmark.jpg': {
+    width: 1600,
+    height: 900,
+    alt: {
+      en: 'A 3D picture of four stacked books, one with a white belt as its bookmark',
+      km: 'រូបភាព 3D នៃសៀវភៅបួនក្បាលដាក់ត្រួតគ្នា មួយក្បាលប្រើខ្សែក្រវាត់សជាសញ្ញាចំណាំទំព័រ',
+      zh: '三维图：四本书叠在一起，其中一本用白带当书签',
+      ko: '3D 이미지: 쌓아 놓은 책 네 권, 그중 한 권에 흰 띠가 책갈피로 끼워진 모습',
+    },
+  },
 }
 
 /** Every photo in public/photos. For the server and the tests, never for a component that runs in the browser. */

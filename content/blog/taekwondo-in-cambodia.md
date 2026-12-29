@@ -1,7 +1,8 @@
 ---
 title: "Taekwondo in Cambodia: A Short History"
-description: "Taekwondo in Cambodia, from the 1973 World Championships to Sorn Seavmey's Asian Games gold and the 17 medals of 2023, with sources for every date."
+description: "Taekwondo in Cambodia, from the 1973 World Championships to Sorn Seavmey's Asian Games gold and the national championship of December 2026."
 date: 2026-12-23
+updated: 2026-12-30
 author: Infinity Taekwondo
 category: Brand and Community
 tags: [cambodia, history, sorn seavmey, sea games, federation]
@@ -57,14 +58,30 @@ There are no Cambodian results from the next SEA Games, held in Thailand in Dece
 
 At the Asian Games in Japan this autumn Cambodia entered [two Taekwondo athletes](https://en.wikipedia.org/wiki/Cambodia_at_the_2026_Asian_Games), Va Mithona and Julie Mam, and did not win a Taekwondo medal.
 
-Two weeks later Phnom Penh hosted an international cup in [virtual Taekwondo](/blog/virtual-taekwondo), the version with headsets and no contact, and Cambodia won twelve medals in it.
+Two weeks later Phnom Penh hosted an international cup in [virtual Taekwondo](/blog/virtual-taekwondo), the version with headsets and no contact, and Cambodia finished with [twelve medals](https://www.akp.gov.kh/post/detail/384251) according to the national news agency, or [sixteen](https://www.khmertimeskh.com/502042538/cambodia-collect-16-medals-in-virtual-taekwondo-tournament) according to the Khmer Times. Both counted two silvers and no gold.
 
-At home the sport looks busy. In January 2026 an open tournament at the Olympic Stadium drew [560 athletes from six countries](https://akp.gov.kh/post/detail/358710), and the National Olympic Committee counted [34 Cambodian clubs](https://olympiccambodia.com/page/news/2026-01-11-09-19-47) among them. The federation's president at that event was [Hang Chuon Naron](https://olympiccambodia.com/page/news/2026-01-09-09-11-34), the education minister, who already held the post [in 2018](http://www.worldtaekwondo.org/news/NS/view?nid=117897).
+In September one Cambodian, Sokheang Sem, competed at the [World Poomsae Championships](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/7a513d3d-b147-4ec5-9e21-d0c0acbaf3d6.pdf) in South Korea, among 65 men under 30, and lost the opening match to Drexl Kubicki of France by 8.720 to 8.500. The ITF side had a very good year, with [41 medals](https://lepetitjournal.com/cambodge/actualites/le-taekwon-do-cambodgien-revient-de-mongolie-avec-41-medailles-450815) at its Asian championships in Mongolia in August: 8 gold, 12 silver and 21 bronze. Cambodia will [host the next ones in 2028](https://www.cambodgemag.com/en/post/taekwon-do-cambodia-wins-seven-medals-and-the-right-to-host-the-2028-asian-championships).
+
+### Events at home in 2026
+
+In January 2026 an open tournament at the Olympic Stadium drew [560 athletes from six countries](https://akp.gov.kh/post/detail/358710), and the National Olympic Committee counted [34 Cambodian clubs](https://olympiccambodia.com/page/news/2026-01-11-09-19-47) among them. The federation's president at that event was [Hang Chuon Naron](https://olympiccambodia.com/page/news/2026-01-09-09-11-34), the education minister, who already held the post [in 2018](http://www.worldtaekwondo.org/news/NS/view?nid=117897).
+
+On 5 November medals were given out at the [Korean Ambassador's Cup](https://kohsantepheapdaily.com.kh/article/2310534.html), held at the Cambodia-Korea Cooperation Center in Phnom Penh. It had a virtual event [for the first time](https://dap-news.com/national/2026/11/06/644523/).
+
+The national championship followed from 22 to 25 December, with [143 athletes from 24 clubs](https://www.kampucheathmey.com/sports/1235072). The team of the Ministry of Interior came first with nine gold medals, and the armed forces were second with six. The two teams at the top of that table both belong to the state.
+
+One day later more than 400 athletes from 32 clubs came to Booyoung Hall for the country's first Kukkiwon Cup, with both sparring and forms, [the Khmer Times reported](https://www.khmertimeskh.com/502081132/kukkiwon-cup-spotlights-cambodias-young-taekwondo-talent).
+
+The SEA Games in Malaysia follow in September 2027. The education minister [named them as the goal](https://kohsantepheapdaily.com.kh/article/2310534.html) at the closing of the Ambassador's Cup.
 
 Infinity Taekwondo is a very young part of this. We opened in Phnom Penh on 16 August 2025, and [how the school began](/blog/why-we-founded-infinity-taekwondo) has an article of its own. If the sport itself is new to you, begin with [what Taekwondo is](/blog/what-is-taekwondo).
 
 {% faq question="Has Cambodia won an Olympic medal in Taekwondo?" %}
 Not yet. Two Cambodians have competed, Sorn Davin in 2012 and Sorn Seavmey in 2016, and both are listed as equal eleventh.
+{% /faq %}
+
+{% faq question="How many Taekwondo clubs are there in Cambodia?" %}
+We have not found an official count for this year. The federation spoke of 30 clubs in 2009, and 34 Cambodian clubs came to one open tournament in January 2026.
 {% /faq %}
 
 {% faq question="Who is the most successful Cambodian Taekwondo athlete?" %}
@@ -97,4 +114,13 @@ Sorn Seavmey, with an Asian Games gold and four SEA Games golds.
 - [Hope International Open](https://akp.gov.kh/post/detail/358710), Agence Kampuchea Presse, January 2026
 - [Clubs at the Hope International Open](https://olympiccambodia.com/page/news/2026-01-11-09-19-47), National Olympic Committee of Cambodia (in Khmer), January 2026
 - [Opening of the Hope International Open](https://olympiccambodia.com/page/news/2026-01-09-09-11-34), National Olympic Committee of Cambodia (in Khmer), January 2026
+- [Cambodia wins 12 medals](https://www.akp.gov.kh/post/detail/384251), Agence Kampuchea Presse, October 2026
+- [Cambodia collect 16 medals](https://www.khmertimeskh.com/502042538/cambodia-collect-16-medals-in-virtual-taekwondo-tournament), Khmer Times, October 2026
+- [Official results of 17 September 2026](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/7a513d3d-b147-4ec5-9e21-d0c0acbaf3d6.pdf), World Taekwondo
+- [ITF Taekwon-Do team returns from Mongolia with 41 medals](https://lepetitjournal.com/cambodge/actualites/le-taekwon-do-cambodgien-revient-de-mongolie-avec-41-medailles-450815), Le Petit Journal (in French), August 2026
+- [Cambodia to host the 2028 Asian ITF championships](https://www.cambodgemag.com/en/post/taekwon-do-cambodia-wins-seven-medals-and-the-right-to-host-the-2028-asian-championships), Cambodge Mag, August 2026
+- [Korean Ambassador's Cup 2026](https://kohsantepheapdaily.com.kh/article/2310534.html), Koh Santepheap Daily (in Khmer), November 2026
+- [Korea will keep supporting Taekwondo in Cambodia](https://dap-news.com/national/2026/11/06/644523/), DAP News (in Khmer), November 2026
+- [National championship 2026](https://www.kampucheathmey.com/sports/1235072), Kampuchea Thmey (in Khmer), December 2026
+- [Kukkiwon Cup in Phnom Penh](https://www.khmertimeskh.com/502081132/kukkiwon-cup-spotlights-cambodias-young-taekwondo-talent), Khmer Times, December 2026
 - [Development fund for the Cambodian federation](http://www.worldtaekwondo.org/news/NS/view?nid=117897), World Taekwondo, November 2018

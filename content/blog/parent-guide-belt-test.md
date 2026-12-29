@@ -47,7 +47,7 @@ The examiners look at accuracy and skill, and also at bearing: how the child sta
 
 ## What it costs
 
-At Infinity a colour belt test has its own fee, on top of the monthly price. Ask the school for the amount before you plan the month. The [year of Taekwondo in numbers](/blog/taekwondo-cost-one-year) shows where it fits among the other costs.
+At Infinity you pay for a colour belt test on top of the monthly price. Ask the school for the amount before you plan the month. The [year of Taekwondo in numbers](/blog/taekwondo-cost-one-year) shows where it fits among the other costs.
 
 Expect the black belt test to cost more, because Kukkiwon charges its own fee for the rank and the certificate. Ask for the total in writing.
 
@@ -63,7 +63,7 @@ Be careful with a school where every student passes every time on a fixed date a
 - What does the test cost, and what does that include?
 - Who decides that a child is ready?
 - Who may be in the room, and who may take pictures? Other children will be in the frame. Our own rule on photos is on the [safeguarding page](/safeguarding).
-- What happens if one part goes wrong? In a Kukkiwon test, a candidate who fails a single subject may [retake only that one](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) at the next round.
+- What happens if one part goes wrong? In a Kukkiwon test, a candidate who fails a single subject may [retake only that one](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) at the next round. If Kukkiwon itself runs the test abroad, ask how long that offer lasts.
 
 If your child trains with us, ask the coach these questions after class. If you are still choosing a school, add them to the [ten questions for any club](/blog/choose-taekwondo-school-phnom-penh).
 

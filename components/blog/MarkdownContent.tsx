@@ -200,12 +200,12 @@ const components: Components = {
   // The empty corner above a column of row names is not a header: screen readers would announce a header without a name.
   th: ({ children }) =>
     textOf(children).trim() ? (
-      <th className="px-3 sm:px-4 py-3 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">{children}</th>
+      <th className="px-2 min-[24em]:px-3 sm:px-4 py-3 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">{children}</th>
     ) : (
       <td />
     ),
   td: ({ children }) => (
-    <td className="border-t border-zinc-200 dark:border-zinc-800 px-3 sm:px-4 py-3 text-zinc-700 dark:text-zinc-300">
+    <td className="border-t border-zinc-200 dark:border-zinc-800 px-2 min-[24em]:px-3 sm:px-4 py-3 text-zinc-700 dark:text-zinc-300">
       {children}
     </td>
   ),

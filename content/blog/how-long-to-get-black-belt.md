@@ -62,7 +62,7 @@ Remember that when somebody tells you their colour. It says little about how far
 
 **A mistake nobody corrected.** If you learn a form from a video and get one stance wrong, you will practise the wrong one a few hundred times. Ask a coach to look at a new form early, while it is still easy to change.
 
-**Exams, work and injuries.** These are normal. Tell the coach you will be away and for how long. A planned pause is easier to come back from than a silent one, and our members can [pause for up to 60 days a year](/pricing).
+**Exams, work and injuries.** These are normal. Tell the coach you will be away and for how long. A planned pause is easier to come back from than a silent one, and [our membership allows one](/pricing) of up to 60 days in a year.
 
 ## What makes it faster
 
@@ -102,7 +102,7 @@ Add those up and the road from 1st to 9th Dan is at least 38 years. People who s
 
 ## Is a child's black belt real?
 
-Yes. A child under 15 who passes the test earns a 1st Poom, which Kukkiwon registers under a number the child [keeps for life](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073). At 15 it can be changed to a 1st Dan on application, without starting again.
+Yes. Children under 15 who pass receive a 1st Poom, which Kukkiwon registers under a number the child [keeps for life](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073). At 15 it can be changed to a 1st Dan on application, without starting again.
 
 ## When a black belt comes too fast
 

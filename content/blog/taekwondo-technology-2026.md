@@ -47,11 +47,11 @@ What is real and what is a plan is sorted in [video replay and AI in judging](/b
 
 On 2 October Jeus Yape from the Philippines won [the first Asian Games gold](https://virtualtkd.gg/vtkd-debuts-at-the-asian-games-2026/) in a fight without contact. At the end of the month a [training centre for it](https://news.sbs.co.kr/english/article.do?news_id=N1008826426) was finished at Taekwondowon in Muju, South Korea.
 
-In between, about 100 athletes from five countries met in Phnom Penh, and the hosts won [12 medals](https://www.akp.gov.kh/post/detail/384251). How the headsets work, from what age, and what a set costs is in our guide to [virtual Taekwondo](/blog/virtual-taekwondo).
+In between, about 100 athletes from five countries met in Phnom Penh, and the hosts won [12 medals](https://www.akp.gov.kh/post/detail/384251) by the count of the national news agency. How the headsets work, from what age, and what a set costs is in our guide to [virtual Taekwondo](/blog/virtual-taekwondo).
 
 ## A black belt in your pocket
 
-Since May a holder can carry a Poom or Dan certificate in [Kukkiwon's app](https://kukkiwon.or.kr/base/board/read?boardManagementNo=6&boardNo=3958&searchCategory=&page=1&searchType=&searchWord=&menuLevel=2&menuNo=21), and somebody else can check it with a QR code. For people outside Korea a few questions are open. We collected them in [Kukkiwon Digital ID](/blog/kukkiwon-digital-id).
+Since May a holder can carry a Poom or Dan certificate in [Kukkiwon's app](https://kukkiwon.or.kr/base/board/read?boardManagementNo=6&boardNo=3958&searchCategory=&page=1&searchType=&searchWord=&menuLevel=2&menuNo=21), and somebody else can check it with a QR code. So far it needs a Korean phone line. What holders in Cambodia can use instead is in our guide to the [Kukkiwon Digital ID](/blog/kukkiwon-digital-id). The people who build and run such systems have their own page, on [careers in sport and computers](/blog/sport-and-computer-careers).
 
 ## What to watch in 2027
 

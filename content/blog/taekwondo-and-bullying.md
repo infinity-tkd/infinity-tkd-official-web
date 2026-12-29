@@ -35,7 +35,7 @@ The advice from the [American Academy of Pediatrics](https://www.healthychildren
 
 Should a child hit back? Most guidance says no. The US National Bullying Prevention Center warns that it can make [the bullying worse](https://www.pacer.org/info/common-views), and that the school may then see your child as part of the problem. Some students disagree: in one survey of [2,615 American students](https://doi.org/10.1177/1541204009349401), three out of four who had fought back felt it had helped, about as many as those who told an adult at home.
 
-Our view is that kicks belong on the mat, and that [self-defence](/library/hosinsul) is for getting free and getting away. A child who kicks a classmate may hurt them badly and will certainly be the one in trouble.
+Our view is that kicks belong on the mat, and that [self-defence](/library/hosinsul) is for getting free and getting away. A child who kicks a classmate may hurt them badly and will certainly be the one in trouble. What Taekwondo can and cannot do in a real attack has [an article of its own](/blog/is-taekwondo-good-for-self-defence).
 
 ## What martial arts may add
 

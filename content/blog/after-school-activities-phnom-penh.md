@@ -36,7 +36,7 @@ We looked these up on 23 December 2026. The last line is our own school. Small c
 | Coding and robotics at [Tech for Kids Academy](https://techforkids.asia/en/parents) | Borey New World, Sen Sok | From 6 |
 | Taekwondo at [Infinity Taekwondo](/programs/kids-taekwondo) | Kouk Khleang, Sen Sok, and the National Olympic Stadium | From 4 |
 
-Children who want a Khmer martial art have a good reason to look for one. UNESCO added [Kun Lbokator](https://ich.unesco.org/en/RL/kun-lbokator-traditional-martial-arts-in-cambodia-01868) to its list of intangible cultural heritage in 2022, and it was an event at the [national primary school games](https://www.kampucheathmey.com/sports/1114330) in May 2026. Our article on [Taekwondo, Kun Khmer and Bokator](/blog/taekwondo-kun-khmer-bokator) explains how they differ.
+Children who want a Khmer martial art have a good reason to look for one. UNESCO added [Kun Lbokator](https://ich.unesco.org/en/RL/kun-lbokator-traditional-martial-arts-in-cambodia-01868) to its heritage list in 2022, and it was an event at the [national primary school games](https://www.kampucheathmey.com/sports/1114330) in May 2026. Our article on [Taekwondo, Kun Khmer and Bokator](/blog/taekwondo-kun-khmer-bokator) explains how they differ.
 
 ## What martial arts do well, and what they do not
 

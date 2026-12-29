@@ -1,15 +1,15 @@
 ---
-title: "Leadership in the Dojang: How Senior Students Learn to Lead"
-description: "Taekwondo leadership starts small: holding a pad, counting for the group, helping a new student. How it grows by belt, and what research says about it."
+title: "What Taekwondo Teaches About Leadership"
+description: "What Taekwondo teaches about leadership: small jobs from white belt to brown belt, five levels of responsibility, and what studies can and cannot prove."
 date: 2026-12-10
-updated: 2026-12-23
+updated: 2026-12-30
 author: Infinity Taekwondo
 category: Personal Development
 tags: [leadership, responsibility, senior students, coaching]
 cover: /photos/kukkiwon-team-in-line.jpg
 coverAlt: Members of the Kukkiwon demonstration team stand in line in white uniforms
-related: [taekwondo-etiquette, taekwondo-self-control, goal-setting-with-belts]
-seoTitle: "Taekwondo Leadership: How Senior Students Learn It"
+related: [taekwondo-etiquette, goal-setting-with-belts, sport-and-computer-careers]
+seoTitle: "What Taekwondo Teaches About Leadership"
 ---
 
 Senior students in Taekwondo learn to lead by doing small jobs for others: holding pads, counting aloud, showing a new student where to stand. Rank gives them the chance, and a coach has to teach them how. Research on youth sport says that a title alone does not make a leader, so the practice needs to be planned.
@@ -56,6 +56,44 @@ For a helper this matters more than talent. In a study of 73 pupils in the rural
 
 When it goes well, both sides get something. Schools in the United States have paired teenagers with younger children for years, and according to a [review of that work](https://www.countyhealthrankings.org/strategies-and-solutions/what-works-for-health/strategies/cross-age-youth-peer-mentoring) the younger ones feel better connected to school, friends and parents. The older ones may gain in self-esteem and in how they deal with people.
 
+## Leading comes fourth
+
+Don Hellison, an American teacher, developed his ideas for city children who were at risk of ending up in prison. He sorted responsibility into [five levels](https://us.humankinetics.com/blogs/excerpt/teaching-personal-and-social-responsibility):
+
+1. Respect the rights and feelings of other people.
+2. Take part, and try.
+3. Direct yourself without being told.
+4. Help others, and lead.
+5. Do all of it outside the gym.
+
+A child who cannot yet manage the first three is not ready to lead a group, however high they kick. And leading is not the top. The top is how you behave when no coach is there.
+
+Whether classes built on this idea really change life outside is still open. A [review from November 2026](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2006787/full) found modest benefits in 28 controlled studies. Only three of them had checked what happened outside the programme, and their results were unclear.
+
+So practise level five on purpose. Take one habit from class, such as arriving early to set up, and do it at school for two weeks.
+
+## Does Taekwondo make leaders?
+
+The proof is thin. In a [review of 28 Korean studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC8583609/), people who trained in Taekwondo rated their own leadership somewhat higher than others did. Most of the studies asked once, so nobody can tell whether training made them leaders or whether such people like to train. Four of the authors work at Kukkiwon's research institute, which also paid for the study.
+
+Economists argue about school sport in general. One American study of three large surveys found [no steady benefit](https://tyleransom.github.io/research/HSathleticsEffects.pdf) from playing in a team. Another, [a working paper from 2025](https://bfi.uchicago.edu/wp-content/uploads/2025/07/BFI_WP_2025-94.pdf), did find that school players were more likely to finish school and go on to college, and that people who played at college started on better pay.
+
+In one of the three surveys one group stood out: boys who had been captains were more likely to finish university. The same was not found for girls, and coaches may simply pick boys who lead already. It is a hint that the job may count for more than the shirt.
+
+## Three who led somewhere else
+
+**Pita Taufatofua** carried the flag of Tonga at the Olympic Games and became famous for it. Before that he had worked for 15 years [with homeless young people](https://www.rnz.co.nz/international/programmes/datelinepacific/audio/2018654117/ground-breaking-olympian-becomes-unicef-ambassador). When a volcano and a tsunami hit his country in 2022, he [raised more than 500,000 dollars](https://nbcsports.com/olympics/news/tonga-olympic-flag-bearer-pita-taufatofua-tsnuami-gofundme) within days.
+
+**Lauren Burns** of Australia won gold at the Sydney Games in 2000 and later earned a doctorate. She studied [how top athletes live and stay well](https://www.ausport.gov.au/media-centre/news/taekwondo-gold-medallist-champions-athlete-wellbeing). In 2025 she was [elected to the council](https://www.mastkd.com/2025/10/dr-chungwon-choue-re-elected-as-world-taekwondo-president/) of World Taekwondo.
+
+**Caroline Maher** of Egypt competed in 39 countries. She helped to found [an organisation for people with disabilities](https://thecairoreview.com/midan/parliamentary-dreams/) and was appointed to parliament in 2015.
+
+Three people prove nothing, and we cannot know what they owe to training. They are good examples all the same.
+
+## In a job interview
+
+Leave out "I have a black belt, so I am a leader". Describe one afternoon instead. Which group did you have, what went wrong, and what did you do then? Someone who has kept eight six-year-olds in a line has a good answer ready.
+
 ## For quiet students
 
 Leaders do not have to be loud. A good helper may hardly speak. It is enough to stand next to a nervous beginner and do the form at half speed, so that there is somebody to copy.
@@ -83,3 +121,13 @@ It shows skill and patience. Whether younger students want to stand near you is 
 - [Learning by teaching: a meta-analysis](https://doi.org/10.1007/s10648-024-09871-4), Kobayashi, Educational Psychology Review, 2024
 - [Mentors' attendance and younger pupils' self-esteem](https://www.ojp.gov/library/publications/effects-developmental-mentoring-and-high-school-mentors-attendance-their), Karcher, 2005
 - [Cross-age youth peer mentoring](https://www.countyhealthrankings.org/strategies-and-solutions/what-works-for-health/strategies/cross-age-youth-peer-mentoring), County Health Rankings
+- [Five levels of responsibility](https://us.humankinetics.com/blogs/excerpt/teaching-personal-and-social-responsibility), after Don Hellison, Human Kinetics
+- [Teaching responsibility through sport, 28 controlled studies](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2006787/full), Wang and Zhao, November 2026
+- [Taekwondo and character, 28 Korean studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC8583609/), Kim and others, 2021
+- [Do high school sports build or reveal character?](https://tyleransom.github.io/research/HSathleticsEffects.pdf), Ransom and Ransom, 2018
+- [School sport, education and pay](https://bfi.uchicago.edu/wp-content/uploads/2025/07/BFI_WP_2025-94.pdf), Heckman, Loughlin and Tian, working paper, July 2025
+- [Pita Taufatofua and UNICEF](https://www.rnz.co.nz/international/programmes/datelinepacific/audio/2018654117/ground-breaking-olympian-becomes-unicef-ambassador), RNZ, 2018
+- [Money for Tonga after the tsunami](https://nbcsports.com/olympics/news/tonga-olympic-flag-bearer-pita-taufatofua-tsnuami-gofundme), NBC Sports, 2022
+- [Lauren Burns](https://www.ausport.gov.au/media-centre/news/taekwondo-gold-medallist-champions-athlete-wellbeing), Australian Institute of Sport, 2021
+- [World Taekwondo council election](https://www.mastkd.com/2025/10/dr-chungwon-choue-re-elected-as-world-taekwondo-president/), MasTKD, October 2025
+- [Caroline Maher](https://thecairoreview.com/midan/parliamentary-dreams/), The Cairo Review, 2016

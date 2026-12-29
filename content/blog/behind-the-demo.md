@@ -35,7 +35,7 @@ You need none of that for a school festival. The way they work is worth copying,
 
 ### 1. Pick the ending
 
-The last ten seconds are what people film. Choose a break that your best jumper lands nine times out of ten in training. Something they manage half the time belongs in next year's show.
+The last ten seconds are what people film. Choose a break that your best jumper has landed in nearly every training session. Something they manage half the time belongs in next year's show.
 
 ### 2. Work back from it
 
@@ -58,7 +58,7 @@ Notice how often the same people have to be somewhere else. Write names into the
 
 A flying kick at one board needs one kicker, one holder and sometimes two people as a step. Holders need as much rehearsal as kickers. They have to arrive early, find the height, lock the arms, put one foot back, turn the face away, and stand like a wall. A holder who gives way at the last moment can hurt two people.
 
-Show them how to grip, too, because their fingers are close to the kick. Our article on [board breaking](/blog/board-breaking-kyukpa) explains what the wood does.
+Show them how to grip, too, because their fingers are close to the kick. What the wood does when it splits is in our article on [board breaking](/blog/board-breaking-kyukpa).
 
 ### 4. Rehearse the mistakes
 
@@ -105,7 +105,7 @@ World Taekwondo holds championships in demonstration and breaking. In Chuncheon 
 
 Our founders belong to the first generation of demonstration and [freestyle](/blog/what-is-freestyle-poomsae) in Cambodia, and it is still close to the heart of what we do. Students break a board from white belt on, brown belts two and red belts three.
 
-We publish a photo or video of a child only when a parent has agreed, as our [safeguarding page](/safeguarding) says. If you invite any team to your school, ask how they handle that.
+Pictures of children are published with a parent's agreement and never without it, as our [safeguarding page](/safeguarding) says. If you invite any team to your school, ask how they handle that.
 
 Would your school or event like a demonstration? [Write to us](/collaborations). If you would rather be the one in the air, [start with a class](/free-class).
 

@@ -411,6 +411,9 @@ export const PILLARS: Pillar[] = [
       { keyword: 'poomsae vs kyorugi', home: '/blog/poomsae-vs-kyorugi' },
       { keyword: 'kukkiwon black belt test', home: '/blog/kukkiwon-black-belt-test' },
       { keyword: 'how to tie a taekwondo belt', home: '/blog/how-to-tie-a-taekwondo-belt' },
+      { keyword: 'is taekwondo good for self defence', home: '/blog/is-taekwondo-good-for-self-defence' },
+      { keyword: 'how fast is a taekwondo kick', home: '/blog/how-fast-is-a-taekwondo-kick' },
+      { keyword: 'kihap meaning', home: '/blog/why-we-shout-kihap' },
     ],
     linksInto: [
       { href: '/library', label: 'Taekwondo Library: techniques, forms and history' },
@@ -433,6 +436,10 @@ export const PILLARS: Pillar[] = [
       { keyword: 'failing a belt test', home: '/blog/failing-a-belt-test' },
       { keyword: 'taekwondo perseverance', home: '/blog/white-belt-who-never-gave-up' },
       { keyword: 'taekwondo way of life', home: '/blog/taekwondo-way-of-life' },
+      { keyword: 'do you need talent for taekwondo', home: '/blog/talent-in-taekwondo' },
+      { keyword: 'humility in martial arts', home: '/blog/staying-humble-after-you-win' },
+      { keyword: 'taekwondo philosophy books', home: '/blog/taekwondo-philosophy-books' },
+      { keyword: 'sports technology careers', home: '/blog/sport-and-computer-careers' },
     ],
     linksInto: [
       { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
@@ -460,6 +467,10 @@ export const PILLARS: Pillar[] = [
       { keyword: 'taekwondo for girls and women', home: '/blog/taekwondo-for-girls-and-women' },
       { keyword: 'child wants to quit taekwondo', home: '/blog/when-your-child-wants-to-quit' },
       { keyword: 'taekwondo cost phnom penh', home: '/blog/taekwondo-cost-one-year' },
+      { keyword: 'does taekwondo make you taller', home: '/blog/does-taekwondo-make-you-taller' },
+      { keyword: 'taekwondo adhd', home: '/blog/taekwondo-for-a-child-with-adhd' },
+      { keyword: 'taekwondo autism', home: '/blog/taekwondo-for-autistic-children' },
+      { keyword: 'what to eat before taekwondo', home: '/blog/what-to-eat-before-taekwondo' },
     ],
     linksInto: [
       { href: '/programs/kids-taekwondo', label: 'Kids Taekwondo classes' },
@@ -483,6 +494,12 @@ export const PILLARS: Pillar[] = [
       { keyword: 'taekwondo for fitness', home: '/blog/taekwondo-for-fitness' },
       { keyword: 'taekwondo injuries', home: '/blog/preventing-taekwondo-injuries' },
       { keyword: 'taekwondo tricking for beginners', home: '/blog/tricking-for-beginners' },
+      { keyword: 'freestyle poomsae music', home: '/blog/freestyle-poomsae-music' },
+      { keyword: 'learn taekwondo at home', home: '/blog/teach-yourself-taekwondo-at-home' },
+      { keyword: 'taekwondo weight loss', home: '/blog/taekwondo-for-weight-loss' },
+      { keyword: 'taekwondo heart rate', home: '/blog/smartwatch-heart-rate-taekwondo' },
+      { keyword: 'taekwondo uniform size', home: '/blog/dobok-buying-guide' },
+      { keyword: 'taekwondo shoes', home: '/blog/do-you-need-taekwondo-shoes' },
     ],
     linksInto: [
       { href: '/library', label: 'Taekwondo Library: techniques, forms and history' },
@@ -500,6 +517,7 @@ export const PILLARS: Pillar[] = [
       { keyword: 'taekwondo demonstration team', home: '/blog/behind-the-demo' },
       { keyword: 'infinity taekwondo branches', home: '/blog/which-dojang' },
       { keyword: 'taekwondo in cambodia', home: '/blog/taekwondo-in-cambodia' },
+      { keyword: 'sampeah', home: '/blog/bow-and-sampeah' },
       { keyword: 'real results', home: '/achievements' },
       { keyword: 'coach profiles', home: '/community' },
       // The two articles of the owner's list that wait for something real: an event of 2027, and a student who says yes.

@@ -36,9 +36,9 @@ There is a catch, and you should know it before you pay: months paid in advance 
 
 ## What the price does not include
 
-**Belt tests.** A colour belt test has its own fee, separate from the monthly price. Ask at the school for the amount and for the likely date of the next test. In a first year there may be several, because our [belt plan](/belt-journey) goes from white to blue in that time.
+**Belt tests.** These are paid for separately. Before you plan the year, ask us how much the next colour belt test costs and when it is likely to be. In a first year there may be several, because our [belt plan](/belt-journey) goes from white to blue in that time.
 
-**The black belt.** The Kukkiwon test and certificate are paid for separately when you get there, after two years or more. [Kukkiwon's rules](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) let the fee differ from country to country. The article on [the certificate](/blog/kukkiwon-certificate-cambodia) explains why you should ask for that price in writing.
+**The black belt.** The Kukkiwon test and certificate are paid for separately when you get there, after two years or more. [Kukkiwon's rules](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) set no single world price for it. The article on [the certificate](/blog/kukkiwon-certificate-cambodia) explains why you should ask for that price in writing.
 
 **Protective equipment.** You do not need any to start. Board breaking and contact drills need some, and your coach will tell you what fits. Do not buy anything in the first month.
 

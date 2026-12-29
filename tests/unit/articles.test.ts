@@ -1,5 +1,5 @@
 /**
- * Every article of the blog plan (2026-12-23, six more on 2026-12-29) keeps the promises the plan was written under: it answers its question
+ * Every article of the blog plan (2026-12-23, six more on 2026-12-29, eighteen more on 2026-12-30) keeps the promises the plan was written under: it answers its question
  * first, names its sources, is dated with a real day, and does not repeat another article.
  *
  * The rules are for the articles listed here, not for posts the owner writes later in the editor.
@@ -26,19 +26,25 @@ const PLAN = [
   'kukkiwon-vs-world-taekwondo', 'taekwondo-kun-khmer-bokator', 'taekwondo-korean-terms', 'what-is-freestyle-poomsae', 'taekwondo-tenets-for-kids',
   'wt-vs-itf-taekwondo', 'board-breaking-kyukpa', 'taekwondo-belt-system-explained', 'poomsae-vs-kyorugi',
   'kukkiwon-black-belt-test', 'how-to-tie-a-taekwondo-belt',
+  'is-taekwondo-good-for-self-defence', 'how-fast-is-a-taekwondo-kick', 'why-we-shout-kihap',
   // Personal Development
   'taekwondo-discipline', 'taekwondo-confidence', 'taekwondo-etiquette', 'taekwondo-self-control', 'goal-setting-with-belts',
   'taekwondo-focus-school', 'leadership-in-the-dojang', 'failing-a-belt-test', 'white-belt-who-never-gave-up', 'taekwondo-way-of-life',
+  'talent-in-taekwondo', 'staying-humble-after-you-win', 'taekwondo-philosophy-books', 'sport-and-computer-careers',
   // Children and Family
   'is-taekwondo-good-for-kids', 'best-age-to-start-taekwondo', 'choose-taekwondo-school-phnom-penh', 'is-taekwondo-safe-for-kids', 'taekwondo-for-shy-kids',
   'after-school-activities-phnom-penh', 'parent-guide-belt-test', 'what-to-bring-to-taekwondo', 'taekwondo-and-bullying', 'family-taekwondo',
   'kids-activities-phnom-penh', 'what-to-expect-at-your-first-taekwondo-class', 'taekwondo-for-girls-and-women', 'when-your-child-wants-to-quit',
   'taekwondo-cost-one-year',
+  'does-taekwondo-make-you-taller', 'taekwondo-for-a-child-with-adhd', 'taekwondo-for-autistic-children', 'what-to-eat-before-taekwondo',
   // Training and Performance
   'starting-taekwondo-as-an-adult', 'taekwondo-stretching-routine', 'practice-poomsae-at-home', 'training-in-hot-weather', 'how-to-kick-higher',
   'first-poomsae-competition', 'taekwondo-workout-at-home', 'taekwondo-for-fitness', 'preventing-taekwondo-injuries', 'tricking-for-beginners',
+  'freestyle-poomsae-music', 'teach-yourself-taekwondo-at-home', 'taekwondo-for-weight-loss', 'smartwatch-heart-rate-taekwondo',
+  'dobok-buying-guide', 'do-you-need-taekwondo-shoes',
   // Brand and Community
   'why-we-founded-infinity-taekwondo', 'inside-grading-day', 'behind-the-demo', 'which-dojang', 'taekwondo-in-cambodia',
+  'bow-and-sampeah',
 ]
 
 const articles = PLAN.map((slug) => {

@@ -2,13 +2,13 @@
 title: "What Is Freestyle Poomsae? Rules and Skills"
 description: "Freestyle poomsae is a 90 to 100-second Taekwondo routine set to music. How it is scored, the five kicks it needs, and how to build your first routine."
 date: 2026-12-23
-updated: 2026-12-29
+updated: 2026-12-30
 author: Infinity Taekwondo
 category: Taekwondo Education
 tags: [freestyle poomsae, rules, scoring, 540 kick, sea games]
 cover: /photos/spin-in-the-air.jpg
 coverAlt: A Taekwondo athlete spins in the air during a kick
-related: [first-poomsae-competition, tricking-for-beginners, behind-the-demo]
+related: [freestyle-poomsae-music, first-poomsae-competition, tricking-for-beginners]
 seoTitle: "What Is Freestyle Poomsae? Rules, Scoring and Skills"
 ---
 
@@ -61,7 +61,7 @@ New kicks start low and simple. Height and turns come when the landing is safe. 
 
 ### Week 1: the music
 
-Start with 40 seconds, not 90. Choose a track you still like after thirty times, because you will hear it three hundred. Look for one clear build-up and two strong beats. Mark them in seconds.
+Start with 40 seconds, not 90. Choose a track you still like after thirty times, because you will hear it three hundred. Look for one clear build-up and two strong beats. Mark them in seconds. When you are ready for the full length, [choosing and cutting the music](/blog/freestyle-poomsae-music) has an article of its own.
 
 ### Week 2: two kicks and an ending
 
@@ -93,11 +93,32 @@ Later, 40 seconds grow to 60, and then to 90.
 - One leg does everything. A judge sees that within twenty seconds.
 - A new kick goes into the routine two weeks before the event. If it does not land nine times out of ten in training, leave it out.
 
+## What won in 2026
+
+The last World Championships were held in Chuncheon, South Korea, from 16 to 20 September 2026, with about [1,400 athletes from 83 countries](https://www.britishtaekwondo.org.uk/great-britain-makes-history-at-record-breaking-world-taekwondo-poomsae-championships/), more than ever before. Eight of the 42 titles were for freestyle, and four countries shared them.
+
+| Event | Winner | Score |
+| --- | --- | --- |
+| Women over 17 | Jang Han-sol, South Korea | 9.500 |
+| Men over 17 | Jang Un-tae, South Korea | 9.560 |
+| Pairs over 17 | Zhang Tao and Lin Sitong, China | 9.420 |
+| Teams over 17 | Mexico | 9.520 |
+| Women under 17 | Kim Tae-i, South Korea | 9.200 |
+| Men under 17 | Byeon Jae-young, South Korea | 9.600 |
+| Pairs under 17 | Lee Hae-sung and Shin Bi-a, South Korea | 9.680 |
+| Teams under 17 | Thailand | 9.260 |
+
+Jang Un-tae won with a 900-degree kick, [two and a half turns in the air](https://mookas.com/news/20134), landed without a wobble. That makes the headlines. The [score sheet of that final](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/a29c6991-7a28-4c72-b1b0-9ce103040cb2.pdf) tells a calmer story. Between first and eighth place there were 0.42 points in technique and 0.30 in presentation. Even among the top eight of a World Championship, a good part of the difference has nothing to do with the kicks.
+
+The [women's final](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/7a513d3d-b147-4ec5-9e21-d0c0acbaf3d6.pdf) was wider. The winner had 5.660 for technique, and eighth place had 4.860.
+
+Kim Tae-i, printed as Kim Tae Lee on the official sheet, had never been to an international event before, [according to the Korean press](https://mookas.com/news/20135). The next World Championships are planned for [Antalya, Türkiye, in 2028](https://en.wikipedia.org/wiki/2026_World_Poomsae_Championships).
+
 ## Where to see it
 
 Freestyle entered the World Championships in [Tunja, Colombia, in December 2012](https://www.nbc1tv.com/mobile/article.html?no=6424). Vietnam won [the first team title](https://www.worldtaekwondo.org/news/NS/view?nid=5360).
 
-A performance worth looking up is that of Byeon Jae-young of South Korea, who won the under-17 title in Hong Kong in 2024 to music from The Greatest Showman. During the celebrations somebody in the crowd shouted "1080", and he [threw a 1080-degree kick](https://www.worldtaekwondo.org/news/NS/view?nid=141821) that he had not planned.
+A performance worth looking up is that of Byeon Jae-young of South Korea, who won the under-17 title in Hong Kong in 2024 to music from The Greatest Showman. During the celebrations there somebody in the crowd shouted "1080", and he [threw a 1080-degree kick](https://www.worldtaekwondo.org/news/NS/view?nid=141821) that he had not planned. In Chuncheon he won the title again.
 
 At the Asian Games in Japan in October 2026 the women's title was decided by one recognised form and one freestyle routine together. Jung Ha-eun of South Korea [won with 9.310](https://www.koreajoongangdaily.com/sports/koreas-jung-haeun-wins-gold-in-taekwondo-poomsae/12901448).
 
@@ -122,6 +143,16 @@ The detailed [freestyle scoring rules](/library/competition-rules/freestyle-poom
 - [Poomsae competition rules](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20%28In%20force%20as%20of%20September%2030%202024%29.pdf), World Taekwondo, September 2024
 - [Freestyle poomsae scoring sheet](https://taekwondo-canada.com/wp-content/uploads/2026/08/Freestyle-Poomsae-Scoring-Sheet-260218.pdf), World Taekwondo, February 2026
 - [Outline of the 2026 World Poomsae Championships](https://worldtkd.simplycompete.com/files/eventDocuments/058a9ecc-583d-456d-8b65-0970632ecf04.pdf), World Taekwondo
+- [Great Britain at the 2026 World Poomsae Championships](https://www.britishtaekwondo.org.uk/great-britain-makes-history-at-record-breaking-world-taekwondo-poomsae-championships/), British Taekwondo, September 2026
+- [Lee Ju-young's fourth title and the 900-degree kick](https://mookas.com/news/20134), Mookas (in Korean), September 2026
+- [The championships in review](https://mookas.com/news/20135), Mookas (in Korean), September 2026
+- [Official results of 16 September 2026](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/07e6d793-a867-4b70-bbff-94672395187b.pdf), World Taekwondo
+- [Official results of 17 September 2026](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/7a513d3d-b147-4ec5-9e21-d0c0acbaf3d6.pdf), World Taekwondo
+- [Official results of 18 September 2026](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/f37663e5-1fc3-4652-a4c1-5a86ed52ba72.pdf), World Taekwondo
+- [Official results of 19 September 2026](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/a29c6991-7a28-4c72-b1b0-9ce103040cb2.pdf), World Taekwondo
+- [Official results of 20 September 2026](https://results.worldtaekwondo.org/storage/attachments/75176f52-7e6e-4d4f-9e36-231de444f32e/8ee13afe-3de8-4603-aaf6-ca6849271c1b.pdf), World Taekwondo
+- [2026 World Poomsae Championships](https://en.wikipedia.org/wiki/2026_World_Poomsae_Championships), Wikipedia
+- [Teams on the final day in Chuncheon](https://www.mastkd.com/2026/09/korea-wins-three-titles-as-six-nations-strike-gold-on-final-day-at-chuncheon-2026/), MasTKD, September 2026
 - [Freestyle introduced at the 7th World Poomsae Championships](https://www.nbc1tv.com/mobile/article.html?no=6424), NBC-1TV, December 2012
 - [World Poomsae Championships in Tunja: results](https://www.worldtaekwondo.org/news/NS/view?nid=5360), World Taekwondo, December 2012
 - [Hong Kong 2024 World Poomsae Championships](https://www.worldtaekwondo.org/news/NS/view?nid=141821), World Taekwondo, December 2024

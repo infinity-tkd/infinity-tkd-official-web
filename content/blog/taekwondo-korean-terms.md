@@ -131,7 +131,7 @@ You count kicks with *hana, dul, set*. Forms take the other set, so the first on
 
 ## Why does every school spell them differently?
 
-Korea has an [official way](https://www.korean.go.kr/front_eng/roman/roman_01.do) to write its language in Latin letters, and the tables above follow it. Martial arts books are older than that system. World Taekwondo itself keeps the traditional *poomsae, poom, kyorugi* and *kihap*, and so do we on the rest of this website. All of these are the same words.
+Korea has an [official way](https://www.korean.go.kr/front_eng/roman/roman_01.do) to write its language in Latin letters, and the tables above follow it. Martial arts books are older than that system. World Taekwondo itself keeps the traditional *poomsae, poom, kyorugi* and *kihap*, and so do we on the rest of this website. All of these are the same words. The last one, the shout, has [its own story](/blog/why-we-shout-kihap).
 
 "Taekwondo" breaks the rule too. Spelled strictly it would be [taegwondo](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?nation=eng&nationCode=6&mainSearchWord=%ED%83%9C%EA%B6%8C%EB%8F%84).
 

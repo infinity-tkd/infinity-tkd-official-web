@@ -43,7 +43,7 @@ You may read that it will be at the SEA Games in Malaysia in 2027. Malaysia has 
 
 ## Cambodia is already playing
 
-On 17 and 18 October 2026 Phnom Penh hosted the Choi Yongsok VTKD International Cup, organised by the national Taekwondo federation. About 100 athletes came from Cambodia, Malaysia, Myanmar, Singapore and Vietnam. Cambodia finished with [two silver and ten bronze medals](https://www.akp.gov.kh/post/detail/384251).
+On 17 and 18 October 2026 Phnom Penh hosted the Choi Yongsok VTKD International Cup, organised by the national Taekwondo federation. About 100 athletes came from Cambodia, Malaysia, Myanmar, Singapore and Vietnam. Cambodia finished with [two silver and ten bronze medals](https://www.akp.gov.kh/post/detail/384251) according to the national news agency. The Khmer Times counted [fourteen bronze](https://www.khmertimeskh.com/502042538/cambodia-collect-16-medals-in-virtual-taekwondo-tournament).
 
 It had been growing before that. In July the Cambodian coach Vandy Yiv told the Associated Press that at one local tournament this year [more people had entered the virtual event](https://www.thestar.com.my/lifestyle/living/2026/07/27/virtual-taekwondo-is-on-the-rise-as-it-makes-its-debut-at-the-asian-games) than the traditional ones. Parents like it because nobody gets kicked.
 
@@ -82,6 +82,7 @@ No. It was shown at an Olympic esports event in Singapore. A separate Olympic Es
 ## Sources
 
 - [Cambodia wins 12 medals](https://www.akp.gov.kh/post/detail/384251), Agence Kampuchea Presse, October 2026
+- [Cambodia collect 16 medals](https://www.khmertimeskh.com/502042538/cambodia-collect-16-medals-in-virtual-taekwondo-tournament), Khmer Times, October 2026
 - [Virtual taekwondo is on the rise](https://www.thestar.com.my/lifestyle/living/2026/07/27/virtual-taekwondo-is-on-the-rise-as-it-makes-its-debut-at-the-asian-games), Associated Press in The Star, July 2026
 - [Virtual Taekwondo competition rules](https://www.worldtaekwondo.org/upload/files/2026/03/d13eb4f4-0c20-46eb-8769-d23c8be348d6.pdf), World Taekwondo, April 2026
 - [Game or combat sport?](https://www.koreatimes.co.kr/sports/20260907/game-or-combat-sport-inaugural-virtual-taekwondo-competition-draws-fans-at-asian-games), The Korea Times, September 2026

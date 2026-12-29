@@ -2,7 +2,7 @@
 title: "The Taekwondo Belt System Explained: From White to Black"
 description: "How Taekwondo belts work: geup and Dan ranks, the order of colours at our school, what the colours are said to mean, and where coloured belts come from."
 date: 2026-11-06
-updated: 2026-12-23
+updated: 2026-12-30
 author: Infinity Taekwondo
 category: Taekwondo Education
 tags: [belts, geup, dan, kukkiwon, history]
@@ -38,6 +38,8 @@ What you train at each level is on the [belt journey](/belt-journey).
 
 Your school does. [Kukkiwon's rules](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) are about Poom and Dan, and they leave the coloured belts to the masters who run the schools. There is no official list of colours or of what they mean.
 
+The reason lies in the 1940s and 1950s. Taekwondo grew out of several Korean schools, the *gwan*. Each ran its own tests, and a student could not take a rank from one to another. In 1978 the gwan officially [lost the right to give black belts](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf). It passed to the Korea Taekwondo Association and soon after to Kukkiwon, though some gwan went on giving out their own for a while. The coloured belts stayed with the single schools.
+
 One detail is laid down for the black belt test itself. A candidate for 1st Dan or 1st Poom wears red. Poom holders going higher wear a belt that is half red and half black.
 
 If you change schools, bring your last certificate and expect to show what you can do. Most coaches care about the form and hardly at all about the shade.
@@ -46,17 +48,21 @@ If you change schools, bring your last certificate and expect to show what you c
 
 You will hear a story about a plant. White is the empty field. Yellow is the soil where a seed takes root, green the shoot, blue the sky it grows towards. Red warns of danger, for a student who is strong and still learning control. Black is ripeness.
 
-It is a teaching story, and children like it. Schools tell it with small differences, and none of the versions is official. There is more about it on the library page on [uniform and belts](/library/history/dobok-and-ddi-philosophy-uniform-and-belts).
+It is a teaching story, and children like it. Schools tell it with small differences, and none of the versions is official. A [Korean paper from 2023](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003017111) reads the belts through the five traditional colours of Korea and arrives somewhere else: white for justice, yellow for trust, blue for generosity, red for courtesy, black for wisdom. There is more about it on the library page on [uniform and belts](/library/history/dobok-and-ddi-philosophy-uniform-and-belts).
 
 ## Where coloured belts come from
 
-You may have heard that belts turned black from years of sweat and dirt. In fact they are borrowed from judo. Its founder, Kano Jigoro, [introduced the white and black belt in 1883](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf). Colours for the ranks between them followed in the late 1920s and 1930s, and the idea reached Korea through judo and karate.
+You may have heard that belts turned black from years of sweat and dirt. Nobody has shown that this is true. The ranks were borrowed from judo, whose founder, Kano Jigoro, gave the first Dan ranks in 1883. When the black belt itself appeared is less certain. [Judo's world federation](https://www.ijf.org/history/judo-culture/2250) mentions illustrations from 1886 that seem to show a belt system, and a first mention in writing from 1913.
+
+Japan already had a brown belt, and a purple one for the young, in 1913. The full row of colours comes from London. A Japanese judo teacher there, Gunji Koizumi, brought it in for his club in 1926, and in 1935 Mikinosuke Kawaishi took the idea to France. So the row of colours turned 100 in 2026.
+
+Karate borrowed uniform and ranks from judo. Koreans who had studied karate in Japan [opened their own schools](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf) around Seoul in the 1940s and brought both with them. Who tied the first yellow or green belt in Korea we could not find out.
 
 The belt is a teacher's tool, then, and less than 150 years old. In a mixed class it lets a coach see at a glance who knows what. If yours keeps coming undone, there is a page on [how to tie it](/blog/how-to-tie-a-taekwondo-belt).
 
 ## How you move up
 
-Your coach tells you when you are ready and what the test will contain. At Infinity that is the form, the kicks, board breaking and etiquette. [Inside a grading day](/blog/inside-grading-day) goes through it belt by belt. A colour belt test has its own fee, so ask for the amount when the coach gives you the date.
+Your coach tells you when you are ready and what the test will contain. At Infinity that is the form, the kicks, board breaking and etiquette. [Inside a grading day](/blog/inside-grading-day) goes through it belt by belt. Ask for the fee when the coach gives you the date, because a colour belt test is paid for separately.
 
 The first steps come quickly, and the later ones take four to six months each on our plan. If you would like a number for the whole way, read [how long a black belt takes](/blog/how-long-to-get-black-belt).
 
@@ -84,3 +90,5 @@ No. A Dan rank is yours for life. After a long break, train at the back for a fe
 - [Regulation on promotion test, Article 4](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073), Kukkiwon, May 2026 (in Korean)
 - [High Dan promotion test](https://tkdcon.net/en/portale/promotion/highDanPromoGuideView.do?selectMenuCode=PE043200), Kukkiwon
 - [World Taekwondo versus the Kukkiwon](https://accesson.kr/kj/assets/pdf/40357/journal-64-1-101.pdf), Moenig and Choi, Korea Journal, 2024
+- [The history of the judo belt](https://www.ijf.org/history/judo-culture/2250), International Judo Federation
+- [The belt and the five colours](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003017111), Kim, Koo and Kim, Journal of Coaching Development, 2023 (in Korean)

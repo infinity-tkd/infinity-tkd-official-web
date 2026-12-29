@@ -64,7 +64,7 @@ Parents hear large promises, so here are four that we would not make.
 
 | Promise | What the research shows |
 | --- | --- |
-| "It makes children taller" | Eight small trials that measured height found [no significant difference](https://www.mdpi.com/2227-9067/10/2/326) |
+| "It makes children taller" | Eight small trials that measured height found [no significant difference](https://www.mdpi.com/2227-9067/10/2/326). More about [growth and height](/blog/does-taekwondo-make-you-taller) |
 | "It improves behaviour at school" | In [US data on thousands of pupils](https://pmc.ncbi.nlm.nih.gov/articles/PMC2766365/), teachers saw no difference between children who did martial arts and those who did not |
 | "It makes children less aggressive" | In a review of 14 studies of martial arts, the effect on aggression was [close to zero](https://pubmed.ncbi.nlm.nih.gov/33218541/) |
 | "It raises grades" | Not shown for Taekwondo |
