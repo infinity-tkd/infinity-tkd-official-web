@@ -90,8 +90,10 @@ test.describe('the Library front page', () => {
   /** The page starts with the nine topics; the cards of single techniques come with "Show all" or a search. */
   const openList = async (page: Page) => {
     await expect(card(page)).toHaveCount(0)
+    const showAll = page.getByRole('button', { name: /^Show all \d+ techniques$/ })
     await expect(async () => {
-      await page.getByRole('button', { name: /^Show all \d+ techniques$/ }).tap({ timeout: 2000 })
+      // Gone once the list is open, which can take longer than one try on a busy computer.
+      if (await showAll.isVisible()) await showAll.tap({ timeout: 2000 })
       await expect(card(page)).toBeVisible({ timeout: 1500 })
     }).toPass({ timeout: 20_000 })
   }

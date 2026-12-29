@@ -182,7 +182,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 }
                 after={
                   <>
-                    <Footer linked={linked} />
+                    <Footer linked={linked} builtIn={new Date().getFullYear()} />
                     <MobileBottomNav />
                     <BackToTop />
                   </>

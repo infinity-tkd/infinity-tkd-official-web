@@ -42,6 +42,18 @@ export function closedAhead(days: ClosedDay[], today: string, branchId = ''): Cl
   return days.filter((day) => day.date >= today && (!branchId || day.branch === 'all' || day.branch === branchId))
 }
 
+/** How long before a closed day the dojang page starts to say it. */
+const NOTICE_DAYS = 30
+
+/**
+ * The closed days of the coming month, for the notice under the timetable. A whole year of holidays would be a long list
+ * there, and the notice names no year.
+ */
+export function closedSoon(days: ClosedDay[], today: string): ClosedDay[] {
+  const last = addDays(today, NOTICE_DAYS)
+  return closedAhead(days, today).filter((day) => day.date <= last)
+}
+
 /**
  * Somebody picks "Friday": is the coming Friday a closed day? Then which one, and the first Friday with a class after it.
  * With no dojang chosen it counts only when every dojang that teaches on that weekday is closed.

@@ -84,6 +84,7 @@ export default async function BranchPage({ params }: { params: Promise<{ branch:
         classesPerWeek={membership.classesPerWeek}
         firstClassHref={englishArticlePath(FIRST_CLASS_ARTICLE)}
         closed={closedAhead(closedDays, todayInPhnomPenh(), found.id)}
+        builtOn={todayInPhnomPenh()}
         team={coachFaculty}
         reviewHref={reviewHrefOf(found.id)}
       />

@@ -61,8 +61,12 @@ function ensurePretendardLoaded() {
   document.head.appendChild(link)
 }
 
-/** The Khmer letters are only fetched for Khmer. Asking for them early keeps the page from growing once they arrive. */
-async function loadKhmerLetters(language: Language) {
+/**
+ * The Khmer letters are only fetched for Khmer. Asking for them early keeps the page from growing once they arrive.
+ * Korean starts with letters from the reader's own computer (app/globals.css), which the browser also has to read first.
+ */
+async function loadLetters(language: Language) {
+  if (language === 'ko') return Promise.all([400, 700].map((weight) => document.fonts.load(`${weight} 16px 'Pretendard Stand-in'`, '가A')))
   if (language !== 'km') return
   const family = getComputedStyle(document.documentElement).getPropertyValue('--font-kantumruy').trim()
   if (family) await document.fonts.load(`16px ${family}`, 'ខ្មែរ')
@@ -126,7 +130,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return () => cancelAnimationFrame(frame)
   }, [state.language])
 
-  React.useEffect(() => prepareForLanguage(loadKhmerLetters), [])
+  React.useEffect(() => prepareForLanguage(loadLetters), [])
 
   // Restore the visitor's saved language after hydration (the server does not know it).
   React.useEffect(() => {
