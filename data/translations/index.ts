@@ -28,6 +28,12 @@ export function isLanguage(value: unknown): value is Language {
 
 const cache = new Map<Language, Translations>([['en', en]])
 
+/** Chinese and Korean for sentences whose English is written in the page itself; filled by loadTranslations. */
+const phrases = new Map<Language, Readonly<Record<string, string>>>()
+
+/** Those sentences in this language. Empty for English, for Khmer (each page brings its own book) and before loading. */
+export const phrasesIn = (language: Language): Readonly<Record<string, string>> => phrases.get(language) ?? {}
+
 /**
  * Loads the UI dictionary for a language. Non-English dictionaries are code-split, so a
  * visitor who only reads English never downloads Khmer, Chinese or Korean strings.
@@ -41,12 +47,18 @@ export async function loadTranslations(language: Language): Promise<Translations
     case 'km':
       dictionary = (await import('./km')).km
       break
-    case 'zh':
-      dictionary = (await import('./zh')).zh
+    case 'zh': {
+      const [words, sentences] = await Promise.all([import('./zh'), import('./phrases/zh')])
+      dictionary = words.zh
+      phrases.set('zh', sentences.PHRASES_ZH)
       break
-    case 'ko':
-      dictionary = (await import('./ko')).ko
+    }
+    case 'ko': {
+      const [words, sentences] = await Promise.all([import('./ko'), import('./phrases/ko')])
+      dictionary = words.ko
+      phrases.set('ko', sentences.PHRASES_KO)
       break
+    }
     default:
       dictionary = en
   }

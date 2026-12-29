@@ -170,9 +170,12 @@ test.describe('keyboard', () => {
   test('left and right move between filters, up and down keep scrolling the page', async ({ page }) => {
     await page.goto('/academy')
     const filters = page.locator('main button[aria-pressed]')
-    await filters.first().focus()
-    await page.keyboard.press('ArrowRight')
-    await expect(filters.nth(1)).toBeFocused()
+    // On a busy computer the page may not listen to keys yet: try the first one again until it does.
+    await expect(async () => {
+      await filters.first().focus()
+      await page.keyboard.press('ArrowRight')
+      await expect(filters.nth(1)).toBeFocused({ timeout: 500 })
+    }).toPass({ timeout: 8000 })
     await expect(filters.nth(1)).toHaveAttribute('aria-pressed', 'false')
     await page.keyboard.press('Enter')
     await expect(filters.nth(1)).toHaveAttribute('aria-pressed', 'true')

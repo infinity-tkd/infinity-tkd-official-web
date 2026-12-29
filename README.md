@@ -129,6 +129,7 @@ Conventions used across the shell, home page and blog:
 | Courses, branches, belts, team, locations | `data/*.ts` | Edit typed records (each file is documented in `data/index.ts`) |
 | Curriculum encyclopedia (poomsae, kicks, hosinsul ...) | `data/library/*` | Edit typed records |
 | UI text (buttons, headings, labels) | `data/translations/{en,km,zh,ko}.ts` | Add the key to `en.ts` first; the other files fail to compile if a key is missing |
+| Sentences whose English is in the page itself (`say('...')`) | Khmer in `data/khmer/`, Chinese and Korean in `data/translations/phrases/{zh,ko}.ts` | The English sentence is the key. `tests/unit/phrases.test.ts` fails when one is missing or a number differs |
 | Delivery of form submissions | Environment variables | See `.env.example` |
 
 ### Blog

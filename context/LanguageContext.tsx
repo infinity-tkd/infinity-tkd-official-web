@@ -17,10 +17,12 @@ import { prepareForLanguage, readyForLanguage } from '@/lib/languageArrival'
 
 const STORAGE_KEY = 'infinity_tkd_lang'
 const PRETENDARD_STYLESHEET_ID = 'pretendard-css'
+// One file with all Korean letters weighs about 750 KB for each weight. This version is cut into 92 pieces, and the browser
+// fetches only the pieces whose letters are on the page.
 const PRETENDARD_STYLESHEET_URL =
-  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css'
+  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css'
 // The browser refuses the file if a single letter of it changes. Work it out again when the version above changes.
-const PRETENDARD_STYLESHEET_HASH = 'sha384-SN6A48CJQjx946+DRb8wsoifC4a8ur9ZS6R+HCTgnBHOKCa6GLXAR3Qn8d1jztxg'
+const PRETENDARD_STYLESHEET_HASH = 'sha384-2nNKoOPayicGa+aRguOQuiZP+RqQ4G3jalfDeOgftkKD7zBM2gJXTwcFqCZltdv0'
 
 interface LanguageContextType {
   language: Language
