@@ -214,7 +214,7 @@ test.describe('what each visitor came for', () => {
 
   test('a parent sees which classes are for children', async ({ page }) => {
     await page.goto('/programs/kids-taekwondo')
-    await expect(page.getByRole('region', { name: 'Where to train' }).getByText(/Kids/).first()).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Where to train' }).getByRole('heading', { name: 'Classes for children only' })).toBeVisible()
   })
 
   test('a student finds the student app in the menu', async ({ page }) => {
