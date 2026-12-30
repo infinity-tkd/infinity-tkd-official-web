@@ -113,6 +113,8 @@ export const PROGRAMS: Record<ProgramId, Program> = {
         links: [
           { href: '/belt-journey', label: { en: 'The belt journey, rank by rank', km: 'ដំណើរឡើងខ្សែក្រវាត់ តាមកម្រិតនីមួយៗ' } },
           { href: '/library/poomsae', label: { en: 'Poomsae: the patterns', km: 'មេគុន (Poomsae)' } },
+          { href: '/blog/after-school-activities-phnom-penh', label: { en: 'After-school activities compared', km: 'ប្រៀបធៀបសកម្មភាពក្រោយម៉ោងសិក្សា (ភាសាអង់គ្លេស)' } },
+          { href: '/programs/teen-taekwondo', label: { en: 'From age 12: Taekwondo for teenagers', km: 'ចាប់ពីអាយុ ១២ ឆ្នាំ៖ តេក្វាន់ដូសម្រាប់យុវវ័យ' } },
         ],
       },
     ],

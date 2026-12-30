@@ -33,7 +33,7 @@ This is from [Kukkiwon's rules of June 2026](https://www.kukkiwon.or.kr/download
 
 ## How it is marked
 
-There are three or five examiners, and each of them marks each part on its own. If most of them put you below 60 in any one part, you have not passed. A brilliant form does not make up for poor sparring.
+There are three or five examiners, and each of them marks each part on its own. If most of them put you below 60 in any one part, you have not passed. A brilliant form does not make up for poor sparring, and [the two train different things](/blog/poomsae-vs-kyorugi).
 
 You are marked against a standard, and the other candidates do not come into it. Nobody else's good day can cost you your place.
 

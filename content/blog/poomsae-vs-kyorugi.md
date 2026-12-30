@@ -2,7 +2,7 @@
 title: "Poomsae vs Kyorugi: Forms and Sparring Compared"
 description: "Poomsae vs kyorugi: what each trains, how each is scored under the 2026 rules, the gear and the contact, and how to choose between forms and sparring."
 date: 2026-11-06
-updated: 2026-12-23
+updated: 2026-12-30
 author: Infinity Taekwondo
 category: Taekwondo Education
 tags: [poomsae, kyorugi, sparring, competition, rules]
@@ -11,7 +11,7 @@ coverAlt: Two fighters in red and blue protectors sparring at the 2008 Olympic G
 related: [first-poomsae-competition, wt-vs-itf-taekwondo, what-is-freestyle-poomsae]
 ---
 
-Poomsae is a set form that you perform alone, and judges mark how well you do it. Kyorugi is sparring against an opponent, where kicks and punches score points. Both belong to Taekwondo. Poomsae has no contact and suits any age. Kyorugi needs protective gear and a taste for contest, and it is the part you see at the Olympics.
+Poomsae and kyorugi are the two sides of competition Taekwondo. Poomsae is a set form that you perform alone, and judges mark how well you do it. Kyorugi is sparring against an opponent, where kicks and punches score points. Poomsae has no contact and suits any age. Kyorugi needs protective gear and a taste for contest, and it is the part you see at the Olympics.
 
 ## At a glance
 
@@ -29,6 +29,8 @@ Poomsae is a set form that you perform alone, and judges mark how well you do it
 Poomsae gives you balance, exact technique and memory. You find out how much you can improve something that already seemed finished. The sport is quiet, and the pressure comes from having nobody to hide behind.
 
 Kyorugi trains distance and timing, and staying calm when somebody is trying to kick you. It is also harder on the lungs. If exercise is your main reason to start, [Taekwondo for fitness](/blog/taekwondo-for-fitness) compares the effort in numbers.
+
+![Four black belts in white uniforms, two of them practising in low stances while the other two wait](/photos/four-black-belts.jpg)
 
 They help each other. A clean kick is a fast kick, and a person who has sparred understands what a block in a form is for.
 
@@ -68,10 +70,14 @@ Every penalty gives a point to the other side, or two for stepping out, falling 
 
 Infinity teaches the poomsae side: recognised forms, New poomsae and freestyle, with self-defence, breaking and demonstration. We do not run a sparring programme. If sparring is your dream, another club will suit you better.
 
-To see where you would begin, open [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) or [book a free class](/free-class).
+To see where you would begin, open [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang). A first class tells you more than this page can: it is free, and you can [pick a day here](/free-class).
 
 {% faq question="Do I need sparring for a black belt?" %}
 Kukkiwon's standard test for 1st Dan includes it. At Infinity candidates train that part with a coach before they go. More about the day itself is in the article on the [Kukkiwon black belt test](/blog/kukkiwon-black-belt-test).
+{% /faq %}
+
+{% faq question="What are the two types of poomsae?" %}
+World Taekwondo has recognised poomsae, which are the fixed forms such as Koryo, and freestyle poomsae, a routine that athletes put together themselves and perform to music. Kukkiwon's New poomsae are fixed forms too, only younger. [What is freestyle poomsae?](/blog/what-is-freestyle-poomsae) has the rules.
 {% /faq %}
 
 {% faq question="Is poomsae the same as kata?" %}

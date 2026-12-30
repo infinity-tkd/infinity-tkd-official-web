@@ -17,7 +17,7 @@ In our school the red belt is the last step before the black belt, and its lesso
 
 Colours differ from school to school, and [Kukkiwon's rules](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073) give coloured belts no official meaning, although candidates for the first black belt [wear a red one at the test](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072). By tradition red warns of danger: to others, because the student is powerful, and to the student, who may not yet be careful. On our [belt page](/belt-journey) the thought beside it reads "Power without restraint is destructive."
 
-A candidate at this level works on the form [Koryo](/library/poomsae/koryo-dan-poomsae), breaks three targets and writes an essay on the philosophy of the art. For some teenagers the essay will be the hardest of the three.
+A candidate at this level works on the form [Koryo](/library/poomsae/koryo-dan-poomsae), breaks three targets and writes an essay on the philosophy of the art. For some teenagers the essay will be the hardest of the three. Our list of [books on Taekwondo philosophy](/blog/taekwondo-philosophy-books) has a part for teenagers.
 
 ## How a stop is trained
 

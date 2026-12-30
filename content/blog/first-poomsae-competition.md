@@ -16,7 +16,7 @@ For a first poomsae competition, choose forms you have known for months, practis
 
 ## How a form is scored
 
-Under [World Taekwondo rules](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20%28In%20force%20as%20of%20September%2030%202024%29.pdf) a recognised poomsae is worth 10 points.
+In [sparring, hits are counted](/blog/poomsae-vs-kyorugi). A form is marked. Under [World Taekwondo rules](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20%28In%20force%20as%20of%20September%2030%202024%29.pdf) a recognised poomsae is worth 10 points.
 
 Accuracy starts at 4.0 and goes down. A small slip, such as a hand slightly too high, costs 0.1. A big one costs 0.3: a different stance from the one in the form, a forgotten shout, eyes in the wrong direction, or standing still for three seconds.
 

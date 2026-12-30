@@ -94,7 +94,7 @@ export function fitTitle(candidates: string[]): string {
   return candidates.find((c) => c.length <= TITLE_MAX) ?? candidates.reduce((best, c) => (c.length < best.length ? c : best))
 }
 
-type SeoImage = string | { url: string; width?: number; height?: number; alt?: string }
+type SeoImage = string | { url: string; width?: number; height?: number; type?: string; alt?: string }
 
 export interface PageSeo {
   /** Page title without the brand; " | Infinity Taekwondo" is added when the whole title still fits. */

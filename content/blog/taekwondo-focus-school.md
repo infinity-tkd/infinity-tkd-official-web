@@ -18,9 +18,9 @@ Use the class routine at home. In an American school trial, students opened ever
 
 Work in short rounds, with [one small target](/blog/goal-setting-with-belts) for each. Ten minutes of homework, two minutes standing up, ten minutes more. Kick practice is allowed in the two minutes.
 
-Mind the clock. A tired child cannot concentrate, whatever sport they do. Choose a class time that leaves room for dinner and sleep. At Kouk Khleang there is a children's class at [3:30 in the afternoon](/locations/kouk-khleang-sen-sok) from Tuesday to Friday, which is over by five.
+Mind the clock. A tired child cannot concentrate, whatever sport they do. Choose a class time that leaves room for dinner and sleep. At Kouk Khleang there is a children's class at [3:30 in the afternoon](/locations/kouk-khleang-sen-sok) from Tuesday to Friday, which is over by five. For the evenings that go to screens there is [a weekly plan](/blog/kids-activities-phnom-penh) you can copy.
 
-Drop something if the week is full. A child with four activities is practising being in a hurry.
+Drop something if the week is full. A child with four activities is practising being in a hurry. To choose the one to keep, compare them in our [guide to after-school activities](/blog/after-school-activities-phnom-penh).
 
 ## Why it might work
 

@@ -5,7 +5,10 @@ import { libraryItems, libraryCategoriesMeta, type LibraryItem } from '@/data/li
 import { TechniqueDetailClient } from '@/components/library/TechniqueDetailClient'
 import { toLibraryCardStub } from '@/lib/libraryCards'
 import { LIBRARY_DISCIPLINE, pageMetadata, snippet, titleForms, withoutAsides } from '@/lib/seo'
+import { lessonPhoto } from '@/data/libraryPhotos'
 import { getAnswerEntry, relatedLinks } from '@/lib/answers'
+import { articleLinks } from '@/lib/articleLinks'
+import { sharedPhoto } from '@/lib/articleShare'
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildTechniqueJsonLd, jsonLdString } from '@/lib/structuredData'
 
 export function generateStaticParams() {
@@ -74,6 +77,7 @@ export async function generateMetadata({ params }: TechniquePageProps): Promise<
   if (!item) return { title: 'Technique Not Found' }
 
   const seo = techniqueSeo(item)
+  const image = item.image ?? lessonPhoto(item.id)?.src
   return pageMetadata({
     title: seo.title,
     titleCandidates: seo.titleCandidates,
@@ -81,7 +85,7 @@ export async function generateMetadata({ params }: TechniquePageProps): Promise<
     path: `/library/${item.category}/${item.slug}`,
     keywords: seo.keywords,
     type: 'article',
-    image: item.image ? { url: item.image, alt: `${item.name} (${item.koreanName}) - Infinity Taekwondo` } : undefined,
+    image: image ? sharedPhoto(image, `${item.name} (${item.koreanName}) - Infinity Taekwondo`) : undefined,
   })
 }
 
@@ -105,13 +109,14 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
   // The question this page is the one home of, answered under the title, and the questions to read next.
   const answer = item.answerId ? getAnswerEntry(item.answerId) : undefined
   const questionLinks = item.answerId ? relatedLinks(item.answerId) : undefined
+  const photo = lessonPhoto(item.id)
   const jsonLd = [
     buildTechniqueJsonLd({
       name: item.name,
       alternateName: [item.koreanName, item.romanized].filter((value): value is string => Boolean(value)),
       description: seo.description,
       path,
-      image: item.image,
+      image: item.image ?? photo?.src,
       discipline: seo.discipline,
       level: item.beltLevel,
       keywords: [...seo.keywords, 'Taekwondo', 'Infinity Taekwondo'],
@@ -138,6 +143,8 @@ export default async function TechniquePage({ params }: TechniquePageProps) {
         relatedItems={relatedItems}
         answer={answer}
         questionLinks={questionLinks}
+        photo={photo}
+        readNext={item.readNext ? articleLinks(item.readNext) : undefined}
       />
     </>
   )

@@ -58,7 +58,7 @@ In the heatwave of 2024, when the city reached 40°C, the education ministry [cu
 
 ### 7. Who issues it, and what is my child working towards?
 
-There are two big families, World Taekwondo with Kukkiwon and the ITF, and [they are different](/blog/wt-vs-itf-taekwondo). Either can be a good choice, as long as the answer is clear. If the school prints its own black belts, ask what they are worth in another country. The question is a current one: in May 2026 Kukkiwon published a [notice about unauthorised Dan certificates](https://tkdcon.net/en/portale/support/notice/selectNoticeDetail.do?searchBbscttSn=879).
+There are two big families, World Taekwondo with Kukkiwon and the ITF, and [they are different](/blog/wt-vs-itf-taekwondo). Either can be a good choice, as long as the answer is clear. Ask as well whether the club teaches [forms, sparring or both](/blog/poomsae-vs-kyorugi), because a child who dreams of one will not be happy with only the other. If the school prints its own black belts, ask what they are worth in another country. The question is a current one: in May 2026 Kukkiwon published a [notice about unauthorised Dan certificates](https://tkdcon.net/en/portale/support/notice/selectNoticeDetail.do?searchBbscttSn=879).
 
 Ask how long it takes as well. British Taekwondo speaks of [about three years](https://www.britishtaekwondo.org.uk/martial-art-gradings/) from beginner to black belt. We plan two or more. Less than a year should worry you.
 
@@ -74,7 +74,7 @@ Then do the sum for twelve months, because that is the number you can compare. O
 
 ### 9. Can we get there every week, in the rain?
 
-Drive the route once at the hour of the class. A good school across town loses to a decent one nearby, because children learn from going every week. Think of the whole family too. Who drives in the week when you have to work late?
+Drive the route once at the hour of the class. A good school across town loses to a decent one nearby, because children learn from going every week. If nothing near you fits, look at [what else there is after school](/blog/after-school-activities-phnom-penh). Think of the whole family too. Who drives in the week when you have to work late?
 
 If you ride a motorbike, your child needs a helmet as well. UNICEF says a good one cuts serious head injuries [by up to 70%](https://www.unicef.org/cambodia/urgent-need-child-road-safety).
 

@@ -16,7 +16,14 @@ export const competitionRulesItems: LibraryItem[] = [
     sourceName: 'World Taekwondo Official Competition Rules (2026 Edition)',
     sourceUrl: 'https://www.worldtaekwondo.org/inside/documents/rar/list',
     summary:
-      'Official World Taekwondo (WT) competition sparring rules feature the Best-of-3 Rounds system, electronic PSS sensors, and distinct scoring values for linear vs spinning attacks.',
+      'In World Taekwondo sparring a punch to the body is worth 1 point, a kick to the body 2 and a kick to the head 3. A spinning kick scores 4 to the body and 6 to the head. Many events are the best of three rounds.',
+    seo: {
+      title: 'Kyorugi Scoring 2026: Taekwondo Sparring Points',
+      description:
+        'Kyorugi points under the 2026 World Taekwondo rules: 1 for a punch, 2 for a body kick, 3 for the head, 4 and 6 for spinning kicks. Ties and penalties too.',
+      keywords: ['kyorugi scoring', 'taekwondo sparring points', 'taekwondo scoring system', 'world taekwondo rules 2026', 'best of three taekwondo'],
+    },
+    readNext: ['poomsae-vs-kyorugi', 'electronic-scoring-in-taekwondo'],
     meaning: 'Dynamic, spectator-friendly Olympic combat rewarding aggressive precision and high rotational kicking.',
     steps: [
       '1 Point — Valid Punch (Momtong Jireugi) directly impacting the trunk protector with full knuckle and balance.',
@@ -38,15 +45,15 @@ export const competitionRulesItems: LibraryItem[] = [
     translations: {
       km: {
         name: 'ប្រព័ន្ធពិន្ទុ World Kyorugi & ការប្រកួត ៣ ទឹក',
-        summary: 'ច្បាប់ប្រកួតផ្លូវការរបស់ World Taekwondo (WT) រួមមានប្រព័ន្ធ ៣ ទឹក (Best-of-3) និងពិន្ទុជាក់លាក់សម្រាប់ការទាត់ធម្មតា និងទាត់បង្វិល។',
+        summary: 'ក្នុងការប្រកួត Kyorugi របស់ World Taekwondo ការដាល់ចំដងខ្លួនបាន ១ ពិន្ទុ ការទាត់ចំដងខ្លួនបាន ២ ពិន្ទុ និងការទាត់ចំក្បាលបាន ៣ ពិន្ទុ។ ការទាត់បង្វិលខ្លួនបាន ៤ ពិន្ទុចំដងខ្លួន និង ៦ ពិន្ទុចំក្បាល។ ការប្រកួតជាច្រើនមាន ៣ ទឹក អ្នកណាឈ្នះ ២ ទឹក អ្នកនោះឈ្នះ។',
       },
       zh: {
         name: '世界跆拳道竞技对战得分规则 (三局两胜制)',
-        summary: '世跆联 (WT) 官方最新竞技规则：三局两胜独立计分制、电子护具感应标准以及后旋击头高达6分的超高技战术价值体系。',
+        summary: '世界跆拳道联盟 (WT) 竞技对战：拳击躯干得 1 分，踢击躯干得 2 分，踢击头部得 3 分。旋转踢击躯干得 4 分，击头得 6 分。许多比赛采用三局两胜制。',
       },
       ko: {
-        name: 'WT 공인 겨루기 득점 규정 & 3회전 다득점 체계',
-        summary: '세계태권도연맹(WT) 공인 경기 규칙: 라운드별 3판 2선승제, 주먹 1점, 몸통 2점, 머리 3점, 회전 몸통 4점, 회전 머리 6점 규정입니다.',
+        name: 'WT 공인 겨루기 득점 규정 & 3회전 2선승제',
+        summary: '세계태권도연맹(WT) 겨루기에서 몸통 주먹은 1점, 몸통 발차기는 2점, 머리 발차기는 3점입니다. 회전 발차기는 몸통 4점, 머리 6점이며, 많은 대회가 3회전 2선승제로 열립니다.',
       },
     },
   },

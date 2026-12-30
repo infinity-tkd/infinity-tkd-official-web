@@ -38,7 +38,7 @@ Stop the activity straight away. Go to hospital at once if your child passes out
 
 ## What doctors say
 
-The American Academy of Pediatrics reviewed the evidence on [children in martial arts](https://doi.org/10.1542/peds.2016-3022) in 2016. It rated practice without contact as relatively low risk and sparring as higher. Its advice is to hold back contact and competition until a child has learned the non-contact skills and is mature enough, in body and mind, for the rest.
+The American Academy of Pediatrics reviewed the evidence on [children in martial arts](https://doi.org/10.1542/peds.2016-3022) in 2016. It rated practice without contact as relatively low risk and sparring as higher, so ask which of [the two sides of Taekwondo](/blog/poomsae-vs-kyorugi) a club teaches. The Academy's advice is to hold back contact and competition until a child has learned the non-contact skills and is mature enough, in body and mind, for the rest.
 
 Serious injuries such as fractures, broken teeth and concussions do happen. Very few catastrophic ones have been reported.
 

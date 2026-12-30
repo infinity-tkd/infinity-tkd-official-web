@@ -64,7 +64,7 @@ Taekwondo suits you if you like kicking, precise movement and clear steps, or if
 We teach Taekwondo, so read our opinion with that in mind. Kun Khmer and Bokator belong to this country, and learning one art takes nothing away from another. The [ten questions for a Taekwondo school](/blog/choose-taekwondo-school-phnom-penh) about coaches, safety and cost work just as well at a boxing gym.
 
 {% faq question="Which one is best for self-defence?" %}
-It depends on the teacher and on how often you train. Kun Khmer usually means the most contact, Bokator covers the widest range of techniques, and Taekwondo spends the most time on kicks. Whichever you choose, also practise noticing trouble early and leaving.
+It depends on the teacher and on how often you train. Kun Khmer usually means the most contact, Bokator covers the widest range of techniques, and Taekwondo spends the most time on kicks. Whichever you choose, also practise noticing trouble early and leaving. What Taekwondo can and cannot do is in [Is Taekwondo good for self-defence?](/blog/is-taekwondo-good-for-self-defence)
 {% /faq %}
 
 {% faq question="Can I train in two of them at once?" %}

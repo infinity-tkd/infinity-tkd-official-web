@@ -82,7 +82,7 @@ And please, no flips in the garden or on a home trampoline. The American Academy
 
 ## At Infinity
 
-Here white belts begin with safe falls and rolls, and the jumps and spins of freestyle open at [green belt](/belt-journey). By then you need three things: a roundhouse kick, a tornado kick and a cartwheel. If you come to us only for the flips, the first months will be a disappointment, because white and yellow belts work on their basics.
+Here white belts begin with safe falls and rolls, and the jumps and spins of freestyle open at [green belt](/belt-journey). By then you need three things: a roundhouse kick, a tornado kick and a cartwheel. If you come to us only for the flips, the first months will be a disappointment, because white and yellow belts work on their basics. Class times for [teenagers](/programs/teen-taekwondo) are on their own page.
 
 Ask a coach after class, or [start with a free trial](/free-class) if you are new.
 

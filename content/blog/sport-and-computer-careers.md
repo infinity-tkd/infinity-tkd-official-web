@@ -48,7 +48,7 @@ The two linked degrees and the job profile are from Britain. They show what such
 
 ## Studying in Phnom Penh
 
-We found no Cambodian degree in sports analytics or sports engineering. The computer side is well covered:
+Younger children can start with a coding and robotics class; one is in our list of [after-school activities](/blog/after-school-activities-phnom-penh). For a degree, we found nothing in Cambodia called sports analytics or sports engineering. The computer side is well covered:
 
 - **CADT**, the Cambodia Academy of Digital Technology, has degrees in computer science, telecoms and networking, and digital business. For 2026 to 2027 it offered [150 places at 2,500 dollars a year](https://cadt.edu.kh/academic/admission/). Every woman paid half. A test result of 56 to 74% gave anybody half price, and 75% or more took off three quarters. The test covers mathematics, logic and English.
 - **The Techo Digital Talent Scholarship** offered [600 places](https://cadt.edu.kh/scholarship/) in digital subjects in the same round, at CADT, RUPP, ITC and other universities. For CADT you needed grade A, B or C in the high school exam, then two tests and an interview.

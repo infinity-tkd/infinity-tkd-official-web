@@ -34,6 +34,11 @@ export const posts = collection({
     }),
     date: fields.date({ label: 'Publish date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
     updated: fields.date({ label: 'Last updated (optional)', description: 'Fill in when you change a post that is already published.' }),
+    checkedByCoach: fields.date({
+      label: 'Checked by Coach Chon Sovan on (optional)',
+      description:
+        'Fill in the day only when Coach Chon Sovan has read the whole post and agrees with it. The post then says so, with this date. Leave it empty and nothing is shown.',
+    }),
     author: optionalText('Author', { description: 'Leave empty to show "Infinity Taekwondo". Write a name only when that person wrote the post.' }),
     category: requiredText('Category', {
       description:

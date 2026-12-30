@@ -17,7 +17,7 @@ For a normal Taekwondo class, pack a full water bottle, a small towel, flip-flop
 
 - Water bottle, filled, with your child's name on it
 - Small towel that nobody else uses
-- Flip-flops or sandals, because training is barefoot and the floor outside the mat is not clean
+- Flip-flops or sandals, because [training is barefoot](/blog/do-you-need-taekwondo-shoes) and the floor outside the mat is not clean
 - Uniform (dobok) and belt, folded, or sports clothes. Here is [how to tie the belt](/blog/how-to-tie-a-taekwondo-belt)
 - Dry T-shirt for the way home
 - Hair ties without metal

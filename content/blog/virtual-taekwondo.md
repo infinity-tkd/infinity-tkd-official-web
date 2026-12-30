@@ -61,7 +61,7 @@ That is club money. For a family, the way in is an event or a club that owns a s
 
 ## Does it make you better at real Taekwondo?
 
-Partly. You practise reading distance, quick feet and kicking when you are tired. You do not learn to take a hit, to hold somebody off or to break a board. And the headset teaches nobody how to turn the supporting foot, so without a teacher you repeat your mistakes faster.
+Partly. You practise reading distance, quick feet and kicking when you are tired. You do not learn to take a hit, to hold somebody off or to break a board. And the headset teaches nobody how to turn the supporting foot, so [without a teacher](/blog/teach-yourself-taekwondo-at-home) you repeat your mistakes faster.
 
 The players who win come from both sides of the sport, sparring and poomsae. An athlete with five years of clean kicks has an advantage in any arena, because the sensors copy what the body does.
 

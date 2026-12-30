@@ -13,6 +13,8 @@ import { studentAgeDivisions } from '@/data/ageDivisions'
 import { collaborationsData } from '@/data/collaborations'
 import { dojangBranches } from '@/data/locations'
 import { ALL_PHOTOS, ARTICLE_PHOTOS } from '@/data/articlePhotos'
+import { libraryItems } from '@/data/library'
+import { LIBRARY_PHOTOS, lessonPhoto } from '@/data/libraryPhotos'
 import { SITE_PHOTOS } from '@/data/sitePhotos'
 import { plateLines } from '@/lib/plateText'
 
@@ -73,7 +75,7 @@ describe('photos', () => {
   it('are in the short list when a page shows them, and in the list for articles when only articles do', () => {
     assert.deepEqual(Object.keys(SITE_PHOTOS).filter((src) => src in ARTICLE_PHOTOS), [])
     // Articles and the drawn pictures for shared links are made on the server; everything else runs in the browser.
-    const onPages = SHOWN.filter((line) => !/^(content\/blog|data\/(sitePhotos|articlePhotos)\.ts|data\/sharePictures\.json)/.test(line))
+    const onPages = SHOWN.filter((line) => !/^(content\/blog|data\/(sitePhotos|articlePhotos|libraryPhotos)\.ts|data\/sharePictures\.json)/.test(line))
       .flatMap((line) => line.match(/\/photos\/[\w-]+\.\w+/g) ?? [])
     assert.deepEqual([...new Set(onPages)].filter((src) => !(src in SITE_PHOTOS)), [])
     const inTheBrowser = shownLines(['app', 'components', 'context', 'lib']).filter((line) => /data\/articlePhotos/.test(line) && !/^(app\/(km\/)?blog\/\[slug\]\/page|components\/blog\/MarkdownContent)\.tsx|^lib\/articleShare\.ts/.test(line))
@@ -82,6 +84,19 @@ describe('photos', () => {
     for (const file of ['components/blog/MarkdownContent.tsx', 'components/blog/PostBody.tsx']) assert.doesNotMatch(readFileSync(file, 'utf8'), /use client/, file)
     // The picture of a shared article is chosen on the server too: that file also reads the articles themselves.
     assert.match(readFileSync('lib/articleShare.ts', 'utf8'), /from '@\/lib\/blog'/)
+  })
+
+  it('of library lessons belong to a real lesson, and only the server reads that list', () => {
+    const lessons = new Map(libraryItems.map((item) => [item.id, item]))
+    for (const [id, src] of Object.entries(LIBRARY_PHOTOS)) {
+      assert.ok(lessons.has(id), `no lesson called ${id}`)
+      assert.equal(lessonPhoto(id)?.src, src)
+      // Somebody else's photo may show the sport or a building, but never stand for how WE teach a technique.
+      if (ALL_PHOTOS[src].credit) assert.match(lessons.get(id)?.category ?? '', /^(history|competition-rules)$/, `${id} shows an outside photo`)
+    }
+    // A type costs a reader nothing; the list itself would travel to the browser.
+    const readers = shownLines(['app', 'components', 'context', 'lib']).filter((line) => /data\/libraryPhotos/.test(line) && !/ import type /.test(line))
+    assert.deepEqual(readers.map((line) => line.split(':')[0]), ['app/library/[category]/[slug]/page.tsx'])
   })
 
   it('from outside name the author, the licence and the source', () => {

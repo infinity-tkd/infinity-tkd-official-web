@@ -3,6 +3,7 @@ import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ChevronRight, Clock, UserRound } from 'lucide-react'
 import { ArticleInvitation } from '@/components/blog/ArticleInvitation'
+import { CheckedByCoach } from '@/components/blog/CheckedByCoach'
 import { PostBody } from '@/components/blog/PostBody'
 import { PostCard } from '@/components/blog/PostCard'
 import { ShareButtons } from '@/components/blog/ShareButtons'
@@ -120,6 +121,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       image: shareImageUrl(post),
       publishedAt: post.date,
       updatedAt: post.updated,
+      checkedByCoach: post.checkedByCoach,
       author: post.author,
       // Posts without a named writer are credited to the academy itself, not to a person who does not exist.
       authorIsTeam: post.author === DEFAULT_AUTHOR,
@@ -194,6 +196,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <KhmerOrEnglish en={`${post.readingMinutes} min read`} km={`អាន ${khmerDigits(post.readingMinutes)} នាទី`} />
               </span>
             </div>
+            <CheckedByCoach date={post.checkedByCoach} />
             {khmer && (
               <LanguageVersionLink
                 href={khmerArticlePath(post.slug)}

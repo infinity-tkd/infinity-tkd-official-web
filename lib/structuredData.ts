@@ -191,6 +191,8 @@ export interface ArticleJsonLdInput {
   image?: string
   publishedAt: string
   updatedAt?: string
+  /** The day our coach Chon Sovan read the article and agreed with it. */
+  checkedByCoach?: string
   author: string
   /** The author is the academy itself rather than one person (the default author, see DEFAULT_AUTHOR). */
   authorIsTeam?: boolean
@@ -219,7 +221,10 @@ export function buildArticleJsonLd(post: ArticleJsonLdInput) {
     headline: post.title,
     description: post.description,
     url,
-    mainEntityOfPage: url,
+    // "Reviewed by" belongs to the page, not to the article, in the schema.org words.
+    mainEntityOfPage: post.checkedByCoach
+      ? { '@type': 'WebPage', '@id': url, lastReviewed: post.checkedByCoach, reviewedBy: { '@type': 'Person', name: 'Chon Sovan', jobTitle: 'Co-Founder & Coach', worksFor: { '@id': ORG_ID } } }
+      : url,
     image: post.image ? [post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`] : [`${SITE_URL}${SHARE_IMAGE.url}`],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,

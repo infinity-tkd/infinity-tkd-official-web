@@ -126,7 +126,7 @@ With us, two years or more. At many schools it is about three or more. Our artic
 {% /faq %}
 
 {% faq question="I am overweight. Can I still come?" %}
-Yes. Start without jumps, and tell the coach if your knees or ankles hurt, so that the exercise can be changed.
+Yes. Start without jumps, and tell the coach if your knees or ankles hurt, so that the exercise can be changed. What Taekwondo does for your weight, and how much depends on food, is in [Taekwondo for weight loss](/blog/taekwondo-for-weight-loss).
 {% /faq %}
 
 {% faq question="Can I train together with my child?" %}

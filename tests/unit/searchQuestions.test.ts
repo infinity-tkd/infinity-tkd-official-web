@@ -113,7 +113,7 @@ describe('the search map', () => {
       assert.ok(question.related.length >= 1 && question.related.length <= 3, `${question.id}: 1-3 related questions`)
       assert.ok(!question.related.includes(question.id), `${question.id}: relates to itself`)
       assert.equal(new Set(question.related).size, question.related.length, `${question.id}: a related question twice`)
-      for (const link of relatedLinks(question.id)) assert.ok(QUESTIONS_BY_ID[link.id], link.id)
+      for (const link of relatedLinks(question.id)) assert.ok(link.id in QUESTIONS_BY_ID, link.id)
     }
   })
 

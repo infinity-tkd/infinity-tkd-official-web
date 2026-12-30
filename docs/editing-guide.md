@@ -148,6 +148,7 @@ the left (on a phone: the details first, then the text).
 | **Short summary** | One or two sentences for the list of posts and Google. Aim for under 160 characters. |
 | **Publish date** | The date shown on the post. |
 | **Last updated** | Fill in when you change a post that is already published. |
+| **Checked by Coach Chon Sovan on** | Fill in the day only when Coach Chon Sovan has read the whole post and agrees with it. The post, and Google, then say so with this date. Leave it empty and nothing is shown. |
 | **Author** | Leave empty to show "Infinity Taekwondo". Write a name only when that person wrote the post. |
 | **Category** | One of the five: *Taekwondo Education*, *Personal Development*, *Children and Family*, *Training and Performance* or *Brand and Community*. Type it exactly like that. Posts with the same category are listed together. |
 | **Tags** | Short words about the topic (optional). |
