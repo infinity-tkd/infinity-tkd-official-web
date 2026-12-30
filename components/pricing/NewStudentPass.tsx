@@ -24,18 +24,18 @@ export function NewStudentPass({ prices }: { prices: MembershipPrices }) {
 
   return (
     <section aria-labelledby="pass-title" className="dark w-full max-w-md text-white">
-      <div className="pass-top p-6 pb-7 sm:p-8">
+      <div className="pass-top p-5 pb-6 sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <h2 id="pass-title" className="text-lg font-bold">
             {t.pricing.passTitle}
           </h2>
           <InfinityMotion highlight="once" className="w-14 shrink-0" />
         </div>
-        <ul className="mt-5 space-y-4">
+        <ul className="mt-4 space-y-2 sm:mt-5 sm:space-y-4">
           {covered.map(({ name, worth }) => (
-            <li key={name} className="flex items-start justify-between gap-4 text-base">
+            <li key={name} className="flex items-start justify-between gap-4 text-sm sm:text-base">
               <span className="flex items-start gap-3">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-red sm:mt-1" aria-hidden="true" />
                 <span>{name}</span>
               </span>
               <span className="shrink-0 text-right text-zinc-300">
@@ -52,23 +52,29 @@ export function NewStudentPass({ prices }: { prices: MembershipPrices }) {
         </ul>
       </div>
 
-      <div className="pass-stub p-6 pt-7 sm:p-8">
-        <p className="text-sm text-zinc-300">{t.pricing.passToday}</p>
-        <Price reveal price={registration} className="text-7xl sm:text-8xl" wasClassName="text-3xl" />
-
-        <div className="mt-6 border-t border-white/10 pt-5">
-          <p className="text-sm text-zinc-300">{t.pricing.passThen}</p>
-          <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-            <Price price={monthly} className="text-3xl" wasClassName="text-lg" />
-            <span className="text-base text-zinc-300">{t.pricing.perMonth}</span>
-          </p>
-          <p className="mt-2 text-base font-semibold text-white">{fill(t.pricing.classesAWeek, { classes: classesPerWeek })}</p>
-          <p className="mt-1 text-sm text-zinc-300">{fill(t.pricing.perClass, { each: dollars(pricePerClass(prices)) })}</p>
-          <p className="mt-0.5 text-sm text-zinc-300">{t.pricing.passForLife}</p>
+      <div className="pass-stub p-5 pt-6 sm:p-8">
+        {/* On a phone the two prices stand side by side, on two lines where they do not fit. */}
+        <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3 sm:block">
+          <div>
+            <p className="text-sm text-zinc-300">{t.pricing.passToday}</p>
+            <Price reveal price={registration} className="text-5xl sm:text-8xl" wasClassName="text-xl sm:text-3xl" />
+          </div>
+          <div className="sm:mt-6 sm:border-t sm:border-white/10 sm:pt-5">
+            <p className="text-sm text-zinc-300">{t.pricing.passThen}</p>
+            <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+              <Price price={monthly} className="text-3xl" wasClassName="text-lg" />
+              <span className="text-sm text-zinc-300 sm:text-base">{t.pricing.perMonth}</span>
+            </p>
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 border-t border-white/10 pt-3 sm:mt-2 sm:block sm:border-0 sm:pt-0">
+          <p className="text-base font-semibold text-white">{fill(t.pricing.classesAWeek, { classes: classesPerWeek })}</p>
+          <p className="text-sm text-zinc-300 sm:mt-1">{fill(t.pricing.perClass, { each: dollars(pricePerClass(prices)) })}</p>
+          <p className="text-sm text-zinc-300 sm:mt-0.5">{t.pricing.passForLife}</p>
         </div>
 
         {registration.was !== undefined && monthly.was !== undefined && (
-          <p className="mt-5 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:mt-5">
             {fill(t.pricing.passAfter, { registration: dollars(registration.was), monthly: dollars(monthly.was) })}
           </p>
         )}

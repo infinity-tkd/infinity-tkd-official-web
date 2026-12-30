@@ -112,6 +112,11 @@ export const en = {
     tabCourses: 'Courses',
     tabBelts: 'Belt Progression',
     tabSchedule: 'Class Timetable',
+    // The same four on a phone, under their icons: one short word each.
+    shortCourses: 'Courses',
+    shortAges: 'Ages',
+    shortBelts: 'Belts',
+    shortSchedule: 'Times',
     allPrograms: 'All courses',
     wtForms: 'Taekwondo',
     biomechanics: 'Taekwondo Science',

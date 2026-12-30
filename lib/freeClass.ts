@@ -108,15 +108,35 @@ export function choiceFromLink(params: URLSearchParams): ClassChoice {
  * A dojang's timetable with the days that share the same times put together: Tuesday to Friday, then the weekend. For
  * adults (`age` '18-plus') without the classes that are for children only.
  */
-export function classTimesByDays(branchId: string, age = ''): { days: DayOfWeek[]; slots: string[] }[] {
-  const groups: { days: DayOfWeek[]; slots: string[] }[] = []
+export function classTimesByDays(branchId: string, age = ''): TimesByDays[] {
+  return putDaysTogether(branchId, (day) => classSlots(branchId, day, age))
+}
+
+export interface TimesByDays {
+  days: DayOfWeek[]
+  slots: string[]
+}
+
+/** Days in a row with the same times become one group; days without any are left out. */
+function putDaysTogether(branchId: string, slotsOn: (day: DayOfWeek) => string[]): TimesByDays[] {
+  const groups: TimesByDays[] = []
   for (const day of classDays(branchId)) {
-    const slots = classSlots(branchId, day, age)
+    const slots = slotsOn(day)
+    if (slots.length === 0) continue
     const last = groups.at(-1)
     if (last && last.slots.join() === slots.join()) last.days.push(day)
     else groups.push({ days: [day], slots })
   }
   return groups
+}
+
+/** The same timetable for a parent: the classes that are for children only, then the ones all ages share. */
+export function classTimesForChildren(branchId: string): { kidsOnly: TimesByDays[]; allAges: TimesByDays[] } {
+  const forChildren = (slot: string) => KIDS_CLASS_TIMES.includes(slot)
+  return {
+    kidsOnly: putDaysTogether(branchId, (day) => classSlots(branchId, day).filter(forChildren)),
+    allAges: putDaysTogether(branchId, (day) => classSlots(branchId, day).filter((slot) => !forChildren(slot))),
+  }
 }
 
 /** Three days or more in a row read "Tuesday to Friday"; one or two are named. `to` and `and` are in the visitor's language. */

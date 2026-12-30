@@ -2,7 +2,8 @@
 
 import * as React from 'react'
 import Image from 'next/image'
-import { ArrowRight, BookOpen, FileText, Medal, Sparkles, TrendingUp } from 'lucide-react'
+import { ArrowRight, BookOpen, FileText, Medal, Smartphone, Sparkles, TrendingUp } from 'lucide-react'
+import { FoldOnPhone } from '@/components/ui/FoldOnPhone'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { ACADEMY_APPS } from '@/config/academyApps'
 import { useLanguage } from '@/context/LanguageContext'
@@ -72,37 +73,54 @@ export function StudentAppSection() {
   ]
 
   return (
-    <section aria-labelledby="student-app" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <SectionHeader id="student-app" align="left" size="md" title={t.pricing.appTitle1} accent={t.pricing.appTitle2} description={t.pricing.appText} />
-        <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-          {features.map(({ icon: Icon, title, text }) => (
-            <div key={title}>
-              <dt className="flex items-center gap-2.5 text-base font-bold text-zinc-900 dark:text-white">
-                <Icon className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
-                {title}
-              </dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <a
-          href={ACADEMY_APPS.studentPortal}
-          className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-brand-red dark:text-white dark:decoration-zinc-700"
-        >
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
-          {t.pricing.portalSignIn}
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
-      </div>
-
-      <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 px-4 pt-4 sm:px-8 sm:pt-8 dark:border-zinc-800 dark:bg-zinc-900/60">
-        <TodayCard />
-        <div className="mx-auto mt-5 grid max-w-[34rem] grid-cols-2 gap-4 sm:mt-8 sm:gap-6">
-          <Phone src="/portal/belt-journey.webp" alt={t.pricing.screenBelt} />
-          <Phone src="/portal/learning.webp" alt={t.pricing.screenLearning} />
+    <section
+      aria-labelledby="student-app"
+      className="max-md:rounded-b-2xl max-md:border max-md:border-zinc-200 max-md:bg-white max-md:dark:border-zinc-800 max-md:dark:bg-zinc-900/40"
+    >
+      <FoldOnPhone
+        icon={Smartphone}
+        title={`${t.pricing.appTitle1} ${t.pricing.appTitle2}`}
+        contentClassName="max-md:gap-8 max-md:px-4 max-md:pb-5 md:grid md:grid-cols-1 md:items-center md:gap-10 lg:grid-cols-2 lg:gap-16"
+      >
+        <div>
+          <SectionHeader
+            id="student-app"
+            align="left"
+            size="md"
+            title={t.pricing.appTitle1}
+            accent={t.pricing.appTitle2}
+            description={t.pricing.appText}
+            className="max-md:[&>h2]:hidden max-md:[&>p]:mt-0"
+          />
+          <dl className="mt-6 md:mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+            {features.map(({ icon: Icon, title, text }) => (
+              <div key={title}>
+                <dt className="flex items-center gap-2.5 text-base font-bold text-zinc-900 dark:text-white">
+                  <Icon className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
+                  {title}
+                </dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            href={ACADEMY_APPS.studentPortal}
+            className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-brand-red dark:text-white dark:decoration-zinc-700"
+          >
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            {t.pricing.portalSignIn}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
-      </div>
+
+        <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 px-4 pt-4 sm:px-8 sm:pt-8 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <TodayCard />
+          <div className="mx-auto mt-5 grid max-w-[34rem] grid-cols-2 gap-4 sm:mt-8 sm:gap-6">
+            <Phone src="/portal/belt-journey.webp" alt={t.pricing.screenBelt} />
+            <Phone src="/portal/learning.webp" alt={t.pricing.screenLearning} />
+          </div>
+        </div>
+      </FoldOnPhone>
     </section>
   )
 }

@@ -15,6 +15,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { ACADEMY_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
 import { useLocalized } from '@/lib/useWords'
+import { cn } from '@/lib/utils'
 import {
   BookOpen,
   CheckCircle2,
@@ -28,6 +29,17 @@ import {
   Users,
 } from 'lucide-react'
 
+type View = 'courses' | 'ages' | 'belts' | 'schedule'
+
+/** The parts of the page a link can open. */
+const VIEW_OF_LINK: Partial<Record<string, View>> = { courses: 'courses', ages: 'ages', belts: 'belts', timetable: 'schedule' }
+
+/**
+ * Brings the row of tabs, and with it the start of the part below, to the top of the screen. It goes to a point just
+ * above the row: the row itself sticks to the top, so a reader further down would be "there" already.
+ */
+const showViews = () => document.getElementById('academy-parts')?.scrollIntoView({ block: 'start' })
+
 export function AcademyPage({ ageGroups, formats }: AgeDivisionsAndFormatsProps) {
   const { t } = useLanguage()
   const say = useKhmer(ACADEMY_BOOK)
@@ -37,7 +49,35 @@ export function AcademyPage({ ageGroups, formats }: AgeDivisionsAndFormatsProps)
   const [activeCourse, setActiveCourse] = React.useState<AcademyCourse | null>(null)
   const courseDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(activeCourse), courseDialogRef)
-  const [currentView, setCurrentView] = React.useState<'courses' | 'ages' | 'belts' | 'schedule'>('courses')
+  const [currentView, setCurrentView] = React.useState<View>('courses')
+  /** On a phone the course search waits behind its button; from `sm` on it is always there. */
+  const [searchOpen, setSearchOpen] = React.useState(false)
+
+  // A link can open a part of the page: /academy#timetable. The part is not in the page before, so it is scrolled to here.
+  React.useEffect(() => {
+    let frame = 0
+    const follow = () => {
+      const view = VIEW_OF_LINK[window.location.hash.slice(1)]
+      if (!view) return
+      setCurrentView(view)
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(showViews)
+      })
+    }
+    follow()
+    window.addEventListener('hashchange', follow)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', follow)
+    }
+  }, [])
+
+  // Opened on a phone: ready to type, also for a reader who was already far down the list.
+  React.useEffect(() => {
+    if (!searchOpen) return
+    showViews()
+    document.querySelector<HTMLInputElement>('#course-search input')?.focus({ preventScroll: true })
+  }, [searchOpen])
 
   const localizedCourses = useLocalized(academyCourses, COURSE_WORDS)
 
@@ -59,6 +99,13 @@ export function AcademyPage({ ageGroups, formats }: AgeDivisionsAndFormatsProps)
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [activeCourse])
+
+  const views: { id: View; icon: React.ElementType; name: React.ReactNode; short: string }[] = [
+    { id: 'courses', icon: BookOpen, name: `${t.academy.tabCourses} (${academyCourses.length})`, short: t.academy.shortCourses },
+    { id: 'ages', icon: Users, name: say('All Ages & Formats'), short: t.academy.shortAges },
+    { id: 'belts', icon: Award, name: t.academy.tabBelts, short: t.academy.shortBelts },
+    { id: 'schedule', icon: CalendarRange, name: t.academy.tabSchedule, short: t.academy.shortSchedule },
+  ]
 
   // Dynamic division categories with exact auto-calculated counts
   const divisions = React.useMemo(() => {
@@ -95,73 +142,70 @@ export function AcademyPage({ ageGroups, formats }: AgeDivisionsAndFormatsProps)
   return (
     <div className="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-white min-h-screen pt-20 sm:pt-24 pb-20 font-sans selection:bg-brand-red selection:text-white transition-colors duration-500 clip-x">
       {/* Hero Header */}
-      <section className="relative pt-4 pb-10 sm:pb-14 px-4 sm:px-6 text-center overflow-hidden">
+      <section className="relative pt-1 pb-5 sm:pt-4 sm:pb-14 px-4 sm:px-6 text-center overflow-hidden">
 
         <div className="relative z-10 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-brand-red/30 bg-brand-red/10 text-brand-red text-xs font-bold uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-brand-red/30 bg-brand-red/10 text-brand-red text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4">
             <BookOpen className="w-3.5 h-3.5" /> {t.academy.badge}
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight mb-4 sm:mb-6 leading-none text-zinc-900 dark:text-white break-words">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight mb-3 sm:mb-6 leading-none text-zinc-900 dark:text-white break-words">
             {t.academy.heroTitle1} <span className="text-brand-red">{t.academy.heroTitle2}</span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 font-light max-w-3xl mx-auto leading-relaxed px-2">
+          <p className="text-sm sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 font-light max-w-3xl mx-auto leading-relaxed px-2">
             {t.academy.heroSubtitle}
           </p>
         </div>
       </section>
 
       {/* Main View Switcher Bar (12px radius, responsive scroll on mobile). Stays under the header while reading. */}
-      <section className="py-3.5 sm:py-5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-950/95 sticky-under-header z-30 backdrop-blur-xl">
+      <div id="academy-parts" />
+      <section id="academy-views" className="py-2 sm:py-5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-950/95 sticky-under-header z-30 backdrop-blur-xl">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x -mx-4 px-4 sm:mx-0 sm:px-0">
+          {/* On a phone: one row that always fits, with short names under the icons, and the search as its last button. */}
+          <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_44px] gap-1.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5">
+            {views.map(({ id, icon: Icon, name, short }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setCurrentView(id)}
+                aria-pressed={currentView === id}
+                className={cn(
+                  'flex min-h-[48px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 text-[11px] font-bold leading-tight transition-all duration-300 sm:min-h-[44px] sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:px-5 sm:py-2.5 sm:text-xs sm:font-black sm:uppercase sm:tracking-widest',
+                  currentView === id
+                    ? 'bg-brand-red text-white'
+                    : 'border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                <span className="sm:hidden">{short}</span>
+                <span className="max-sm:hidden">{name}</span>
+              </button>
+            ))}
             <button
-              onClick={() => setCurrentView('courses')}
-              aria-pressed={currentView === 'courses'}
-              className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
-                currentView === 'courses'
-                  ? 'bg-brand-red text-white'
-                  : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
-              }`}
+              type="button"
+              aria-expanded={currentView === 'courses' && searchOpen}
+              aria-controls="course-search"
+              aria-label={say('Search courses')}
+              onClick={() => {
+                const opening = !(currentView === 'courses' && searchOpen)
+                setCurrentView('courses')
+                setSearchOpen(opening)
+                // A closed search must not go on hiding courses.
+                if (!opening) {
+                  setSearchQuery('')
+                  setSelectedDivision('all')
+                }
+              }}
+              className={cn(
+                'flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl border transition-colors sm:hidden',
+                currentView === 'courses' && searchOpen
+                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-black'
+                  : 'border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
+              )}
             >
-              <BookOpen className="w-3.5 h-3.5 shrink-0" /> {t.academy.tabCourses} ({academyCourses.length})
-            </button>
-
-            <button
-              onClick={() => setCurrentView('ages')}
-              aria-pressed={currentView === 'ages'}
-              className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
-                currentView === 'ages'
-                  ? 'bg-brand-red text-white'
-                  : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
-              }`}
-            >
-              <Users className="w-3.5 h-3.5 shrink-0" /> {say('All Ages & Formats')}
-            </button>
-
-            <button
-              onClick={() => setCurrentView('belts')}
-              aria-pressed={currentView === 'belts'}
-              className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
-                currentView === 'belts'
-                  ? 'bg-brand-red text-white'
-                  : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
-              }`}
-            >
-              <Award className="w-3.5 h-3.5 shrink-0" /> {t.academy.tabBelts}
-            </button>
-
-            <button
-              onClick={() => setCurrentView('schedule')}
-              aria-pressed={currentView === 'schedule'}
-              className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer shrink-0 snap-center whitespace-nowrap ${
-                currentView === 'schedule'
-                  ? 'bg-brand-red text-white'
-                  : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
-              }`}
-            >
-              <CalendarRange className="w-3.5 h-3.5 shrink-0" /> {t.academy.tabSchedule}
+              <Search className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -169,18 +213,21 @@ export function AcademyPage({ ageGroups, formats }: AgeDivisionsAndFormatsProps)
 
       {/* VIEW 1: COURSES & CURRICULA */}
       {currentView === 'courses' && (
-        <section className="py-12 sm:py-16 animate-fade-in">
+        <section className="pb-12 pt-4 sm:py-16 animate-fade-in">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Division Filters & Search Bar */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-10 sm:mb-12">
+            <div
+              id="course-search"
+              className={cn('mb-5 flex flex-col items-stretch justify-between gap-3 sm:mb-12 sm:flex-row sm:items-center sm:gap-4', !searchOpen && 'max-sm:hidden')}
+            >
               {/* Filter Sub-pills */}
-              <div className="flex overflow-x-auto sm:flex-wrap justify-start gap-2 scrollbar-none pb-1 sm:pb-0 snap-x touch-pan-x">
+              <div className="flex flex-wrap justify-start gap-2">
                 {divisions.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setSelectedDivision(tab.id)}
                     aria-pressed={selectedDivision === tab.id}
-                    className={`px-3.5 py-2 min-h-[38px] rounded-xl text-[11px] sm:text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shrink-0 snap-center whitespace-nowrap ${
+                    className={`px-3.5 py-2 min-h-[38px] rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                       selectedDivision === tab.id
                         ? 'bg-brand-red text-white'
                         : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
