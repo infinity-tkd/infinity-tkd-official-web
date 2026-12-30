@@ -1,0 +1,37 @@
+/* Legal Layout Typography */
+.legal-article h2 {
+  /* The contents list jumps to these headings: they land below the fixed header (html's scroll-padding) with a little air. */
+  @apply scroll-mt-6 text-2xl md:text-3xl font-black uppercase tracking-tight mt-12 md:mt-16 mb-6 md:mb-8 text-zinc-900 dark:text-white flex items-center gap-3 md:gap-4;
+}
+.legal-article h2::before {
+  content: '';
+  @apply block w-1.5 md:w-2 h-6 md:h-8 bg-brand-red rounded-full shrink-0;
+}
+.legal-article h3 {
+  @apply text-lg md:text-xl font-bold mt-8 md:mt-10 mb-3 md:mb-4 text-zinc-800 dark:text-zinc-100;
+}
+.legal-article p {
+  @apply leading-relaxed md:leading-8 text-zinc-600 dark:text-zinc-400 mb-5 md:mb-6 font-light text-base md:text-lg;
+}
+.legal-article ul {
+  @apply list-none ml-0 mb-6 md:mb-8 space-y-3 md:space-y-4;
+}
+.legal-article li {
+  @apply relative pl-6 md:pl-8 text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm md:text-base;
+}
+.legal-article li::before {
+  content: '→';
+  @apply absolute left-0 top-0 font-bold;
+  color: var(--color-brand-text);
+}
+.legal-article a {
+  @apply hover:underline font-medium;
+  color: var(--color-brand-text);
+}
+
+.sidebar-link {
+  @apply block text-xs md:text-sm font-medium py-2 pl-3 md:pl-4 border-l-2 border-transparent text-zinc-600 hover:text-brand-red hover:border-brand-red dark:text-zinc-400 dark:hover:text-brand-red transition-all duration-300;
+}
+.sidebar-link.active {
+  @apply text-zinc-900 dark:text-white border-brand-red font-bold;
+}

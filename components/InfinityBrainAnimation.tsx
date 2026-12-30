@@ -13,6 +13,7 @@ import { useKhmer, type Phrase } from '@/lib/useKhmer'
 import type { BrainText } from '@/data/words/types'
 import { useWords } from '@/lib/useWords'
 import { wordPack } from '@/lib/words'
+import './InfinityBrainAnimation.css'
 
 /**
  * Region positions on an 800 x 400 grid, read as percentages of the map (x / 800, y / 400). The

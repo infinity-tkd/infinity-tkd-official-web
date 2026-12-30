@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { cn } from '@/lib/utils'
+import './BorderTrace.css'
 
 /**
  * A short light that runs once around the inside edge of its parent card: when the card first comes

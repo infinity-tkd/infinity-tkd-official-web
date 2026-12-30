@@ -25,6 +25,7 @@ import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'
 import { hasKhmerPage, isKhmerAddress, khmerPath, withoutKhmerPrefix } from '@/lib/khmerAddress'
 import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
+import './LegalLayout.css'
 
 interface LegalLayoutProps {
   title: string
