@@ -72,7 +72,7 @@ Leave the faster sister out of it. The useful comparison is with what your child
 
 ## What it will not fix
 
-Taekwondo gives a child evidence that they can learn hard things. It does not promise a child who puts their hand up at school or makes friends easily, and some confident kickers stay quiet everywhere else. If your child's worries are getting in the way of school, sleep or eating, talk to a doctor. If other children are the cause, start with the school; our article on [bullying](/blog/taekwondo-and-bullying) lists the steps.
+Taekwondo gives a child evidence that they can learn hard things. It does not promise a child who puts their hand up at school or makes friends easily, and some confident kickers stay quiet everywhere else. Others get loud after their first medal, and there is an article for that too, on [staying humble](/blog/staying-humble-after-you-win). If your child's worries are getting in the way of school, sleep or eating, talk to a doctor. If other children are the cause, start with the school; our article on [bullying](/blog/taekwondo-and-bullying) lists the steps.
 
 For children who find a new room difficult, start with our guide for [shy beginners](/blog/taekwondo-for-shy-kids). For the rest, the [first class](/free-class) usually holds at least one small win.
 

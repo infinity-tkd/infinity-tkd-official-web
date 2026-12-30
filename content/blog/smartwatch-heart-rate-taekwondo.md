@@ -57,7 +57,7 @@ We know of no published test of wrist watches in Taekwondo itself.
 
 ## The calorie number
 
-Please do not eat according to it. When 47 studies were compared in August 2026, even recent wrist devices were [10 to 40 percent wrong](https://pubmed.ncbi.nlm.nih.gov/42698643/) about energy, and this was the measurement that had improved least over the years. If your watch reports 500 kilocalories, the truth may be 350 or 650.
+Please do not eat according to it. When 47 studies were compared in August 2026, even recent wrist devices were [10 to 40 percent wrong](https://pubmed.ncbi.nlm.nih.gov/42698643/) about energy, and this was the measurement that had improved least over the years. If your watch reports 500 kilocalories, the truth may be 350 or 650. If weight is your reason for training, the numbers in [Taekwondo for weight loss](/blog/taekwondo-for-weight-loss) help more.
 
 ## Where a watch does not belong
 

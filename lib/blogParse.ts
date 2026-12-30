@@ -36,6 +36,7 @@ export const BLOG_FIELDS = [
   'description',
   'date',
   'updated',
+  'checkedByCoach',
   'author',
   'category',
   'tags',
@@ -65,6 +66,8 @@ export interface BlogPostMeta {
   /** ISO date (YYYY-MM-DD) */
   date: string
   updated?: string
+  /** The day Coach Chon Sovan read the whole article and agreed with it (YYYY-MM-DD). Without it nothing is said. */
+  checkedByCoach?: string
   author: string
   category: string
   categorySlug: string
@@ -261,6 +264,7 @@ export function readPost(slug: string, raw: string): ReadPostResult {
       description,
       date,
       updated: toIsoDate(data.updated) ?? undefined,
+      checkedByCoach: toIsoDate(data.checkedByCoach) ?? undefined,
       author: nonEmptyString(data.author) ?? DEFAULT_AUTHOR,
       category,
       categorySlug: slugify(category),

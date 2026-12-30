@@ -17,7 +17,7 @@ This Taekwondo workout at home needs 20 minutes, bare feet and enough floor to s
 
 Move the table. Reach a leg out in every direction, and if you touch something, move that as well. Roll up loose rugs and dry the tiles.
 
-Train barefoot. In a test with 24 adults, ordinary socks [slipped more than bare feet](https://pubmed.ncbi.nlm.nih.gov/21440441/), and that was only walking. Socks with rubber points on the sole did as well as bare feet, if your floor is cold.
+Train barefoot; [Taekwondo shoes](/blog/do-you-need-taekwondo-shoes) are for other floors. In a test with 24 adults, ordinary socks [slipped more than bare feet](https://pubmed.ncbi.nlm.nih.gov/21440441/), and that was only walking. Socks with rubber points on the sole did as well as bare feet, if your floor is cold.
 
 If you have a health condition, are pregnant or have symptoms that worry you, speak to a doctor first. If you have simply been sitting a lot, begin with the easier version of every round. Stop and get medical help if you have chest pain or feel faint.
 
@@ -35,7 +35,7 @@ If you have a health condition, are pregnant or have symptoms that worry you, sp
 | 4 | Roundhouse kicks, changing legs | Low kicks, slowly |
 | 5 | Free combinations: two punches, a kick, step back | The same, slowly, with low kicks |
 
-"Hard" means that you can get out a few words but not a whole sentence. In your first weeks, stay at a pace at which you can still talk.
+"Hard" means that you can get out a few words but not a whole sentence. In your first weeks, stay at a pace at which you can still talk. If you have never trained, learn the kicks from a coach first; here are our [classes for adults](/programs/adult-taekwondo).
 
 **14:00 to 17:00, strength.** One minute of push-ups (knees down is fine), one minute of plank, 30 seconds of balance on each leg.
 

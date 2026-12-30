@@ -21,6 +21,8 @@ The five tenets of Taekwondo are courtesy, integrity, perseverance, self-control
 
 It is tempting to say "you are such a good helper". With children aged 3 to 6 that kind of label does work at first, and those asked to ["be a helper"](https://pubmed.ncbi.nlm.nih.gov/24779480/) helped more than those asked "to help". When something then went wrong, though, [the label backfired](https://pubmed.ncbi.nlm.nih.gov/30230532/) and they helped less. Naming what they did is safer than naming what they are.
 
+Courtesy is tested after a win too. For that day there is [what to say and do when you have won](/blog/staying-humble-after-you-win).
+
 ## Integrity: *yeomchi*
 
 **In a child's words:** I tell the truth, also when it is embarrassing.

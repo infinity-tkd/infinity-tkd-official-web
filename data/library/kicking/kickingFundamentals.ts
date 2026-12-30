@@ -240,7 +240,8 @@ export const kickingFundamentalsItems: LibraryItem[] = [
     strikingSurface: 'Instep (top of foot) for speed and sparring / Ball of foot for power and precision in poomsae',
     targetArea: 'Low (Ahp Dollyo), Middle (Momtong Dollyo), High (Olgul Dollyo)',
     summary:
-      "The Roundhouse Kick (Dollyo Chagi) is a rotational kick that delivers a strike with the instep or ball or the feet. It's one of Taekwondo's most iconic techniques -- emphasizing speed, accuracy, flexibility, and hip rotation. In modern sparring, it's the primary scoring kick; in freestyle and tricking, it's used as a core transitional move for aerial and spinning combinations.",
+      'The roundhouse kick is called dollyo chagi (돌려차기) in Korean, which means turning kick. The leg swings round from the side and strikes with the instep or the ball of the foot, while the hip turns over and the standing foot turns with it. In sparring it is the main scoring kick, worth 2 points to the body and 3 to the head. In freestyle many spins and jumps grow out of it.',
+    readNext: ['how-to-kick-higher', 'how-fast-is-a-taekwondo-kick'],
     meaning: 'The foundation of power and control.',
     balanceAndPosture: 'Maintain upright posture with core tight and proper alignment throughout full hip rotation.',
     corePrinciples: [

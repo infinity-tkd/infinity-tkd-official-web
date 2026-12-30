@@ -63,7 +63,7 @@ In Italy 21 beginners between 63 and 83, all cleared by a doctor, had [two hours
 
 **Blood pressure.** In a [small Korean trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC7999820/) ten women of 65 and over, who took tablets for high blood pressure and had their doctor's permission, trained for twelve weeks. The upper value fell from about 151 to 137. In ten women who did not train it did not fall. The Chilean women, who had not been chosen for high pressure, saw no change. If yours is high, ask your doctor before the first hard class, and never stop taking tablets because you train.
 
-Poomsae counts too. When eight elite men were measured during forms, a single one was [moderate to hard work](https://pubmed.ncbi.nlm.nih.gov/30543275/), and several in a row looked like interval training. Try [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) three times without a pause and you will believe it.
+Poomsae counts too. When eight elite men were measured during forms, a single one was [moderate to hard work](https://pubmed.ncbi.nlm.nih.gov/30543275/), and several in a row looked like interval training. Try [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang) three times without a pause and you will believe it. If you are not sure which side of the sport is yours, read [forms and sparring compared](/blog/poomsae-vs-kyorugi).
 
 ## What it does not do so well
 

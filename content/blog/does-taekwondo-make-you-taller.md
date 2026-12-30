@@ -32,7 +32,7 @@ A [review from 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9955889/) collecte
 
 The authors are careful, and we should be too. The trials lasted 8 to 16 weeks, and they say it would take at least a year to judge height. So the honest answer is "not shown", which is weaker than "impossible". We know of no trial that has run for a year.
 
-It is the same for other sports. A [review of research from 1990 to 2018](https://pubmed.ncbi.nlm.nih.gov/30593790/) found no sport that changes how tall children become, basketball and gymnastics included. Basketball players are tall because tall children get picked.
+It is the same for other sports. A [review of research from 1990 to 2018](https://pubmed.ncbi.nlm.nih.gov/30593790/) found no sport that changes how tall children become, basketball and gymnastics included. Basketball players are tall because tall children get picked. Choose [whatever keeps your child moving](/blog/kids-activities-phnom-penh).
 
 ## What it may do for bones
 

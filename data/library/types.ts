@@ -149,6 +149,8 @@ export interface LibraryItem {
   answerId?: QuestionId
   /** Replaces the search snippet the page would generate from its name and summary. */
   seo?: LibrarySeo
+  /** Articles (their slugs in content/blog) that carry on where this lesson stops. Shown as links under it; keep to two. */
+  readNext?: string[]
   /** A real photo of this technique. Leave it out when there is none: the Korean name is shown instead. */
   image?: string
   /** The Korean words for that plate, when the first words of `koreanName` do not say it well. */

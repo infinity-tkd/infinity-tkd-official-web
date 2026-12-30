@@ -46,7 +46,7 @@ Say a girl starts at 6 and passes her 1st Poom at 9.
 
 Those are the earliest dates the rules allow, give or take a little: up to 5th Dan, a candidate may be [15 days short](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072) of the age or the waiting time on the day of the test. Most students [take longer](/blog/how-long-to-get-black-belt), and a pause for school exams is normal.
 
-A teenager who starts at 14 and is ready at 17 never holds a Poom. That student tests for 1st Dan directly.
+A teenager who starts at 14 and is ready at 17 never holds a Poom. That student tests for 1st Dan directly. What teenagers learn is on the page about [Taekwondo for teenagers](/programs/teen-taekwondo).
 
 ## Changing Poom to Dan at 15
 

@@ -52,6 +52,8 @@ The first is close to how we think about training. The student next to you is a 
 
 What makes us proud is the day a student gets a skill that was locked to them until then, or walks onto a stage and shines. Everybody else sees the kick. We know who that student had to beat to get there.
 
+The books that say this better than we can are on our list of [Taekwondo philosophy books](/blog/taekwondo-philosophy-books).
+
 ## We get things wrong too
 
 We make mistakes all the time. We try to learn from each one and do it better the next time, and we keep looking for new things to bring into the dojang.

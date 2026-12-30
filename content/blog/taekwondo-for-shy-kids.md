@@ -55,7 +55,7 @@ Staying with it seems to help too. Among 355 primary school pupils, shy children
 
 ## When to push a little
 
-Keeping a nervous child at home has a price as well. Australian researchers followed [545 very inhibited preschoolers](https://pubmed.ncbi.nlm.nih.gov/34368891/) until they were 7 to 10. Overprotective parenting was one of the things that went with more anxiety later, and so was harsh discipline. If your child is nervous but curious, go. If they ask to leave after half an hour, praise the half hour and say when you will come back.
+Keeping a nervous child at home has a price as well. Australian researchers followed [545 very inhibited preschoolers](https://pubmed.ncbi.nlm.nih.gov/34368891/) until they were 7 to 10. Overprotective parenting was one of the things that went with more anxiety later, and so was harsh discipline. If your child is nervous but curious, go. If they ask to leave after half an hour, praise the half hour and say when you will come back. Until then, an [evening on the riverside or at a playground](/blog/kids-activities-phnom-penh) also means meeting other children.
 
 ## When it is more than shyness
 

@@ -39,7 +39,7 @@ So if your daughter is twelve and wants to drop sport, she has plenty of company
 
 - Ask what exactly bothers her. A place to change or a different partner may solve it.
 - Let her bring a friend to one class. The first class is free.
-- Give her something that is hers: a kick nobody else in the class can do yet, or later a freestyle routine to her own music.
+- Give her something that is hers: a kick nobody else in the class can do yet, or later a freestyle routine to her own music. What training looks like at her age is on our page about [Taekwondo for teenagers](/programs/teen-taekwondo).
 
 If she still wants to stop, our article on [children who want to quit](/blog/when-your-child-wants-to-quit) may help you both.
 
@@ -67,11 +67,11 @@ People often send a daughter to martial arts so that she can protect herself. Pa
 
 White belts learn to get out of a wrist grab and to keep a safe distance. By blue belt there are escapes from a choke and from a bear hug. You get used to raising your voice, which is harder than it sounds if you were brought up to be quiet, and you learn to stay on your feet when somebody pushes.
 
-Nobody can promise that this will stop a stronger attacker. The plan is always to get away early, be loud, and reach other people. A kick is for the moment when there is no way out, and it only has to last long enough to run.
+Nobody can promise that this will stop a stronger attacker. The plan is always to get away early, be loud, and reach other people. A kick is for the moment when there is no way out, and it only has to last long enough to run. We looked at the studies in [Is Taekwondo good for self-defence?](/blog/is-taekwondo-good-for-self-defence)
 
 ## Starting as an adult
 
-Strength and flexibility come with the training. You do not need a friend to come with you either, though it helps. Classes here run in the morning, afternoon and evening from Tuesday to Sunday, and the oldest group on our list is 50 and over, without jumps.
+Strength and flexibility come with the training. You do not need a friend to come with you either, though it helps. Classes here run in the morning, afternoon and evening from Tuesday to Sunday, and the oldest [group on our list](/programs/adult-taekwondo) is 50 and over, without jumps.
 
 The first weeks are about standing, bowing, a front kick and the order of [Taegeuk 1](/library/poomsae/taegeuk-1-il-jang). Our guide for [adult beginners](/blog/starting-taekwondo-as-an-adult) tells you what your legs will say about it.
 

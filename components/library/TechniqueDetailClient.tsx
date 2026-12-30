@@ -1,8 +1,10 @@
 'use client'
 
 import * as React from 'react'
+import Image from 'next/image'
 import Link from '@/components/ui/SiteLink'
 import type { LibraryItem, LibraryCategoryMeta } from '@/data/library'
+import type { LessonPhoto } from '@/data/libraryPhotos'
 import {
   ArrowLeft,
   ArrowRight,
@@ -32,6 +34,7 @@ import {
   Footprints,
   Volume2,
 } from 'lucide-react'
+import { OPTIMIZER_QUALITY } from '@/lib/imageUrl'
 import { labelled } from '@/lib/labelled'
 import { getSafeVideoEmbedUrl } from '@/lib/videoHelper'
 import { BlackBeltStripesBadge } from '@/components/library/BlackBeltStripesBadge'
@@ -40,6 +43,7 @@ import {
   ClockCompassDial,
 } from '@/components/library/WangFloorPlanVisualizer'
 import dynamic from 'next/dynamic'
+import { PhotoCredit } from '@/components/ui/PhotoCredit'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SafeGrid } from '@/components/SafeGrid'
 import { getWalkthrough } from '@/data/library/poomsae/poomsaeWalkthroughs'
@@ -67,7 +71,13 @@ interface TechniqueDetailClientProps {
   answer?: AnswerEntry
   /** Links to the questions a visitor is likely to ask next. */
   questionLinks?: QuestionLink[]
+  /** A real photo of the technique or the subject (data/libraryPhotos.ts). Without one the Korean name stands there. */
+  photo?: LessonPhoto
+  /** Articles that carry on where the lesson stops. */
+  readNext?: QuestionLink[]
 }
+
+const READ_NEXT = { en: 'Read next', km: 'អានបន្ត' }
 
 export function TechniqueDetailClient({
   item: rawItem,
@@ -75,6 +85,8 @@ export function TechniqueDetailClient({
   relatedItems,
   answer,
   questionLinks,
+  photo,
+  readNext,
 }: TechniqueDetailClientProps) {
   const { t, language } = useLanguage()
   const say = useKhmer(LIBRARY_BOOK)
@@ -752,16 +764,31 @@ export function TechniqueDetailClient({
         {/* Media & Key Telemetry Grid (Customized by Discipline) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10 items-start">
           <div className={!isHistory && !isCompetitionRule ? 'md:col-span-6' : 'md:col-span-12'}>
-            <div className="relative h-72 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
-              <PhotoOrPlate src={item.image} plateName={item.plate ?? item.koreanName} alt={item.name} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white">
-                <span className="text-xs text-zinc-300 font-bold block">
-                  {item.koreanName}
-                </span>
-                <span className="text-lg font-black uppercase tracking-tight">{item.name}</span>
+            {photo ? (
+              <>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt[language]}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes={!isHistory && !isCompetitionRule ? '(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 960px, 100vw'}
+                  quality={OPTIMIZER_QUALITY}
+                  className="aspect-[4/3] w-full rounded-xl border border-zinc-200 object-cover sm:aspect-video dark:border-zinc-800"
+                />
+                <PhotoCredit credit={photo.credit} className="mt-3 text-zinc-500 dark:text-zinc-400" />
+              </>
+            ) : (
+              <div className="relative h-72 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
+                <PhotoOrPlate src={item.image} plateName={item.plate ?? item.koreanName} alt={item.name} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <span className="text-xs text-zinc-300 font-bold block">
+                    {item.koreanName}
+                  </span>
+                  <span className="text-lg font-black uppercase tracking-tight">{item.name}</span>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {!isHistory && !isCompetitionRule && (
@@ -950,6 +977,7 @@ export function TechniqueDetailClient({
 
         {/* The questions a visitor is likely to ask next, each linking to the one page that answers it. */}
         {questionLinks && questionLinks.length > 0 && <QuestionLinks links={questionLinks} className="mb-10" />}
+        {readNext && readNext.length > 0 && <QuestionLinks links={readNext} heading={READ_NEXT} className="mb-10" />}
 
         {/* External Reference Link (Automatically hidden if empty) */}
         {item.sourceUrl && (
@@ -973,9 +1001,31 @@ export function TechniqueDetailClient({
           </div>
         )}
 
+        {/* The way to a free class, right after the lesson and before the list of other lessons. */}
+        <div className="dark mb-12 p-6 sm:p-12 rounded-2xl bg-zinc-900 text-white border border-brand-red/40 relative overflow-hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-lg">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-red block">
+              {t.library.inPersonMastery}
+            </span>
+            <h3 className="text-[clamp(1.125rem,6vw,1.5rem)] leading-tight font-black uppercase break-words">
+              {t.library.readyToExplore} {item.name.replace(/\?$/, '')}?
+            </h3>
+            <p className="text-[13px] sm:text-sm text-zinc-400 leading-relaxed">
+              {t.library.leadGenDesc}
+            </p>
+          </div>
+
+          <Link
+            href={FREE_TRIAL_HREF}
+            className="px-4 sm:px-8 py-4 rounded-xl bg-brand-red text-white text-center text-xs font-bold uppercase tracking-wider sm:tracking-widest hover:bg-white hover:text-black transition-all sm:whitespace-nowrap"
+          >
+            {t.library.claimFreeTrial}
+          </Link>
+        </div>
+
         {/* Related Techniques / Articles */}
         {relatedItems.length > 0 && (
-          <div className="mb-12">
+          <div>
             <div className="flex items-center justify-between gap-4 mb-4">
               <h3 className="text-lg font-black uppercase tracking-tight">
                 {t.library.moreInDiscipline} {sectionTitle}
@@ -1019,28 +1069,6 @@ export function TechniqueDetailClient({
             </SafeGrid>
           </div>
         )}
-
-        {/* Lead Gen Banner (14px radius) */}
-        <div className="dark p-6 sm:p-12 rounded-2xl bg-zinc-900 text-white border border-brand-red/40 relative overflow-hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-lg">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-red block">
-              {t.library.inPersonMastery}
-            </span>
-            <h3 className="text-[clamp(1.125rem,6vw,1.5rem)] leading-tight font-black uppercase break-words">
-              {t.library.readyToExplore} {item.name.replace(/\?$/, '')}?
-            </h3>
-            <p className="text-[13px] sm:text-sm text-zinc-400 leading-relaxed">
-              {t.library.leadGenDesc}
-            </p>
-          </div>
-
-          <Link
-            href={FREE_TRIAL_HREF}
-            className="px-4 sm:px-8 py-4 rounded-xl bg-brand-red text-white text-center text-xs font-bold uppercase tracking-wider sm:tracking-widest hover:bg-white hover:text-black transition-all sm:whitespace-nowrap"
-          >
-            {t.library.claimFreeTrial}
-          </Link>
-        </div>
       </div>
     </div>
   )

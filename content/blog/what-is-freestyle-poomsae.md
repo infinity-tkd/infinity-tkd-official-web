@@ -125,7 +125,7 @@ At the Asian Games in Japan in October 2026 the women's title was decided by one
 Closer to home, Voeun Sitha won silver in the women's event at the 2023 SEA Games in Phnom Penh. [Keo Moni, our founder](/about), won bronze in the men's, and again in the mixed team with Chon Sovan. The article on [Taekwondo in Cambodia](/blog/taekwondo-in-cambodia) has the medals of other years.
 
 {% faq question="Is freestyle poomsae an Olympic event?" %}
-No. Olympic Taekwondo is sparring only. Poomsae is part of the Asian Games and the SEA Games.
+No. Olympic Taekwondo is sparring only. Poomsae is part of the Asian Games and the SEA Games. The two sides are set next to each other in [poomsae vs kyorugi](/blog/poomsae-vs-kyorugi).
 {% /faq %}
 
 {% faq question="Can children do it?" %}

@@ -147,7 +147,7 @@ It varies so much that a number would only mislead you. Some people's hips are n
 {% /faq %}
 
 {% faq question="Am I too old to become more flexible?" %}
-No. In the review of 189 studies, age made no difference to how much people gained, and the group of 85-year-olds above improved within six weeks. We have more advice on [starting as an adult](/blog/starting-taekwondo-as-an-adult).
+No. In the review of 189 studies, age made no difference to how much people gained, and the group of 85-year-olds above improved within six weeks. We have more advice on [starting as an adult](/blog/starting-taekwondo-as-an-adult), and a page about our [classes for adults](/programs/adult-taekwondo).
 {% /faq %}
 
 {% faq question="Do you stretch in class?" %}

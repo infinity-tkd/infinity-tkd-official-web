@@ -226,7 +226,14 @@ export const kickingAdvancedItems: LibraryItem[] = [
     strikingSurface: 'Instep (Baldeung) or Ball of Foot (Ap-chook)',
     targetArea: 'Temple, Jaw, Headgear Trigram Axis, Clavicle',
     summary:
-      "The Jumping Roundhouse Kick (Twio Dollyo Chagi) combines the traditional roundhouse kick's speed and accuracy with explosive jumping power. It's a visually dynamic kick used to demonstrate athleticism, coordination, and impact power -- especially in freestyle poomsae and demonstration performances.",
+      'A jumping roundhouse kick, called twio dollyo chagi (뛰어 돌려차기) in Korean, is a roundhouse kick thrown in the air. You jump, lift the knee of the kicking leg on the way up, strike with the instep or the ball of the foot at the top of the jump, and pull the leg back before you land. You see it mostly in freestyle poomsae and demonstrations.',
+    seo: {
+      title: 'Jumping Roundhouse Kick: Taekwondo Kick Guide',
+      description:
+        'How to do a jumping roundhouse kick (twio dollyo chagi) in Taekwondo: jump, chamber, strike at the top, land softly. Steps, drills and common mistakes.',
+      keywords: ['jumping roundhouse kick', 'jumping round kick', 'twio dollyo chagi', '뛰어 돌려차기', 'taekwondo jumping kicks'],
+    },
+    readNext: ['how-to-kick-higher', 'tricking-for-beginners'],
     meaning:
       'Generating upward power through the jump to increase height (Explosiveness); coordinating the jump and kick chamber for maximum reach and impact (Timing); maintaining posture in midair to deliver an accurate strike (Balance and Control); executing proper chamber, pivot, and retraction while airborne (Precision).',
     balanceAndPosture:
@@ -755,7 +762,7 @@ export const kickingAdvancedItems: LibraryItem[] = [
     ],
     performanceAndApplication: {
       competition:
-        'The premier 4-point head turning kick in World Taekwondo Olympic sparring, capable of immediate knockout.',
+        'A spinning kick to the head, worth 6 points in World Taekwondo sparring.',
       poomsae: 'Freestyle Poomsae high-difficulty acrobatic element required in championship divisions.',
       demonstration: 'High multi-board suspended breaking and tricking demonstrations.',
       combinations: [

@@ -15,6 +15,7 @@
  *   description      (required) 1-2 sentence summary, used for cards and SEO (aim for <= 160 chars)
  *   date             (required) Publish date, YYYY-MM-DD
  *   updated          (optional) Last-updated date, YYYY-MM-DD
+ *   checkedByCoach   (optional) the day Coach Chon Sovan read the article and agreed with it, YYYY-MM-DD
  *   author           (optional) Defaults to "Infinity Taekwondo"
  *   category         (required) one of the five content pillars in data/searchQuestions.ts, e.g. "Children and Family"
  *   tags             (optional) list of strings

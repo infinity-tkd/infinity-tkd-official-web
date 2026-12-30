@@ -31,7 +31,7 @@ World Taekwondo appears when somebody competes. Its rulebook says how points are
 
 ## Where the two meet
 
-An athlete who wants to compete at a World Championship, in sparring or in forms, needs papers from both. The same is true of the Olympic Games. World Taekwondo's [rules in force since November 2026](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09) ask for a Kukkiwon Poom or Dan certificate and World Taekwondo's own athlete licence. The athlete also has to hold the right nationality and be put forward by the national association.
+An athlete who wants to compete at a World Championship, [in sparring or in forms](/blog/poomsae-vs-kyorugi), needs papers from both. The same is true of the Olympic Games. World Taekwondo's [rules in force since November 2026](https://www.worldtaekwondo.org/file/viewer?efSeq=cXlKcWtQUmVORnZ3eDYyRDlzdlFmZz09&efOrd=VnBMdU93K2ZLOWRKTU5DV1hXRFV5QT09) ask for a Kukkiwon Poom or Dan certificate and World Taekwondo's own athlete licence. The athlete also has to hold the right nationality and be put forward by the national association.
 
 ## Which paper do you need?
 

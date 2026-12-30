@@ -73,7 +73,7 @@ What helps more in the long run is hard to see on the first day. Does the child 
 
 ## What to do with this
 
-**Parents.** Judge after months and not after a trial class. Let your child keep a second sport. American sports doctors found [no evidence that specialising early](https://doi.org/10.1177/2325967116644241) helps young children in most sports, and it brings more overuse injuries and burnout.
+**Parents.** Judge after months and not after a trial class. Let your child keep a second sport. American sports doctors found [no evidence that specialising early](https://doi.org/10.1177/2325967116644241) helps young children in most sports, and it brings more overuse injuries and burnout. Our [guide to after-school activities](/blog/after-school-activities-phnom-penh) lists climbing, gymnastics and others in Phnom Penh.
 
 **Students.** Film yourself today and again in three months. Compare the two films and leave out the person beside you.
 

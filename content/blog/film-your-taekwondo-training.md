@@ -94,7 +94,7 @@ At Infinity we take or share a picture of a child only when a parent has agreed.
 
 ## Bring one clip to class
 
-Coaches like a question they can see. Show ten seconds and ask one thing: "Why do I fall to the left here?" You will get a better answer than for "How is my side kick?"
+Coaches like a question they can see. Show ten seconds and ask one thing: "Why do I fall to the left here?" You will get a better answer than for "How is my side kick?" If you have no coach yet, see [what you can and cannot learn alone](/blog/teach-yourself-taekwondo-at-home).
 
 If you enjoy measuring, make it a project. Our students can propose one on the [student projects](/incubator) page, and one of the ideas there is to film a kick and compare the hip, the knee and the ankle.
 

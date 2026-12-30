@@ -545,7 +545,8 @@ export interface AnswerEntry {
 
 /** A link to a question's home, for "related questions". */
 export interface QuestionLink {
-  id: QuestionId
+  /** A question's id, or the slug of an article a lesson leads on to (lib/articleLinks.ts). */
+  id: string
   question: Localized
   href: string
   /** Where a Khmer reader is sent instead: set when the answer has a Khmer page of its own (an article's /km/ address). */

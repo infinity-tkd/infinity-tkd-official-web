@@ -12,7 +12,7 @@ related: [how-long-to-get-black-belt, poom-vs-dan, parent-guide-belt-test]
 seoTitle: "Taekwondo Belt System: Order, Ranks and Meaning"
 ---
 
-Taekwondo has two sets of ranks. In most schools students start at 10th geup, a white belt, and count down to 1st geup. After that come the black belt ranks, called Dan, which count up from 1st to 9th. The colours in between are chosen by each school, so a blue belt in one club may be a green belt's equal in another.
+The first belt in Taekwondo is white, and the row of colours ends at black. In most schools you start at 10th geup and count down to 1st geup. After that come the black belt ranks, called Dan, which count up from 1st to 9th. The colours in between are chosen by each school, so a blue belt in one club may be a green belt's equal in another.
 
 ## Counting down, then up
 
@@ -21,6 +21,8 @@ The countdown confuses everybody at first. A 3rd geup is above a 7th geup, becau
 Students under 15 receive a [Poom instead of a Dan](/blog/poom-vs-dan). It is the same level with a different name, and it can be changed later.
 
 ## The belts at Infinity
+
+![A 3D picture of seven rolled belts in a row: white, yellow, green, blue, brown, red and black](/photos/belts-in-a-row.jpg)
 
 | Belt | Geup | Form |
 | --- | --- | --- |
@@ -32,7 +34,7 @@ Students under 15 receive a [Poom instead of a Dan](/blog/poom-vs-dan). It is th
 | Red | Candidate for Dan | Koryo |
 | Black | 1st Dan and up | Keumgang, Taebaek and beyond |
 
-What you train at each level is on the [belt journey](/belt-journey).
+What you train at each level is on the [belt journey](/belt-journey). You need no experience to start, and the [first class is free](/free-class).
 
 ## Who decides the colours?
 
@@ -64,13 +66,13 @@ The belt is a teacher's tool, then, and less than 150 years old. In a mixed clas
 
 Your coach tells you when you are ready and what the test will contain. At Infinity that is the form, the kicks, board breaking and etiquette. [Inside a grading day](/blog/inside-grading-day) goes through it belt by belt. Ask for the fee when the coach gives you the date, because a colour belt test is paid for separately.
 
-The first steps come quickly, and the later ones take four to six months each on our plan. If you would like a number for the whole way, read [how long a black belt takes](/blog/how-long-to-get-black-belt).
+The first steps come quickly, and the later ones take four to six months each on our plan. If you would like a number for the whole way, read [how long a black belt takes](/blog/how-long-to-get-black-belt), which also has a table of the Dan ranks.
 
 ## After black
 
 A 1st Dan means that you know the basics well. It is a rank at which people begin to teach under supervision. You reach it by the [Kukkiwon test](/blog/kukkiwon-black-belt-test), which looks quite different from a colour belt test.
 
-The waiting time grows with each rank: one year from 1st to 2nd Dan, two from 2nd to 3rd, and so on up to nine years between 8th and 9th. Nobody can reach 9th Dan [before the age of 53](https://tkdcon.net/en/portale/promotion/highDanPromoGuideView.do?selectMenuCode=PE043200). In Kukkiwon's [current regulation](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073) a 10th Dan exists only as an honour given after death.
+The waiting time grows with each rank: one year from 1st to 2nd Dan, two from 2nd to 3rd, and so on up to nine years between 8th and 9th. If your first rank was a Dan, you can be a 5th Dan [at 25 at the earliest](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5072). Nobody can reach 9th Dan [before the age of 53](https://tkdcon.net/en/portale/promotion/highDanPromoGuideView.do?selectMenuCode=PE043200). In Kukkiwon's [current regulation](https://www.kukkiwon.or.kr/download/BASIC_ATTACH?storageNo=5073) a 10th Dan exists only as an honour given after death.
 
 {% faq question="Is a brown belt higher than a red belt?" %}
 At Infinity red comes after brown. Many schools have no brown belt at all, and some put the two the other way round.

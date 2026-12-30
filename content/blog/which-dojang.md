@@ -25,9 +25,9 @@ Both are closed on Monday. Those are the hours in December 2026, so if you are r
 
 ## Kouk Khleang, Sen Sok
 
-This is our main dojang, and most of our classes are here. It is the only branch with weekday training and the only one with classes for children alone, from Tuesday to Friday at 7:00 and at 3:30. A child on the afternoon school shift can train before school, and a child on the morning shift can train after a rest.
+This is our main dojang, and most of our classes are here. It is the only branch with weekday training and the only one with classes for children alone, from Tuesday to Friday at 7:00 and at 3:30. A child on the afternoon school shift can train before school, and a child on the morning shift can train after a rest. There is more about [planning round the school shift](/blog/after-school-activities-phnom-penh) in our guide to after-school activities.
 
-For adults with office hours there is the 6:00 to 8:00 evening class.
+For [adults](/programs/adult-taekwondo) with office hours there is the 6:00 to 8:00 evening class.
 
 Kouk Khleang is one of the [six sangkats of Khan Sen Sok](http://db.ncdd.gov.kh/gazetteer/view/district.castle?ds=1208). The district is large and has grown quickly, so check your own route on the [Kouk Khleang page](/locations/kouk-khleang-sen-sok), which has the map. In the rainy season, leave a little earlier. In November 2026 the governor ordered a [bigger pumping station](https://dap-news.com/national/2026/11/05/644348/) on the canal that runs through Sen Sok, so drainage there is still being improved.
 
