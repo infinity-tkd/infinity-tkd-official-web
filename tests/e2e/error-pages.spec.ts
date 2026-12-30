@@ -74,6 +74,8 @@ test('without a connection the error page still says something', async ({ page }
   await page.goto('/')
   await expect(title(page)).toHaveText('The page could not load')
   await expect(page.getByRole('button', { name: 'Try Again' })).toBeVisible()
+  // Files may still be on their way when the test ends.
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
 test('no ordinary page downloads the error page', async ({ page }) => {
