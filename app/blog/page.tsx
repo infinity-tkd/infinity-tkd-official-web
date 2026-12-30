@@ -8,15 +8,14 @@ import { BlogSearch } from '@/components/blog/BlogSearch'
 import { CategoryNav } from '@/components/blog/CategoryNav'
 import { getAllPostMetas, getCategories } from '@/lib/blog'
 import { newestThenPlan } from '@/lib/blogOrder'
-import { BLOG_KM } from '@/data/khmer/blog'
 import { PILLARS } from '@/data/searchQuestions'
 import { khmerText, khmerWords } from '@/lib/khmerText'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageTrail } from '@/lib/pageTrail'
 import { pageMetadata } from '@/lib/seo'
 
-const say = khmerText(BLOG_KM)
-const subject = khmerWords(BLOG_KM)
+const say = khmerText('blog')
+const subject = khmerWords('blog')
 
 /** How many articles of a subject the blog page shows; the subject's own page has them all. */
 const SHOWN_PER_SUBJECT = 6

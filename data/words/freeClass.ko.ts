@@ -1,0 +1,46 @@
+import type { FreeClassCopy } from '@/data/freeClassCopy'
+
+/** Korean for FREE_CLASS_COPY in data/freeClassCopy.ts. The English is in that file; change both together. */
+const words: FreeClassCopy = {
+  eyebrow: '무료 체험 수업',
+  title: '무료 태권도 수업',
+  accent: '예약하기',
+  intro: '누가 배울지, 어느 요일이 편한지 알려 주세요. 답장으로 시간을 확정해 드립니다.',
+  facts: ['4세부터, 처음이어도 괜찮아요', '도복이 없어도 됩니다', '체험 후 등록하지 않아도 됩니다'],
+  formTitle: '예약 내용',
+  who: '누가 수업을 듣나요?',
+  ages: { '4-6': '어린이, 4~6세', '7-11': '어린이, 7~11세', '12-17': '청소년, 12~17세', '18-plus': '성인, 18세 이상' },
+  where: '어느 도장이 더 가까운가요?',
+  notSure: '아직 모르겠어요',
+  notSureNote: '함께 골라 드립니다',
+  day: '어느 요일이 편한가요?',
+  anyDay: '아무 요일이나',
+  time: '몇 시가 좋은가요?',
+  anyTime: '시간을 추천해 주세요',
+  dayFirst: '먼저 요일을 골라 주세요',
+  name: '이름',
+  note: '사범님이 알아야 할 점이 있나요? (선택)',
+  notePlaceholder: '예: 낯을 가려요, 예전에 다친 적이 있어요',
+  send: '무료 수업 예약하기',
+  request: '보통 하루 안에 답장을 드립니다. 저희 답장을 받은 뒤에 방문해 주세요.',
+  required: '누가 수업을 듣는지 고르고, 이름과 전화번호 또는 텔레그램 이름을 적어 주세요.',
+  chat: '같은 내용을 메신저로 보내기:',
+  chatMessage: '안녕하세요, 인피니티 태권도. 무료 수업을 예약하고 싶습니다.\n수련생: {age}\n도장: {branch}\n요일과 시간: {when}',
+  sentTitle: '예약 요청을 받았습니다',
+  sentText: '감사합니다. 보통 하루 안에 전화나 텔레그램으로 답장을 드립니다.',
+  nextTitle: '다음 순서',
+  next: ['요일과 시간을 확정하기 위해 연락드립니다.', '티셔츠와 편한 바지를 입고 물을 챙겨 10분 일찍 오세요.', '수업을 체험해 보세요. 등록은 집에 가서 천천히 결정하셔도 됩니다.'],
+  seeDojang: '오시는 길:',
+  stepsTitle: '첫 수업에서 하는 일',
+  stepsNote: '수업은 90~120분입니다.',
+  steps: [
+    { title: '도착', text: '신발을 벗고 사범님께 인사한 뒤, 따라 할 사람이 보이는 자리에 섭니다.' },
+    { title: '인사와 준비 운동', text: '가볍게 뛰고 쉬운 스트레칭을 합니다.' },
+    { title: '기본 동작', text: '서는 법, 지르기 하나, 발차기 하나를 배웁니다.' },
+    { title: '미트 차기', text: '같은 발차기로 미트를 찹니다. 사람은 차지 않습니다.' },
+    { title: '스트레칭 후 귀가', text: '그날 바로 결정하지 않으셔도 됩니다.' },
+  ],
+  moreAboutClass: '첫 수업 더 알아보기 (영어)',
+}
+
+export default words

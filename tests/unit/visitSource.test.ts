@@ -6,7 +6,7 @@ import { afterEach, describe, it, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { NextRequest } from 'next/server.js'
 import { POST } from '@/app/api/contact/route'
-import { HEARD_FROM, heardFrom } from '@/data/heardFrom'
+import { HEARD_FROM, HEARD_WORDS, heardFrom } from '@/data/heardFrom'
 import { counterAddress, countedVisit } from '@/lib/countedVisit'
 import { MAX_VISIT_SOURCE_LENGTH, cleanVisitSource, visitSourceOf } from '@/lib/visitSource'
 
@@ -131,10 +131,17 @@ describe('the message the academy receives', () => {
     }
   })
 
-  it('accepts exactly the answers the form offers', () => {
+  it('accepts exactly the answers the form offers', async () => {
     for (const { value, label } of HEARD_FROM) {
       assert.equal(heardFrom(value), value)
-      for (const language of ['en', 'km', 'zh', 'ko'] as const) assert.ok(label[language], `${value} has no words in ${language}`)
+      assert.ok(label, value)
+    }
+    // A translation belongs to an answer that exists, and only a name (Facebook, TikTok) may stay as it is.
+    for (const language of ['km', 'zh', 'ko'] as const) {
+      const words = await HEARD_WORDS.fetch(language)
+      assert.deepEqual(Object.keys(words.answers).filter((value) => !heardFrom(value)), [], language)
+      const untranslated = HEARD_FROM.map(({ value }) => value).filter((value) => !words.answers[value])
+      assert.deepEqual(untranslated.filter((value) => !['Facebook', 'Instagram', 'TikTok', 'Google Maps'].includes(value)), [], language)
     }
     assert.equal(heardFrom('facebook'), '')
   })

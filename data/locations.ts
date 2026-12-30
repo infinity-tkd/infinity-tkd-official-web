@@ -1,3 +1,5 @@
+import { wordPack } from '@/lib/words'
+
 export type DayOfWeek = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday'
 
 export interface ScheduleGroup {
@@ -34,12 +36,10 @@ export interface DojangBranch {
   image?: string
   /** A real photo for the branch's own page, where nothing is written over it. */
   pageImage?: string
-  translations?: {
-    km?: Partial<Omit<DojangBranch, 'id' | 'isHeadquarters' | 'translations'>>
-    zh?: Partial<Omit<DojangBranch, 'id' | 'isHeadquarters' | 'translations'>>
-    ko?: Partial<Omit<DojangBranch, 'id' | 'isHeadquarters' | 'translations'>>
-  }
 }
+
+/** The fields of a dojang that are translated. */
+export type DojangBranchText = Partial<Omit<DojangBranch, 'id' | 'isHeadquarters'>>
 
 /**
  * The class times that are for children only, at Kouk Khleang from Tuesday to Friday. ClassTime
@@ -114,161 +114,6 @@ export const dojangBranches: DojangBranch[] = [
       'Recognized and freestyle poomsae, kicks, hosinsul and board breaking',
       'A free trial class before you join',
     ],
-    translations: {
-      km: {
-        name: 'សាខាគោកឃ្លាង (Kouk Khleang Branch)',
-        tagline: 'ទីស្នាក់ការកណ្តាលរបស់យើង មានថ្នាក់ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
-        address: {
-          street: 'គោកឃ្លាង សង្កាត់គោកឃ្លាង',
-          district: 'ខណ្ឌសែនសុខ',
-          city: 'រាជធានីភ្នំពេញ',
-          country: 'ប្រទេសកម្ពុជា',
-        },
-        scheduleGroups: [
-          {
-            badge: 'ថ្ងៃធ្វើការ',
-            label: 'ថ្នាក់ថ្ងៃអង្គារ & ពុធ (Tuesday & Wednesday Class)',
-            slots: [
-              '07:00 AM – 08:30 AM',
-              '09:00 AM – 11:00 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:00 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-          {
-            badge: 'ថ្ងៃធ្វើការ',
-            label: 'ថ្នាក់ថ្ងៃព្រហស្បតិ៍ & សុក្រ (Thursday & Friday Class)',
-            slots: [
-              '07:00 AM – 08:30 AM',
-              '09:00 AM – 11:00 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:00 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-          {
-            badge: 'ចុងសប្តាហ៍',
-            label: 'ថ្នាក់ចុងសប្តាហ៍ (សៅរ៍ & អាទិត្យ)',
-            slots: [
-              '07:00 AM – 09:00 AM',
-              '09:30 AM – 11:30 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:30 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-        ],
-        features: [
-          'ថ្នាក់ពេលព្រឹក រសៀល និងល្ងាច ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
-          'កុមារ យុវវ័យ និងមនុស្សពេញវ័យ ពីខ្សែក្រវាត់ស ដល់ខ្សែក្រវាត់ខ្មៅ',
-          'Poomsae ផ្លូវការ និង Freestyle ការទាត់ Hosinsul និងការបំបែកក្តារ',
-          'ថ្នាក់សាកល្បងឥតគិតថ្លៃ មុនពេលចូលរៀន',
-        ],
-      },
-      zh: {
-        name: '克良校区 (Kouk Khleang Branch)',
-        tagline: '我们的总馆，周二至周日上课',
-        address: {
-          street: 'Kouk Khleang, 森速区',
-          district: '森速区 (Khan Sen Sok)',
-          city: '金边市',
-          country: '柬埔寨',
-        },
-        scheduleGroups: [
-          {
-            badge: '工作日',
-            label: '周二与周三班 (Tuesday & Wednesday Class)',
-            slots: [
-              '07:00 AM – 08:30 AM',
-              '09:00 AM – 11:00 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:00 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-          {
-            badge: '工作日',
-            label: '周四与周五班 (Thursday & Friday Class)',
-            slots: [
-              '07:00 AM – 08:30 AM',
-              '09:00 AM – 11:00 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:00 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-          {
-            badge: '周末',
-            label: '周末综合班 (周六与周日)',
-            slots: [
-              '07:00 AM – 09:00 AM',
-              '09:30 AM – 11:30 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:30 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-        ],
-        features: [
-          '周二至周日，设上午、下午与晚间课程',
-          '儿童、青少年与成人，从白带到黑带',
-          '公认品势与自由品势、腿法、护身术与击破',
-          '入会前可免费体验一节课',
-        ],
-      },
-      ko: {
-        name: '콕클레앙 지점 (Kouk Khleang Branch)',
-        tagline: '화요일부터 일요일까지 수업하는 본관',
-        address: {
-          street: 'Kouk Khleang, Sen Sok',
-          district: '센속 구 (Khan Sen Sok)',
-          city: '프놈펜',
-          country: '캄보디아',
-        },
-        scheduleGroups: [
-          {
-            badge: '평일반',
-            label: '화·수 정규반 (Tuesday & Wednesday Class)',
-            slots: [
-              '07:00 AM – 08:30 AM',
-              '09:00 AM – 11:00 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:00 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-          {
-            badge: '평일반',
-            label: '목·금 정규반 (Thursday & Friday Class)',
-            slots: [
-              '07:00 AM – 08:30 AM',
-              '09:00 AM – 11:00 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:00 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-          {
-            badge: '주말반',
-            label: '주말 종합반 (토요일 & 일요일)',
-            slots: [
-              '07:00 AM – 09:00 AM',
-              '09:30 AM – 11:30 AM',
-              '01:00 PM – 03:00 PM',
-              '03:30 PM – 05:30 PM',
-              '06:00 PM – 08:00 PM',
-            ],
-          },
-        ],
-        features: [
-          '화요일부터 일요일까지 오전, 오후, 저녁 수업',
-          '어린이, 청소년, 성인. 흰띠부터 검은띠까지',
-          '공인품새와 자유품새, 발차기, 호신술, 격파',
-          '등록 전 무료 체험 수업',
-        ],
-      },
-    },
   },
 
   // ============================================================================
@@ -307,76 +152,12 @@ export const dojangBranches: DojangBranch[] = [
       'Recognized and freestyle poomsae',
       'A free trial class before you join',
     ],
-    translations: {
-      km: {
-        name: 'សាខាពហុកីឡដ្ឋានជាតិអូឡាំពិក (Olympic Branch)',
-        tagline: 'ថ្នាក់ចុងសប្តាហ៍នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក',
-        address: {
-          street: 'បរិវេណពហុកីឡដ្ឋានជាតិអូឡាំពិក មហាវិថីឆាលដឺហ្គោល',
-          district: 'ខណ្ឌ ៧មករា',
-          city: 'រាជធានីភ្នំពេញ',
-          country: 'ប្រទេសកម្ពុជា',
-        },
-        scheduleGroups: [
-          {
-            badge: 'ចុងសប្តាហ៍',
-            label: 'ថ្នាក់ចុងសប្តាហ៍ (សៅរ៍ & អាទិត្យ)',
-            slots: ['09:00 AM – 11:00 AM'],
-          },
-        ],
-        features: [
-          'ថ្នាក់ពេលព្រឹកថ្ងៃសៅរ៍ និងថ្ងៃអាទិត្យ',
-          'នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក កណ្តាលរាជធានីភ្នំពេញ',
-          'Poomsae ផ្លូវការ និង Freestyle Poomsae',
-          'ថ្នាក់សាកល្បងឥតគិតថ្លៃ មុនពេលចូលរៀន',
-        ],
-      },
-      zh: {
-        name: '奥林匹克校区 (Olympic Branch)',
-        tagline: '国家奥林匹克体育场的周末课程',
-        address: {
-          street: '国家奥林匹克体育场综合区、戴高乐大道',
-          district: '玛卡拉区 (Khan 7 Makara)',
-          city: '金边市',
-          country: '柬埔寨',
-        },
-        scheduleGroups: [
-          {
-            badge: '周末特训',
-            label: '周末精英班 (周六与周日)',
-            slots: ['09:00 AM – 11:00 AM'],
-          },
-        ],
-        features: [
-          '周六与周日上午上课',
-          '位于金边市中心的国家奥林匹克体育场',
-          '公认品势与自由品势',
-          '入会前可免费体验一节课',
-        ],
-      },
-      ko: {
-        name: '올림픽 지점 (Olympic Branch)',
-        tagline: '국가 올림픽 스타디움의 주말 수업',
-        address: {
-          street: '국가 올림픽 스타디움 컴플렉스, 샤를 드골 대형대로',
-          district: '칸 7 마카라 (7 Makara)',
-          city: '프놈펜',
-          country: '캄보디아',
-        },
-        scheduleGroups: [
-          {
-            badge: '주말반',
-            label: '주말 정규 클래스 (토요일 & 일요일)',
-            slots: ['09:00 AM – 11:00 AM'],
-          },
-        ],
-        features: [
-          '토요일과 일요일 오전 수업',
-          '프놈펜 중심의 국가 올림픽 스타디움',
-          '공인품새와 자유품새',
-          '등록 전 무료 체험 수업',
-        ],
-      },
-    },
   },
 ]
+
+/** The dojangs in the other languages, by id. */
+export const BRANCH_WORDS = wordPack<Record<string, DojangBranchText>>({}, {
+  km: () => import('@/data/words/branches.km'),
+  zh: () => import('@/data/words/branches.zh'),
+  ko: () => import('@/data/words/branches.ko'),
+})

@@ -1,0 +1,46 @@
+import type { FreeClassCopy } from '@/data/freeClassCopy'
+
+/** Chinese for FREE_CLASS_COPY in data/freeClassCopy.ts. The English is in that file; change both together. */
+const words: FreeClassCopy = {
+  eyebrow: '免费试课',
+  title: '预约一节免费的',
+  accent: '跆拳道课',
+  intro: '告诉我们谁来上课、哪天方便。我们会回复您并确认时间。',
+  facts: ['4 岁以上初学者', '不需要道服', '试课后不必报名'],
+  formTitle: '您的预约',
+  who: '谁来上课？',
+  ages: { '4-6': '儿童，4 至 6 岁', '7-11': '儿童，7 至 11 岁', '12-17': '青少年，12 至 17 岁', '18-plus': '成人，18 岁以上' },
+  where: '哪所道馆离您更近？',
+  notSure: '还不确定',
+  notSureNote: '我们帮您选择',
+  day: '哪天方便？',
+  anyDay: '哪天都可以',
+  time: '什么时间？',
+  anyTime: '请为我推荐时间',
+  dayFirst: '请先选择日期',
+  name: '您的姓名',
+  note: '有什么需要教练知道的吗？（选填）',
+  notePlaceholder: '例如：怕生，或有旧伤',
+  send: '预约免费课程',
+  request: '我们通常会在一天内回复。请等我们答复后再来。',
+  required: '请选择谁来上课，并填写您的姓名以及电话或 Telegram 用户名。',
+  chat: '也可以用聊天软件发送同样的内容：',
+  chatMessage: '您好，无限跆拳道，我想预约一节免费课程。\n学员：{age}\n道馆：{branch}\n日期和时间：{when}',
+  sentTitle: '我们已收到您的预约',
+  sentText: '谢谢。我们通常会在一天内通过电话或 Telegram 回复您。',
+  nextTitle: '接下来',
+  next: ['我们会联系您，确认日期和时间。', '请提前十分钟到，穿 T 恤和宽松长裤，并带上水。', '先上课体验。要不要报名，可以回家再决定。'],
+  seeDojang: '查看路线：',
+  stepsTitle: '第一堂课会做什么',
+  stepsNote: '每节课 90 至 120 分钟。',
+  steps: [
+    { title: '到达', text: '脱鞋，认识教练，站在能看到别人动作的位置。' },
+    { title: '行礼和热身', text: '慢跑一会儿，做简单的拉伸。' },
+    { title: '学习基本动作', text: '怎么站，一个冲拳，一个踢腿。' },
+    { title: '踢脚靶', text: '同样的踢腿，这次踢在靶上。只踢靶，不踢人。' },
+    { title: '拉伸，然后回家', text: '当天不需要做任何决定。' },
+  ],
+  moreAboutClass: '进一步了解第一堂课（英文）',
+}
+
+export default words

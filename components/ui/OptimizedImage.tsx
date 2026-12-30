@@ -52,6 +52,8 @@ export function OptimizedImage({ src, fallbackSrc = PHOTO_FALLBACK, alt, unoptim
 
   return (
     <Image
+      // `priority` only makes the page ask for the photo early. Without this it still waits behind the scripts.
+      fetchPriority={props.priority ? 'high' : undefined}
       {...props}
       src={current.address}
       alt={alt}

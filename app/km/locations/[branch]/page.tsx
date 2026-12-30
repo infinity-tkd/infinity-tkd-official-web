@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { BRANCH_PAGES, type BranchPageId } from '@/data/branchPages'
 import { closedDays } from '@/data/closedDays'
 import { coachFaculty } from '@/data/coaches'
+import { englishOnly } from '@/data/contentWords'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
 import { membership } from '@/data/pricing'
 import { closedAhead, todayInPhnomPenh } from '@/lib/closedDays'
@@ -44,7 +45,7 @@ export default async function KhmerBranchPage({ params }: Props) {
         firstClassHref={inKhmer ? khmerArticlePath(FIRST_CLASS_ARTICLE) : englishArticlePath(FIRST_CLASS_ARTICLE)}
         closed={closedAhead(closedDays, todayInPhnomPenh(), found.id)}
         builtOn={todayInPhnomPenh()}
-        team={coachFaculty}
+        team={englishOnly(coachFaculty)}
         reviewHref={reviewHrefOf(found.id)}
       />
     </>

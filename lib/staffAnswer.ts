@@ -3,9 +3,11 @@
  * with a first answer already typed. Nothing is sent until a member of staff presses send.
  */
 import { STAFF_REPLIES } from '@/data/staffReplies'
-import { dojangBranches } from '@/data/locations'
+import { dojangBranches, type DojangBranch } from '@/data/locations'
 import type { Language } from '@/data/translations'
-import { getLocalizedItem } from '@/lib/i18n'
+import khmer from '@/data/words/branches.km'
+import korean from '@/data/words/branches.ko'
+import chinese from '@/data/words/branches.zh'
 import { shortBranchName, type ClassChoice } from '@/lib/freeClass'
 import { sanitizeReach } from '@/lib/security'
 import type { StaffButton } from '@/lib/telegram'
@@ -55,6 +57,9 @@ export function answerButtons(reach: string, text: string): StaffButton[] {
   ]
 }
 
+/** The dojangs in the other languages. This runs on the server only, so all of them can stand here. */
+const BRANCHES_IN: Record<Language, Record<string, Partial<DojangBranch>>> = { en: {}, km: khmer, zh: chinese, ko: korean }
+
 const fillIn = (words: string, values: Record<string, string>) => words.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '')
 
 /** The first answer to a free class booking. Without a day, a time and a dojang it asks for them. */
@@ -66,7 +71,7 @@ export function bookingAnswer(language: Language, name: string, choice: ClassCho
   return fillIn(words.booking, {
     name,
     when: `${words.days[choice.day]} ${start}`,
-    branch: shortBranchName(getLocalizedItem(branch, language)),
+    branch: shortBranchName({ ...branch, ...BRANCHES_IN[language][branch.id] }),
     map: branch.googleMapsUrl,
   })
 }

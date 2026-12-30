@@ -1,4 +1,5 @@
 import AboutPage from '@/components/about/AboutPage'
+import { aboutFacts } from '@/lib/aboutFacts'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { khmerBreadcrumb, khmerMetadata } from '@/lib/khmerPages'
 
@@ -10,7 +11,7 @@ export default function KhmerAboutPage() {
   return (
     <>
       <JsonLd data={[khmerBreadcrumb('/about')]} />
-      <AboutPage />
+      <AboutPage {...aboutFacts} />
     </>
   )
 }

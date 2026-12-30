@@ -3,7 +3,8 @@
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
 import { FileText } from 'lucide-react'
-import { dojangBranches } from '@/data/locations'
+import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
+import { useLocalized } from '@/lib/useWords'
 import { branchPagePath } from '@/data/branchPages'
 import { siteSettings } from '@/config/siteSettings'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
@@ -130,7 +131,7 @@ function Fact({ term, children }: { term: string; children: React.ReactNode }) {
 export function FactsClient({ beltNames }: { beltNames: Record<'en' | 'km' | 'zh' | 'ko', string[]> }) {
   const { language, localizeList } = useLanguage()
   const copy = COPY[language]
-  const branches = localizeList(dojangBranches)
+  const branches = useLocalized(dojangBranches, BRANCH_WORDS)
 
   return (
     <div className="pb-20 sm:pb-28">

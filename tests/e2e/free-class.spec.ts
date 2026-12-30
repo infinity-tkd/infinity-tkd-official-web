@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { FREE_CLASS_COPY } from '../../data/freeClassCopy'
+import khmer from '@/data/words/freeClass.km'
 import { setPrefs, trackErrors } from './helpers'
 
 /** Booking a free class (app/free-class): the way from a button anywhere on the site to a request the academy can answer. */
@@ -86,7 +87,7 @@ test.describe('booking a free class', () => {
     await expect(age(page, '12-17')).toBeChecked()
     await expect(branch(page, 'olympic-branch')).toBeChecked()
     await expect(page.locator('#free-class-name')).toHaveValue('Sokha')
-    await expect(submit(page)).toHaveText(FREE_CLASS_COPY.km.send)
+    await expect(submit(page)).toHaveText(khmer.send)
   })
 
   test('the chat buttons carry the same choices', async ({ page }) => {
@@ -112,7 +113,7 @@ test.describe('booking a free class', () => {
     const requests = await academy(page, 503)
     await setPrefs(page, { lang: 'km' })
     await page.goto('/free-class')
-    await expect(submit(page)).toHaveText(FREE_CLASS_COPY.km.send)
+    await expect(submit(page)).toHaveText(khmer.send)
     await age(page, '4-6').check()
     await page.locator('#free-class-name').fill('សុខា')
     await page.locator('#free-class-reach').fill('123')

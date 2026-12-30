@@ -116,27 +116,16 @@ const config: Config = {
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       animation: {
-        marquee: 'marquee 25s linear infinite',
         'fade-in': 'fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
         'fade-in-up': 'fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both',
-        'slide-in-right': 'slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) both',
-        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
         fadeInUp: {
           '0%': { opacity: '0', translate: '0 12px' },
-          '100%': { opacity: '1', translate: '0 0' },
-        },
-        slideInRight: {
-          '0%': { opacity: '0', translate: '16px 0' },
           '100%': { opacity: '1', translate: '0 0' },
         },
       },

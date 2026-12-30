@@ -21,10 +21,10 @@ const branch = (id: BranchPageId) => {
 }
 
 describe('the notes on the dojang pages', () => {
-  it('exist for every dojang page, the same number in every language', () => {
+  it('exist for every dojang page, the same number in every language', async () => {
     for (const id of Object.keys(BRANCH_PAGES) as BranchPageId[]) {
       for (const language of LANGUAGES) {
-        const copy = DOJANG_VISIT[language]
+        const copy = await DOJANG_VISIT.fetch(language)
         assert.equal(copy.notes[id].length, DOJANG_VISIT.en.notes[id].length, `${id} in ${language}`)
         assert.equal(copy.first.length, DOJANG_VISIT.en.first.length, language)
         assert.equal(copy.basics.length, DOJANG_VISIT.en.basics.length, language)
@@ -32,10 +32,10 @@ describe('the notes on the dojang pages', () => {
     }
   })
 
-  it('leave no {name} unfilled', () => {
+  it('leave no {name} unfilled', async () => {
     const words = { classes: membership.classesPerWeek, phone: '012 220 124' }
     for (const language of LANGUAGES) {
-      const copy = DOJANG_VISIT[language]
+      const copy = await DOJANG_VISIT.fetch(language)
       const all = [...copy.basics, ...[...copy.first, ...Object.values(copy.notes).flat()].flatMap((note) => [note.title, note.text])]
       for (const text of all) assert.doesNotMatch(fill(text, words), /[{}]/, text)
     }

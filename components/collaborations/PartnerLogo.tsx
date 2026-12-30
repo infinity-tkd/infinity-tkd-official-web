@@ -1,12 +1,14 @@
 import Image from 'next/image'
-import type { CollaborationItem } from '@/data/collaborations'
+import { collaborationsData, type CollaborationItem } from '@/data/collaborations'
 
 /** A partner's logo, or its initials until we have the real file. Decorative: the name always stands next to it. */
-export function PartnerLogo({ partner, size }: { partner: Pick<CollaborationItem, 'name' | 'logo'>; size: number }) {
+export function PartnerLogo({ partner, size }: { partner: Pick<CollaborationItem, 'id' | 'name' | 'logo'>; size: number }) {
+  // Always from the English name: a mark does not change with the reader's language.
+  const name = collaborationsData.find(({ id }) => id === partner.id)?.name ?? partner.name
   // The partner's own short name when it stands in brackets, "Play-Based Learning Academy (PLA)"; else the first letters.
   const initials =
-    /\(([A-Z]{2,4})\)$/.exec(partner.name)?.[1] ??
-    partner.name
+    /\(([A-Z]{2,4})\)$/.exec(name)?.[1] ??
+    name
       .replace(/\s*\(.*\)$/, '')
       .split(/[\s-]+/)
       .map((word) => word[0])

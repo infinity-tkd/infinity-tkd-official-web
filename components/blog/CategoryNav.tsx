@@ -1,7 +1,7 @@
 'use client'
 
 import Link from '@/components/ui/SiteLink'
-import { BLOG_KM } from '@/data/khmer/blog'
+import { BLOG_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
 import type { BlogCategory } from '@/lib/blog'
@@ -23,8 +23,8 @@ export function CategoryNav({
   activeSlug?: string
   totalCount: number
 }) {
-  const say = useKhmer(BLOG_KM)
-  const subject = useKhmerWords(BLOG_KM)
+  const say = useKhmer(BLOG_BOOK)
+  const subject = useKhmerWords(BLOG_BOOK)
   if (categories.length < 2 && !activeSlug) return null
 
   return (

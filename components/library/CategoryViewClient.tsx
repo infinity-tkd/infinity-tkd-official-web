@@ -5,7 +5,7 @@ import Link from '@/components/ui/SiteLink'
 import { notFound } from 'next/navigation'
 // Only the list of sections: the lessons come in as a prop. Importing them here would send all of the library (412 KB) to
 // everyone who opens one section of it (tests/unit/libraryLoading.test.ts).
-import { libraryCategoriesMeta } from '@/data/library/categories'
+import { LIBRARY_CATEGORY_WORDS, libraryCategoriesMeta } from '@/data/library/categories'
 import type { LibraryItem } from '@/data/library/types'
 import dynamic from 'next/dynamic'
 import { AnswerBox } from '@/components/seo/AnswerBox'
@@ -54,8 +54,9 @@ import { useLanguage } from '@/context/LanguageContext'
 import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { khmerDigits } from '@/components/seo/localized'
-import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
+import { LEVELS_BOOK, LIBRARY_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
+import { useLocalized } from '@/lib/useWords'
 import {
   BookOpen,
   Zap,
@@ -94,18 +95,16 @@ interface CategoryViewClientProps {
 
 export function CategoryViewClient({ category, items, answer }: CategoryViewClientProps) {
   const { t, language, localize } = useLanguage()
-  const say = useKhmer(LIBRARY_KM)
-  const word = useKhmerWords(LEVELS_KM)
+  const say = useKhmer(LIBRARY_BOOK)
+  const word = useKhmerWords(LEVELS_BOOK)
   const localizeItem = useLibraryLocalizer()
   const [viewMode, setViewMode] = React.useState<'detailed' | 'highlight'>('detailed')
 
-  const rawCategoryMeta = libraryCategoriesMeta.find((c) => c.id === category)
+  const categoryMeta = useLocalized(libraryCategoriesMeta, LIBRARY_CATEGORY_WORDS).find((c) => c.id === category)
 
-  if (!rawCategoryMeta) {
+  if (!categoryMeta) {
     notFound()
   }
-
-  const categoryMeta = React.useMemo(() => localize(rawCategoryMeta), [rawCategoryMeta, localize])
 
   const Icon = iconMap[categoryMeta.iconName] || BookOpen
 

@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
-import { TRAINING_DISCIPLINES, beltProgression, type BeltRank } from '@/data/belts'
+import { BELT_WORDS, DISCIPLINE_WORDS, TRAINING_DISCIPLINES, beltProgression, type BeltRank } from '@/data/belts'
 import type { BeltFormLink } from '@/lib/beltForms'
 import { DanBars } from '@/components/belts/DanBars'
 import { badgeColors, readableOn } from '@/lib/color'
@@ -23,6 +23,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { useLocalized } from '@/lib/useWords'
 
 type Gsap = typeof import('gsap').gsap
 interface Motion {
@@ -115,8 +116,8 @@ interface BeltProgressionGuideProps {
 
 export function BeltProgressionGuide({ forms = {}, syncHash = false, hideIntro = false }: BeltProgressionGuideProps) {
   const { t, localizeList } = useLanguage()
-  const belts = React.useMemo(() => localizeList(beltProgression), [localizeList])
-  const disciplines = React.useMemo(() => localizeList(TRAINING_DISCIPLINES), [localizeList])
+  const belts = useLocalized(beltProgression, BELT_WORDS)
+  const disciplines = useLocalized(TRAINING_DISCIPLINES, DISCIPLINE_WORDS)
   const labels = t.beltGuide
   const [selectedIndex, setSelectedIndex] = React.useState(0)
   const [viewMode, setViewMode] = React.useState<'horizontal' | 'vertical'>('horizontal')

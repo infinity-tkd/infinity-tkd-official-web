@@ -13,14 +13,14 @@ import {
 import { cn } from '@/lib/utils'
 import { FREE_TRIAL_HREF, isPathActive } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
-import { SITE_KM } from '@/data/khmer/site'
+import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
 
 export function MobileBottomNav() {
   const pathname = usePathname()
   const { language } = useLanguage()
-  const say = useKhmer(SITE_KM)
+  const say = useKhmer(SITE_BOOK)
   const { isNavVisible, revealNav } = useScrollNavContext()
 
   // Labels per language for bottom tabs

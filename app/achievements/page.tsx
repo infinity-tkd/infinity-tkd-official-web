@@ -37,14 +37,14 @@ import { Card3D } from '@/components/ui/Card3D'
 import { useLanguage } from '@/context/LanguageContext'
 import { pressable, useDialogFocus } from '@/lib/a11y'
 import { useEarlySearch } from '@/lib/earlyTyping'
-import { ACHIEVEMENTS_KM, MEDALS_KM } from '@/data/khmer/achievements'
+import { ACHIEVEMENTS_BOOK, MEDALS_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { useMedalName } from '@/lib/useMedalName'
 
 export default function AchievementsPage() {
   const { t, localizeList } = useLanguage()
-  const say = useKhmer(ACHIEVEMENTS_KM)
-  const medalWord = useKhmerWords(MEDALS_KM)
+  const say = useKhmer(ACHIEVEMENTS_BOOK)
+  const medalWord = useKhmerWords(MEDALS_BOOK)
   const medalName = useMedalName()
   const [selectedView, setSelectedView] = React.useState<'all' | 'tournaments' | 'students'>('all')
   const [selectedCategory, setSelectedCategory] = React.useState<string>('All')

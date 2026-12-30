@@ -1,10 +1,9 @@
 import { CollaborationShowcase } from '@/components/collaborations/CollaborationShowcase'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { PageHero } from '@/components/ui/PageHero'
-import { COLLABORATIONS_KM } from '@/data/khmer/collaborations'
 import { khmerText } from '@/lib/khmerText'
 
-const say = khmerText(COLLABORATIONS_KM)
+const say = khmerText('collaborations')
 
 /** The partners page, for /collaborations and /km/collaborations. */
 export function CollaborationsPage() {

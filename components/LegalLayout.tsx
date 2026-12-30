@@ -23,7 +23,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext'
 import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'
 import { hasKhmerPage, isKhmerAddress, khmerPath, withoutKhmerPrefix } from '@/lib/khmerAddress'
-import { SITE_KM } from '@/data/khmer/site'
+import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
 
 interface LegalLayoutProps {
@@ -47,7 +47,7 @@ export function LegalLayout({
   const [searchQuery, setSearchQuery] = React.useState('')
   const [activeSectionId, setActiveSectionId] = React.useState<string>('')
   const { language } = useLanguage()
-  const say = useKhmer(SITE_KM)
+  const say = useKhmer(SITE_BOOK)
   // A policy is written once per language, each on its own address (/privacy and /km/privacy).
   const pathname = usePathname()
   const englishPath = withoutKhmerPrefix(pathname)

@@ -5,7 +5,7 @@ import Link from '@/components/ui/SiteLink'
 import { ArrowRight } from 'lucide-react'
 import type { LibraryItem } from '@/data/library'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
-import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
+import { LEVELS_BOOK, LIBRARY_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 import { khmerDigits } from '@/components/seo/localized'
 import { cn } from '@/lib/utils'
@@ -64,7 +64,7 @@ interface ShellProps extends DisciplineCardProps {
 function DisciplineCard({ item, onSelect, accent, children, meta }: ShellProps) {
   const a = ACCENTS[accent]
   const { language } = useLanguage()
-  const say = useKhmer(LIBRARY_KM)
+  const say = useKhmer(LIBRARY_BOOK)
 
   return (
     <article
@@ -151,7 +151,7 @@ export function PoomsaeCard(props: DisciplineCardProps) {
 
 export function StanceCard(props: DisciplineCardProps) {
   const { item } = props
-  const say = useKhmer(LIBRARY_KM)
+  const say = useKhmer(LIBRARY_BOOK)
   const rearPercent = item.weightDistribution?.includes('70%')
     ? 70
     : item.weightDistribution?.includes('90%')
@@ -181,7 +181,7 @@ export function StanceCard(props: DisciplineCardProps) {
 
 export function KickingCard(props: DisciplineCardProps) {
   const { item } = props
-  const say = useKhmer(LIBRARY_KM)
+  const say = useKhmer(LIBRARY_BOOK)
   return (
     <DisciplineCard {...props} accent="emerald" meta={item.beltLevel}>
       <Fact label={say('Impact:')} value={item.strikingSurface} />
@@ -191,7 +191,7 @@ export function KickingCard(props: DisciplineCardProps) {
 
 export function HandCard(props: DisciplineCardProps) {
   const { item } = props
-  const say = useKhmer(LIBRARY_KM)
+  const say = useKhmer(LIBRARY_BOOK)
   return (
     <DisciplineCard {...props} accent="blue" meta={item.beltLevel}>
       <Fact label={say('Target:')} value={item.targetArea} />
@@ -201,7 +201,7 @@ export function HandCard(props: DisciplineCardProps) {
 
 export function AcrobaticCard(props: DisciplineCardProps) {
   const { item } = props
-  const word = useKhmerWords(LEVELS_KM)
+  const word = useKhmerWords(LEVELS_BOOK)
   return (
     <DisciplineCard {...props} accent="purple" meta={word(item.difficulty)}>
       <Summary>{item.summary}</Summary>
@@ -211,8 +211,8 @@ export function AcrobaticCard(props: DisciplineCardProps) {
 
 export function HistoryCard(props: DisciplineCardProps) {
   const { item } = props
-  const say = useKhmer(LIBRARY_KM)
-  const word = useKhmerWords(LEVELS_KM)
+  const say = useKhmer(LIBRARY_BOOK)
+  const word = useKhmerWords(LEVELS_BOOK)
   return (
     <DisciplineCard {...props} accent="red" meta={item.readTime ? word(item.readTime) : say('Heritage')}>
       <Summary>{item.summary}</Summary>
@@ -222,7 +222,7 @@ export function HistoryCard(props: DisciplineCardProps) {
 
 export function RuleCard(props: DisciplineCardProps) {
   const { item } = props
-  const say = useKhmer(LIBRARY_KM)
+  const say = useKhmer(LIBRARY_BOOK)
   return (
     <DisciplineCard {...props} accent="blue" meta={item.sourceName ?? say('Rulebook')}>
       <Summary>{item.summary}</Summary>

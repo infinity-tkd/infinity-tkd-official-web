@@ -3,8 +3,9 @@
 import * as React from 'react'
 import { ClassTime } from '@/components/ui/ClassTime'
 import { useLanguage } from '@/context/LanguageContext'
-import { dojangBranches } from '@/data/locations'
+import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
 import { fill } from '@/lib/membership'
+import { useLocalized } from '@/lib/useWords'
 import { cn } from '@/lib/utils'
 
 const headquarters = dojangBranches.find((branch) => branch.isHeadquarters) ?? dojangBranches[0]
@@ -31,7 +32,7 @@ const PAIRS = headquarters.scheduleGroups.flatMap(({ days }) =>
  */
 export function PickTwoDays({ headingLevel: Heading = 'h3', className }: { headingLevel?: 'h2' | 'h3' | 'h4'; className?: string }) {
   const { t, localizeList } = useLanguage()
-  const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
+  const branches = useLocalized(dojangBranches, BRANCH_WORDS)
   if (PAIRS.length === 0) return null
 
   const branchName = (id: string) => (branches.find((branch) => branch.id === id)?.name ?? '').split(' (')[0]

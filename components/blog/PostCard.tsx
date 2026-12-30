@@ -2,14 +2,13 @@ import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Clock } from 'lucide-react'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
 import { cn } from '@/lib/utils'
-import { KhmerText } from '@/components/ui/KhmerText'
-import { BLOG_KM } from '@/data/khmer/blog'
+import { KhmerOrEnglish } from '@/components/ui/KhmerText'
 import { formatPostDate, type BlogPostMeta } from '@/lib/blog'
 import { khmerText, khmerWords } from '@/lib/khmerText'
 import { formatDay, khmerDigits } from '@/components/seo/localized'
 
-const say = khmerText(BLOG_KM)
-const subject = khmerWords(BLOG_KM)
+const say = khmerText('blog')
+const subject = khmerWords('blog')
 
 interface PostCardProps {
   post: BlogPostMeta
@@ -78,12 +77,12 @@ export function PostCard({ post, featured = false, priority = false, headingLeve
       <div className={cn('flex flex-col flex-1', featured ? 'p-6 sm:p-8 lg:p-10 justify-center' : 'p-5 sm:p-6')}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
           <time dateTime={post.date} className="whitespace-nowrap">
-            <KhmerText en={formatPostDate(post.date)} km={formatDay(post.date, 'km')} />
+            <KhmerOrEnglish en={formatPostDate(post.date)} km={formatDay(post.date, 'km')} />
           </time>
           <span aria-hidden="true" className="md:hidden lg:inline">•</span>
           <span className="inline-flex items-center gap-1 whitespace-nowrap">
             <Clock className="w-3 h-3" aria-hidden="true" />
-            <KhmerText en={`${post.readingMinutes} min read`} km={`អាន ${khmerDigits(post.readingMinutes)} នាទី`} />
+            <KhmerOrEnglish en={`${post.readingMinutes} min read`} km={`អាន ${khmerDigits(post.readingMinutes)} នាទី`} />
           </span>
         </div>
 

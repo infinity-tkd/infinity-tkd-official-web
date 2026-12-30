@@ -31,7 +31,8 @@ import { useCarriedForm } from '@/lib/useCarriedForm'
 import { useEarlyForm } from '@/lib/earlyTyping'
 import { pressable } from '@/lib/a11y'
 import { MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
-import { JOIN_TEAM_KM } from '@/data/khmer/forms'
+import type { JOIN_TEAM_KM } from '@/data/khmer/forms'
+import { JOIN_TEAM_BOOK } from '@/data/khmer/books'
 import { useKhmer, type Phrase } from '@/lib/useKhmer'
 
 /** Every sentence below has Khmer in data/khmer/forms.ts. */
@@ -97,7 +98,7 @@ const coachPerks: { icon: React.ElementType; title: Text; desc: Text }[] = [
 
 export default function JoinTeamPage() {
   const { t, language } = useLanguage()
-  const say = useKhmer(JOIN_TEAM_KM)
+  const say = useKhmer(JOIN_TEAM_BOOK)
   const [selectedJob, setSelectedJob] = useCarriedForm<JobOpening>('job', jobOpenings[0])
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)

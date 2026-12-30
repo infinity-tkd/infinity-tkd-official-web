@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { ProgramPageClient } from '@/components/programs/ProgramPageClient'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { studentAgeDivisions } from '@/data/ageDivisions'
+import { englishOnly } from '@/data/contentWords'
 import { membership } from '@/data/pricing'
 import { PROGRAMS, PROGRAM_IDS, programPath, type ProgramId } from '@/data/programs'
 import { getAnswerEntry, questionLink } from '@/lib/answers'
@@ -42,7 +43,7 @@ export default async function KhmerProgramPage({ params }: Props) {
       <JsonLd data={[khmerBreadcrumb(path), ...(answer ? [khmerFaq([answer], path)] : [])]} />
       <ProgramPageClient
         program={program}
-        divisions={studentAgeDivisions.filter((division) => program.divisionIds.includes(division.id))}
+        divisions={englishOnly(studentAgeDivisions.filter((division) => program.divisionIds.includes(division.id)))}
         answer={answer}
         questionLinks={program.questions.map(questionLink)}
         prices={membershipPrices(membership)}

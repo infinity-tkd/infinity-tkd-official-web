@@ -346,25 +346,10 @@
 }
 
 /*
- * Entrance animations (animate-fade-in, -fade-in-up, -slide-in-right) are defined once in
+ * Entrance animations (animate-fade-in, -fade-in-up) are defined once in
  * tailwind.config.ts. They animate the `translate` property rather than `transform`, so they never
  * override transform-based positioning such as `-translate-x-1/2`.
  */
-@keyframes slideInLeft {
-  0% {
-    opacity: 0;
-    translate: -16px 0;
-  }
-  100% {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 /*
  * Infinity belt-loop motion (components/InfinityMotion.tsx). The logo's belt draws itself into the
  * Infinity loop, fills with Infinity Red, then a soft highlight travels along each loop. The
@@ -489,15 +474,17 @@
 
 /*
  * Hero mark (components/home/HeroLogoMotion.tsx). Intro: each belt end wraps into its loop along the belt's
- * centre line, the finished shape replaces the drawing, and the knot ties the loops together. Loop: a light runs
+ * centre line, the finished shape replaces the drawing, and the knot ties the loops together. Then a light runs
  * through the belt (left loop, under the band, through the knot, under the other band, right loop) on an endless
- * cycle, and the knot flexes as it passes. The component sets the per-path lengths and offsets as variables.
- * Paused by the visitor (data-motion="paused") or off-screen: the loop holds where it is.
+ * cycle, and the knot flexes as it passes: the component runs that part, on ready-made layers, with opacity and
+ * transform only, so nothing is redrawn while it runs (tests/e2e/weight.spec.ts).
  */
 @layer components {
   .hero-mark {
-    --t0: 1.6s;
+    position: relative;
     color: #ef2f38;
+  }
+  .hero-mark svg {
     overflow: visible;
   }
   .hero-mark .hm-draw {
@@ -516,30 +503,24 @@
     animation: hm-show 0.01s linear 1.4s forwards;
   }
   .hero-mark .hm-tie {
+    position: absolute;
+    inset: 0;
     opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
     animation: hm-tie 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.15s forwards;
   }
-  .hero-mark .hm-knot {
-    fill: currentColor;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: hm-pulse var(--cycle) linear calc(var(--t0) + var(--pulse-shift)) infinite;
+  /* One small box for each strip of the light; its picture is the whole mark, so every strip sits exactly on the belt. */
+  .hero-mark .hm-light > div {
+    position: absolute;
+    overflow: hidden;
+    opacity: 0;
   }
-  .hero-mark .hm-light {
+  .hero-mark .hm-light svg {
+    position: absolute;
+    max-width: none;
     fill: none;
     stroke: #fff;
     stroke-width: 26;
-    stroke-linecap: butt;
     stroke-linejoin: round;
-    stroke-dasharray: var(--dash) var(--gap);
-    stroke-dashoffset: var(--from);
-    opacity: var(--a);
-    animation: hm-flow var(--cycle) var(--flow-ease) var(--t0) infinite;
-  }
-  .hero-mark:is([data-motion='paused'], [data-offscreen]) :is(.hm-light, .hm-knot) {
-    animation-play-state: paused;
   }
   /* Hero motion button: Pause while the logo runs, Play while it rests (the reduced-motion case is below). */
   .hero-motion-toggle[data-motion='playing'] .hm-when-paused,
@@ -574,36 +555,8 @@
     transform: none;
   }
 }
-/* A quick pop as the light bursts through the knot, then an unhurried release. */
-@keyframes hm-pulse {
-  0%,
-  47% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  50% {
-    transform: scale(1.13);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  63%,
-  100% {
-    transform: none;
-  }
-}
-@keyframes hm-flow {
-  from {
-    stroke-dashoffset: var(--from);
-  }
-  to {
-    stroke-dashoffset: var(--to);
-  }
-}
-
 /* Reduced motion: the finished mark, still; the light only runs if the visitor presses play. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-mark {
-    --t0: 0s;
-  }
   .hero-mark .hm-draw {
     display: none;
   }
@@ -611,14 +564,6 @@
   .hero-mark .hm-tie {
     animation: none;
     opacity: 1;
-  }
-  .hero-mark:not([data-motion='playing']) :is(.hm-light, .hm-knot) {
-    animation: none;
-  }
-  /* The visitor pressed play: let the loop run despite the site-wide reduced-motion reset. */
-  .hero-mark[data-motion='playing'] :is(.hm-light, .hm-knot) {
-    animation-duration: var(--cycle) !important;
-    animation-iteration-count: infinite !important;
   }
   .hero-motion-toggle[data-motion='auto'] .hm-when-running {
     display: none;
@@ -875,11 +820,6 @@
   overscroll-behavior: contain;
 }
 
-.break-word-safe {
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
-
 /* A dialog covers the whole screen, also when its parent spaces its children out (space-y-* gave one a margin, and the
    page showed above the dark cover). */
 [role='dialog'][aria-modal='true'] {
@@ -928,47 +868,6 @@ main a[href^='mailto:'] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Performance & Perspective */
-.perspective-1000 {
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-}
-
-/* Centralized Glassmorphism & Surface Tokens */
-.card-glass {
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(228, 228, 231, 0.8);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-}
-
-.dark .card-glass {
-  background-color: rgba(18, 18, 21, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5);
-}
-
-.card-glass-hover {
-  transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Only where the device can hover: a tap on a phone must not leave the card lifted. */
-@media (hover: hover) {
-  .card-glass-hover:hover {
-    border-color: rgba(239, 47, 56, 0.45);
-    box-shadow: 0 14px 34px -18px rgba(239, 47, 56, 0.45);
-    translate: 0 -2px;
   }
 }
 

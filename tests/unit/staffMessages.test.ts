@@ -7,8 +7,8 @@ import { afterEach, beforeEach, describe, it, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { STAFF_REPLIES } from '@/data/staffReplies'
-import { dojangBranches } from '@/data/locations'
-import { classDays, classSlots } from '@/lib/freeClass'
+import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
+import { classDays, classSlots, shortBranchName } from '@/lib/freeClass'
 import { dispatchLead, staffMessage, tagsFor, type Lead } from '@/lib/notify'
 import { answerButtons, bookingAnswer, internationalNumber, messageAnswer, reachForStaff, telegramName } from '@/lib/staffAnswer'
 import { CHECKED_PAGES, isScheduledCall, weeklyReport } from '@/lib/weeklyCheck'
@@ -91,6 +91,17 @@ describe('the first answer', () => {
     assert.ok(text.includes(olympic.googleMapsUrl))
   })
 
+  it("names the dojang in the visitor's language", async () => {
+    for (const language of ['km', 'zh', 'ko'] as const) {
+      const names = await BRANCH_WORDS.fetch(language)
+      for (const branch of dojangBranches) {
+        const own = shortBranchName({ ...branch, ...names[branch.id] })
+        assert.notEqual(own, shortBranchName(branch), `${branch.id} has a name in ${language}`)
+        assert.ok(bookingAnswer(language, 'Dara', { ...choice, branch: branch.id, day: branch.scheduleGroups[0].days![0] }).includes(own), `${branch.id} in ${language}`)
+      }
+    }
+  })
+
   it('asks for the day when it is still open', () => {
     assert.match(bookingAnswer('en', 'Dara', { ...choice, day: '', time: '' }), /Which day and time suit you\?$/)
     assert.match(bookingAnswer('en', 'Dara', { ...choice, branch: '' }), /Which day and time suit you\?$/)
@@ -107,7 +118,7 @@ describe('the first answer', () => {
   })
 
   it("writes the school's Khmer name the owner's way", () => {
-    const name = /អុីនហ្វីនីធី តេក្វាន់ដូ/.exec(readFileSync('data/freeClassCopy.ts', 'utf8'))?.[0]
+    const name = /អុីនហ្វីនីធី តេក្វាន់ដូ/.exec(readFileSync('data/words/freeClass.km.ts', 'utf8'))?.[0]
     assert.ok(name)
     for (const text of [STAFF_REPLIES.km.booking, STAFF_REPLIES.km.bookingOpen, STAFF_REPLIES.km.message]) assert.ok(text.includes(name))
   })

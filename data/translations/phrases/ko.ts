@@ -79,6 +79,7 @@ export const PHRASES_KO: Readonly<Record<string, string>> = {
   'Belt tests, events and announcements': '승급 심사, 행사, 공지',
   'Articles and training guides': '글과 수련 안내',
   'Try Again': '다시 시도',
+  'The page could not load': '페이지를 불러오지 못했습니다',
   'Return to Homepage': '홈으로 돌아가기',
   'See our classes': '수업 보기',
   'Go to': '바로 가기',
@@ -266,6 +267,7 @@ export const PHRASES_KO: Readonly<Record<string, string>> = {
   'View Dojang Branches': '도장 지점 보기',
 
   // BRAIN_KM
+  'How we train it': '훈련 방법',
   'Brain and mind': '두뇌와 마음',
   'What training does': '수련이',
   'for the mind': '두뇌에 주는 도움',

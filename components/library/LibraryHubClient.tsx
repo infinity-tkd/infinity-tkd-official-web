@@ -30,7 +30,7 @@ import {
   ExternalLink,
   User,
 } from 'lucide-react'
-import { libraryCategoriesMeta } from '@/data/library/categories'
+import { LIBRARY_CATEGORY_WORDS, libraryCategoriesMeta } from '@/data/library/categories'
 import type { LibraryCategory, DifficultyLevel, LibraryItem } from '@/data/library/types'
 import {
   PoomsaeCard,
@@ -46,8 +46,9 @@ import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { khmerDigits } from '@/components/seo/localized'
-import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
+import { LEVELS_BOOK, LIBRARY_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
+import { useLocalized } from '@/lib/useWords'
 import dynamic from 'next/dynamic'
 
 const CompetitionRulesViewer = dynamic(
@@ -96,8 +97,8 @@ interface LibraryHubClientProps {
 /** The Library's front page: the nine topics, and a list of every technique for a search or on request. */
 export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps) {
   const { t, language, localizeList } = useLanguage()
-  const say = useKhmer(LIBRARY_KM)
-  const word = useKhmerWords(LEVELS_KM)
+  const say = useKhmer(LIBRARY_BOOK)
+  const word = useKhmerWords(LEVELS_BOOK)
   const [selectedCategory, setSelectedCategory] = React.useState<LibraryCategory | 'all'>('all')
   const [selectedDifficulty, setSelectedDifficulty] = React.useState<DifficultyLevel | 'all'>('all')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
@@ -119,9 +120,7 @@ export function LibraryHubClient({ items: libraryItems }: LibraryHubClientProps)
   const itemDialogRef = React.useRef<HTMLDivElement>(null)
   useDialogFocus(Boolean(activeItem), itemDialogRef)
 
-  const localizedCategories = React.useMemo(() => {
-    return localizeList(libraryCategoriesMeta)
-  }, [localizeList])
+  const localizedCategories = useLocalized(libraryCategoriesMeta, LIBRARY_CATEGORY_WORDS)
 
   const localizeItem = useLibraryLocalizer()
   const localizedItems = React.useMemo(() => libraryItems.map(localizeItem), [libraryItems, localizeItem])

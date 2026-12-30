@@ -9,7 +9,8 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { FIRST_STEP_COPY } from '@/data/firstStepCopy'
-import { sitePhoto } from '@/data/sitePhotos'
+import { PHOTO_WORDS, sitePhoto } from '@/data/sitePhotos'
+import { useWords } from '@/lib/useWords'
 
 /** A long staircase and someone at the top of it: the distance is real, and it starts with one step. */
 const PHOTO = '/photos/black-belt-at-the-top-of-the-stairs.jpg'
@@ -20,7 +21,8 @@ const PHOTO = '/photos/black-belt-at-the-top-of-the-stairs.jpg'
  */
 export function FirstStepSection() {
   const { language } = useLanguage()
-  const copy = FIRST_STEP_COPY[language]
+  const copy = useWords(FIRST_STEP_COPY)
+  const alts = useWords(PHOTO_WORDS)
 
   return (
     <section aria-labelledby="first-step" className="border-t border-zinc-200 bg-zinc-50 py-14 sm:py-20 dark:border-zinc-900 dark:bg-zinc-950">
@@ -30,7 +32,7 @@ export function FirstStepSection() {
           <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl bg-zinc-200 sm:aspect-[2/1] lg:mt-8 lg:aspect-[4/5] lg:max-h-[46vh] lg:w-full dark:bg-zinc-900">
             <OptimizedImage
               src={PHOTO}
-              alt={sitePhoto(PHOTO)?.alt[language] ?? ''}
+              alt={alts[PHOTO] ?? sitePhoto(PHOTO)?.alt ?? ''}
               fill
               sizes="(min-width: 1024px) 420px, 100vw"
               className="object-cover object-[50%_42%] sm:object-[50%_54%]"

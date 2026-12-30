@@ -8,9 +8,10 @@ import { HeroLogoMotion } from '@/components/home/HeroLogoMotion'
 import { buttonStyles } from '@/components/ui/Button'
 import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
-import { SITE_KM } from '@/data/khmer/site'
-import { sitePhoto } from '@/data/sitePhotos'
+import { PHOTO_WORDS, sitePhoto } from '@/data/sitePhotos'
+import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
+import { useWords } from '@/lib/useWords'
 import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 
 type Motion = 'auto' | 'playing' | 'paused'
@@ -21,7 +22,7 @@ const PHOTO = '/photos/high-kick-at-sunset.jpg'
 /** The first screen: who we are, the slogan, and the two ways in (a free class, or the new student price). */
 export function HeroSection({ prices }: { prices: MembershipPrices }) {
   const { t, language } = useLanguage()
-  const say = useKhmer(SITE_KM)
+  const say = useKhmer(SITE_BOOK)
   const words = { registration: dollars(prices.registration.now) }
   // The logo's light loops without end, so visitors get a pause control (WCAG 2.2.2). "auto" plays unless the
   // system asks for reduced motion; CSS reads that preference, so the logo and the button are right before hydration.
@@ -34,6 +35,7 @@ export function HeroSection({ prices }: { prices: MembershipPrices }) {
     })
 
   const photo = sitePhoto(PHOTO)
+  const alts = useWords(PHOTO_WORDS)
 
   return (
     <section className="relative overflow-hidden pt-16 sm:pt-20 lg:flex lg:min-h-screen lg:items-center lg:pb-16 lg:pt-24">
@@ -115,7 +117,7 @@ export function HeroSection({ prices }: { prices: MembershipPrices }) {
           <div className="relative aspect-[4/3] overflow-hidden bg-zinc-200 sm:aspect-[16/9] lg:aspect-[4/5] lg:max-h-[72vh] lg:w-full lg:rounded-2xl dark:bg-zinc-900">
             <OptimizedImage
               src={PHOTO}
-              alt={photo?.alt[language] ?? ''}
+              alt={alts[PHOTO] ?? photo?.alt ?? ''}
               fill
               priority
               // From 1024px the frame is upright and at most 72vh or 670px high; the photo fills that height, so it is drawn

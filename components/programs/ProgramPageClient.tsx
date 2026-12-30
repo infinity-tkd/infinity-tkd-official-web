@@ -14,35 +14,14 @@ import { prefetchFor } from '@/config/navigation'
 import { classTimesByDays, freeClassHref, nameDays } from '@/lib/freeClass'
 import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 import { useLanguage } from '@/context/LanguageContext'
-import { dojangBranches } from '@/data/locations'
+import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
+import { AGE_GROUP_WORDS } from '@/data/contentWords'
+import { PROGRAM_PAGE_COPY } from '@/data/programPageCopy'
+import { useLocalized, useWords } from '@/lib/useWords'
 import { branchPagePath } from '@/data/branchPages'
 import type { StudentAgeDivision } from '@/data/ageDivisions'
 import type { Program } from '@/data/programs'
 import type { AnswerEntry, Localized, QuestionLink } from '@/data/searchQuestions'
-
-/** Words that belong to the template, not to one program. Chinese and Korean visitors read the English (see below). */
-const UI = {
-  en: {
-    groups: 'Age groups',
-    fullSyllabus: 'The full syllabus for every age group',
-    where: 'Where to train',
-    whereIntro: 'Classes run at two dojangs in Phnom Penh. Each dojang page has its address, map and timetable.',
-    minutes: 'Class length',
-    startFor: 'Start for {registration}',
-    viewDojang: 'View Details',
-    prices: 'See prices',
-  },
-  km: {
-    groups: 'ក្រុមអាយុ',
-    fullSyllabus: 'កម្មវិធីសិក្សាពេញលេញសម្រាប់គ្រប់ក្រុមអាយុ',
-    where: 'កន្លែងហាត់',
-    whereIntro: 'មានថ្នាក់នៅដូជាំង (Dojang) ពីរនៅភ្នំពេញ។ ទំព័រដូជាំងនីមួយៗមានអាសយដ្ឋាន ផែនទី និងកាលវិភាគ។',
-    minutes: 'រយៈពេលថ្នាក់',
-    startFor: 'ចាប់ផ្តើមត្រឹម {registration}',
-    viewDojang: 'មើលព័ត៌មានលម្អិត',
-    prices: 'មើលតម្លៃ',
-  },
-}
 
 const headingClass = 'text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white'
 const panelClass = 'rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40'
@@ -69,13 +48,15 @@ interface ProgramPageClientProps {
 export function ProgramPageClient({ program, divisions, answer, questionLinks, prices }: ProgramPageClientProps) {
   const { t, language, localizeList } = useLanguage()
   const km = language === 'km'
-  const ui = km ? UI.km : UI.en
+  const ui = useWords(PROGRAM_PAGE_COPY)
   const say = (value: Localized) => (km && value.km ? value.km : value.en)
   // The content of this page is English or Khmer. For a Chinese or Korean visitor it is English, and says so.
   const contentLang = language === 'zh' || language === 'ko' ? 'en' : undefined
 
-  const groups = km ? localizeList(divisions) : divisions
-  const branches = km ? localizeList(dojangBranches) : dojangBranches
+  const khmerGroups = useLocalized(divisions, AGE_GROUP_WORDS)
+  const khmerBranches = useLocalized(dojangBranches, BRANCH_WORDS)
+  const groups = km ? khmerGroups : divisions
+  const branches = km ? khmerBranches : dojangBranches
   const trialHref = freeClassHref({ age: program.cta.age })
 
   return (

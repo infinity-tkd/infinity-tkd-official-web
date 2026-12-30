@@ -64,9 +64,6 @@ export default function CommunityPage() {
     return localizeList(athleteSpotlights)
   }, [localizeList])
 
-  const localizedPromotions = React.useMemo(() => {
-    return localizeList(recentPromotions)
-  }, [localizeList])
 
   // Search and filter states
   const [coachSearch, setCoachSearch] = React.useState('')
@@ -532,7 +529,7 @@ export default function CommunityPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {localizedPromotions.map((promo) => (
+            {recentPromotions.map((promo) => (
               <Card3D key={promo.id} max={4} depth={3} className="h-full">
                 <div
                   className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between h-full"
