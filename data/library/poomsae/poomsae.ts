@@ -494,7 +494,7 @@ export const poomsaeItems: LibraryItem[] = [
         'Powerful front kicks immediately reverting to defensive blocks in back stance (Dwit-kubi)',
       ],
       dialecticRole:
-        'Explosive thunderous shockwave and steadfast composure; paired opposite Seon (Wind & Penetration).',
+        'Explosive thunderous shockwave and steadfast composure; paired opposite Son (Wind & Penetration).',
       flagPresence: false,
       trigramLines: [false, false, true],
       wangFloorPlanLines: {
@@ -625,12 +625,12 @@ export const poomsaeItems: LibraryItem[] = [
     philosophy:
       'Yield gracefully when faced with rigid force, then strike with sudden typhoon-like explosiveness.',
     taegeukPhilosophy: {
-      trigramName: 'Seon',
+      trigramName: 'Son',
       trigramSymbol: '☴',
       koreanTrigramName: '손 (巽 / 風)',
       naturalElement: 'Wind (Subtle, Yielding & Penetrating Force)',
       coreConcept:
-        'Seon symbolizes wind, sometimes gentle, sometimes forceful. Wind is yielding and penetrating, soothing and destructive; invisible and yet, manifesting. These characteristics are encompassed in Seon and seen in Taeguk five with actions that are subtle, but strong and pure.',
+        'Son symbolizes wind, sometimes gentle, sometimes forceful. Wind is yielding and penetrating, soothing and destructive; invisible and yet, manifesting. These characteristics are encompassed in Son and seen in Taeguk five with actions that are subtle, but strong and pure.',
       practitionerRank: 'Green Belt (6th – 5th Geup)',
       philosophicalDirective:
         'Students should endeavour to perform quick, flowing combinations when practising this poomsae. Yielding gracefully when faced with rigid force, then striking with sudden typhoon-like velocity. The direction of movement for Taeguk five follows the trigram representing Seon.',
@@ -675,7 +675,7 @@ export const poomsaeItems: LibraryItem[] = [
       kihapSteps: [20],
       executionPrinciples: [
         'Technique (기술): Hammerfist strike (Mejumeok Naeryo-chigi) must describe a wide circular trajectory; target elbow strikes (Palkup Pyojeok-chigi) must strike an open stationary palm without grasping.',
-        'Knowledge (지식): Trigram Seon (☴) has two solid Yang lines on top supported by a broken Um line beneath, symbolizing the vast wind sweeping across a yielding earth.',
+        'Knowledge (지식): Trigram Son (☴) has two solid Yang lines on top supported by a broken Um line beneath, symbolizing the vast wind sweeping across a yielding earth.',
         'Attitude (태도): Show tactical flexibility and effortless adaptability; yield gently to superior mass, then strike with irresistible gale force.',
         'Eye Focus (시선): Follow the arc of the hammerfist and fix gaze decisively onto target palm during side kick and elbow combinations.',
         'Posture & Balance (중심): Shift smoothly into Pyeonhiseogi ease stance and maintain low rooted centre of gravity when landing in Dwikkoa-seogi (crossed stance).',

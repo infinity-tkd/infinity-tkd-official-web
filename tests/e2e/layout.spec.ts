@@ -23,6 +23,8 @@ const PAGES = [
   '/locations/kouk-khleang-sen-sok',
   '/locations/olympic-stadium',
   '/about/facts',
+  '/charts',
+  '/korean-name',
   '/contact',
   '/free-class',
   '/collaborations',

@@ -59,6 +59,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/join-team', 0.7, 'monthly'),
     entry('/free-class', 0.9, 'monthly'),
     entry('/contact', 0.7, 'yearly'),
+    entry('/charts', 0.6, 'monthly'),
+    entry('/korean-name', 0.5, 'yearly'),
     entry('/blog', 0.85, 'weekly', latestPostDate),
     // Listed once there is an announcement (lib/indexing.ts), with the newest one's date.
     ...(isThinNews(newsItems.length) ? [] : [entry('/news', 0.7, 'weekly', newsItems[0]?.date)]),

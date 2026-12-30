@@ -16,6 +16,8 @@ const PAGES = [
   '/library/history',
   '/pricing',
   '/about/facts',
+  '/charts',
+  '/korean-name',
   '/locations',
   '/locations/kouk-khleang-sen-sok',
   '/contact',
