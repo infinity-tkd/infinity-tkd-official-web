@@ -5,6 +5,7 @@ import { BorderTrace } from '@/components/ui/BorderTrace'
 import { useLanguage } from '@/context/LanguageContext'
 import { dollars, fill, pricePerClass, type MembershipPrices } from '@/lib/membership'
 import { cn } from '@/lib/utils'
+import './PaymentChoices.css'
 
 /** Tiles in a row: matches grid-cols-5 below. */
 const PER_ROW = 5

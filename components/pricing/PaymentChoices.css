@@ -1,0 +1,26 @@
+/* Pay-ahead cards (components/pricing/PaymentChoices.tsx): the months fill in one after another, once. The free months
+   land last, with a small spring. */
+.month-tiles.is-filling .month-tile {
+  animation: month-fill 0.35s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--tile) * 45ms) backwards;
+}
+.month-tiles.is-filling .month-tile-free {
+  animation: month-free 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--tile) * 45ms + 120ms) backwards;
+}
+@keyframes month-fill {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes month-free {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .month-tiles.is-filling .month-tile {
+    animation: none;
+  }
+}

@@ -1,0 +1,78 @@
+/*
+ * Brain & Mind neural map (components/InfinityBrainAnimation.tsx). When the tab opens, the synapse
+ * lines draw out from the Infinity mark and the brain-region buttons fade in; each time a region is
+ * chosen, a signal runs out along its line twice, then the map rests. The component sets --len /
+ * --travel / --delay / --signal-delay (lengths in pixels).
+ */
+.bm-synapse {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: im-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--delay) forwards;
+  transition:
+    stroke 0.3s ease,
+    opacity 0.3s ease;
+}
+.bm-signal {
+  stroke-dasharray: 18 var(--len);
+  stroke-dashoffset: 18;
+  opacity: 0;
+  animation: bm-signal 1.4s cubic-bezier(0.4, 0, 0.2, 1) var(--signal-delay, 0.1s) 2 both;
+}
+.bm-node {
+  animation: bm-node-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+}
+.bm-pop {
+  animation: bm-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes bm-signal {
+  0% {
+    stroke-dashoffset: 18;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  75% {
+    stroke-dashoffset: var(--travel);
+    opacity: 1;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: var(--travel);
+    opacity: 0;
+  }
+}
+@keyframes bm-node-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes bm-pop {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-synapse {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .bm-signal {
+    display: none;
+  }
+  .bm-node,
+  .bm-pop {
+    animation: none;
+  }
+}

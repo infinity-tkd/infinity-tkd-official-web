@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { INFINITY_SYMBOL } from '@/components/InfinityLogo'
 import { cn } from '@/lib/utils'
+import './InfinityMotion.css'
 
 /** Outline length of each logo path in viewBox units (SVG getTotalLength), so each draws exactly once. */
 const LENGTHS = { left: 831.8, knot: 159.3, right: 831.9 } as const

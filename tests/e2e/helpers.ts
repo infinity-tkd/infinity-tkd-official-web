@@ -63,7 +63,8 @@ export function trackErrors(page: Page): string[] {
   })
   page.on('requestfailed', (request) => {
     const reason = request.failure()?.errorText ?? ''
-    if (/ERR_ABORTED/i.test(reason) || THIRD_PARTY.test(request.url())) return
+    // A request the browser drops because the reader has moved on: Chrome, Firefox and Safari each have their own words.
+    if (/ERR_ABORTED|NS_BINDING_ABORTED|Load request cancelled/i.test(reason) || THIRD_PARTY.test(request.url())) return
     errors.push(`requestfailed: ${request.url()} ${reason}`)
   })
   return errors
