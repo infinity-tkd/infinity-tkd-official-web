@@ -202,7 +202,16 @@ describe('the articles of the blog plan', () => {
     }
     assert.ok(year.includes(`$${ahead} for ${1 + longest.paidMonths + longest.freeMonths} months`), `paying ahead: $${ahead}`)
     assert.ok(text('choose-taekwondo-school-phnom-penh').includes(`${offer.year} dollars`), 'the school guide has an old total')
+
+    // The same sums in Khmer, with Khmer digits in the sentences.
+    const khmer = readFileSync('content/blog-km/taekwondo-cost-one-year.md', 'utf8')
+    const digits = (amount: number) => String(amount).replace(/\d/g, (digit) => '០១២៣៤៥៦៧៨៩'[Number(digit)])
+    for (const { join, month, year: total } of [offer, regular]) {
+      for (const part of [`$${join}`, `11 × $${month} = $${11 * month}`, `**$${total}**`, `$${12 * month}`, `${digits(total)} ដុល្លារ`]) assert.ok(khmer.includes(part), `the year's cost in Khmer does not say ${part}`)
+    }
+    for (const amount of [offer.join, offer.month, ahead]) assert.ok(khmer.includes(`${digits(amount)} ដុល្លារ`), `the year's cost in Khmer does not say ${digits(amount)}`)
   })
+
   it('claim nothing the owner has not confirmed', () => {
     const claims = /\b(\d+\+? (happy )?(students|members) (train|trust)|award[- ]winning|best (school|academy|dojang) in|certified instructors?|our students (say|tell)|\d{1,3} ?% of our|leading (academy|school)|number one)\b/i
     assert.deepEqual(problems(({ post }) => claims.test(plainText(post.content)) && `"${claims.exec(plainText(post.content))?.[0]}"`), [])

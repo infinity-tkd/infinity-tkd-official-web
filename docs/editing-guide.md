@@ -211,6 +211,11 @@ articles, and no native Khmer speaker is known to have read them. If you see a w
 Save. The fixed words on those pages (the buttons and the invitation to a free class) were written the same way. They
 are in the file `data/khmerArticle.ts`: ask a developer to change those.
 
+**Ten more are waiting, not published** (written the same way in December 2026): activities for children in Phnom Penh,
+activities after school, the cost of one year, what to bring, tying the belt, the belt system, confidence, when a child
+wants to quit, girls and women, and self-defence. Let somebody whose first language is Khmer read each one before you
+tick **Published**.
+
 **To correct one, or publish a new one:**
 
 1. Open **Writing > Blog posts in Khmer** and click the article. Keep the English post open in another tab.
