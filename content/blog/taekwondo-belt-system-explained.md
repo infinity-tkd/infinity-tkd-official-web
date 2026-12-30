@@ -34,7 +34,7 @@ Students under 15 receive a [Poom instead of a Dan](/blog/poom-vs-dan). It is th
 | Red | Candidate for Dan | Koryo |
 | Black | 1st Dan and up | Keumgang, Taebaek and beyond |
 
-What you train at each level is on the [belt journey](/belt-journey). You need no experience to start, and the [first class is free](/free-class).
+What you train at each level is on the [belt journey](/belt-journey), and the order of the belts is also a [free chart to print](/charts). You need no experience to start, and the [first class is free](/free-class).
 
 ## Who decides the colours?
 

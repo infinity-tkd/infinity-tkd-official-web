@@ -14,13 +14,15 @@ interface CtaBannerProps {
   secondary?: { href: string; label: ReactNode }
   /** On a phone: less air and no second line, for a page that has said it all above. */
   lowOnPhone?: boolean
+  /** h2 on a page that has no other heading between its title and this band. */
+  headingLevel?: 'h2' | 'h3'
 }
 
 /**
  * Dark call-to-action band used at the end of content pages. It is dark in both themes, so it
  * carries the `dark` class: its text uses the dark-surface colours (see globals.css).
  */
-export function CtaBanner({ eyebrow, title, description, href, label, secondary, lowOnPhone = false }: CtaBannerProps) {
+export function CtaBanner({ eyebrow, title, description, href, label, secondary, lowOnPhone = false, headingLevel: Heading = 'h3' }: CtaBannerProps) {
   return (
     <div className={cn('dark relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-white sm:p-12', lowOnPhone && 'max-sm:p-5')}>
       {/* With two actions the row needs more room, so it stacks until the large breakpoint. */}
@@ -33,7 +35,7 @@ export function CtaBanner({ eyebrow, title, description, href, label, secondary,
       >
         <div className="max-w-xl space-y-2">
           {eyebrow && <span className="block text-xs font-bold uppercase tracking-widest text-brand-red">{eyebrow}</span>}
-          <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">{title}</h3>
+          <Heading className="text-2xl sm:text-3xl font-black uppercase tracking-tight">{title}</Heading>
           {description && <p className={cn('text-sm font-light leading-relaxed text-zinc-400 sm:text-base', lowOnPhone && 'max-sm:hidden')}>{description}</p>}
         </div>
         <div className={cn('flex w-full flex-col gap-3 sm:w-auto sm:flex-row', secondary ? 'lg:shrink-0' : 'sm:shrink-0')}>

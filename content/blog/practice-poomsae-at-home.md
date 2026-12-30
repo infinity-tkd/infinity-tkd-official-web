@@ -21,7 +21,7 @@ Whether you also remember more is not settled. Future surgeons did: across [11 t
 
 ## A week with Taegeuk 1
 
-[Taegeuk Il Jang](/library/poomsae/taegeuk-1-il-jang) has 18 movements. This is how a new student could learn the order between two classes.
+[Taegeuk Il Jang](/library/poomsae/taegeuk-1-il-jang) has 18 movements, and all eight forms with their signs are on a [free chart](/charts) for the wall. This is how a new student could learn the order between two classes.
 
 | Day | What | Minutes |
 | --- | --- | --- |
