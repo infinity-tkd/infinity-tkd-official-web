@@ -20,8 +20,10 @@ import {
   Users,
   Zap,
 } from 'lucide-react'
-import { coachFaculty } from '@/data/coaches'
-import { collaborationsData } from '@/data/collaborations'
+import type { BeltRank } from '@/data/belts'
+import { BELT_WORDS } from '@/data/belts'
+import type { CoachProfile } from '@/data/coaches'
+import { PARTNER_WORDS, collaborationsData } from '@/data/collaborations'
 import { PartnerLogo } from '@/components/collaborations/PartnerLogo'
 import { TeamCards } from '@/components/team/TeamCards'
 import { InfinityLogo, INFINITY_SYMBOL } from '@/components/InfinityLogo'
@@ -35,22 +37,58 @@ import { CtaBanner } from '@/components/ui/CtaBanner'
 import { buttonStyles } from '@/components/ui/Button'
 import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
-import { beltProgression } from '@/data/belts'
 import { cn } from '@/lib/utils'
-import { ABOUT_KM } from '@/data/khmer/about'
-import { PLACES_KM } from '@/data/khmer/collaborations'
-import { sitePhoto } from '@/data/sitePhotos'
+import { PHOTO_WORDS, sitePhoto } from '@/data/sitePhotos'
+import type { MilestoneText } from '@/data/words/types'
+import { ABOUT_BOOK, PLACES_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
+import { useLocalized, useWords } from '@/lib/useWords'
+import { wordPack } from '@/lib/words'
 
 /** Chon Sovan, co-founder. */
 const FOUNDER_PHOTO = '/photos/chon-sovan-flying-kick.jpg'
 
 type AboutTab = 'story' | 'mind' | 'quad' | 'values' | 'tenets' | 'journey' | 'faculty'
 
-export default function AboutPage() {
-  const { t, localizeList, language } = useLanguage()
-  const say = useKhmer(ABOUT_KM)
-  const place = useKhmerWords(PLACES_KM)
+/** The milestones in the other languages, by year; their English is in the page below. */
+const MILESTONE_WORDS = wordPack<Record<string, MilestoneText>>({}, {
+  km: () => import('@/data/words/milestones.km'),
+  zh: () => import('@/data/words/milestones.zh'),
+  ko: () => import('@/data/words/milestones.ko'),
+})
+
+const TAB_NAMES = wordPack<Record<AboutTab, string>>(
+  {
+    journey: 'Our story',
+    faculty: 'Our team',
+    quad: 'Vision & mission',
+    values: '3 values',
+    tenets: '5 tenets',
+    mind: 'Brain & mind',
+    story: 'Our logo',
+  },
+  {
+    km: () => import('@/data/words/aboutTabs.km'),
+    zh: () => import('@/data/words/aboutTabs.zh'),
+    ko: () => import('@/data/words/aboutTabs.ko'),
+  }
+)
+
+export interface AboutPageProps {
+  /** The belts with the fields the colour guide shows (data/belts.ts), in English. */
+  belts: Pick<BeltRank, 'id' | 'name' | 'shortName' | 'koreanName' | 'rankTitle' | 'hex' | 'borderHex' | 'textColor' | 'meaning' | 'philosophy' | 'timeline'>[]
+  /** The coaches in the editor (content/coaches.json), in English. */
+  team: CoachProfile[]
+}
+
+export default function AboutPage({ belts, team }: AboutPageProps) {
+  const { t, language } = useLanguage()
+  const alts = useWords(PHOTO_WORDS)
+  const milestoneWords = useWords(MILESTONE_WORDS)
+  const tabNames = useWords(TAB_NAMES)
+  const partners = useLocalized(collaborationsData, PARTNER_WORDS)
+  const say = useKhmer(ABOUT_BOOK)
+  const place = useKhmerWords(PLACES_BOOK)
   const [activeTab, setActiveTab] = React.useState<AboutTab>('journey')
   /** The first view stands still: a fade would hold back what people came to read. Only a change of tab fades in. */
   const [switched, setSwitched] = React.useState(false)
@@ -59,7 +97,7 @@ export default function AboutPage() {
 
   // Belt marks come from the shared belt structure (data/belts.ts), so names, colours and
   // timelines always match the belt journey (in the visitor's language).
-  const beltPalette = localizeList(beltProgression).map((belt) => ({
+  const beltPalette = useLocalized(belts, BELT_WORDS).map((belt) => ({
     id: belt.id,
     name: belt.name,
     shortName: belt.shortName,
@@ -199,38 +237,6 @@ export default function AboutPage() {
         'Competing for Cambodia at a home SEA Games',
       ],
       icon: Award,
-      translations: {
-        km: {
-          title: 'មេដាយសំរិទ្ធសម្រាប់កម្ពុជា ក្នុងស៊ីហ្គេម',
-          subtitle: 'Freestyle Poomsae · ស៊ីហ្គេម ២០២៣ ភ្នំពេញ',
-          desc: 'មុនពេលបង្កើត អុីនហ្វីនីធី តេក្វាន់ដូ ស្ថាបនិកទាំងពីររូបបានប្រកួតតំណាងកម្ពុជាក្នុងព្រឹត្តិការណ៍ស៊ីហ្គេមឆ្នាំ ២០២៣ នៅភ្នំពេញ។ Keo Moni ទទួលបានមេដាយសំរិទ្ធក្នុងវិញ្ញាសា Freestyle Poomsae បុគ្គលបុរស ហើយ Keo Moni និង Chon Sovan ទទួលបានមេដាយសំរិទ្ធជាមួយក្រុម Freestyle Poomsae ចម្រុះរបស់កម្ពុជា។',
-          highlights: [
-            'Keo Moni៖ មេដាយសំរិទ្ធ Freestyle Poomsae បុគ្គលបុរស',
-            'Keo Moni & Chon Sovan៖ មេដាយសំរិទ្ធ Freestyle Poomsae ក្រុមចម្រុះ',
-            'ប្រកួតតំណាងកម្ពុជាក្នុងស៊ីហ្គេមដែលធ្វើនៅលើទឹកដីកម្ពុជា',
-          ],
-        },
-        zh: {
-          title: '为柬埔寨夺得东南亚运动会铜牌',
-          subtitle: '自由品势 · 2023年金边东南亚运动会',
-          desc: '在创办无限跆拳道之前，两位创始人代表柬埔寨出战2023年金边东南亚运动会。Keo Moni 获得男子个人自由品势铜牌，Keo Moni 与 Chon Sovan 随柬埔寨混合团体自由品势队获得铜牌。',
-          highlights: [
-            'Keo Moni：男子个人自由品势铜牌',
-            'Keo Moni 与 Chon Sovan：混合团体自由品势铜牌',
-            '在本土举办的东南亚运动会上代表柬埔寨出战',
-          ],
-        },
-        ko: {
-          title: '동남아시안게임 캄보디아 동메달',
-          subtitle: '자유품새 · 2023 프놈펜 동남아시안게임',
-          desc: '인피니티 태권도 창립 이전, 두 창립자는 2023년 프놈펜 동남아시안게임에 캄보디아 대표로 출전했습니다. 케오 모니는 남자 개인 자유품새 동메달을, 케오 모니와 촌 소반은 캄보디아 혼성 단체 자유품새 동메달을 획득했습니다.',
-          highlights: [
-            '케오 모니: 남자 개인 자유품새 동메달',
-            '케오 모니 & 촌 소반: 혼성 단체 자유품새 동메달',
-            '자국에서 열린 동남아시안게임 캄보디아 대표 출전',
-          ],
-        },
-      },
     },
     {
       year: '2025',
@@ -248,30 +254,6 @@ export default function AboutPage() {
         'Recognized and freestyle poomsae at the core',
       ],
       icon: Flame,
-      translations: {
-        km: {
-          title: 'ការបង្កើត អុីនហ្វីនីធី តេក្វាន់ដូ',
-          subtitle: 'ភ្នំពេញ · ថ្ងៃទី ១៦ ខែសីហា ឆ្នាំ ២០២៥',
-          desc: 'Keo Moni និង Chon Sovan បានបង្កើត អុីនហ្វីនីធី តេក្វាន់ដូ នៅភ្នំពេញ នៅថ្ងៃទី ១៦ ខែសីហា ឆ្នាំ ២០២៥ ដោយផ្តោតការហ្វឹកហាត់លើ Poomsae ផ្លូវការ និង Freestyle Poomsae។',
-          highlights: [
-            'បង្កើតឡើងនៅរាជធានីភ្នំពេញ ប្រទេសកម្ពុជា',
-            'ដឹកនាំដោយអ្នកឈ្នះមេដាយស៊ីហ្គេមពីររូប',
-            'Poomsae ផ្លូវការ និង Freestyle Poomsae ជាស្នូល',
-          ],
-        },
-        zh: {
-          title: '无限跆拳道正式创立',
-          subtitle: '金边 · 2025年8月16日',
-          desc: 'Keo Moni 与 Chon Sovan 于2025年8月16日在金边创办无限跆拳道，以公认品势与自由品势为训练核心。',
-          highlights: ['创立于柬埔寨金边', '由两位东南亚运动会奖牌得主带领', '以公认品势与自由品势为核心'],
-        },
-        ko: {
-          title: '인피니티 태권도 창립',
-          subtitle: '프놈펜 · 2025년 8월 16일',
-          desc: '케오 모니와 촌 소반이 2025년 8월 16일 프놈펜에 인피니티 태권도를 창립하고, 공인품새와 자유품새를 수련의 중심에 두었습니다.',
-          highlights: ['캄보디아 프놈펜에서 창립', '동남아시안게임 메달리스트 2인이 지도', '공인품새와 자유품새 중심의 수련'],
-        },
-      },
     },
     {
       year: '2026',
@@ -289,30 +271,6 @@ export default function AboutPage() {
         'Class times on the Locations page',
       ],
       icon: Building2,
-      translations: {
-        km: {
-          title: 'សាខាពីរនៅភ្នំពេញ',
-          subtitle: 'គោកឃ្លាង · ពហុកីឡដ្ឋានជាតិអូឡាំពិក',
-          desc: 'បច្ចុប្បន្ន អុីនហ្វីនីធី តេក្វាន់ដូ បង្រៀននៅសាខាពីរ៖ ថ្នាក់ថ្ងៃធ្វើការ និងចុងសប្តាហ៍នៅទីស្នាក់ការកណ្តាលគោកឃ្លាង ខណ្ឌសែនសុខ និងថ្នាក់ចុងសប្តាហ៍នៅបរិវេណពហុកីឡដ្ឋានជាតិអូឡាំពិក។',
-          highlights: [
-            'ទីស្នាក់ការកណ្តាលគោកឃ្លាង៖ ថ្នាក់ពីថ្ងៃអង្គារ ដល់ថ្ងៃអាទិត្យ',
-            'សាខាអូឡាំពិក៖ ថ្នាក់ថ្ងៃសៅរ៍ និងថ្ងៃអាទិត្យ',
-            'ម៉ោងសិក្សាមាននៅទំព័រទីតាំង',
-          ],
-        },
-        zh: {
-          title: '金边两座道馆',
-          subtitle: '克良总馆 · 奥林匹克体育场',
-          desc: '无限跆拳道目前在两个校区授课：森速区克良总馆的工作日与周末班，以及国家奥林匹克体育场综合区的周末班。',
-          highlights: ['克良总馆：周二至周日上课', '奥林匹克校区：周六与周日上课', '具体课程时间请见校区页面'],
-        },
-        ko: {
-          title: '프놈펜 2개 지점 운영',
-          subtitle: '콕클레앙 본관 · 올림픽 스타디움',
-          desc: '현재 인피니티 태권도는 두 지점에서 수업합니다. 센속 구 콕클레앙 본관의 평일반과 주말반, 그리고 국가 올림픽 스타디움 단지의 주말반입니다.',
-          highlights: ['콕클레앙 본관: 화~일 수업', '올림픽 지점: 토·일 수업', '수업 시간은 지점 안내 페이지 참고'],
-        },
-      },
     },
     {
       year: '2028+',
@@ -330,73 +288,49 @@ export default function AboutPage() {
         'One day, a Cambodian athlete at the Olympic Games',
       ],
       icon: Rocket,
-      translations: {
-        km: {
-          title: 'គោលដៅរបស់យើង',
-          subtitle: 'ខ្សែក្រវាត់ខ្មៅ ១,០០០ នាក់ និងអត្តពលិកលើឆាកពិភពលោក',
-          desc: 'យើងចង់ជួយសិស្ស ១,០០០ នាក់នៅកម្ពុជាឱ្យទទួលបានខ្សែក្រវាត់ខ្មៅ Kukkiwon Dan និងចង់ឃើញអត្តពលិកកម្ពុជាប្រកួត និងឈ្នះក្នុងព្រឹត្តិការណ៍ World Taekwondo។',
-          highlights: [
-            'ខ្សែក្រវាត់ខ្មៅ Kukkiwon Dan ១,០០០ នាក់នៅកម្ពុជា',
-            'សិស្សកម្ពុជាក្នុងការប្រកួតអន្តរជាតិ',
-            'ថ្ងៃណាមួយ អត្តពលិកកម្ពុជាម្នាក់ក្នុងកីឡាអូឡាំពិក',
-          ],
-        },
-        zh: {
-          title: '我们的目标',
-          subtitle: '1,000名黑带，以及走上世界赛场的运动员',
-          desc: '我们希望帮助柬埔寨的1,000名学员取得国技院黑带段位，也希望看到柬埔寨运动员在世界跆拳道联盟的赛事中参赛并获胜。',
-          highlights: ['在柬埔寨培养1,000名国技院黑带', '柬埔寨学员参加国际比赛', '有一天，柬埔寨运动员站上奥运会赛场'],
-        },
-        ko: {
-          title: '우리의 목표',
-          subtitle: '유단자 1,000명, 그리고 세계 무대에 서는 선수',
-          desc: '캄보디아의 수련생 1,000명이 국기원 단증을 받도록 돕고, 캄보디아 선수들이 세계태권도연맹 대회에서 경기하고 승리하는 모습을 보고자 합니다.',
-          highlights: ['캄보디아의 국기원 유단자 1,000명', '국제 대회에 출전하는 캄보디아 수련생', '언젠가 올림픽에 서는 캄보디아 선수'],
-        },
-      },
     },
   ]
 
   const allTabs = [
               {
                 id: 'journey',
-                label: language === 'zh' ? '我们的故事' : language === 'ko' ? '우리 이야기' : say('Our story'),
+                label: tabNames.journey,
                 icon: Milestone,
               },
               {
                 id: 'faculty',
-                label: language === 'km' ? 'គណៈគ្រូបង្វឹក' : language === 'zh' ? '教练团队' : language === 'ko' ? '지도진' : say('Our team'),
+                label: tabNames.faculty,
                 icon: Users,
               },
               {
                 id: 'quad',
-                label: language === 'km' ? 'ចក្ខុវិស័យ & បេសកកម្ម' : language === 'zh' ? '愿景与使命' : language === 'ko' ? '비전 및 사명' : 'Vision & mission',
+                label: tabNames.quad,
                 icon: Target,
               },
               {
                 id: 'values',
-                label: language === 'km' ? 'គុណតម្លៃ ៣' : language === 'zh' ? '三个价值观' : language === 'ko' ? '세 가지 가치' : '3 values',
+                label: tabNames.values,
                 icon: Flame,
               },
               {
                 id: 'tenets',
-                label: language === 'km' ? 'វិន័យ ៥' : language === 'zh' ? '跆拳道五大精神' : language === 'ko' ? '태권도 5대 정신' : '5 tenets',
+                label: tabNames.tenets,
                 icon: Shield,
               },
               {
                 id: 'mind',
-                label: language === 'km' ? 'ខួរក្បាល & ចិត្ត' : language === 'zh' ? '大脑与心' : language === 'ko' ? '뇌와 마음' : 'Brain & mind',
+                label: tabNames.mind,
                 icon: Brain,
               },
               {
                 id: 'story',
-                label: language === 'km' ? 'និមិត្តសញ្ញា' : language === 'zh' ? '标志' : language === 'ko' ? '로고' : say('Our logo'),
+                label: tabNames.story,
                 icon: Compass,
               },
   ] as { id: AboutTab; label: string; icon: React.ElementType }[]
 
   // The team shows as soon as the editor holds one real profile ("Coaches and team", content/coaches.json).
-  const tabs = allTabs.filter((tab) => tab.id !== 'faculty' || coachFaculty.length > 0)
+  const tabs = allTabs.filter((tab) => tab.id !== 'faculty' || team.length > 0)
 
   // Switching section from deep inside a long one brings the new section's top into view.
   const selectTab = (tab: AboutTab) => {
@@ -708,18 +642,7 @@ export default function AboutPage() {
         {/* ================================================================== */}
         {activeTab === 'journey' &&
           (() => {
-            const getLocalizedMilestone = (m: (typeof milestones)[0]) => {
-              if (language === 'en') return m
-              const trans = m.translations?.[language]
-              if (!trans) return m
-              return {
-                ...m,
-                title: trans.title || m.title,
-                subtitle: trans.subtitle || m.subtitle,
-                desc: trans.desc || m.desc,
-                highlights: trans.highlights || m.highlights,
-              }
-            }
+            const getLocalizedMilestone = (m: (typeof milestones)[0]) => ({ ...m, ...milestoneWords[m.year] })
             const currentIndex = Math.max(0, milestones.findIndex((m) => m.year === selectedEraYear))
             const currentM = getLocalizedMilestone(milestones[currentIndex])
 
@@ -759,7 +682,7 @@ export default function AboutPage() {
                 <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 md:order-first md:col-span-6">
                   <PhotoOrPlate
                     src={FOUNDER_PHOTO}
-                    alt={sitePhoto(FOUNDER_PHOTO)?.alt[language] ?? ''}
+                    alt={alts[FOUNDER_PHOTO] ?? sitePhoto(FOUNDER_PHOTO)?.alt ?? ''}
                     sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
                     className="h-full w-full object-cover"
                   />
@@ -938,14 +861,14 @@ export default function AboutPage() {
               accent={t.about.facultyTitle2}
               description={t.about.facultySubtitle}
             />
-            <TeamCards team={coachFaculty} className="mt-10" />
+            <TeamCards team={team} className="mt-10" />
           </section>
         )}
       </div>
 
       <div className="container mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6 lg:px-8">
         <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-[16/9]">
-          <PhotoOrPlate src="/photos/three-black-belts.jpg" alt={sitePhoto('/photos/three-black-belts.jpg')?.alt[language] ?? ''} sizes="(min-width: 1152px) 1088px, (min-width: 640px) 100vw, 133vw" className="h-full w-full object-cover object-[50%_20%]" />
+          <PhotoOrPlate src="/photos/three-black-belts.jpg" alt={alts['/photos/three-black-belts.jpg'] ?? sitePhoto('/photos/three-black-belts.jpg')?.alt ?? ''} sizes="(min-width: 1152px) 1088px, (min-width: 640px) 100vw, 133vw" className="h-full w-full object-cover object-[50%_20%]" />
         </div>
       </div>
 
@@ -974,7 +897,7 @@ export default function AboutPage() {
           </div>
 
           <SafeGrid className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" isolateItems>
-            {collaborationsData.slice(0, 4).map((partner) => (
+            {partners.slice(0, 4).map((partner) => (
               <Link
                 key={partner.id}
                 href="/collaborations"
@@ -982,11 +905,11 @@ export default function AboutPage() {
               >
                 <PartnerLogo partner={partner} size={48} />
                 <h3 className="mt-4 text-sm font-black leading-snug lg:min-h-[2.75em] uppercase tracking-tight text-zinc-900 dark:text-white">
-                  {language === 'en' ? partner.name : partner.translations[language].name}
+                  {partner.name}
                 </h3>
-                <p className="mt-0.5 text-xs text-zinc-500">{language === 'en' ? partner.kind : partner.translations[language].kind}</p>
+                <p className="mt-0.5 text-xs text-zinc-500">{partner.kind}</p>
                 <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {language === 'en' ? partner.summary : partner.translations[language].summary}
+                  {partner.summary}
                 </p>
                 <div className="mt-auto flex items-center justify-between pt-4 text-xs text-zinc-500">
                   <span>{place(partner.place)}</span>

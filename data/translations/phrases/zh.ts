@@ -79,6 +79,7 @@ export const PHRASES_ZH: Readonly<Record<string, string>> = {
   'Belt tests, events and announcements': '升带考核、活动与公告',
   'Articles and training guides': '文章与训练指南',
   'Try Again': '重试',
+  'The page could not load': '页面无法加载',
   'Return to Homepage': '返回首页',
   'See our classes': '查看课程',
   'Go to': '前往',
@@ -266,6 +267,7 @@ export const PHRASES_ZH: Readonly<Record<string, string>> = {
   'View Dojang Branches': '查看道馆校区',
 
   // BRAIN_KM
+  'How we train it': '训练方法',
   'Brain and mind': '大脑与心智',
   'What training does': '训练带给',
   'for the mind': '大脑的益处',

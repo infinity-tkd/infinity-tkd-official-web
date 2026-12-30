@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { ThemeProvider } from '@/components/ThemeProvider'
-import { ErrorScreen } from '@/components/ErrorScreen'
+import { ErrorScreenLater } from '@/components/ErrorScreenLater'
 import './globals.css'
 
 export default function GlobalError({
@@ -22,7 +22,7 @@ export default function GlobalError({
       <body className="bg-black text-white antialiased font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <LanguageProvider>
-            <ErrorScreen code="500" reset={reset} />
+            <ErrorScreenLater code="500" reset={reset} />
           </LanguageProvider>
         </ThemeProvider>
       </body>

@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { useTheme } from 'next-themes'
 import { Sun, Moon } from 'lucide-react'
-import { SITE_KM } from '@/data/khmer/site'
+import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
 
 const buttonClass =
@@ -11,7 +11,7 @@ const buttonClass =
 
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
-  const say = useKhmer(SITE_KM)
+  const say = useKhmer(SITE_BOOK)
   const [mounted, setMounted] = React.useState(false)
 
   React.useEffect(() => {

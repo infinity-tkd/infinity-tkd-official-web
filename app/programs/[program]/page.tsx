@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ProgramPageClient } from '@/components/programs/ProgramPageClient'
 import { studentAgeDivisions } from '@/data/ageDivisions'
+import { englishOnly } from '@/data/contentWords'
 import { membership } from '@/data/pricing'
 import { PROGRAMS, PROGRAM_IDS, programPath, type ProgramId } from '@/data/programs'
 import { getAnswerEntry, questionLink } from '@/lib/answers'
@@ -57,7 +58,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ progra
       ))}
       <ProgramPageClient
         program={program}
-        divisions={divisions}
+        divisions={englishOnly(divisions)}
         answer={answer}
         questionLinks={program.questions.map(questionLink)}
         prices={membershipPrices(membership)}

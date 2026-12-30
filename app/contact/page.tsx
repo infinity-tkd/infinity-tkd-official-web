@@ -39,10 +39,11 @@ import { useCarriedForm } from '@/lib/useCarriedForm'
 import { useEarlyForm } from '@/lib/earlyTyping'
 import { siteSettings } from '@/config/siteSettings'
 import { FREE_TRIAL_HREF, MESSAGING_LINKS, TELEGRAM_HANDLE } from '@/config/navigation'
-import { dojangBranches } from '@/data/locations'
+import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
-import { HEARD_FROM, HEARD_QUESTION } from '@/data/heardFrom'
+import { HEARD_FROM, HEARD_WORDS } from '@/data/heardFrom'
 import { fill } from '@/lib/membership'
+import { useLocalized, useWords } from '@/lib/useWords'
 import { rememberedVisitSource } from '@/lib/visitSource'
 
 function TikTokIcon({ className }: { className?: string }) {
@@ -151,7 +152,8 @@ function ContactQueryPrefill({ onParams }: { onParams: (params: URLSearchParams)
 function ContactContent() {
   const { t, language, localizeList } = useLanguage()
   const c = t.contact
-  const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
+  const heard = useWords(HEARD_WORDS)
+  const branches = useLocalized(dojangBranches, BRANCH_WORDS)
 
   const [formData, setFormData] = useCarriedForm('contact', EMPTY_FORM)
   const { formRef, ready } = useEarlyForm(setFormData)
@@ -496,7 +498,7 @@ function ContactContent() {
 
                   <div className="space-y-1.5">
                     <label htmlFor="contact-heard" className="block text-sm font-bold leading-snug text-zinc-900 dark:text-white">
-                      {HEARD_QUESTION[language].label}
+                      {heard.question}
                     </label>
                     <div className="relative">
                       <select
@@ -506,10 +508,10 @@ function ContactContent() {
                         onChange={(e) => setFormData({ ...formData, heard: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl pl-4 pr-11 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/50 transition-all text-zinc-700 dark:text-zinc-300 appearance-none text-ellipsis"
                       >
-                        <option value="">{HEARD_QUESTION[language].none}</option>
+                        <option value="">{heard.none}</option>
                         {HEARD_FROM.map((answer) => (
                           <option key={answer.value} value={answer.value}>
-                            {answer.label[language]}
+                            {heard.answers[answer.value] ?? answer.label}
                           </option>
                         ))}
                       </select>

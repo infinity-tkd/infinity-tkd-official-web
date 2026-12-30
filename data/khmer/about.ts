@@ -148,6 +148,7 @@ export const ABOUT_KM = {
 
 /** Khmer for the "Brain & mind" part (components/InfinityBrainAnimation.tsx). */
 export const BRAIN_KM = {
+  'How we train it': 'របៀបដែលយើងហ្វឹកហាត់',
   'Brain and mind': 'ខួរក្បាល និងចិត្ត',
   'What training does': 'អ្វីដែលការហ្វឹកហាត់ផ្តល់',
   'for the mind': 'ដល់ចិត្ត',

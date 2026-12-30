@@ -29,8 +29,12 @@ import { FormSent } from '@/components/ui/FormSent'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCarriedForm } from '@/lib/useCarriedForm'
 import { useEarlyForm } from '@/lib/earlyTyping'
-import { INCUBATOR_KM } from '@/data/khmer/forms'
+import type { INCUBATOR_KM } from '@/data/khmer/forms'
+import { INCUBATOR_BOOK } from '@/data/khmer/books'
+import type { TrackText } from '@/data/words/types'
 import { useKhmer, type Phrase } from '@/lib/useKhmer'
+import { useLocalized } from '@/lib/useWords'
+import { wordPack } from '@/lib/words'
 
 interface IncubatorTrack {
   id: string
@@ -40,10 +44,16 @@ interface IncubatorTrack {
   description: string
   /** Examples to start from, not things we promise. */
   ideas: string[]
-  translations: Record<'km' | 'zh' | 'ko', { title: string; description: string; ideas: string[] }>
 }
 
-const tracks: IncubatorTrack[] = [
+/** The three kinds of project in the other languages, by id. */
+const TRACK_WORDS = wordPack<Record<string, TrackText>>({}, {
+  km: () => import('@/data/words/incubator.km'),
+  zh: () => import('@/data/words/incubator.zh'),
+  ko: () => import('@/data/words/incubator.ko'),
+})
+
+const TRACKS: IncubatorTrack[] = [
   {
     id: 'community',
     title: 'Community Taekwondo',
@@ -51,23 +61,6 @@ const tracks: IncubatorTrack[] = [
     icon: Heart,
     description: 'Bring Taekwondo to people who have not tried it yet: a school, a neighbourhood or a group of friends.',
     ideas: ['A first Taekwondo class at your school', 'A self-defence morning for teenagers', 'A Taekwondo day in your neighbourhood'],
-    translations: {
-      km: {
-        title: 'តេក្វាន់ដូសម្រាប់សហគមន៍',
-        description: 'នាំតេក្វាន់ដូទៅកាន់អ្នកដែលមិនទាន់បានសាកល្បង៖ សាលារៀន សង្កាត់ ឬក្រុមមិត្តភក្តិ។',
-        ideas: ['ថ្នាក់តេក្វាន់ដូដំបូងនៅសាលារបស់អ្នក', 'ព្រឹកការពារខ្លួនសម្រាប់យុវវ័យ', 'ទិវាតេក្វាន់ដូនៅសង្កាត់របស់អ្នក'],
-      },
-      zh: {
-        title: '社区跆拳道',
-        description: '把跆拳道带给还没有接触过的人：学校、社区或一群朋友。',
-        ideas: ['在您的学校办第一堂跆拳道课', '为青少年办一个护身术上午', '在您的社区办一天跆拳道活动'],
-      },
-      ko: {
-        title: '지역사회 태권도',
-        description: '학교, 동네, 친구들처럼 아직 태권도를 해 보지 못한 사람들에게 태권도를 전합니다.',
-        ideas: ['학교에서 여는 첫 태권도 수업', '청소년을 위한 호신술 오전 수업', '동네에서 여는 태권도의 날'],
-      },
-    },
   },
   {
     id: 'science',
@@ -76,23 +69,6 @@ const tracks: IncubatorTrack[] = [
     icon: Activity,
     description: 'Ask a question about how we kick, stretch or recover, test it in training and share what you find.',
     ideas: ['Film a kick on your phone and compare hip, knee and ankle', 'Test one stretch for a month and measure your kick height', 'Make a warm-up guide for younger students'],
-    translations: {
-      km: {
-        title: 'វិទ្យាសាស្ត្រតេក្វាន់ដូ',
-        description: 'សួរសំណួរអំពីរបៀបដែលយើងទាត់ បត់បែនខ្លួន ឬស្តារកម្លាំង សាកល្បងវាក្នុងការហ្វឹកហាត់ ហើយចែករំលែកអ្វីដែលអ្នករកឃើញ។',
-        ideas: ['ថតការទាត់ដោយទូរស័ព្ទ ហើយប្រៀបធៀបត្រគាក ជង្គង់ និងកជើង', 'សាកល្បងការបត់បែនមួយរយៈពេលមួយខែ ហើយវាស់កម្ពស់ទាត់', 'ធ្វើការណែនាំកម្តៅសាច់ដុំសម្រាប់សិស្សតូចៗ'],
-      },
-      zh: {
-        title: '跆拳道科学',
-        description: '针对踢腿、拉伸或恢复提出一个问题，在训练中验证，并分享您的发现。',
-        ideas: ['用手机拍下踢腿，比较髋、膝、踝的动作', '坚持一个拉伸动作一个月，测量踢腿高度', '为低龄学员制作一份热身指南'],
-      },
-      ko: {
-        title: '태권도 과학',
-        description: '발차기, 스트레칭, 회복에 대한 질문을 정하고 훈련에서 확인한 뒤 알게 된 것을 나눕니다.',
-        ideas: ['휴대폰으로 발차기를 찍어 골반, 무릎, 발목 비교하기', '한 가지 스트레칭을 한 달 동안 하고 발차기 높이 재 보기', '어린 수련생을 위한 준비운동 안내서 만들기'],
-      },
-    },
   },
   {
     id: 'events',
@@ -101,23 +77,6 @@ const tracks: IncubatorTrack[] = [
     icon: CalendarDays,
     description: 'Plan and run an event at the dojang, from the first idea to the last bow.',
     ideas: ['A poomsae day for your branch', 'A demonstration for parents', 'A freestyle kick session with music'],
-    translations: {
-      km: {
-        title: 'ព្រឹត្តិការណ៍នៅដូជាំង',
-        description: 'រៀបចំ និងដឹកនាំព្រឹត្តិការណ៍មួយនៅដូជាំង ចាប់ពីគំនិតដំបូងរហូតដល់ការគោរពចុងក្រោយ។',
-        ideas: ['ទិវា Poomsae សម្រាប់សាខារបស់អ្នក', 'ការសម្តែងសម្រាប់ឪពុកម្តាយ', 'វគ្គទាត់ Freestyle ជាមួយភ្លេង'],
-      },
-      zh: {
-        title: '道馆活动',
-        description: '在道馆策划并举办一次活动，从第一个想法到最后一次敬礼。',
-        ideas: ['为您的校区办一天品势活动', '为家长办一场表演', '配合音乐的自由踢腿练习'],
-      },
-      ko: {
-        title: '도장 행사',
-        description: '첫 아이디어부터 마지막 인사까지, 도장 행사를 직접 기획하고 진행합니다.',
-        ideas: ['지점 품새의 날', '학부모를 위한 시범', '음악에 맞춘 자유 발차기 시간'],
-      },
-    },
   },
 ]
 
@@ -151,7 +110,8 @@ const incubationSteps: { step: string; title: Text; desc: Text }[] = [
 
 export default function IncubatorPage() {
   const { t, language } = useLanguage()
-  const say = useKhmer(INCUBATOR_KM)
+  const say = useKhmer(INCUBATOR_BOOK)
+  const tracks = useLocalized(TRACKS, TRACK_WORDS)
   const [submitted, setSubmitted] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   // The words are chosen when they are shown, so they follow the language when it changes. The server answers in English.
@@ -162,7 +122,7 @@ export default function IncubatorPage() {
     beltRank: 'Blue Belt',
     phone: '',
     email: '',
-    track: tracks[0].title,
+    track: TRACKS[0].title,
     title: '',
     summary: '',
     hp_security_token: '',
@@ -349,7 +309,6 @@ export default function IncubatorPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {tracks.map((track) => {
             const Icon = track.icon
-            const text = language === 'en' ? track : track.translations[language]
 
             return (
               <Card3D key={track.id} max={5} depth={4} className="h-full">
@@ -362,21 +321,21 @@ export default function IncubatorPage() {
                     </div>
 
                     <h3 className="text-xl sm:text-2xl font-black uppercase text-zinc-900 dark:text-white tracking-tight mb-1">
-                      {text.title}
+                      {track.title}
                     </h3>
                     <span lang="ko" className="text-xs font-bold text-brand-red uppercase tracking-wider block mb-3">
                       {track.koreanTitle}
                     </span>
 
                     <p className="text-[13px] sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                      {text.description}
+                      {track.description}
                     </p>
 
                     <div className="space-y-2 mb-6">
                       <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 block">
                         {say('Ideas to start from')}
                       </span>
-                      {text.ideas.map((idea) => (
+                      {track.ideas.map((idea) => (
                         <div key={idea} className="flex items-start gap-2 text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-red" aria-hidden="true" />
                           <span>{idea}</span>
@@ -523,9 +482,10 @@ export default function IncubatorPage() {
                   onChange={(e) => setFormData({ ...formData, track: e.target.value })}
                   className="w-full bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-base lg:text-sm focus:outline-none focus:border-brand-red text-zinc-700 dark:text-zinc-300"
                 >
-                  {tracks.map((track) => (
+                  {/* The academy receives the English name, whatever language the form is read in. */}
+                  {TRACKS.map((track, i) => (
                     <option key={track.id} value={track.title}>
-                      {language === 'en' ? track.title : track.translations[language].title}
+                      {tracks[i].title}
                     </option>
                   ))}
                 </select>

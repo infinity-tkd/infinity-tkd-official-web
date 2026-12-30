@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { ErrorScreen } from '@/components/ErrorScreen'
+import { ErrorScreenLater } from '@/components/ErrorScreenLater'
 
 export default function Error({
   error,
@@ -15,5 +15,5 @@ export default function Error({
     console.error('Infinity Taekwondo page error:', error)
   }, [error])
 
-  return <ErrorScreen code="500" reset={reset} />
+  return <ErrorScreenLater code="500" reset={reset} />
 }

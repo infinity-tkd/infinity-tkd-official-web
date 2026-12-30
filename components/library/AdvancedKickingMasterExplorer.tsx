@@ -34,7 +34,7 @@ import {
 import type { LibraryItem } from '@/data/library/types'
 import { badgeColors } from '@/lib/color'
 import { useLanguage } from '@/context/LanguageContext'
-import { LEVELS_KM } from '@/data/khmer/library'
+import { LEVELS_BOOK } from '@/data/khmer/books'
 import { useKhmerWords } from '@/lib/useKhmer'
 import {
   getAdvancedKickingOverview,
@@ -53,7 +53,7 @@ type DetailTabType = 'overview' | 'process' | 'drills' | 'mistakes' | 'applicati
 
 export function AdvancedKickingMasterExplorer({ items }: AdvancedKickingMasterExplorerProps) {
   const { language } = useLanguage()
-  const word = useKhmerWords(LEVELS_KM)
+  const word = useKhmerWords(LEVELS_BOOK)
   const lang = language as 'en' | 'km' | 'zh' | 'ko'
   const t = kickingAdvancedI18n[lang] || kickingAdvancedI18n.en
 

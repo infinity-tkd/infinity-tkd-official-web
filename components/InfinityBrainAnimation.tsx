@@ -7,8 +7,13 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
 import { useLanguage } from '@/context/LanguageContext'
 import { cn } from '@/lib/utils'
-import { BRAIN_KM } from '@/data/khmer/about'
+import type { BRAIN_KM } from '@/data/khmer/about'
+import { BRAIN_BOOK } from '@/data/khmer/books'
 import { useKhmer, type Phrase } from '@/lib/useKhmer'
+import type { BrainText } from '@/data/words/types'
+import { useWords } from '@/lib/useWords'
+import { wordPack } from '@/lib/words'
+import './InfinityBrainAnimation.css'
 
 /**
  * Region positions on an 800 x 400 grid, read as percentages of the map (x / 800, y / 400). The
@@ -28,12 +33,14 @@ interface BrainNode {
   /** One thing we do in class that trains it. */
   practice: string
   icon: React.ElementType
-  translations: {
-    km: { name: string; region: string; desc: string; practice: string }
-    zh: { name: string; region: string; desc: string; practice: string }
-    ko: { name: string; region: string; desc: string; practice: string }
-  }
 }
+
+/** The regions in the other languages, by id. */
+const BRAIN_WORDS = wordPack<Record<string, BrainText>>({}, {
+  km: () => import('@/data/words/brain.km'),
+  zh: () => import('@/data/words/brain.zh'),
+  ko: () => import('@/data/words/brain.ko'),
+})
 
 const brainNodes: BrainNode[] = [
   {
@@ -46,26 +53,6 @@ const brainNodes: BrainNode[] = [
     desc: 'The front of the brain helps you plan, remember what comes next and ignore distractions. You use it when you learn a new poomsae.',
     practice: 'Learn a form in small parts, then perform it from start to finish without help.',
     icon: Target,
-    translations: {
-      km: {
-        name: 'ខួរក្បាលផ្នែកខាងមុខ (Prefrontal Cortex)',
-        region: 'ការផ្តោតអារម្មណ៍ និងការចងចាំ',
-        desc: 'ផ្នែកខាងមុខនៃខួរក្បាលជួយអ្នករៀបចំផែនការ ចងចាំអ្វីដែលត្រូវធ្វើបន្ទាប់ និងមិនរំខានដោយអ្វីផ្សេង។ អ្នកប្រើវានៅពេលរៀន Poomsae ថ្មី។',
-        practice: 'រៀន Poomsae ម្តងមួយផ្នែកតូចៗ បន្ទាប់មកធ្វើពីដើមដល់ចប់ដោយខ្លួនឯង។',
-      },
-      zh: {
-        name: '前额叶皮层 (Prefrontal Cortex)',
-        region: '专注与记忆',
-        desc: '大脑前部帮助您计划、记住下一个动作并排除干扰。学习新品势时就会用到它。',
-        practice: '把品势分成小段来学，再独立从头到尾完整做一遍。',
-      },
-      ko: {
-        name: '전두엽 (Prefrontal Cortex)',
-        region: '집중과 기억',
-        desc: '뇌의 앞부분은 계획하고, 다음 동작을 기억하고, 방해를 무시하도록 돕습니다. 새 품새를 배울 때 쓰입니다.',
-        practice: '품새를 짧게 나누어 익힌 뒤, 처음부터 끝까지 혼자 해 봅니다.',
-      },
-    },
   },
   {
     id: 'motor',
@@ -77,26 +64,6 @@ const brainNodes: BrainNode[] = [
     desc: 'This part sends the signal to your muscles. The more often you repeat a kick correctly, the smoother it becomes.',
     practice: 'Kick slowly and correctly first. Add speed later, and height last.',
     icon: Zap,
-    translations: {
-      km: {
-        name: 'ខួរក្បាលផ្នែកចលនា (Motor Cortex)',
-        region: 'ចលនា',
-        desc: 'ផ្នែកនេះបញ្ជូនសញ្ញាទៅសាច់ដុំរបស់អ្នក។ កាលណាអ្នកទាត់ត្រឹមត្រូវម្តងហើយម្តងទៀត ការទាត់កាន់តែរលូន។',
-        practice: 'ទាត់យឺតៗ និងត្រឹមត្រូវជាមុនសិន។ បន្ថែមល្បឿននៅពេលក្រោយ ហើយកម្ពស់ចុងក្រោយ។',
-      },
-      zh: {
-        name: '运动皮层 (Motor Cortex)',
-        region: '动作',
-        desc: '它向肌肉发出信号。同一个踢腿正确重复得越多，动作就越流畅。',
-        practice: '先慢而准确地踢，再加速度，最后加高度。',
-      },
-      ko: {
-        name: '운동 피질 (Motor Cortex)',
-        region: '움직임',
-        desc: '근육에 신호를 보내는 부분입니다. 발차기를 바르게 반복할수록 동작이 부드러워집니다.',
-        practice: '먼저 천천히 정확하게 차고, 그다음 속도, 마지막에 높이를 더합니다.',
-      },
-    },
   },
   {
     id: 'cerebellum',
@@ -108,26 +75,6 @@ const brainNodes: BrainNode[] = [
     desc: 'The back of the brain helps you balance on one leg, time your movements and land a spinning kick on your feet.',
     practice: 'Lift the knee, hold it for a few breaths, then kick without putting the foot down.',
     icon: Activity,
-    translations: {
-      km: {
-        name: 'ខួរក្បាលតូច (Cerebellum)',
-        region: 'លំនឹង និងចង្វាក់',
-        desc: 'ផ្នែកខាងក្រោយនៃខួរក្បាលជួយអ្នករក្សាលំនឹងលើជើងម្ខាង កំណត់ចង្វាក់ចលនា និងចុះចតលើជើងក្រោយការទាត់បង្វិល។',
-        practice: 'លើកជង្គង់ ទុកវាមួយរយៈដង្ហើម បន្ទាប់មកទាត់ដោយមិនដាក់ជើងចុះ។',
-      },
-      zh: {
-        name: '小脑 (Cerebellum)',
-        region: '平衡与时机',
-        desc: '大脑后部帮助您单腿站稳、把握动作时机，并在旋踢后稳稳落地。',
-        practice: '提膝，保持几次呼吸，然后不落脚直接踢出。',
-      },
-      ko: {
-        name: '소뇌 (Cerebellum)',
-        region: '균형과 타이밍',
-        desc: '뇌의 뒷부분은 한 발로 균형을 잡고, 동작의 타이밍을 맞추고, 회전 발차기 뒤에 두 발로 착지하도록 돕습니다.',
-        practice: '무릎을 들어 몇 번 호흡하는 동안 버틴 뒤, 발을 내리지 않고 찹니다.',
-      },
-    },
   },
   {
     id: 'budongsim',
@@ -139,32 +86,13 @@ const brainNodes: BrainNode[] = [
     desc: 'Budongsim is Korean for a mind that does not shake, like a mountain in the wind. Everyone gets nervous before a belt test. Slow breathing helps you begin calmly.',
     practice: 'Take three slow breaths before the first movement.',
     icon: Shield,
-    translations: {
-      km: {
-        name: 'ចិត្តស្ងប់ (Budongsim)',
-        region: 'រក្សាភាពស្ងប់ស្ងាត់',
-        desc: 'Budongsim ជាភាសាកូរ៉េ មានន័យថាចិត្តដែលមិនរង្គោះរង្គើ ដូចភ្នំក្នុងខ្យល់។ មនុស្សគ្រប់គ្នាភ័យមុនពេលប្រឡងខ្សែក្រវាត់។ ការដកដង្ហើមយឺតៗជួយអ្នកចាប់ផ្តើមដោយស្ងប់ស្ងាត់។',
-        practice: 'ដកដង្ហើមយឺតៗបីដង មុនចលនាដំបូង។',
-      },
-      zh: {
-        name: '不动心 (Budongsim)',
-        region: '保持冷静',
-        desc: '“不动心”指不动摇的心，如风中的山。升带考试前人人都会紧张，缓慢呼吸能帮助您平静地开始。',
-        practice: '第一个动作之前，慢慢呼吸三次。',
-      },
-      ko: {
-        name: '부동심 (不動心)',
-        region: '침착함',
-        desc: '부동심은 바람 속의 산처럼 흔들리지 않는 마음입니다. 승급 심사 전에는 누구나 긴장합니다. 천천히 호흡하면 침착하게 시작할 수 있습니다.',
-        practice: '첫 동작 전에 천천히 세 번 호흡합니다.',
-      },
-    },
   },
 ]
 
 export function InfinityBrainAnimation() {
   const { language } = useLanguage()
-  const say = useKhmer(BRAIN_KM)
+  const say = useKhmer(BRAIN_BOOK)
+  const regionWords = useWords(BRAIN_WORDS)
   const [activeNodeId, setActiveNodeId] = React.useState<string>('prefrontal')
   // The first signal waits for the lines to draw; later ones answer the click straight away.
   const [hasChosen, setHasChosen] = React.useState(false)
@@ -193,8 +121,8 @@ export function InfinityBrainAnimation() {
 
   const activeNode = React.useMemo(() => {
     const raw = brainNodes.find((n) => n.id === activeNodeId) || brainNodes[0]
-    return language === 'en' ? raw : { ...raw, ...raw.translations[language] }
-  }, [activeNodeId, language])
+    return { ...raw, ...regionWords[raw.id] }
+  }, [activeNodeId, regionWords])
 
   // Reaction Tester Logic
   const startReactionTest = () => {
@@ -334,7 +262,7 @@ export function InfinityBrainAnimation() {
                     setHasChosen(true)
                   }}
                   aria-pressed={isSelected}
-                  aria-label={language === 'km' ? node.translations.km.name : node.name}
+                  aria-label={language === 'km' ? regionWords[node.id].name : node.name}
                   className={cn(
                     'bm-node absolute z-20 flex min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-2 rounded-xl border bg-white p-1.5 text-xs font-bold transition-colors duration-300 sm:pr-3 dark:bg-zinc-900',
                     isSelected
@@ -381,7 +309,7 @@ export function InfinityBrainAnimation() {
             <div className="mt-auto pt-6">
               <dl className="border-t border-zinc-200 pt-5 dark:border-zinc-800">
                 <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                  {{ en: 'How we train it', km: 'របៀបដែលយើងហ្វឹកហាត់', zh: '训练方法', ko: '훈련 방법' }[language]}
+                  {say('How we train it')}
                 </dt>
                 <dd className="mt-1.5 text-base font-semibold leading-snug text-zinc-900 dark:text-white">{activeNode.practice}</dd>
               </dl>

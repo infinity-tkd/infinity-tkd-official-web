@@ -9,10 +9,11 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
 import { AnswerBox } from '@/components/seo/AnswerBox'
-import { TRAINING_DISCIPLINES } from '@/data/belts'
+import { DISCIPLINE_WORDS, TRAINING_DISCIPLINES } from '@/data/belts'
 import type { AnswerEntry } from '@/data/searchQuestions'
 import type { BeltFormLink } from '@/lib/beltForms'
 import { useLanguage } from '@/context/LanguageContext'
+import { useLocalized } from '@/lib/useWords'
 
 interface BeltJourneyPageContentProps {
   forms: Record<string, BeltFormLink>
@@ -24,7 +25,7 @@ interface BeltJourneyPageContentProps {
 export function BeltJourneyPageContent({ forms, answers = [] }: BeltJourneyPageContentProps) {
   const { t, localizeList } = useLanguage()
   const copy = t.beltJourney
-  const disciplines = React.useMemo(() => localizeList(TRAINING_DISCIPLINES), [localizeList])
+  const disciplines = useLocalized(TRAINING_DISCIPLINES, DISCIPLINE_WORDS)
 
   return (
     <div className="bg-white text-zinc-900 transition-colors duration-500 dark:bg-black dark:text-white">

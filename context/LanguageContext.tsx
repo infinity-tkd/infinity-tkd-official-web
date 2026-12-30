@@ -11,9 +11,10 @@ import {
   type LanguageOption,
   type Translations,
 } from '@/data/translations'
-import { getLocalizedField, getLocalizedItem, getLocalizedList } from '@/lib/i18n'
+import { getLocalizedItem, getLocalizedList, type Translated } from '@/lib/i18n'
 import { isKhmerAddress } from '@/lib/khmerAddress'
 import { prepareForLanguage, readyForLanguage } from '@/lib/languageArrival'
+import { fetchWordsInUse } from '@/lib/words'
 
 const STORAGE_KEY = 'infinity_tkd_lang'
 const PRETENDARD_STYLESHEET_ID = 'pretendard-css'
@@ -30,9 +31,9 @@ interface LanguageContextType {
   t: Translations
   currentLanguageOption: LanguageOption
   availableLanguages: LanguageOption[]
-  localize: <T extends Record<string, any>>(item: T | null | undefined) => T
-  localizeField: <T extends Record<string, any>>(item: T | null | undefined, field: keyof T) => any
-  localizeList: <T extends Record<string, any>>(items: T[] | null | undefined) => T[]
+  /** For an entry that has its translations with it (content/*.json, the Library). Anything else: lib/useWords.ts. */
+  localize: <T extends Translated>(item: T) => T
+  localizeList: <T extends Translated>(items: T[]) => T[]
 }
 
 /**
@@ -110,7 +111,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const applyLanguage = React.useCallback(async (lang: Language) => {
     const requestId = ++latestRequest.current
     try {
-      const [dictionary] = await Promise.all([loadTranslations(lang), lang === shownLanguage.current ? null : readyForLanguage(lang)])
+      const changes = lang !== shownLanguage.current
+      const [dictionary] = await Promise.all([loadTranslations(lang), changes && fetchWordsInUse(lang), changes && readyForLanguage(lang)])
+      // Whatever appeared on the page during that wait.
+      if (changes) await fetchWordsInUse(lang)
       if (requestId !== latestRequest.current) return // a newer selection superseded this one
       if (lang === 'ko') ensurePretendardLoaded()
       // <html lang> follows this state (components/HtmlDocument.tsx).
@@ -178,7 +182,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       currentLanguageOption: languages.find((l) => l.code === language) ?? languages[0],
       availableLanguages: languages,
       localize: (item) => getLocalizedItem(item, language),
-      localizeField: (item, field) => getLocalizedField(item, field, language),
       localizeList: (items) => getLocalizedList(items, language),
     }),
     [language, setLanguage, t]

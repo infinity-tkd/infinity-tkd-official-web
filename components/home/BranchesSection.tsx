@@ -11,7 +11,8 @@ import { ClassTime } from '@/components/ui/ClassTime'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonStyles } from '@/components/ui/Button'
 import { AnswerBox } from '@/components/seo/AnswerBox'
-import { dojangBranches } from '@/data/locations'
+import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
+import { useLocalized } from '@/lib/useWords'
 import { branchPagePath } from '@/data/branchPages'
 import type { AnswerEntry } from '@/data/searchQuestions'
 import { useLanguage } from '@/context/LanguageContext'
@@ -24,7 +25,7 @@ interface BranchesSectionProps {
 
 export function BranchesSection({ answer }: BranchesSectionProps) {
   const { t, localizeList } = useLanguage()
-  const branches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
+  const branches = useLocalized(dojangBranches, BRANCH_WORDS)
 
   return (
     <section className="border-t border-zinc-200 bg-white py-16 sm:py-20 lg:py-24 dark:border-zinc-900 dark:bg-black">

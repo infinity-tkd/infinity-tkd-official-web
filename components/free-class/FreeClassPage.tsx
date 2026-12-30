@@ -9,10 +9,10 @@ import { PageHero } from '@/components/ui/PageHero'
 import { useLanguage } from '@/context/LanguageContext'
 import { DOJANG_VISIT } from '@/data/dojangVisit'
 import { FREE_CLASS_COPY } from '@/data/freeClassCopy'
-import { membership } from '@/data/pricing'
-import { sitePhoto } from '@/data/sitePhotos'
+import { PHOTO_WORDS, sitePhoto } from '@/data/sitePhotos'
 import type { ClosedDay } from '@/lib/closedDays'
 import { fill } from '@/lib/membership'
+import { useWords } from '@/lib/useWords'
 import { dojangBranches } from '@/data/locations'
 
 const headingClass = 'text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white'
@@ -27,18 +27,21 @@ interface FreeClassPageProps {
   closed: ClosedDay[]
   /** The article about a first class: its Khmer version on the Khmer address, once that is published. */
   firstClassHref: string
+  /** From content/pricing.json, so that this page and the prices never disagree. */
+  classesPerWeek: number
 }
 
 /**
  * Where every "free class" button leads. The form comes first; beside it (below it on a phone) is what a beginner wants
  * to know before saying yes: what will happen, how long it takes, and that nothing has to be decided that day.
  */
-export function FreeClassPage({ closed, firstClassHref }: FreeClassPageProps) {
+export function FreeClassPage({ closed, firstClassHref, classesPerWeek }: FreeClassPageProps) {
   const { language } = useLanguage()
-  const copy = FREE_CLASS_COPY[language]
-  const visit = DOJANG_VISIT[language]
+  const copy = useWords(FREE_CLASS_COPY)
+  const visit = useWords(DOJANG_VISIT)
+  const alts = useWords(PHOTO_WORDS)
   const belt = sitePhoto(BELT)
-  const words = { classes: membership.classesPerWeek, phone: dojangBranches[0].phone }
+  const words = { classes: classesPerWeek, phone: dojangBranches[0].phone }
 
   return (
     <div className="pb-20 sm:pb-28">
@@ -64,7 +67,7 @@ export function FreeClassPage({ closed, firstClassHref }: FreeClassPageProps) {
           <section aria-labelledby="first-class">
             {belt && (
               <div className="relative mb-8 aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-900">
-                <OptimizedImage src={BELT} alt={belt.alt[language]} fill sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
+                <OptimizedImage src={BELT} alt={alts[BELT] ?? belt.alt} fill sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
               </div>
             )}
             <h2 id="first-class" className={headingClass}>

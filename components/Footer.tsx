@@ -8,7 +8,7 @@ import { siteSettings } from '@/config/siteSettings'
 import { ACADEMY_APPS } from '@/config/academyApps'
 import { getFooterColumns, MESSAGING_LINKS, prefetchFor, type LinkedPages } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
-import { SITE_KM } from '@/data/khmer/site'
+import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
 
@@ -49,7 +49,7 @@ const iconLinkClass =
  * right after it. */
 export function Footer({ linked, builtIn }: { linked: LinkedPages; builtIn: number }) {
   const { t, language } = useLanguage()
-  const say = useKhmer(SITE_KM)
+  const say = useKhmer(SITE_BOOK)
   const columns = getFooterColumns(linked)
   const [year, setYear] = React.useState(builtIn)
   React.useEffect(() => setYear(new Date().getFullYear()), [])

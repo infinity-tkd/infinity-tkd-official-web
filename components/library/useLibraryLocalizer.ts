@@ -2,10 +2,11 @@
 
 import * as React from 'react'
 import { useLanguage } from '@/context/LanguageContext'
-import { LEVELS_KM } from '@/data/khmer/library'
+import { LEVELS_BOOK } from '@/data/khmer/books'
 import type { KhmerCard } from '@/data/khmer/libraryCards'
 import type { LibraryItem } from '@/data/library/types'
 import { prepareForLanguage } from '@/lib/languageArrival'
+import { useKhmerWords } from '@/lib/useKhmer'
 
 interface Tables {
   poomsae: (item: LibraryItem, language: string) => LibraryItem
@@ -20,8 +21,6 @@ function loadKhmerCards() {
   pendingCards ??= import('@/data/khmer/libraryCards').then((module) => module.LIBRARY_CARDS_KM)
   return pendingCards
 }
-
-const levels: Readonly<Record<string, string>> = LEVELS_KM
 
 /** The Poomsae and kicking translation tables are about 300 KB of Khmer, Chinese and Korean text; fetched once, on demand. */
 function loadTables(): Promise<Tables> {
@@ -41,6 +40,7 @@ function loadTables(): Promise<Tables> {
  */
 export function useLibraryLocalizer() {
   const { language, localize } = useLanguage()
+  const level = useKhmerWords(LEVELS_BOOK)
   const [tables, setTables] = React.useState<Tables | null>(null)
   const [khmerCards, setKhmerCards] = React.useState<Readonly<Record<string, KhmerCard>>>({})
 
@@ -82,8 +82,8 @@ export function useLibraryLocalizer() {
     (item: LibraryItem): LibraryItem => {
       const translated = translate(item)
       if (language !== 'km') return translated
-      return { ...translated, ...khmerCards[item.id], beltLevel: levels[translated.beltLevel] ?? translated.beltLevel }
+      return { ...translated, ...khmerCards[item.id], beltLevel: level(translated.beltLevel) }
     },
-    [khmerCards, language, translate]
+    [khmerCards, language, level, translate]
   )
 }

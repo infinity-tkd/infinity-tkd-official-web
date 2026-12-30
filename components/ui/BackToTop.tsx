@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { ChevronUp } from 'lucide-react'
-import { SITE_KM } from '@/data/khmer/site'
+import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
 import { cn } from '@/lib/utils'
 
@@ -15,7 +15,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
  * so scrolling does not re-render the component every frame.
  */
 export function BackToTop() {
-  const say = useKhmer(SITE_KM)
+  const say = useKhmer(SITE_BOOK)
   const [isVisible, setIsVisible] = React.useState(false)
   const ringRef = React.useRef<SVGCircleElement>(null)
   const buttonRef = React.useRef<HTMLButtonElement>(null)

@@ -1,0 +1,38 @@
+/*
+ * The new student pass (components/pricing/NewStudentPass.tsx): two halves with a round notch cut out of each side where
+ * they meet, like a ticket. The notches are holes in a mask, so whatever is behind the pass shows through them.
+ */
+.pass-top,
+.pass-stub {
+  --notch: 13px;
+  background-color: #18181b;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 51% 100%;
+  mask-size: 51% 100%;
+  -webkit-mask-position: left, right;
+  mask-position: left, right;
+}
+.pass-top {
+  border-radius: 1.25rem 1.25rem 0 0;
+  -webkit-mask-image:
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+  mask-image:
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+}
+.pass-stub {
+  border-radius: 0 0 1.25rem 1.25rem;
+  /* The tear line, between the two notches. */
+  background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.28) 0 7px, transparent 7px 14px);
+  background-size: calc(100% - 2 * var(--notch) - 16px) 1.5px;
+  background-position: center top;
+  background-repeat: no-repeat;
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+}

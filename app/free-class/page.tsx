@@ -1,6 +1,7 @@
 import { FreeClassPage } from '@/components/free-class/FreeClassPage'
 import { closedDays } from '@/data/closedDays'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
+import { membership } from '@/data/pricing'
 import { closedAhead, todayInPhnomPenh } from '@/lib/closedDays'
 import { englishArticlePath } from '@/lib/khmerAddress'
 import { pageMetadata } from '@/lib/seo'
@@ -23,7 +24,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }} />
-      <FreeClassPage closed={closedAhead(closedDays, todayInPhnomPenh())} firstClassHref={englishArticlePath(FIRST_CLASS_ARTICLE)} />
+      <FreeClassPage classesPerWeek={membership.classesPerWeek} closed={closedAhead(closedDays, todayInPhnomPenh())} firstClassHref={englishArticlePath(FIRST_CLASS_ARTICLE)} />
     </>
   )
 }

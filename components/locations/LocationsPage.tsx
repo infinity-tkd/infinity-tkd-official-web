@@ -3,7 +3,7 @@
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
 import { MapPin, Phone, Clock, CheckCircle2, ArrowRight, Building2, Navigation, MessageCircle, Calendar } from 'lucide-react'
-import { dojangBranches } from '@/data/locations'
+import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
 import { branchPagePath } from '@/data/branchPages'
 import { useLanguage } from '@/context/LanguageContext'
 import { SafeGrid } from '@/components/SafeGrid'
@@ -14,8 +14,9 @@ import { PageHero } from '@/components/ui/PageHero'
 import { buttonStyles } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 import { freeClassHref } from '@/lib/freeClass'
-import { LOCATIONS_KM } from '@/data/khmer/locations'
+import { LOCATIONS_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
+import { useLocalized } from '@/lib/useWords'
 
 const labelClass =
   'mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 sm:mb-4'
@@ -26,8 +27,8 @@ const contactLinkClass =
 
 export default function LocationsPage() {
   const { t, localizeList } = useLanguage()
-  const say = useKhmer(LOCATIONS_KM)
-  const localizedBranches = React.useMemo(() => localizeList(dojangBranches), [localizeList])
+  const say = useKhmer(LOCATIONS_BOOK)
+  const localizedBranches = useLocalized(dojangBranches, BRANCH_WORDS)
   const [activeBranchId, setActiveBranchId] = React.useState<string>(dojangBranches[0].id)
 
   const activeBranch = React.useMemo(() => {

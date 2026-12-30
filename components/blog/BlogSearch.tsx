@@ -3,15 +3,15 @@
 import * as React from 'react'
 import { Search } from 'lucide-react'
 import Link from '@/components/ui/SiteLink'
-import { BLOG_KM } from '@/data/khmer/blog'
 import { searchArticles, type SearchableArticle } from '@/lib/blogSearch'
 import { useEarlySearch } from '@/lib/earlyTyping'
+import { BLOG_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
 
 /** Finds an article by its title, subject and tags. The list of articles is fetched when somebody first uses the box. */
 export function BlogSearch() {
-  const say = useKhmer(BLOG_KM)
-  const subject = useKhmerWords(BLOG_KM)
+  const say = useKhmer(BLOG_BOOK)
+  const subject = useKhmerWords(BLOG_BOOK)
   const [query, setQuery] = React.useState('')
   const [articles, setArticles] = React.useState<SearchableArticle[] | null>(null)
   const [failed, setFailed] = React.useState(false)

@@ -3,8 +3,15 @@
  * reads this list, so visitors do not download it. A photo that a page shows belongs in data/sitePhotos.ts.
  */
 import { SITE_PHOTOS, type SitePhoto } from '@/data/sitePhotos'
+import type { Language } from '@/data/translations'
+import khmer from '@/data/words/photos.km'
+import korean from '@/data/words/photos.ko'
+import chinese from '@/data/words/photos.zh'
 
-export const ARTICLE_PHOTOS: Record<string, SitePhoto> = {
+/** A photo with its description in every language. Only the server reads these, so they can stand together. */
+export type DescribedPhoto = Omit<SitePhoto, 'alt'> & { alt: Record<Language, string> }
+
+export const ARTICLE_PHOTOS: Record<string, DescribedPhoto> = {
   '/photos/upside-down-kick.jpg': {
     width: 1920,
     height: 1080,
@@ -828,4 +835,9 @@ export const ARTICLE_PHOTOS: Record<string, SitePhoto> = {
 }
 
 /** Every photo in public/photos. For the server and the tests, never for a component that runs in the browser. */
-export const ALL_PHOTOS: Record<string, SitePhoto> = { ...SITE_PHOTOS, ...ARTICLE_PHOTOS }
+export const ALL_PHOTOS: Record<string, DescribedPhoto> = {
+  ...Object.fromEntries(
+    Object.entries(SITE_PHOTOS).map(([src, photo]) => [src, { ...photo, alt: { en: photo.alt, km: khmer[src], zh: chinese[src], ko: korean[src] } }])
+  ),
+  ...ARTICLE_PHOTOS,
+}

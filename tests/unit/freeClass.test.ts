@@ -96,13 +96,15 @@ describe('the words', () => {
   const texts = (value: unknown): string[] => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : [])
 
   for (const [name, copy] of Object.entries({ FREE_CLASS_COPY, FIRST_STEP_COPY })) {
-    it(`of ${name} are complete in all four languages`, () => {
+    it(`of ${name} are complete in all four languages`, async () => {
       for (const language of ['km', 'zh', 'ko'] as const) {
-        assert.deepEqual(shape(copy[language]), shape(copy.en), language)
-        assert.ok(texts(copy[language]).every((text) => text.trim()), language)
+        const words = await copy.fetch(language)
+        assert.notDeepEqual(words, copy.en, `${language} is the English`)
+        assert.deepEqual(shape(words), shape(copy.en), language)
+        assert.ok(texts(words).every((text) => text.trim()), language)
         // The same names are filled in everywhere, for example {age} and {branch}.
         const holes = (value: unknown) => texts(value).flatMap((text) => text.match(/\{\w+\}/g) ?? []).sort()
-        assert.deepEqual(holes(copy[language]), holes(copy.en), language)
+        assert.deepEqual(holes(words), holes(copy.en), language)
       }
     })
   }

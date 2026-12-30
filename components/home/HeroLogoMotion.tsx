@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { INFINITY_SYMBOL } from '@/components/InfinityLogo'
 import { cn } from '@/lib/utils'
+import './HeroLogoMotion.css'
 
 /**
  * The belt's centre line, computed from the logo's own paths (viewBox units). The light runs along it as one
@@ -34,19 +35,30 @@ const START: Record<Part, number> = {
 const JOURNEY = START.right + BELT.right.length
 
 /**
- * The light: stacked dashes that share one head, so it is brightest at the front and fades along its tail.
- * A soft blur (applied before the belt clip, so the belt's edges stay crisp) melts the steps into one gradient.
+ * The light: brightest at its head, fading in steps along its tail. It is cut into short strips of the belt, ready-made and
+ * softly blurred, and each strip only fades in and out as the light passes. Browsers do that without redrawing anything;
+ * a light that is redrawn as it moves keeps a slow phone busy the whole time the mark is on the screen.
  */
-const LIGHT = [
-  { dash: 170, alpha: 0.1 },
-  { dash: 110, alpha: 0.14 },
-  { dash: 64, alpha: 0.22 },
-  { dash: 28, alpha: 0.5 },
+const TAIL = 170
+const STRIP = 10.5
+/** How bright a strip is when the light's head is this far past the strip's middle. */
+const GLOW = [
+  [-5.25, 0],
+  [5.25, 0.75],
+  [22.75, 0.75],
+  [33.25, 0.373],
+  [58.75, 0.373],
+  [69.25, 0.201],
+  [104.75, 0.201],
+  [115.25, 0.086],
+  [164.75, 0.086],
+  [175.25, 0],
 ] as const
-const TAIL = LIGHT[0].dash
 /** One lap: the light's head travels the journey and its tail clears the far end, then the next one enters. */
 const PERIOD = JOURNEY + TAIL
-const CYCLE_S = 6.5
+const CYCLE_MS = 6500
+/** The light starts when the belt is tied (see the hm-* rules in globals.css). */
+const INTRO_MS = 1600
 /** Each lap eases in and out: unhurried at the belt ends, fastest as it bursts through the knot. */
 const EASE = [0.45, 0.05, 0.55, 0.95] as const
 
@@ -64,14 +76,73 @@ function lapTimeAt(progress: number) {
   return curve((lo + hi) / 2, x1, x2)
 }
 
-/** The knot flexes when the brightest part of the light is inside it (the pulse peaks halfway through its keyframes). */
-const KNOT_PEAK = START.knot + BELT.knot.length / 2 + 14
-const PULSE_SHIFT_S = lapTimeAt(KNOT_PEAK / PERIOD) * CYCLE_S - CYCLE_S / 2
-
-const round = (n: number) => Math.round(n * 100) / 100
-const vars = (v: Record<string, string | number>) => v as React.CSSProperties
+/** The knot flexes when the brightest part of the light is inside it. */
+const KNOT_PEAK = lapTimeAt((START.knot + BELT.knot.length / 2 + 14) / PERIOD)
+/** The middle of the knot, in % of the mark. */
+const KNOT_MIDDLE = '49.985% 50.225%'
 
 const PARTS: Part[] = ['left', 'knot', 'right']
+const [LEFT, TOP, WIDTH, HEIGHT] = INFINITY_SYMBOL.viewBox.split(' ').map(Number)
+const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`
+
+/** The strips of one part of the belt: where each one's middle is on the light's journey, and its markup. */
+function cutStrips(part: Part, uid: string) {
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+  line.setAttribute('d', BELT[part].d)
+  const count = Math.round(BELT[part].length / STRIP)
+  const size = BELT[part].length / count
+  return Array.from({ length: count }, (_, i) => {
+    const middle = (i + 0.5) * size
+    // Just the piece of the mark that this strip can light up.
+    const points = [i * size, middle, (i + 1) * size].map((at) => line.getPointAtLength(at))
+    const [x, y] = [Math.min(...points.map((p) => p.x)) - 22, Math.min(...points.map((p) => p.y)) - 22]
+    const [w, h] = [Math.max(...points.map((p) => p.x)) + 22 - x, Math.max(...points.map((p) => p.y)) + 22 - y]
+    // A little longer than its share, so that two half-bright neighbours look as bright as one.
+    const dash = size * 1.2
+    return {
+      at: START[part] + middle,
+      html:
+        `<div style="left:${percent(x - LEFT, WIDTH)};top:${percent(y - TOP, HEIGHT)};width:${percent(w, WIDTH)};height:${percent(h, HEIGHT)}">` +
+        `<svg viewBox="${INFINITY_SYMBOL.viewBox}" style="left:${percent(LEFT - x, w)};top:${percent(TOP - y, h)};width:${percent(WIDTH, w)};height:${percent(HEIGHT, h)}">` +
+        `<g clip-path="url(#${uid}-${part})"><use href="#${uid}-${part}-line" filter="url(#${uid}-soft)" stroke-dasharray="${dash} 999" stroke-dashoffset="${dash / 2 - middle}"/></g></svg></div>`,
+    }
+  })
+}
+
+/** Starts the endless part: the light runs through the strips, and the knot flexes as it passes. */
+function startLight(mark: HTMLElement, light: HTMLElement, uid: string): Animation[] {
+  const strips = PARTS.flatMap((part) => cutStrips(part, uid))
+  light.innerHTML = strips.map(({ html }) => html).join('')
+  const timing = { duration: CYCLE_MS, iterations: Infinity }
+  const laps = strips.map(({ at }, i) => {
+    const glow = GLOW.map(([behind, opacity]) => ({ opacity, offset: lapTimeAt(Math.min(1, Math.max(0, (at + behind) / PERIOD))) }))
+    return light.children[i].animate([{ opacity: 0, offset: 0 }, ...glow, { opacity: 0, offset: 1 }], timing)
+  })
+  const knot = mark.querySelector('.hm-knot')
+  if (knot) {
+    // A quick pop as the light bursts through, then an unhurried release.
+    laps.push(
+      knot.animate(
+        [
+          { transform: 'none', offset: 0 },
+          { transform: 'none', offset: KNOT_PEAK - 0.03, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
+          { transform: 'scale(1.13)', offset: KNOT_PEAK, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+          { transform: 'none', offset: KNOT_PEAK + 0.13 },
+          { transform: 'none', offset: 1 },
+        ],
+        timing
+      )
+    )
+  }
+  // All on one clock: when the belt has tied itself, or now if that is over (or there is no intro, with reduced motion).
+  const now = Number(document.timeline.currentTime ?? 0)
+  const intro = mark.querySelector('.hm-tie')?.getAnimations()[0]?.startTime
+  const start = intro === undefined ? now : Math.max(now, Number(intro ?? now) + INTRO_MS)
+  for (const lap of laps) lap.startTime = start
+  return laps
+}
+
+const vars = (v: Record<string, string | number>) => v as React.CSSProperties
 
 interface HeroLogoMotionProps {
   /** auto: plays unless the visitor prefers reduced motion. playing / paused: the visitor's own choice. */
@@ -83,84 +154,98 @@ interface HeroLogoMotionProps {
 /**
  * The Infinity Taekwondo mark, alive: the belt ties itself into the Infinity loop (each end wraps into its
  * loop and the knot pulls them together), then a light keeps running through the belt, endlessly, and the knot
- * flexes each time it passes. SVG + CSS only (styles in globals.css), so it starts with the first paint.
+ * flexes each time it passes. The intro is SVG + CSS only (styles in globals.css), so it starts with the first paint.
  * Reduced motion shows the finished mark, still, until the visitor presses play.
  */
 export function HeroLogoMotion({ motion, label, className }: HeroLogoMotionProps) {
-  const ref = React.useRef<SVGSVGElement>(null)
+  const mark = React.useRef<HTMLDivElement>(null)
+  const light = React.useRef<HTMLDivElement>(null)
+  const laps = React.useRef<Animation[]>([])
   const uid = `hm${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`
 
-  // Hold the endless part while the mark is off-screen.
   React.useEffect(() => {
-    const svg = ref.current
-    if (!svg || !('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver(([entry]) => {
-      svg.toggleAttribute('data-offscreen', !entry.isIntersecting)
-    })
-    observer.observe(svg)
-    return () => observer.disconnect()
-  }, [])
+    if (!mark.current || !light.current || !mark.current.animate) return
+    const [whole, strips] = [mark.current, light.current]
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let seen = true
+    const follow = () => {
+      if (still.matches && motion !== 'playing') {
+        for (const lap of laps.current) lap.cancel()
+        laps.current = []
+      } else if (motion === 'paused' || !seen) {
+        for (const lap of laps.current) lap.pause()
+      } else if (!laps.current.length) {
+        laps.current = startLight(whole, strips, uid)
+      } else {
+        for (const lap of laps.current) if (lap.playState === 'paused') lap.play()
+      }
+    }
+    follow()
+    still.addEventListener('change', follow)
+    // Hold the endless part while the mark is off the screen.
+    const observer =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(([entry]) => {
+            seen = entry.isIntersecting
+            follow()
+          })
+        : undefined
+    observer?.observe(whole)
+    return () => {
+      still.removeEventListener('change', follow)
+      observer?.disconnect()
+    }
+  }, [motion, uid])
+
+  React.useEffect(
+    () => () => {
+      for (const lap of laps.current) lap.cancel()
+      laps.current = []
+    },
+    []
+  )
 
   const clip = (part: Part) => `url(#${uid}-${part})`
 
   return (
-    <svg
-      ref={ref}
-      viewBox={INFINITY_SYMBOL.viewBox}
-      xmlns="http://www.w3.org/2000/svg"
-      className={cn('hero-mark', className)}
-      data-motion={motion}
-      role="img"
-      aria-label={label}
-      focusable="false"
-      style={vars({ '--cycle': `${CYCLE_S}s`, '--flow-ease': `cubic-bezier(${EASE.join(', ')})` })}
-    >
-      <defs>
-        {PARTS.map((part) => (
-          <clipPath key={part} id={`${uid}-${part}`}>
-            <path d={INFINITY_SYMBOL[part]} />
-          </clipPath>
-        ))}
-        <filter id={`${uid}-soft`} filterUnits="userSpaceOnUse" x="95" y="250" width="385" height="190">
-          <feGaussianBlur stdDeviation="5" />
-        </filter>
-      </defs>
+    <div ref={mark} className={cn('hero-mark', className)} role="img" aria-label={label}>
+      <svg viewBox={INFINITY_SYMBOL.viewBox} xmlns="http://www.w3.org/2000/svg" className="h-auto w-full" aria-hidden="true" focusable="false">
+        <defs>
+          {PARTS.map((part) => (
+            <React.Fragment key={part}>
+              <clipPath id={`${uid}-${part}`}>
+                <path d={INFINITY_SYMBOL[part]} />
+              </clipPath>
+              <path id={`${uid}-${part}-line`} d={BELT[part].d} />
+            </React.Fragment>
+          ))}
+          <filter id={`${uid}-soft`} filterUnits="userSpaceOnUse" x="95" y="250" width="385" height="190">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+        </defs>
 
-      {/* 1. The belt ties itself: each end wraps into its loop (the right one is drawn from its far end). */}
-      <g clipPath={clip('left')}>
-        <path className="hm-draw" d={BELT.left.d} style={vars({ '--len': BELT.left.length, '--draw-from': BELT.left.length + 1 })} />
-      </g>
-      <g clipPath={clip('right')}>
-        <path className="hm-draw" d={BELT.right.d} style={vars({ '--len': BELT.right.length, '--draw-from': -(BELT.right.length + 1) })} />
-      </g>
+        {/* 1. The belt ties itself: each end wraps into its loop (the right one is drawn from its far end). */}
+        <g clipPath={clip('left')}>
+          <use className="hm-draw" href={`#${uid}-left-line`} style={vars({ '--len': BELT.left.length, '--draw-from': BELT.left.length + 1 })} />
+        </g>
+        <g clipPath={clip('right')}>
+          <use className="hm-draw" href={`#${uid}-right-line`} style={vars({ '--len': BELT.right.length, '--draw-from': -(BELT.right.length + 1) })} />
+        </g>
 
-      {/* 2. The finished mark, shown the moment the draw completes (covers every corner exactly). */}
-      <path className="hm-fill" d={INFINITY_SYMBOL.left} />
-      <path className="hm-fill" d={INFINITY_SYMBOL.right} />
+        {/* 2. The finished mark, shown the moment the draw completes (covers every corner exactly). */}
+        <path className="hm-fill" d={INFINITY_SYMBOL.left} />
+        <path className="hm-fill" d={INFINITY_SYMBOL.right} />
+      </svg>
 
       {/* 3. The knot pulls the loops together, then flexes as the light runs through it. */}
-      <g className="hm-tie">
-        <path className="hm-knot" d={INFINITY_SYMBOL.knot} style={vars({ '--pulse-shift': `${round(PULSE_SHIFT_S)}s` })} />
-      </g>
+      <div className="hm-tie" style={{ transformOrigin: KNOT_MIDDLE }} aria-hidden="true">
+        <svg viewBox={INFINITY_SYMBOL.viewBox} className="hm-knot h-full w-full" style={{ transformOrigin: KNOT_MIDDLE }} focusable="false">
+          <path d={INFINITY_SYMBOL.knot} fill="currentColor" />
+        </svg>
+      </div>
 
       {/* 4. The light, clipped to each part so it slips under the bands where the strip does. */}
-      {PARTS.map((part) => (
-        <g key={part} clipPath={clip(part)}>
-          <g filter={`url(#${uid}-soft)`}>
-            {LIGHT.map(({ dash, alpha }) => {
-              const from = round(dash + START[part])
-              return (
-                <path
-                  key={dash}
-                  className="hm-light"
-                  d={BELT[part].d}
-                  style={vars({ '--dash': dash, '--gap': round(PERIOD - dash), '--from': from, '--to': round(from - PERIOD), '--a': alpha })}
-                />
-              )
-            })}
-          </g>
-        </g>
-      ))}
-    </svg>
+      <div ref={light} className="hm-light" aria-hidden="true" />
+    </div>
   )
 }

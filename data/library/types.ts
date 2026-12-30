@@ -212,9 +212,7 @@ export interface LibraryCategoryMeta {
   iconName: string
   accentColor: string
   bgGradient: string
-  translations?: {
-    km?: { title?: string; subtitle?: string; description?: string }
-    zh?: { title?: string; subtitle?: string; description?: string }
-    ko?: { title?: string; subtitle?: string; description?: string }
-  }
 }
+
+/** The fields of a library category that are translated (data/words/libraryCategories.*.ts). */
+export type LibraryCategoryText = Pick<LibraryCategoryMeta, 'title' | 'subtitle' | 'description'>

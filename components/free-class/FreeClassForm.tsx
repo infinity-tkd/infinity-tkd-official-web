@@ -11,8 +11,8 @@ import { TELEGRAM_HANDLE } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 import { branchPagePath } from '@/data/branchPages'
 import { FREE_CLASS_COPY } from '@/data/freeClassCopy'
-import { HEARD_FROM, HEARD_QUESTION } from '@/data/heardFrom'
-import { KIDS_CLASS_TIMES, dojangBranches } from '@/data/locations'
+import { HEARD_FROM, HEARD_WORDS } from '@/data/heardFrom'
+import { BRANCH_WORDS, KIDS_CLASS_TIMES, dojangBranches } from '@/data/locations'
 import { readableTime } from '@/lib/classTime'
 import { CLOSED_WORDS, closedNext, dayInWords, todayInPhnomPenh, type ClosedDay } from '@/lib/closedDays'
 import { useEarlyForm } from '@/lib/earlyTyping'
@@ -29,6 +29,7 @@ import {
   type StudentAgeId,
 } from '@/lib/freeClass'
 import { fill } from '@/lib/membership'
+import { useLocalized, useWords } from '@/lib/useWords'
 import {
   MAX_REACH_LENGTH,
   checkRateLimit,
@@ -98,8 +99,9 @@ type Problem = 'wait' | 'code' | 'required' | 'reach' | 'failed'
 /** The booking form: who, where, when, and how to reach you. It sends a request to the academy, which a person answers. */
 export function FreeClassForm({ closed }: { closed: ClosedDay[] }) {
   const { t, language, localizeList } = useLanguage()
-  const copy = FREE_CLASS_COPY[language]
-  const branches = localizeList(dojangBranches)
+  const copy = useWords(FREE_CLASS_COPY)
+  const heard = useWords(HEARD_WORDS)
+  const branches = useLocalized(dojangBranches, BRANCH_WORDS)
 
   const [form, setForm] = useCarriedForm('free-class', EMPTY_FORM)
   const { formRef, ready } = useEarlyForm(setForm)
@@ -361,13 +363,13 @@ export function FreeClassForm({ closed }: { closed: ClosedDay[] }) {
 
         <div>
           <label htmlFor="free-class-heard" className={legendClass}>
-            {HEARD_QUESTION[language].label}
+            {heard.question}
           </label>
           <Select id="free-class-heard" data-field="heard" value={form.heard} onChange={set('heard')}>
-            <option value="">{HEARD_QUESTION[language].none}</option>
+            <option value="">{heard.none}</option>
             {HEARD_FROM.map((answer) => (
               <option key={answer.value} value={answer.value}>
-                {answer.label[language]}
+                {heard.answers[answer.value] ?? answer.label}
               </option>
             ))}
           </Select>

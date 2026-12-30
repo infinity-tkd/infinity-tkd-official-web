@@ -2,11 +2,10 @@ import Link from '@/components/ui/SiteLink'
 import { ArrowRight } from 'lucide-react'
 import type { Pillar } from '@/data/searchQuestions'
 import { prefetchFor } from '@/config/navigation'
-import { BLOG_KM } from '@/data/khmer/blog'
 import { khmerText, khmerWords } from '@/lib/khmerText'
 
-const say = khmerText(BLOG_KM)
-const page = khmerWords(BLOG_KM)
+const say = khmerText('blog')
+const page = khmerWords('blog')
 
 /**
  * Where a post leads on to: the pages its content pillar is meant to feed (data/searchQuestions.ts), so a reader who has

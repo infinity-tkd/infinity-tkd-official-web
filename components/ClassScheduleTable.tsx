@@ -9,7 +9,7 @@ import { SafeGrid } from '@/components/SafeGrid'
 import { Card3D } from '@/components/ui/Card3D'
 import { FREE_TRIAL_HREF } from '@/config/navigation'
 import { useLanguage } from '@/context/LanguageContext'
-import { TIMETABLE_KM } from '@/data/khmer/academy'
+import { TIMETABLE_BOOK } from '@/data/khmer/books'
 import { useKhmerWords } from '@/lib/useKhmer'
 import { dojangBranches, type DayOfWeek } from '@/data/locations'
 import { freeClassHref, startOfClass } from '@/lib/freeClass'
@@ -20,7 +20,7 @@ const branchIdOf = (room: string) => dojangBranches.find((branch) => room.starts
 
 export function ClassScheduleTable() {
   const { t } = useLanguage()
-  const word = useKhmerWords(TIMETABLE_KM)
+  const word = useKhmerWords(TIMETABLE_BOOK)
   const [selectedDay, setSelectedDay] = React.useState<string>('All')
   const [selectedDivision, setSelectedDivision] = React.useState<'all' | 'taekwondo' | 'science'>('all')
 

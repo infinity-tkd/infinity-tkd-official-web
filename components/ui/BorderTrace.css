@@ -1,0 +1,66 @@
+/*
+ * BorderTrace (components/ui/BorderTrace.tsx): a light that runs once around a card's inside edge
+ * when the card comes into view, and again when the pointer enters it; at rest it is invisible.
+ * A conic gradient masked to a 1.5px ring; @property lets its angle animate (browsers without
+ * @property fade a still highlight in and out instead).
+ */
+@property --trace-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.border-trace {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--trace-angle),
+    transparent 0deg 270deg,
+    rgb(239 47 56 / 0.4) 312deg,
+    #ef2f38 346deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+}
+.border-trace.is-tracing {
+  animation: trace-lap 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+}
+/* On dark surfaces the beam gets a near-white tip, like the belt highlight in the hero. */
+.dark .border-trace {
+  background: conic-gradient(
+    from var(--trace-angle),
+    transparent 0deg 270deg,
+    rgb(239 47 56 / 0.5) 312deg,
+    #ef2f38 338deg,
+    #ffd2d4 350deg,
+    transparent 360deg
+  );
+}
+@keyframes trace-lap {
+  0% {
+    --trace-angle: 0deg;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    --trace-angle: 360deg;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No travelling light: the featured card keeps its tinted border and badge. */
+  .border-trace {
+    display: none;
+  }
+}

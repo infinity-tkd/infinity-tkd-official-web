@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { DOJANG_VISIT } from '../../data/dojangVisit'
+import khmer from '@/data/words/dojangVisit.km'
 import { setPrefs, trackErrors } from './helpers'
 
 // What the academy learns about where people come from (docs/measuring-results.md), and the fuller dojang pages.
@@ -93,7 +94,7 @@ test.describe('the dojang pages before a first visit', () => {
     for (const [language, address] of [['en', path], ['km', `/km${path}`]] as const) {
       test(`${address} answers the questions in its first HTML`, async ({ request }) => {
         const html = await (await request.get(address)).text()
-        const copy = DOJANG_VISIT[language]
+        const copy = language === 'km' ? khmer : DOJANG_VISIT.en
         for (const note of [...copy.notes[id], ...copy.first]) expect(html, note.title).toContain(note.title)
         expect(html).not.toMatch(/\{(classes|phone)\}/)
         const article = '/blog/what-to-expect-at-your-first-taekwondo-class'

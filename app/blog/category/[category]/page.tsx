@@ -4,7 +4,6 @@ import { Newspaper } from 'lucide-react'
 import { PageHero } from '@/components/ui/PageHero'
 import { PostCard } from '@/components/blog/PostCard'
 import { CategoryNav } from '@/components/blog/CategoryNav'
-import { BLOG_KM } from '@/data/khmer/blog'
 import { khmerText, khmerWords } from '@/lib/khmerText'
 import { getAllPostMetas, getCategories, getPostsByCategory } from '@/lib/blog'
 import { isThinCategory } from '@/lib/indexing'
@@ -70,10 +69,10 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
         ]}
       />
       <PageHero
-        eyebrow={khmerText(BLOG_KM)('Blog')}
+        eyebrow={khmerText('blog')('Blog')}
         eyebrowIcon={Newspaper}
-        title={khmerWords(BLOG_KM)(category.name)}
-        description={pillar ? khmerWords(BLOG_KM)(pillar.description) : `${posts.length} ${posts.length === 1 ? 'article' : 'articles'} in this category.`}
+        title={khmerWords('blog')(category.name)}
+        description={pillar ? khmerWords('blog')(pillar.description) : `${posts.length} ${posts.length === 1 ? 'article' : 'articles'} in this category.`}
       />
 
       <section className="pb-16 sm:pb-24">

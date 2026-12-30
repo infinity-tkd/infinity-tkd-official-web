@@ -3,13 +3,14 @@
 import * as React from 'react'
 import Link from '@/components/ui/SiteLink'
 import { ArrowRight, Check, Clock, ShieldCheck, Smile, Target, Users } from 'lucide-react'
-import { studentAgeDivisions, classFormats } from '@/data/ageDivisions'
-import { useLanguage } from '@/context/LanguageContext'
+import type { ClassFormat, StudentAgeDivision } from '@/data/ageDivisions'
+import { AGE_GROUP_WORDS, FORMAT_WORDS } from '@/data/contentWords'
 import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { AGES_KM } from '@/data/khmer/academy'
+import { AGES_BOOK } from '@/data/khmer/books'
 import { useKhmer } from '@/lib/useKhmer'
+import { useLocalized } from '@/lib/useWords'
 
 const iconMap = {
   Users,
@@ -17,20 +18,25 @@ const iconMap = {
   Target,
 }
 
-/** Age groups (one shown at a time) and the three class formats. Used on Pricing and the Academy. */
 /** "Ages 3 – 6" as the short "3–6" for the plate. */
 const agePlate = (ageRange: string) => {
   const ages = ageRange.match(/\d+(?:\s*[–-]\s*\d+|\+)?/)?.[0].replaceAll(' ', '')
   return ages ? [ages] : undefined
 }
 
-export function AgeDivisionsAndFormats() {
-  const { localizeList } = useLanguage()
-  const say = useKhmer(AGES_KM)
-  const [selectedAgeId, setSelectedAgeId] = React.useState<string>(studentAgeDivisions[0].id)
+export interface AgeDivisionsAndFormatsProps {
+  /** From content/ageDivisions.json, in English. */
+  ageGroups: StudentAgeDivision[]
+  formats: ClassFormat[]
+}
 
-  const localizedAges = React.useMemo(() => localizeList(studentAgeDivisions), [localizeList])
-  const localizedFormats = React.useMemo(() => localizeList(classFormats), [localizeList])
+/** Age groups (one shown at a time) and the three class formats, on the Academy page. */
+export function AgeDivisionsAndFormats({ ageGroups, formats }: AgeDivisionsAndFormatsProps) {
+  const say = useKhmer(AGES_BOOK)
+  const [selectedAgeId, setSelectedAgeId] = React.useState<string>(ageGroups[0].id)
+
+  const localizedAges = useLocalized(ageGroups, AGE_GROUP_WORDS)
+  const localizedFormats = useLocalized(formats, FORMAT_WORDS)
   const activeAge = localizedAges.find((a) => a.id === selectedAgeId) || localizedAges[0]
 
   return (
@@ -77,7 +83,7 @@ export function AgeDivisionsAndFormats() {
             <div className="aspect-[4/3] overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
               <PhotoOrPlate
                 src={activeAge.image}
-                plateLines={agePlate(studentAgeDivisions.find((group) => group.id === activeAge.id)?.ageRange ?? activeAge.ageRange)}
+                plateLines={agePlate(ageGroups.find((group) => group.id === activeAge.id)?.ageRange ?? activeAge.ageRange)}
                 plateTone="solid"
                 alt={activeAge.name}
                 className="h-full w-full object-cover"

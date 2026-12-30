@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { BRANCH_PAGES, type BranchPageId } from '@/data/branchPages'
 import { closedDays } from '@/data/closedDays'
 import { coachFaculty } from '@/data/coaches'
+import { englishOnly } from '@/data/contentWords'
 import { FIRST_CLASS_ARTICLE } from '@/data/dojangVisit'
 import { dojangBranches } from '@/data/locations'
 import { membership } from '@/data/pricing'
@@ -85,7 +86,7 @@ export default async function BranchPage({ params }: { params: Promise<{ branch:
         firstClassHref={englishArticlePath(FIRST_CLASS_ARTICLE)}
         closed={closedAhead(closedDays, todayInPhnomPenh(), found.id)}
         builtOn={todayInPhnomPenh()}
-        team={coachFaculty}
+        team={englishOnly(coachFaculty)}
         reviewHref={reviewHrefOf(found.id)}
       />
     </>

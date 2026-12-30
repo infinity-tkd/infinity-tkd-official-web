@@ -5,9 +5,14 @@ import Link from '@/components/ui/SiteLink'
 import { Sparkles, ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { buttonStyles } from '@/components/ui/Button'
-import { PATHFINDER_KM } from '@/data/khmer/home'
+import type { PATHFINDER_KM } from '@/data/khmer/home'
 import { khmerDigits } from '@/components/seo/localized'
+import { PATHFINDER_BOOK } from '@/data/khmer/books'
+import type { FinderText } from '@/data/words/types'
+import { fill } from '@/lib/membership'
 import { useKhmer, type Phrase } from '@/lib/useKhmer'
+import { useWords } from '@/lib/useWords'
+import { wordPack } from '@/lib/words'
 import { cn } from '@/lib/utils'
 import { freeClassHref } from '@/lib/freeClass'
 
@@ -19,11 +24,8 @@ type ExperienceId = 'beginner' | 'intermediate' | 'advanced'
 
 interface OptionItem<T extends string> {
   id: T
-  labelEn: string
-  labelKm: string
-  labelZh: string
-  labelKo: string
-  sublabelEn?: Text
+  label: string
+  sublabel?: Text
 }
 
 interface Recommendation {
@@ -34,109 +36,83 @@ interface Recommendation {
   pathway: Text
 }
 
+/** The choices in the other languages, by id; their English is below. */
+const FINDER_WORDS = wordPack<FinderText>(
+  { step: 'Step {step} of 3', choices: {} },
+  {
+    km: () => import('@/data/words/pathfinder.km'),
+    zh: () => import('@/data/words/pathfinder.zh'),
+    ko: () => import('@/data/words/pathfinder.ko'),
+  }
+)
+
 const ageGroupOptions: OptionItem<AgeGroupId>[] = [
   {
     id: 'kids',
-    labelEn: 'Kids (Ages 4-11)',
-    labelKm: 'កុមារ (អាយុ ៤-១១ ឆ្នាំ)',
-    labelZh: '少儿组 (4-11岁)',
-    labelKo: '유소년부 (4~11세)',
-    sublabelEn: 'Balance, respect and fun',
+    label: 'Kids (Ages 4-11)',
+    sublabel: 'Balance, respect and fun',
   },
   {
     id: 'teens',
-    labelEn: 'Teens (Ages 12-17)',
-    labelKm: 'យុវវ័យ (អាយុ ១២-១៧ ឆ្នាំ)',
-    labelZh: '青少年组 (12-17岁)',
-    labelKo: '청소년부 (12~17세)',
-    sublabelEn: 'Speed, skill and the next belt',
+    label: 'Teens (Ages 12-17)',
+    sublabel: 'Speed, skill and the next belt',
   },
   {
     id: 'adults',
-    labelEn: 'Adults (Ages 18+)',
-    labelKm: 'មនុស្សពេញវ័យ (អាយុ ១៨+)',
-    labelZh: '成人组 (18岁以上)',
-    labelKo: '성인부 (18세 이상)',
-    sublabelEn: 'Fitness, technique and self-defence',
+    label: 'Adults (Ages 18+)',
+    sublabel: 'Fitness, technique and self-defence',
   },
 ]
 
 const goalOptions: OptionItem<GoalId>[] = [
   {
     id: 'poomsae',
-    labelEn: 'Poomsae and belts',
-    labelKm: 'Poomsae & ខ្សែក្រវាត់',
-    labelZh: '品势与升带',
-    labelKo: '품새와 승급',
-    sublabelEn: 'Traditional Kukkiwon Taekwondo',
+    label: 'Poomsae and belts',
+    sublabel: 'Traditional Kukkiwon Taekwondo',
   },
   {
     id: 'tricking',
-    labelEn: 'Freestyle and spinning kicks',
-    labelKm: 'Freestyle & ការទាត់បង្វិល',
-    labelZh: '自由品势与旋踢',
-    labelKo: '자유품새와 회전 발차기',
-    sublabelEn: '540 and 720 kicks, set to music',
+    label: 'Freestyle and spinning kicks',
+    sublabel: '540 and 720 kicks, set to music',
   },
   {
     id: 'strength',
-    labelEn: 'Strength and flexibility',
-    labelKm: 'កម្លាំង & ភាពបត់បែន',
-    labelZh: '力量与柔韧',
-    labelKo: '근력과 유연성',
-    sublabelEn: 'Kick higher and get fitter',
+    label: 'Strength and flexibility',
+    sublabel: 'Kick higher and get fitter',
   },
   {
     id: 'compete',
-    labelEn: 'Competitions',
-    labelKm: 'ការប្រកួត',
-    labelZh: '参加比赛',
-    labelKo: '대회 출전',
-    sublabelEn: 'National and international',
+    label: 'Competitions',
+    sublabel: 'National and international',
   },
 ]
 
 const experienceOptions: OptionItem<ExperienceId>[] = [
   {
     id: 'beginner',
-    labelEn: 'Complete Beginner (White Belt)',
-    labelKm: 'អ្នកចាប់ផ្តើមដំបូង (ខ្សែក្រវាត់ស)',
-    labelZh: '零基础初学者 (白带)',
-    labelKo: '완전 초보자 (흰띠 입문)',
-    sublabelEn: 'No martial arts experience needed',
+    label: 'Complete Beginner (White Belt)',
+    sublabel: 'No martial arts experience needed',
   },
   {
     id: 'intermediate',
-    labelEn: 'Intermediate (Color Belt)',
-    labelKm: 'កម្រិតមធ្យម (ខ្សែក្រវាត់ពណ៌)',
-    labelZh: '进阶学员 (色带)',
-    labelKo: '중급 수련생 (유급자 색띠)',
-    sublabelEn: 'Previous martial arts or sports background',
+    label: 'Intermediate (Color Belt)',
+    sublabel: 'Previous martial arts or sports background',
   },
   {
     id: 'advanced',
-    labelEn: 'Advanced / Black Belt (Dan Holder)',
-    labelKm: 'កម្រិតខ្ពស់ / ខ្សែក្រវាត់ខ្មៅ (Dan)',
-    labelZh: '高级 / 黑带',
-    labelKo: '고급 수련생 / 유단자 (블랙벨트)',
-    sublabelEn: 'Competition poomsae, demonstration or Dan certification',
+    label: 'Advanced / Black Belt (Dan Holder)',
+    sublabel: 'Competition poomsae, demonstration or Dan certification',
   },
 ]
 
 export function ProgramPathfinder() {
   const { t, language } = useLanguage()
-  const say = useKhmer(PATHFINDER_KM)
+  const say = useKhmer(PATHFINDER_BOOK)
+  const words = useWords(FINDER_WORDS)
   const [step, setStep] = React.useState<number>(1)
   const [ageGroup, setAgeGroup] = React.useState<AgeGroupId | null>(null)
   const [goal, setGoal] = React.useState<GoalId | null>(null)
   const [experience, setExperience] = React.useState<ExperienceId | null>(null)
-
-  const getLocalizedLabel = <T extends string>(item: OptionItem<T>) => {
-    if (language === 'km') return item.labelKm
-    if (language === 'zh') return item.labelZh
-    if (language === 'ko') return item.labelKo
-    return item.labelEn
-  }
 
   // The names match the courses on the academy page (data/academy.ts); class times are only in the timetable.
   const getRecommendation = (): Recommendation => {
@@ -193,12 +169,7 @@ export function ProgramPathfinder() {
   }
 
   const rec = getRecommendation()
-  const stepInWords = {
-    en: `Step ${step} of 3`,
-    km: `ជំហានទី ${khmerDigits(step)} ក្នុងចំណោម ៣`,
-    zh: `第 ${step} 步，共 3 步`,
-    ko: `3단계 중 ${step}단계`,
-  }[language]
+  const stepInWords = fill(words.step, { step: language === 'km' ? khmerDigits(step) : step })
   const optionClass =
     'group flex min-h-[80px] cursor-pointer flex-col justify-center rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red touch-press dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600'
   const optionLabelClass = 'text-sm font-bold text-zinc-900 transition-colors group-hover:text-brand-red dark:text-white'
@@ -248,8 +219,8 @@ export function ProgramPathfinder() {
                 }}
                 className={cn(optionClass, 'items-center text-center')}
               >
-                <span className={optionLabelClass}>{getLocalizedLabel(item)}</span>
-                {item.sublabelEn && <span className="mt-1 block text-[13px] text-zinc-500">{say(item.sublabelEn)}</span>}
+                <span className={optionLabelClass}>{words.choices[item.id] ?? item.label}</span>
+                {item.sublabel && <span className="mt-1 block text-[13px] text-zinc-500">{say(item.sublabel)}</span>}
               </button>
             ))}
           </div>
@@ -272,8 +243,8 @@ export function ProgramPathfinder() {
                 className={cn(optionClass, 'flex-row items-center justify-between text-left')}
               >
                 <span>
-                  <span className={cn(optionLabelClass, 'block')}>{getLocalizedLabel(item)}</span>
-                  {item.sublabelEn && <span className="mt-0.5 block text-[13px] text-zinc-500">{say(item.sublabelEn)}</span>}
+                  <span className={cn(optionLabelClass, 'block')}>{words.choices[item.id] ?? item.label}</span>
+                  {item.sublabel && <span className="mt-0.5 block text-[13px] text-zinc-500">{say(item.sublabel)}</span>}
                 </span>
                 <ArrowRight
                   className="ml-2 h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5"
@@ -300,8 +271,8 @@ export function ProgramPathfinder() {
                 }}
                 className={cn(optionClass, 'items-center text-center')}
               >
-                <span className={optionLabelClass}>{getLocalizedLabel(item)}</span>
-                {item.sublabelEn && <span className="mt-1 block text-[13px] text-zinc-500">{say(item.sublabelEn)}</span>}
+                <span className={optionLabelClass}>{words.choices[item.id] ?? item.label}</span>
+                {item.sublabel && <span className="mt-1 block text-[13px] text-zinc-500">{say(item.sublabel)}</span>}
               </button>
             ))}
           </div>

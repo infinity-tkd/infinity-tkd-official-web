@@ -11,8 +11,7 @@ import { PillarLinks } from '@/components/blog/PillarLinks'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { LanguageVersionLink } from '@/components/blog/LanguageVersionLink'
 import { CtaBanner } from '@/components/ui/CtaBanner'
-import { KhmerText } from '@/components/ui/KhmerText'
-import { BLOG_KM } from '@/data/khmer/blog'
+import { KhmerOrEnglish } from '@/components/ui/KhmerText'
 import { khmerText, khmerWords } from '@/lib/khmerText'
 import { formatDay, khmerDigits } from '@/components/seo/localized'
 import { OptimizedImage } from '@/components/ui/OptimizedImage'
@@ -141,7 +140,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const hasToc = post.tableOfContents === 'hide' ? false : post.headings.length >= (post.tableOfContents === 'show' ? 1 : 3)
 
   // The article is English; the words around it follow the visitor's language.
-  const say = khmerText(BLOG_KM)
+  const say = khmerText('blog')
   const [opening, rest] = splitForInvitation(post.content)
 
   return (
@@ -166,7 +165,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               href={`/blog/category/${post.categorySlug}`}
               className="inline-flex min-h-[32px] coarse:min-h-[44px] coarse:min-w-[44px] items-center transition-colors hover:text-zinc-900 dark:hover:text-white"
             >
-              {khmerWords(BLOG_KM)(post.category)}
+              {khmerWords('blog')(post.category)}
             </Link>
           </nav>
 
@@ -183,16 +182,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 {post.author}
               </span>
               <time dateTime={post.date}>
-                <KhmerText en={formatPostDate(post.date)} km={formatDay(post.date, 'km')} />
+                <KhmerOrEnglish en={formatPostDate(post.date)} km={formatDay(post.date, 'km')} />
               </time>
               {post.updated && post.updated !== post.date && (
                 <span>
-                  {say('Updated')} <KhmerText en={formatPostDate(post.updated)} km={formatDay(post.updated, 'km')} />
+                  {say('Updated')} <KhmerOrEnglish en={formatPostDate(post.updated)} km={formatDay(post.updated, 'km')} />
                 </span>
               )}
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="w-4 h-4" aria-hidden="true" />
-                <KhmerText en={`${post.readingMinutes} min read`} km={`អាន ${khmerDigits(post.readingMinutes)} នាទី`} />
+                <KhmerOrEnglish en={`${post.readingMinutes} min read`} km={`អាន ${khmerDigits(post.readingMinutes)} នាទី`} />
               </span>
             </div>
             {khmer && (

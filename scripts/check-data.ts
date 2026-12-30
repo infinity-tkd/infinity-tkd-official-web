@@ -153,7 +153,7 @@ if (library) {
 }
 
 // Belt structure: every form a belt lists must exist in the poomsae library.
-type BeltData = { id: string; forms: string[]; translations?: Record<string, Record<string, unknown> | undefined> } & Record<string, unknown>
+type BeltData = { id: string; forms: string[] } & Record<string, unknown>
 const belts = (modules.get('data/belts.ts') as { beltProgression?: BeltData[] } | undefined)?.beltProgression ?? []
 for (const belt of belts) {
   for (const form of belt.forms) {
@@ -165,7 +165,7 @@ for (const belt of belts) {
 const BELT_TEXT_FIELDS = ['name', 'shortName', 'rankTitle', 'poomsae', 'alsoTrains', 'poomsaeMeaning', 'meaning', 'philosophy', 'timeline', 'focus', 'syllabusGoals', 'physicalSkills', 'tracks', 'requirements']
 for (const belt of belts) {
   for (const language of ['km', 'zh', 'ko']) {
-    const translated = belt.translations?.[language]
+    const translated = (modules.get(`data/words/belts.${language}.ts`) as { default?: Record<string, Record<string, unknown>> } | undefined)?.default?.[belt.id]
     const where = `belt "${belt.id}" (${language})`
     if (!translated) {
       warn(`${where}: no translation, so it shows in English`)

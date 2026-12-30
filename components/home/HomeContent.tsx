@@ -8,6 +8,8 @@ import { BranchesSection } from '@/components/home/BranchesSection'
 import { FirstStepSection } from '@/components/home/FirstStepSection'
 import { ExploreSection } from '@/components/home/ExploreSection'
 import { LatestNews } from '@/components/home/LatestNews'
+import { tournamentAchievements } from '@/data/achievements'
+import { beltProgression } from '@/data/belts'
 import { membership } from '@/data/pricing'
 import { getAnswerEntry } from '@/lib/answers'
 import { membershipPrices } from '@/lib/membership'
@@ -50,7 +52,10 @@ export function HomeContent() {
       <TestimonialsSection />
 
       {/* The belts, medals, library and articles: one card each, because each has a page of its own. */}
-      <ExploreSection />
+      <ExploreSection
+        belts={beltProgression.map(({ id, hex, borderHex }) => ({ id, hex, borderHex }))}
+        results={tournamentAchievements.slice(0, 2).map(({ id, tournament, year, medal, athleteOrTeam }) => ({ id, tournament, year, medal, athleteOrTeam }))}
+      />
     </div>
   )
 }

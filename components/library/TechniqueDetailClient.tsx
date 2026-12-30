@@ -53,9 +53,11 @@ import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { FREE_TRIAL_HREF, prefetchFor } from '@/config/navigation'
 import type { AnswerEntry, QuestionLink } from '@/data/searchQuestions'
-import { LEVELS_KM, LIBRARY_KM } from '@/data/khmer/library'
 import { khmerDigits } from '@/components/seo/localized'
+import { LEVELS_BOOK, LIBRARY_BOOK } from '@/data/khmer/books'
+import { LIBRARY_CATEGORY_WORDS } from '@/data/library/categories'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
+import { useWords } from '@/lib/useWords'
 
 interface TechniqueDetailClientProps {
   item: LibraryItem
@@ -74,10 +76,11 @@ export function TechniqueDetailClient({
   answer,
   questionLinks,
 }: TechniqueDetailClientProps) {
-  const { t, language, localize } = useLanguage()
-  const say = useKhmer(LIBRARY_KM)
-  const word = useKhmerWords(LEVELS_KM)
-  const sectionTitle = categoryMeta && localize(categoryMeta).title
+  const { t, language } = useLanguage()
+  const say = useKhmer(LIBRARY_BOOK)
+  const word = useKhmerWords(LEVELS_BOOK)
+  const sectionWords = useWords(LIBRARY_CATEGORY_WORDS)
+  const sectionTitle = categoryMeta && (sectionWords[categoryMeta.id]?.title ?? categoryMeta.title)
 
   const isPoomsae = rawItem.category === 'poomsae'
   const isStance = rawItem.category === 'stances'

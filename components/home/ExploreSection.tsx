@@ -4,25 +4,30 @@ import * as React from 'react'
 import { ArrowRight, BookOpen, Medal, Milestone, Newspaper } from 'lucide-react'
 import Link from '@/components/ui/SiteLink'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { useLanguage } from '@/context/LanguageContext'
-import { tournamentAchievements } from '@/data/achievements'
-import { beltProgression } from '@/data/belts'
+import type { TrophyRecord } from '@/data/achievements'
+import { RECORD_WORDS } from '@/data/contentWords'
 import { HOME_LINKS_COPY } from '@/data/homeLinksCopy'
 import { useMedalName } from '@/lib/useMedalName'
+import { useLocalized, useWords } from '@/lib/useWords'
+
+interface ExploreSectionProps {
+  /** The colours of the eight belts (data/belts.ts). */
+  belts: { id: string; hex: string; borderHex: string }[]
+  /** The first results in content/achievements.json, in English; the card is left out while there is none to show. */
+  results: Pick<TrophyRecord, 'id' | 'tournament' | 'year' | 'medal' | 'athleteOrTeam'>[]
+}
 
 /**
  * The end of the home page: one card for each page that a visitor may want to read next. The belts, the medals and the
  * articles each had a long section of their own here, which made the page sixteen screens long on a phone.
  */
-export function ExploreSection() {
-  const { language, localizeList } = useLanguage()
-  const copy = HOME_LINKS_COPY[language]
+export function ExploreSection({ belts, results }: ExploreSectionProps) {
+  const copy = useWords(HOME_LINKS_COPY)
   const medalName = useMedalName()
-  // From content/achievements.json; the card is left out while there is no result to show.
-  const records = React.useMemo(() => localizeList(tournamentAchievements).slice(0, 2), [localizeList])
+  const records = useLocalized(results, RECORD_WORDS)
 
   const cards = [
-    { href: '/belt-journey', icon: Milestone, title: copy.belts.title, text: <>{copy.belts.text}</>, belts: true },
+    { href: '/belt-journey', icon: Milestone, title: copy.belts.title, text: <>{copy.belts.text}</>, showsBelts: true },
     ...(records.length > 0
       ? [
           {
@@ -38,12 +43,12 @@ export function ExploreSection() {
                 ))}
               </>
             ),
-            belts: false,
+            showsBelts: false,
           },
         ]
       : []),
-    { href: '/library', icon: BookOpen, title: copy.library.title, text: <>{copy.library.text}</>, belts: false },
-    { href: '/blog', icon: Newspaper, title: copy.articles.title, text: <>{copy.articles.text}</>, belts: false },
+    { href: '/library', icon: BookOpen, title: copy.library.title, text: <>{copy.library.text}</>, showsBelts: false },
+    { href: '/blog', icon: Newspaper, title: copy.articles.title, text: <>{copy.articles.text}</>, showsBelts: false },
   ]
 
   return (
@@ -52,7 +57,7 @@ export function ExploreSection() {
         <SectionHeader id="explore" align="left" size="md" title={copy.title} accent={copy.accent} />
 
         <ul className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
-          {cards.map(({ href, icon: Icon, title, text, belts }) => (
+          {cards.map(({ href, icon: Icon, title, text, showsBelts }) => (
             <li key={href}>
               <Link
                 href={href}
@@ -61,9 +66,9 @@ export function ExploreSection() {
                 <Icon className="mt-0.5 h-5 w-5 shrink-0 text-zinc-400" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-bold leading-snug text-zinc-900 dark:text-white">{title}</span>
-                  {belts && (
+                  {showsBelts && (
                     <span className="mt-2.5 flex max-w-xs gap-1" aria-hidden="true">
-                      {beltProgression.map((belt) => (
+                      {belts.map((belt) => (
                         <span key={belt.id} className="h-2 flex-1 rounded-sm border" style={{ backgroundColor: belt.hex, borderColor: belt.borderHex }} />
                       ))}
                     </span>

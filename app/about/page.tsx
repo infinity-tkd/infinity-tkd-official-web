@@ -1,4 +1,5 @@
 import AboutPage from '@/components/about/AboutPage'
+import { aboutFacts } from '@/lib/aboutFacts'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageTrail } from '@/lib/pageTrail'
 
@@ -7,7 +8,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={[pageTrail('/about')]} />
-      <AboutPage />
+      <AboutPage {...aboutFacts} />
     </>
   )
 }

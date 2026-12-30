@@ -39,6 +39,7 @@ export const SITE_KM = {
 
   // The error page (components/ErrorScreen.tsx)
   'Try Again': 'ព្យាយាមម្តងទៀត',
+  'The page could not load': 'មិនអាចបើកទំព័រនេះបានទេ',
   'Return to Homepage': 'ត្រឡប់ទៅទំព័រដើម',
   'See our classes': 'មើលថ្នាក់របស់យើង',
   'Go to': 'ទៅកាន់',

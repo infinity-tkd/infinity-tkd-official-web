@@ -103,8 +103,8 @@ describe('the Khmer phrase books', () => {
   })
 
   it('never leave a phrase empty', async () => {
-    // libraryCards.ts holds whole cards, not phrases; it is checked below.
-    for (const file of files(BOOKS, /\.ts$/).filter((name) => path.basename(name) !== 'libraryCards.ts')) {
+    // libraryCards.ts holds whole cards, not phrases; it is checked below. books.ts only says where each book is.
+    for (const file of files(BOOKS, /\.ts$/).filter((name) => !['libraryCards.ts', 'books.ts'].includes(path.basename(name)))) {
       const books = (await import(`@/${BOOKS}/${path.basename(file, '.ts')}`)) as Record<string, unknown>
       for (const [name, book] of Object.entries(books)) {
         for (const [english, khmer] of Object.entries(book as Record<string, string>)) {

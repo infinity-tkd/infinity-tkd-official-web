@@ -8,14 +8,15 @@ import { ThemeToggle } from './ThemeToggle'
 import { InfinityLogo } from './InfinityLogo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLanguage } from '@/context/LanguageContext'
-import { SITE_KM } from '@/data/khmer/site'
 import { khmerDigits } from '@/components/seo/localized'
+import { SITE_BOOK } from '@/data/khmer/books'
 import { useKhmer, useKhmerWords } from '@/lib/useKhmer'
+import { useLocalized } from '@/lib/useWords'
 import { useScrollNavContext } from '@/context/ScrollNavContext'
 import { ACADEMY_APPS } from '@/config/academyApps'
 import { FREE_TRIAL_HREF, getNavGroups, isGroupActive, prefetchFor, type LinkedPages, type NavGroup } from '@/config/navigation'
 // The small categories module, not the '@/data/library' barrel (which assembles the full technique list).
-import { libraryCategoriesMeta } from '@/data/library/categories'
+import { LIBRARY_CATEGORY_WORDS, libraryCategoriesMeta } from '@/data/library/categories'
 import { cn } from '@/lib/utils'
 import { useDialogFocus } from '@/lib/a11y'
 import { neighbour } from '@/lib/arrowFocus'
@@ -40,10 +41,10 @@ export function Navbar({ linked }: { linked: LinkedPages }) {
   const restoringFocus = React.useRef(false)
   const pathname = usePathname()
   const { t, language, localizeList } = useLanguage()
-  const say = useKhmer(SITE_KM)
-  const helperLine = useKhmerWords(SITE_KM)
+  const say = useKhmer(SITE_BOOK)
+  const helperLine = useKhmerWords(SITE_BOOK)
 
-  const categories = React.useMemo(() => localizeList(libraryCategoriesMeta), [localizeList])
+  const categories = useLocalized(libraryCategoriesMeta, LIBRARY_CATEGORY_WORDS)
 
   // How the menus follow a mouse. A menu opens at once when none is open. Closing waits a moment after the pointer
   // leaves (it may be crossing a gap on its way to the panel). Switching from one open menu to the next waits until
