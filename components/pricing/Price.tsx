@@ -4,6 +4,7 @@ import * as React from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 import { dollars, type PriceNow } from '@/lib/membership'
 import { cn } from '@/lib/utils'
+import './Price.css'
 
 /**
  * A price, with the regular price crossed out beside it while the new student offer is open. A crossed-out number is

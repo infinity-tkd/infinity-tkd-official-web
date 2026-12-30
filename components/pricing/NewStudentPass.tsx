@@ -5,6 +5,7 @@ import { InfinityMotion } from '@/components/InfinityMotion'
 import { Price } from '@/components/pricing/Price'
 import { useLanguage } from '@/context/LanguageContext'
 import { dollars, fill, pricePerClass, type MembershipPrices } from '@/lib/membership'
+import './NewStudentPass.css'
 
 /**
  * The new student offer as a tear-off pass: what the first payment covers, then what it costs and what comes after it.

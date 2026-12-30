@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { INFINITY_SYMBOL } from '@/components/InfinityLogo'
 import { cn } from '@/lib/utils'
+import './HeroLogoMotion.css'
 
 /**
  * The belt's centre line, computed from the logo's own paths (viewBox units). The light runs along it as one
