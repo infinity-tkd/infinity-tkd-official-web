@@ -8,6 +8,7 @@ import { LIBRARY_DISCIPLINE, pageMetadata, snippet, titleForms, withoutAsides } 
 import { lessonPhoto } from '@/data/libraryPhotos'
 import { getAnswerEntry, relatedLinks } from '@/lib/answers'
 import { articleLinks } from '@/lib/articleLinks'
+import { sharedPhoto } from '@/lib/articleShare'
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildTechniqueJsonLd, jsonLdString } from '@/lib/structuredData'
 
 export function generateStaticParams() {
@@ -84,7 +85,7 @@ export async function generateMetadata({ params }: TechniquePageProps): Promise<
     path: `/library/${item.category}/${item.slug}`,
     keywords: seo.keywords,
     type: 'article',
-    image: image ? { url: image, alt: `${item.name} (${item.koreanName}) - Infinity Taekwondo` } : undefined,
+    image: image ? sharedPhoto(image, `${item.name} (${item.koreanName}) - Infinity Taekwondo`) : undefined,
   })
 }
 
