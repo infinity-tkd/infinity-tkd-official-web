@@ -11,7 +11,8 @@ import { PhotoOrPlate } from '@/components/ui/PhotoOrPlate'
 import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
 import { prefetchFor } from '@/config/navigation'
-import { classTimesByDays, freeClassHref, nameDays } from '@/lib/freeClass'
+import { classTimesByDays, classTimesForChildren, freeClassHref, nameDays, type TimesByDays } from '@/lib/freeClass'
+import { readableTime } from '@/lib/classTime'
 import { dollars, fill, type MembershipPrices } from '@/lib/membership'
 import { useLanguage } from '@/context/LanguageContext'
 import { BRANCH_WORDS, dojangBranches } from '@/data/locations'
@@ -38,6 +39,48 @@ interface ProgramPageClientProps {
   questionLinks: QuestionLink[]
   /** For the button to the prices (content/pricing.json). */
   prices: MembershipPrices
+}
+
+/** Class times by days: the same timetable as everywhere else, in the visitor's own language even where the page is in English. */
+function Times({ groups, lang, compact = false }: { groups: TimesByDays[]; lang?: string; compact?: boolean }) {
+  const { t } = useLanguage()
+  return (
+    <dl lang={lang} className="space-y-3 text-sm">
+      {groups.map(({ days, slots }) => (
+        <div key={days[0]}>
+          <dt className="font-semibold text-zinc-900 dark:text-white">{nameDays(days, t.schedule.days, t.schedule)}</dt>
+          <dd className="mt-1">
+            <ul className="space-y-0.5 tabular-nums leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {slots.map((slot) => (
+                <li key={slot}>{compact ? readableTime(slot) : <ClassTime slot={slot} />}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/** For parents: the classes that are for children only stand first, set apart, then the ones all ages share. */
+function ChildrenFirst({ branchId, kidsOnlyLabel, allAgesLabel, lang }: { branchId: string; kidsOnlyLabel: string; allAgesLabel: string; lang?: string }) {
+  const { kidsOnly, allAges } = classTimesForChildren(branchId)
+  return (
+    <div className="space-y-4">
+      {kidsOnly.length > 0 && (
+        <div className="rounded-xl border border-brand-red/25 bg-brand-red/5 p-4">
+          <h4 className="mb-2 text-sm font-bold text-brand-red">{kidsOnlyLabel}</h4>
+          <Times groups={kidsOnly} lang={lang} compact />
+        </div>
+      )}
+      {allAges.length > 0 && (
+        <div>
+          <h4 className="mb-2 text-sm font-bold text-zinc-500 dark:text-zinc-400">{allAgesLabel}</h4>
+          <Times groups={allAges} lang={lang} compact />
+        </div>
+      )}
+    </div>
+  )
 }
 
 /**
@@ -87,6 +130,20 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks, p
           </div>
         )}
 
+        {/* Two small pictures with a line each. On a phone they share one row, so the class times stay near. */}
+        {program.photoPair && (
+          <div className="grid grid-cols-2 gap-3 sm:gap-5">
+            {program.photoPair.map(({ src, caption }) => (
+              <figure key={src}>
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 sm:aspect-[3/2]">
+                  <PhotoOrPlate src={src} alt="" sizes="(min-width: 1024px) 470px, 50vw" className="h-full w-full object-cover" />
+                </div>
+                <figcaption className="mt-2 text-sm leading-snug text-zinc-600 dark:text-zinc-400">{say(caption)}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
         <section aria-labelledby="age-groups">
           <h2 id="age-groups" className={headingClass}>
             {ui.groups}
@@ -132,23 +189,13 @@ export function ProgramPageClient({ program, divisions, answer, questionLinks, p
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
                   <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {branch.address.district}, {branch.address.city}
                 </p>
-                {/* The same timetable as everywhere else, in the visitor's own language even where the page is in English. */}
-                <dl lang={contentLang && language} className="mb-3 mt-4 space-y-3 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
-                  {classTimesByDays(branch.id, program.cta.age).map(({ days, slots }) => (
-                    <div key={days[0]}>
-                      <dt className="font-semibold text-zinc-900 dark:text-white">{nameDays(days, t.schedule.days, t.schedule)}</dt>
-                      <dd className="mt-1">
-                        <ul className="space-y-0.5 tabular-nums leading-relaxed text-zinc-700 dark:text-zinc-300">
-                          {slots.map((slot) => (
-                            <li key={slot}>
-                              <ClassTime slot={slot} />
-                            </li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                <div className="mb-3 mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+                  {program.kidsClassesFirst ? (
+                    <ChildrenFirst branchId={branch.id} kidsOnlyLabel={ui.kidsOnly} allAgesLabel={ui.allAges} lang={contentLang && language} />
+                  ) : (
+                    <Times groups={classTimesByDays(branch.id, program.cta.age)} lang={contentLang && language} />
+                  )}
+                </div>
                 <Link href={branchPagePath(branch.id)} aria-label={`${ui.viewDojang}: ${branch.name}`} className={`${textLinkClass} mt-auto`}>
                   {ui.viewDojang} <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
                 </Link>

@@ -10,7 +10,7 @@ import { chatLink } from '@/config/navigation'
 import { FIRST_STEP_COPY } from '@/data/firstStepCopy'
 import { FREE_CLASS_COPY } from '@/data/freeClassCopy'
 import { KIDS_CLASS_TIMES, dojangBranches } from '@/data/locations'
-import { STUDENT_AGES, choiceFromLink, classDays, classSlots, classTimesByDays, freeClassHref, nameDays, startOfClass, validChoice, whenForStaff } from '@/lib/freeClass'
+import { STUDENT_AGES, choiceFromLink, classDays, classSlots, classTimesByDays, classTimesForChildren, freeClassHref, nameDays, startOfClass, validChoice, whenForStaff } from '@/lib/freeClass'
 
 const HQ = 'kouk-khleang-branch'
 const OLYMPIC = 'olympic-branch'
@@ -55,6 +55,20 @@ describe('the days and times on offer', () => {
     assert.equal(nameDays(['Monday'], NAMES, WORDS), 'Mon')
     assert.equal(nameDays(['Monday', 'Wednesday', 'Friday'], NAMES, WORDS), 'Mon, Wed, Fri')
     assert.equal(nameDays([], NAMES, WORDS), '')
+  })
+
+  it('stand in two parts for a parent: for children only first, then for all ages, and none is lost', () => {
+    const { kidsOnly, allAges } = classTimesForChildren(HQ)
+    assert.deepEqual(kidsOnly, [{ days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'], slots: [...KIDS_CLASS_TIMES] }])
+    assert.deepEqual(allAges.map(({ days }) => nameDays(days, NAMES, WORDS)), ['Tue to Fri', 'Sat and Sun'])
+    for (const branch of dojangBranches) {
+      const parts = classTimesForChildren(branch.id)
+      for (const day of classDays(branch.id)) {
+        const shown = [...parts.kidsOnly, ...parts.allAges].filter((group) => group.days.includes(day)).flatMap((group) => group.slots)
+        assert.deepEqual(shown.sort(), [...classSlots(branch.id, day)].sort(), `${branch.id} ${day}`)
+      }
+    }
+    assert.deepEqual(classTimesForChildren(OLYMPIC).kidsOnly, [], 'no empty box where a dojang has no class of its own for children')
   })
 })
 

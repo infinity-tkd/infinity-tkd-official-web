@@ -10,6 +10,8 @@ export interface ProgramPageCopy {
   startFor: string
   viewDojang: string
   prices: string
+  kidsOnly: string
+  allAges: string
 }
 
 export const PROGRAM_PAGE_COPY = wordPack<ProgramPageCopy>(
@@ -22,6 +24,8 @@ export const PROGRAM_PAGE_COPY = wordPack<ProgramPageCopy>(
     startFor: 'Start for {registration}',
     viewDojang: 'View Details',
     prices: 'See prices',
+    kidsOnly: 'Classes for children only',
+    allAges: 'Classes for all ages',
   },
   { km: () => import('@/data/words/programPage.km') }
 )

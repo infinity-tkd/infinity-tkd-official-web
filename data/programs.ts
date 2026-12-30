@@ -40,6 +40,10 @@ export interface Program {
   hero: { eyebrow: Localized; title: Localized; accent: Localized; intro: Localized }
   /** A photo from public/photos, shown above the age groups. */
   photo?: string
+  /** Two photos side by side instead, each with a line that says what it means here. Never let adults look like a class of children. */
+  photoPair?: { src: string; caption: Localized }[]
+  /** Shows the classes that are for children only before the classes all ages share. */
+  kidsClassesFirst?: boolean
   /** The line above the age groups. */
   groupsIntro: Localized
   /** The page's own sections, after the age groups. */
@@ -68,6 +72,17 @@ export const PROGRAMS: Record<ProgramId, Program> = {
       audience: 'Children',
     },
     divisionIds: ['tigers', 'cadets'],
+    kidsClassesFirst: true,
+    photoPair: [
+      {
+        src: '/photos/white-belt-infinity.jpg',
+        caption: { en: 'Every child starts with a white belt.', km: 'កុមារគ្រប់រូបចាប់ផ្តើមពីខ្សែក្រវាត់ស។' },
+      },
+      {
+        src: '/photos/black-belt-at-the-top-of-the-stairs.jpg',
+        caption: { en: 'The way to a black belt is one step at a time.', km: 'ផ្លូវទៅកាន់ខ្សែក្រវាត់ខ្មៅ គឺម្តងមួយជំហាន។' },
+      },
+    ],
     hero: {
       eyebrow: { en: 'For children', km: 'កម្មវិធីសម្រាប់កុមារ' },
       title: { en: 'Kids Taekwondo', km: 'តេក្វាន់ដូសម្រាប់កុមារ' },

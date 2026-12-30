@@ -26,6 +26,8 @@ interface AnswerBoxProps {
    * second time as a heading: it stays in the page for screen readers, and the box starts at the answer.
    */
   pageTitle?: string
+  /** Smaller words on a phone, for a page where the box is one of many parts. */
+  small?: boolean
   className?: string
 }
 
@@ -35,7 +37,7 @@ interface AnswerBoxProps {
  * picture, not behind a tap), written once in data/searchQuestions.ts. The id of the box is the question's id, so the
  * answer has an address other pages can link to (for example /pricing#class-cost).
  */
-export function AnswerBox({ entry, as: Heading = 'h2', pageTitle, className }: AnswerBoxProps) {
+export function AnswerBox({ entry, as: Heading = 'h2', pageTitle, small = false, className }: AnswerBoxProps) {
   const { language } = useLanguage()
   const ui = language === 'km' ? UI.km : UI.en
   const question = pick(entry.question, language)
@@ -64,14 +66,14 @@ export function AnswerBox({ entry, as: Heading = 'h2', pageTitle, className }: A
         <Heading
           id={questionId}
           lang={langAttribute(question.lang, inheritedLanguage)}
-          className="mt-2 text-lg font-bold leading-snug text-zinc-900 sm:text-xl dark:text-white"
+          className={cn('mt-2 text-lg font-bold leading-snug text-zinc-900 sm:text-xl dark:text-white', small && 'max-sm:mt-1 max-sm:text-base')}
         >
           {question.text}
         </Heading>
       )}
       <p
         lang={langAttribute(answer.lang, inheritedLanguage)}
-        className={cn('max-w-2xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300', titleIsTheQuestion ? 'mt-2' : 'mt-3')}
+        className={cn('max-w-2xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300', titleIsTheQuestion ? 'mt-2' : 'mt-3', small && 'max-sm:mt-2 max-sm:text-sm')}
       >
         {answer.text}
       </p>

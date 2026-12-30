@@ -44,7 +44,7 @@ function MonthTiles({ paid, free, of, freeLabel }: { paid: number; free: number;
             key={index}
             style={{ '--tile': index } as React.CSSProperties}
             className={cn(
-              'flex h-9 items-center justify-center rounded-lg text-xs font-bold tabular-nums',
+              'flex h-7 items-center justify-center rounded-lg text-xs font-bold tabular-nums lg:h-9',
               isPaid && 'month-tile bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200',
               // Deep red: white text this small needs it (5.4:1).
               isFree && 'month-tile month-tile-free bg-brand-600 text-white',
@@ -97,33 +97,37 @@ export function PaymentChoices({ prices }: { prices: MembershipPrices }) {
   ]
 
   return (
-    <ul className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+    <ul className="grid grid-cols-1 gap-3.5 lg:grid-cols-3 lg:gap-6">
       {cards.map((card) => (
         <li
           key={card.key}
           data-payment={card.key}
           className={cn(
-            'relative flex flex-col rounded-2xl border bg-white p-6 sm:p-8 dark:bg-zinc-900/40',
+            // One above the other, the price stands beside the name, so a card stays low; side by side, below the months.
+            'relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 rounded-2xl border bg-white p-4 sm:p-6 lg:flex lg:flex-col lg:p-8 dark:bg-zinc-900/40',
             card.featured ? 'border-brand-red/50' : 'border-zinc-200 dark:border-zinc-800'
           )}
         >
           {card.featured && <BorderTrace />}
-          <h3 className="text-lg font-bold leading-snug text-zinc-900 dark:text-white">{card.name}</h3>
+          <h3 className="text-base font-bold leading-snug text-zinc-900 sm:text-lg dark:text-white">{card.name}</h3>
           {/* On the card's edge, so the three cards keep their rows in line. */}
           {card.featured && (
             <span className="absolute -top-3 right-6 rounded-lg bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">{t.pricing.bestValue}</span>
           )}
 
-          <div className="mt-6">
+          {/* One paid month needs no picture of its own unless the cards are compared side by side. */}
+          <div className={cn('col-span-2 row-start-2 mt-3 lg:mt-6', card.free === 0 && 'max-lg:hidden')}>
             <MonthTiles paid={card.paid} free={card.free} of={longest} freeLabel={t.pricing.freeTile} />
           </div>
 
-          <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-            <span className="text-5xl font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">{card.price}</span>
-            <span className="text-base text-zinc-600 dark:text-zinc-400">{card.unit}</span>
+          <p className="col-start-2 row-start-1 flex flex-col items-end lg:mt-6 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-2">
+            <span className="text-3xl font-black leading-none tabular-nums tracking-tight text-zinc-900 lg:text-5xl dark:text-white">{card.price}</span>
+            <span className="mt-1 text-sm text-zinc-600 lg:mt-0 lg:text-base dark:text-zinc-400">{card.unit}</span>
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{card.note}</p>
-          <p className={cn('mt-1 text-sm', card.free > 0 ? 'font-bold text-brand-red' : 'text-zinc-600 dark:text-zinc-400')}>{card.strong}</p>
+          <div className="col-span-2 row-start-3 mt-2.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px] leading-relaxed sm:text-sm lg:mt-2 lg:block">
+            <p className="text-zinc-600 dark:text-zinc-400">{card.note}</p>
+            <p className={cn('lg:mt-1', card.free > 0 ? 'font-bold text-brand-red' : 'text-zinc-600 dark:text-zinc-400')}>{card.strong}</p>
+          </div>
         </li>
       ))}
     </ul>
