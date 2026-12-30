@@ -27,7 +27,7 @@ updated: 2026-12-30
 
 ## ទឹក និងអាហារ
 
-សម្រាប់កុមារអាយុ ៩ ដល់ ១២ ឆ្នាំដែលហាត់ខ្លាំង សមាគមគ្រូពេទ្យកុមារអាមេរិក (AAP) ណែនាំឱ្យផឹកទឹក [១០០ ដល់ ២៥០ មីលីលីត្រ រៀងរាល់ ២០ នាទី](https://doi.org/10.1542/peds.2011-1664) ហើយផឹកមុន និងក្រោយហាត់ផង។ ទឹកធម្មតាគ្រប់គ្រាន់សម្រាប់ថ្នាក់ភាគច្រើន។ បើហាត់ពីរម៉ោង ឬក្តៅខ្លាំង កុមារដែលបែកញើសច្រើនអាចត្រូវការលើសពីទឹក ហើយអត្ថបទអំពី[ការហាត់ក្នុងអាកាសធាតុក្តៅ](/blog/training-in-hot-weather)ពន្យល់លម្អិត។
+សម្រាប់កុមារអាយុ ៩ ដល់ ១២ ឆ្នាំដែលហាត់ខ្លាំង សមាគមគ្រូពេទ្យកុមារអាមេរិក (AAP) ណែនាំឱ្យផឹកទឹក [១០០ ដល់ ២៥០ មីលីលីត្រ រៀងរាល់ ២០ នាទី](https://doi.org/10.1542/peds.2011-1664) ([ទំព័រសម្រាប់ឪពុកម្តាយរបស់ AAP](https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Choose-Water-for-Healthy-Hydration.aspx) ក៏ប្រាប់បរិមាណដូចគ្នា) ហើយផឹកមុន និងក្រោយហាត់ផង។ ទឹកធម្មតាគ្រប់គ្រាន់សម្រាប់ថ្នាក់ភាគច្រើន។ បើហាត់ពីរម៉ោង ឬក្តៅខ្លាំង កុមារដែលបែកញើសច្រើនអាចត្រូវការលើសពីទឹក ហើយអត្ថបទអំពី[ការហាត់ក្នុងអាកាសធាតុក្តៅ](/blog/training-in-hot-weather)ពន្យល់លម្អិត។
 
 កូនដែលទើបញ៉ាំបាយមួយចានធំ នឹងមិនចង់លោតទេ។ បាយមួយពេលពេញគួរញ៉ាំ [៣ ទៅ ៤ ម៉ោងមុនហាត់](https://www.nemours.org/kidshealth/parents/articles/feed-child-athlete.html)។ បើនៅសល់ពេលតិចជាងនោះ ឱ្យអ្វីបន្តិចបន្តួចដូចជាចេកមួយផ្លែ ឬនំប៉័ង។
 
@@ -65,6 +65,7 @@ updated: 2026-12-30
 - [Nail care for children](https://www.aad.org/public/everyday-care/nail-care-secrets/basics/nail-care), American Academy of Dermatology, 2023
 - [Equipment and hygiene standards](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt7d76acf6ac4a5543/695fb74773606bb1cdc2be7c/USATKD_Equipment_and_Hygiene_Standards.pdf), USA Taekwondo, January 2026
 - [Climatic heat stress and exercising children](https://doi.org/10.1542/peds.2011-1664), American Academy of Pediatrics, 2011, reaffirmed 2019
+- [Choose water for healthy hydration](https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Choose-Water-for-Healthy-Hydration.aspx), American Academy of Pediatrics, 2024
 - [Feeding your child athlete](https://www.nemours.org/kidshealth/parents/articles/feed-child-athlete.html), Nemours KidsHealth, 2026
 - [Athlete's foot](https://www.nhs.uk/conditions/athletes-foot/), NHS, 2024
 - [Warts and verrucas](https://www.nhs.uk/conditions/warts-and-verrucas/), NHS, 2023
