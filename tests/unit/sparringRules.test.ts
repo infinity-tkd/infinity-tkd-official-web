@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
+import { competitionRulesItems } from '@/data/library/rules/competitionRules'
 
 /*
  * The library explains the World Taekwondo sparring rules in force since 1 November 2026.
@@ -40,4 +41,8 @@ test('library: the 15 point gap and the technical card are explained in all four
   const text = readFileSync(join(RULES, 'competitionRulesTranslations.ts'), 'utf8')
   assert.equal(text.match(/^\s+pointGapDesc:.*(15|១៥).*$/gm)?.length, 4)
   assert.equal(text.match(/^\s+ivrDesc:.*(2026|២០២៦).*$/gm)?.length, 4)
+})
+
+test('the lessons about sparring do not invite people to a sparring class, which we do not have', () => {
+  for (const lesson of competitionRulesItems) assert.equal(lesson.aboutSparring ?? false, lesson.slug.includes('kyorugi'), lesson.slug)
 })

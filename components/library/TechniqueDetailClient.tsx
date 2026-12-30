@@ -38,6 +38,7 @@ import { OPTIMIZER_QUALITY } from '@/lib/imageUrl'
 import { labelled } from '@/lib/labelled'
 import { getSafeVideoEmbedUrl } from '@/lib/videoHelper'
 import { BlackBeltStripesBadge } from '@/components/library/BlackBeltStripesBadge'
+import { LessonInvitation } from '@/components/library/LessonInvitation'
 import {
   WangFloorPlanVisualizer,
   ClockCompassDial,
@@ -55,7 +56,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useLibraryLocalizer } from '@/components/library/useLibraryLocalizer'
 import { AnswerBox } from '@/components/seo/AnswerBox'
 import { QuestionLinks } from '@/components/seo/QuestionLinks'
-import { FREE_TRIAL_HREF, prefetchFor } from '@/config/navigation'
+import { prefetchFor } from '@/config/navigation'
 import type { AnswerEntry, QuestionLink } from '@/data/searchQuestions'
 import { khmerDigits } from '@/components/seo/localized'
 import { LEVELS_BOOK, LIBRARY_BOOK } from '@/data/khmer/books'
@@ -1001,27 +1002,7 @@ export function TechniqueDetailClient({
           </div>
         )}
 
-        {/* The way to a free class, right after the lesson and before the list of other lessons. */}
-        <div className="dark mb-12 p-6 sm:p-12 rounded-2xl bg-zinc-900 text-white border border-brand-red/40 relative overflow-hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-lg">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-red block">
-              {t.library.inPersonMastery}
-            </span>
-            <h3 className="text-[clamp(1.125rem,6vw,1.5rem)] leading-tight font-black uppercase break-words">
-              {t.library.readyToExplore} {item.name.replace(/\?$/, '')}?
-            </h3>
-            <p className="text-[13px] sm:text-sm text-zinc-400 leading-relaxed">
-              {t.library.leadGenDesc}
-            </p>
-          </div>
-
-          <Link
-            href={FREE_TRIAL_HREF}
-            className="px-4 sm:px-8 py-4 rounded-xl bg-brand-red text-white text-center text-xs font-bold uppercase tracking-wider sm:tracking-widest hover:bg-white hover:text-black transition-all sm:whitespace-nowrap"
-          >
-            {t.library.claimFreeTrial}
-          </Link>
-        </div>
+        <LessonInvitation lesson={item.name} aboutSparring={rawItem.aboutSparring} />
 
         {/* Related Techniques / Articles */}
         {relatedItems.length > 0 && (

@@ -51,6 +51,23 @@ test('a lesson leads on to an article, then to a free class, then to other lesso
   expect(tops[1]).toBeLessThan(tops[2])
 })
 
+test('the lessons about sparring say that we have no sparring programme, and what we teach', async ({ page }) => {
+  await page.goto(SIDE_KICK)
+  await expect(page.locator('main').getByText('Ready to explore Side Kick')).toBeVisible()
+
+  const words = { en: 'no sparring programme', km: 'គ្មានកម្មវិធីប្រយុទ្ធ', zh: '没有对打课程', ko: '겨루기 수업은 없습니다' }
+  for (const path of [SCORING, '/library/competition-rules/world-kyorugi-gamjeom-penalties-ivr']) {
+    for (const [language, text] of Object.entries(words)) {
+      await page.evaluate((code) => localStorage.setItem('infinity_tkd_lang', code), language)
+      await page.goto(path)
+      await expect(page.locator('main').getByText(text), `${path} in ${language}`).toBeVisible()
+      await expect(page.locator('main a[href$="/free-class"]').last(), `${path} in ${language}`).toBeVisible()
+      if (language === 'en') await expect(page.locator('main').getByText('Ready to explore')).toHaveCount(0)
+    }
+    await page.evaluate(() => localStorage.setItem('infinity_tkd_lang', 'en'))
+  }
+})
+
 test('the cards of other lessons ask for no big photo', async ({ page }) => {
   await page.goto('/library/kicking-fundamentals')
   await expect(page.locator('main img[src*="high-kick-between-the-seats"]')).toHaveCount(0)

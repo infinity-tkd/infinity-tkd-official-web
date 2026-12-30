@@ -151,6 +151,8 @@ export interface LibraryItem {
   seo?: LibrarySeo
   /** Articles (their slugs in content/blog) that carry on where this lesson stops. Shown as links under it; keep to two. */
   readNext?: string[]
+  /** A lesson about sparring. Infinity has no sparring programme, so its invitation to a free class says what we do teach. */
+  aboutSparring?: boolean
   /** A real photo of this technique. Leave it out when there is none: the Korean name is shown instead. */
   image?: string
   /** The Korean words for that plate, when the first words of `koreanName` do not say it well. */
